@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>election-2026-results og card</title>
+<!-- 〈2026 九合一開票整理〉的專屬分享圖（1200×630），由 authoring/build-og.py 截圖，不帶參數。
+     版面沿用 article-card.html（米白底、左側珊瑚紅條、炭灰字、標誌），另加 22 席縣市長的政黨色格。
+     政黨色與 assets/css/style.css 的 --party-* 淺色版相同；無黨籍的淺灰在米白底上對比不足，加暖灰框。
+     數字取自文章原稿，改了文章的縣市長席次要一起改這裡。 -->
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #FFF6EC; }
+  body {
+    box-sizing: border-box; position: relative; padding: 64px 88px 56px 120px;
+    display: flex; flex-direction: column; color: #3A3A3C;
+    font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;
+  }
+  body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 32px; background: #E8695A; }
+  .sans { font-family: "PingFang TC", "Noto Sans TC", sans-serif; }
+  .eyebrow { display: flex; align-items: center; gap: 20px; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; }
+  .pill { padding: 6px 22px; border: 3px solid #E8695A; border-radius: 999px; }
+  h1 { margin: 30px 0 0; font-size: 76px; line-height: 1.2; font-weight: 700; letter-spacing: 0.02em; }
+  .sub { margin: 14px 0 0; font-size: 34px; font-weight: 500; letter-spacing: 0.04em; }
+  .seats { margin-top: 40px; display: flex; gap: 6px; }
+  .seats i { box-sizing: border-box; flex: 1; height: 40px; border-radius: 7px; }
+  .kmt { background: #000099; } .dpp { background: #1b9431; }
+  .ind { background: #dcdcdc; border: 3px solid #6B6460; }
+  .legend { margin-top: 16px; display: flex; align-items: center; gap: 34px; font-size: 28px; font-weight: 700; }
+  .legend span { display: flex; align-items: center; gap: 10px; }
+  .legend span i { box-sizing: border-box; width: 22px; height: 22px; border-radius: 5px; }
+  .legend .note { margin-left: auto; font-weight: 500; color: #6B6460; font-size: 26px; }
+  .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; }
+  .foot img { height: 88px; width: 352px; margin-left: -31px; } /* 標誌 SVG 左側自帶留白，對齊標題 */
+  .foot span { font-size: 26px; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="eyebrow sans"><span class="pill">社群公告</span><span>開票整理</span></div>
+  <h1>2026 九合一開票整理</h1>
+  <p class="sub sans">縣市長、核電公投與前進陣線候選人結果</p>
+  <div class="seats" aria-hidden="true"><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="ind"></i></div>
+  <div class="legend sans">
+    <span><i class="kmt"></i>國民黨 11</span>
+    <span><i class="dpp"></i>民進黨 10</span>
+    <span><i class="ind"></i>無黨籍 1</span>
+    <span class="note">22 席縣市長</span>
+  </div>
+  <div class="foot"><img src="../../../assets/img/brand/lockup-dark.svg" alt=""><span class="sans">asdtw.org</span></div>
+</body>
+</html>

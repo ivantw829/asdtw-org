@@ -5,6 +5,7 @@
   assets/img/og.jpg            1200×630 全站分享圖（根目錄各頁共用，來源 authoring/og/card.html）
   assets/img/og/<slug>.jpg     每篇文章的分享圖（來源 authoring/og/article-card.html，標題與分類取自 data/articles.json）
   assets/img/og/<語系>/<slug>.jpg  英／日文譯文的分享圖（來源 authoring/og/article-card-i18n.html）
+  有 authoring/og/custom/<slug>.html 的文章，原文分享圖改用這份專屬範本（內容寫死在範本裡，不帶參數）
 網站圖示（favicon.svg／favicon.ico／apple-touch-icon.png）來自品牌識別交件，不由此腳本產生。
 
 用法：
@@ -12,7 +13,7 @@
   python3 authoring/build-og.py --articles   只補缺少或過期的文章圖（pre-commit 用）
   python3 authoring/build-og.py --all        全站圖＋全部文章圖重產
   python3 authoring/build-og.py <slug>…      只重產指定文章（譯文寫成 en/<slug>、ja/<slug>）
-文章圖是否過期由 authoring/og/manifest.json 的輸入雜湊判斷（標題、分類、卡片範本、標誌）。
+文章圖是否過期由 authoring/og/manifest.json 的輸入雜湊判斷（標題、分類、卡片範本或專屬範本、標誌）。
 CI 沒有 Chrome，所以產物要一併提交。環境變數 CHROME 可指定瀏覽器路徑。
 """
 import os
@@ -58,7 +59,10 @@ def shot(url: str, w: int, h: int, out: Path, fmt: str) -> None:
 
 
 def article_card(a: dict, locale: str) -> None:
-    if locale == L.DEFAULT_LOCALE:
+    custom = L.og_custom(a["slug"], locale)
+    if custom:
+        url = custom.as_uri()
+    elif locale == L.DEFAULT_LOCALE:
         url = L.OG_CARD.as_uri() + "?" + urllib.parse.urlencode({"title": a["title"], "category": a["category"]})
     else:
         info = I.LOCALES[locale]
