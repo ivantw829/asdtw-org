@@ -40,6 +40,16 @@
     [[目錄]]                  # 在第一個大標前產生目錄
     `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加「（另開新視窗）」）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊
+
+  選舉／政黨視覺化（政黨色票在 style.css 的 --party-*；政黨名稱見下方 PARTIES）：
+    {{國民黨}}                # 行內：政黨色點（aria-hidden，旁邊一定要有政黨的文字）
+    {{當選}}、{{未定}}、{{未當選}}  # 行內：狀態標籤（有文字）
+    [[數字卡]]                # 下接「- 數字｜說明」清單 → 重點數字卡
+    [[席次：標題]]            # 下接「- 政黨｜席數」（未定寫「未定」）→ 每席一格的席次圖＋圖例
+    [[縣市圖：標題]]          # 下接「- 縣市全名｜政黨｜當選人」（未定只寫「- 縣市｜未定」）→ 臺灣縣市格狀圖
+    [[對決：縣市｜開票進度]]  # 下接「- 政黨｜姓名｜票數｜得票率」兩行以上 → 票數對照卡，自動算第一、二名票差
+    [[候選人]]                # 下接「- 政黨｜姓名｜選區｜得票｜名次｜狀態｜補充（選填）」→ 候選人卡片
+    以上區塊的清單到空行為止；色塊只是輔助，資訊一定也以文字呈現（WCAG 1.4.1）。
 """
 import difflib
 import html
@@ -62,6 +72,126 @@ MAX_W = 1600
 IMG_EXT = (".png", ".jpg", ".jpeg")
 LOC = "zh"  # 目前產生的語系；main() 依 frontmatter 的 lang 設定
 NEW_WINDOW = I.fmt_external_suffix("zh")
+
+# 政黨 → CSS 代碼（色票 --party-<代碼>）。fill=True 的政黨可用在席次圖與縣市圖的色塊（要在 style.css 有 .fill-<代碼>）
+PARTIES = {
+    "國民黨": ("kmt", True), "民進黨": ("dpp", True), "無黨籍": ("ind", True),
+    "時代力量": ("npp", False), "台灣基進": ("tsp", False), "台灣綠黨": ("gpt", False),
+    "小歐盟": ("obs", False), "台灣前進": ("tf", False),
+}
+STATUSES = {"當選": "win", "未定": "pending", "未當選": "lose"}
+# 縣市圖：縣市全名 → (格狀圖代碼, 顯示簡稱)；位置在 style.css 的 .tile-<代碼>
+COUNTIES = {
+    "臺北市": ("tpe", "臺北"), "新北市": ("ntpc", "新北"), "基隆市": ("kl", "基隆"), "桃園市": ("ty", "桃園"),
+    "新竹市": ("hcc", "竹市"), "新竹縣": ("hcy", "竹縣"), "苗栗縣": ("ml", "苗栗"), "臺中市": ("tc", "臺中"),
+    "彰化縣": ("ch", "彰化"), "南投縣": ("nt", "南投"), "雲林縣": ("yl", "雲林"), "嘉義市": ("cyc", "嘉市"),
+    "嘉義縣": ("cyy", "嘉縣"), "臺南市": ("tn", "臺南"), "高雄市": ("ks", "高雄"), "屏東縣": ("pt", "屏東"),
+    "宜蘭縣": ("il", "宜蘭"), "花蓮縣": ("hl", "花蓮"), "臺東縣": ("tt", "臺東"), "澎湖縣": ("ph", "澎湖"),
+    "金門縣": ("km", "金門"), "連江縣": ("lj", "連江"),
+}
+
+
+def party(name: str, fill: bool = False) -> str:
+    """政黨代碼；fill=True 時只接受可當底色的政黨（或「未定」）"""
+    name = name.strip()
+    if fill and name == "未定":
+        return "none"
+    if name not in PARTIES:
+        die(f"不認得的政黨「{name}」，請在 md2article.py 的 PARTIES 與 style.css 的 --party-* 登錄")
+    code, can_fill = PARTIES[name]
+    if fill and not can_fill:
+        die(f"「{name}」沒有色塊底色（PARTIES 的 fill=False），席次圖與縣市圖只能用 {[k for k, v in PARTIES.items() if v[1]]} 與「未定」")
+    return code
+
+
+def dot(name: str) -> str:
+    return f'<span class="party-dot party-{party(name)}" aria-hidden="true"></span>'
+
+
+def chip(status: str) -> str:
+    status = status.strip()
+    if status not in STATUSES:
+        die(f"不認得的狀態「{status}」，只能用 {list(STATUSES)}")
+    return f'<span class="status status-{STATUSES[status]}">{status}</span>'
+
+
+def fields(line: str, n_min: int, n_max: int, what: str) -> list:
+    f = [x.strip() for x in re.sub(r"^- ", "", line.strip()).split("｜")]
+    if not n_min <= len(f) <= n_max:
+        die(f"{what} 的清單項目要有 {n_min}～{n_max} 欄（用全形「｜」分隔）：{line.strip()}")
+    return f
+
+
+def num(t: str) -> int:
+    return int(re.sub(r"[^\d]", "", t))
+
+
+def viz_block(kind: str, arg: str, items: list) -> str:
+    """[[數字卡]]、[[席次：…]]、[[縣市圖：…]]、[[對決：…]]、[[候選人]] 的 HTML"""
+    if not items:
+        die(f"[[{kind}]] 後面要接「- …」清單")
+    if kind == "數字卡":
+        rows = [fields(x, 2, 2, kind) for x in items]
+        return ('<ul class="stat-cards">\n' + "\n".join(
+            f'  <li><span class="stat-num">{inline(a)}</span> <span class="stat-label">{inline(b)}</span></li>'
+            for a, b in rows) + "\n</ul>")
+    if kind in ("席次", "縣市圖"):
+        if kind == "席次":
+            rows = [fields(x, 2, 2, kind) for x in items]
+            counts = [(p, num(c)) for p, c in rows]
+        else:
+            rows = [fields(x, 2, 3, kind) for x in items]
+            counts = []
+            for r in rows:
+                if r[1] not in [p for p, _ in counts]:
+                    counts.append((r[1], 0))
+                counts = [(p, c + (p == r[1])) for p, c in counts]
+            rank = list(PARTIES) + ["未定"]
+            counts.sort(key=lambda pc: rank.index(pc[0]) if pc[0] in rank else 99)
+        legend = ('  <ul class="seat-legend">\n' + "\n".join(
+            f'    <li><span class="seat-key fill-{party(p, True)}" aria-hidden="true"></span>{html.escape(p)} {c} 席</li>'
+            for p, c in counts) + "\n  </ul>")
+        if kind == "席次":
+            cells = "".join(f'<span class="fill-{party(p, True)}"></span>' for p, c in counts for _ in range(c))
+            graphic = f'  <div class="seat-waffle" aria-hidden="true">{cells}</div>'
+        else:
+            lis = []
+            for r in rows:
+                if r[0] not in COUNTIES:
+                    die(f"[[縣市圖]] 不認得的縣市「{r[0]}」，請寫全名（如「臺北市」）")
+                code, short = COUNTIES[r[0]]
+                who = f"{r[1]}{r[2]}" if len(r) > 2 else r[1]
+                lis.append(f'    <li class="tile tile-{code} fill-{party(r[1], True)}"><span aria-hidden="true">{short}</span>'
+                           f'<span class="visually-hidden">{html.escape(r[0])}：{html.escape(who)}</span></li>')
+            graphic = '  <ul class="tilemap">\n' + "\n".join(lis) + "\n  </ul>"
+        cls = "seats" if kind == "席次" else "seats seats-map"
+        return f'<figure class="{cls}">\n  <figcaption>{inline(arg)}</figcaption>\n{graphic}\n{legend}\n</figure>'
+    if kind == "對決":
+        place, _, progress = arg.partition("｜")
+        rows = [fields(x, 4, 4, kind) for x in items]
+        if len(rows) < 2:
+            die("[[對決]] 至少要兩位候選人")
+        votes = sorted((num(r[2]) for r in rows), reverse=True)
+        lis = "\n".join(
+            f'    <li class="edge-{party(p)}"><span class="duel-name">{dot(p)}{inline(n)}<span class="duel-party">{html.escape(p)}</span></span>'
+            f'<span class="duel-votes">{inline(v)} 票</span><span class="duel-pct">{inline(pct)}</span></li>'
+            for p, n, v, pct in rows)
+        return (f'<div class="duel">\n  <p class="duel-head"><strong>{inline(place)}</strong>'
+                + (f' <span>開票 {inline(progress)}</span>' if progress else "")
+                + f'</p>\n  <ul>\n{lis}\n  </ul>\n  <p class="duel-gap">第一、二名相差 <strong>{votes[0] - votes[1]:,}</strong> 票</p>\n</div>')
+    if kind == "候選人":
+        out = []
+        for x in items:
+            f = fields(x, 6, 7, kind)
+            p, n, dist, v, rank, st = f[:6]
+            extra = f'\n    <p class="cand-note">{inline(f[6])}</p>' if len(f) > 6 else ""
+            out.append(f'  <li class="cand edge-{party(p)}">\n    <p class="cand-name">{dot(p)}<strong>{inline(n)}</strong> {chip(st)}</p>\n'
+                       f'    <p class="cand-meta">{html.escape(p)}．{inline(dist)}</p>\n'
+                       f'    <p class="cand-votes">{inline(v)}<span>{inline(rank)}</span></p>{extra}\n  </li>')
+        return '<ul class="cand-cards">\n' + "\n".join(out) + "\n</ul>"
+    die(f"不認得的區塊 [[{kind}]]")
+
+
 
 
 def S(key: str) -> str:
@@ -187,6 +317,7 @@ def inline(t: str) -> str:
         return f"\x00{len(stash) - 1}\x00"
 
     t = re.sub(r"`([^`]+)`", lambda m: keep(f"<code>{m.group(1)}</code>"), t)
+    t = re.sub(r"\{\{(.+?)\}\}", lambda m: keep(chip(m.group(1)) if m.group(1).strip() in STATUSES else dot(m.group(1))), t)
 
     def link(m):
         text, href = m.group(1), m.group(2)
@@ -252,6 +383,15 @@ def convert(body: str, slug: str, dims):
             out.append(f'<figure class="figure">\n  <img src="/assets/img/articles/{slug}/{fname}" alt="{a}" '
                        f'loading="lazy" width="{w}" height="{h}">\n  <figcaption>{c}</figcaption>\n</figure>')
             i += 1
+            continue
+        m = re.match(r"\[\[(數字卡|候選人|席次|縣市圖|對決)(?:：(.*?))?\]\]$", s)
+        if m:
+            i += 1
+            items = []
+            while i < len(lines) and lines[i].strip().startswith("- "):
+                items.append(lines[i])
+                i += 1
+            out.append(viz_block(m.group(1), m.group(2) or "", items))
             continue
         m = re.match(r"\[\[提示框：(.*?)\]\]$", s)
         if m:

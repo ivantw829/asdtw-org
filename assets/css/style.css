@@ -26,6 +26,14 @@
   --ink: #26281f;           /* 名字標籤底 */
   --paper: #f8f6ec;         /* 名字標籤字 */
   --focus: #6b3f00;
+  --party-kmt: #000099;  /* 政黨色：取自維基百科 Module:Political_party（各黨沒有公開色碼規範）；台灣前進陣線沒有單一代表色，暫用青綠。色塊上不直接放字，字放在 --surface 小標籤裡 */
+  --party-dpp: #1b9431;
+  --party-ind: #dcdcdc;
+  --party-npp: #ffe31a;
+  --party-tsp: #a73f24;
+  --party-gpt: #3ab483;
+  --party-obs: #ebe4cd;
+  --party-tf: #2c7d86;
   --shadow: 0 1px 2px rgba(60, 40, 10, .06), 0 6px 20px rgba(60, 40, 10, .06);
   color-scheme: light;
 }
@@ -47,6 +55,14 @@
   --ink: #f8f6ec;
   --paper: #1a1612;
   --focus: #f2b84b;
+  --party-kmt: #000099;
+  --party-dpp: #1b9431;
+  --party-ind: #dcdcdc;
+  --party-npp: #ffe31a;
+  --party-tsp: #a73f24;
+  --party-gpt: #3ab483;
+  --party-obs: #ebe4cd;
+  --party-tf: #2c7d86;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
   color-scheme: dark;
 }
@@ -69,6 +85,14 @@
     --ink: #f8f6ec;
     --paper: #1a1612;
     --focus: #f2b84b;
+    --party-kmt: #000099;
+    --party-dpp: #1b9431;
+    --party-ind: #dcdcdc;
+    --party-npp: #ffe31a;
+    --party-tsp: #a73f24;
+    --party-gpt: #3ab483;
+    --party-obs: #ebe4cd;
+    --party-tf: #2c7d86;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
     color-scheme: dark;
   }
@@ -93,6 +117,14 @@
   --ink: #ffffff;
   --paper: #000000;
   --focus: #00ffff;
+  --party-kmt: #000000;
+  --party-dpp: #000000;
+  --party-ind: #000000;
+  --party-npp: #ffffff;
+  --party-tsp: #ffffff;
+  --party-gpt: #ffffff;
+  --party-obs: #ffffff;
+  --party-tf: #ffffff;
   --shadow: none;
   color-scheme: dark;
 }
@@ -115,6 +147,14 @@
     --ink: #ffffff;
     --paper: #000000;
     --focus: #00ffff;
+    --party-kmt: #000000;
+    --party-dpp: #000000;
+    --party-ind: #000000;
+    --party-npp: #ffffff;
+    --party-tsp: #ffffff;
+    --party-gpt: #ffffff;
+    --party-obs: #ffffff;
+    --party-tf: #ffffff;
     --shadow: none;
     color-scheme: dark;
   }
@@ -780,6 +820,220 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .article-nav-next { grid-column: 2; text-align: right; }
 .article-nav-all { grid-column: 1 / -1; }
 
+/* ---------- 選舉視覺化（md2article 的 [[數字卡]]、[[席次]]、[[縣市圖]]、[[對決]]、[[候選人]]、{{政黨}}、{{狀態}}） ----------
+ * 色塊只是輔助：政黨與狀態一定同時有文字。高對比配色下政黨色全部換成黑底白框，改以框線樣式（實線、雙線、點線、虛線）區分。 */
+.party-dot {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.375em;
+  border-radius: 50%;
+  vertical-align: -0.0625em;
+  box-shadow: 0 0 0 0.0625rem var(--border);
+}
+.party-kmt { background: var(--party-kmt); }
+.party-dpp { background: var(--party-dpp); }
+.party-ind { background: var(--party-ind); }
+.party-npp { background: var(--party-npp); }
+.party-tsp { background: var(--party-tsp); }
+.party-gpt { background: var(--party-gpt); }
+.party-obs { background: var(--party-obs); }
+.party-tf { background: var(--party-tf); }
+.edge-kmt { border-left-color: var(--party-kmt) !important; }
+.edge-dpp { border-left-color: var(--party-dpp) !important; }
+.edge-ind { border-left-color: var(--party-ind) !important; }
+.edge-npp { border-left-color: var(--party-npp) !important; }
+.edge-tsp { border-left-color: var(--party-tsp) !important; }
+.edge-gpt { border-left-color: var(--party-gpt) !important; }
+.edge-obs { border-left-color: var(--party-obs) !important; }
+.edge-tf { border-left-color: var(--party-tf) !important; }
+.fill-kmt { background: var(--party-kmt); }
+.fill-dpp { background: var(--party-dpp); }
+.fill-ind { background: var(--party-ind); }
+.seat-waffle > span, .seat-key, .tile { box-shadow: inset 0 0 0 0.0625rem var(--border); }
+.fill-none { box-shadow: none; }
+.fill-none { background: var(--surface-2); color: var(--text); border: 0.125rem dashed var(--border); }
+
+.status {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 0.0625rem solid transparent;
+  border-radius: 62.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: 0.0625em;
+}
+.status-win { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.status-pending { background: var(--surface-2); color: var(--text); border-style: dashed; border-color: var(--border); }
+.status-lose { color: var(--muted); border-color: var(--line); }
+
+.stat-cards {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.75rem;
+}
+.stat-cards > li {
+  margin: 0;
+  padding: 0.875rem 1rem 1rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-top: 0.3125rem solid var(--accent);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.stat-num { display: block; font-family: var(--font-serif); font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+.stat-label { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+
+.seats {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.125rem 1.125rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.75rem;
+}
+.seats figcaption { font-weight: 700; }
+.seat-waffle { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.875rem; }
+.seat-waffle > span { width: 1.75rem; height: 1.75rem; border-radius: 0.3125rem; }
+.seat-legend { list-style: none; margin: 0.875rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; }
+.seat-legend li { margin: 0; display: flex; align-items: center; }
+.seat-key { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.4375rem; border-radius: 0.1875rem; }
+.tilemap {
+  list-style: none;
+  margin: 0.875rem auto 0;
+  padding: 0;
+  max-width: 21rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 3.25rem;
+  gap: 0.3125rem;
+}
+.tile {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tile > span[aria-hidden] { padding: 0.0625rem 0.375rem; background: var(--surface); color: var(--text); border-radius: 0.25rem; }
+.tile-lj { grid-area: 1 / 1; }
+.tile-tpe { grid-area: 1 / 4; }
+.tile-kl { grid-area: 1 / 5; }
+.tile-ty { grid-area: 2 / 3; }
+.tile-ntpc { grid-area: 2 / 4; }
+.tile-il { grid-area: 2 / 5; }
+.tile-hcc { grid-area: 3 / 2; }
+.tile-hcy { grid-area: 3 / 3; }
+.tile-hl { grid-area: 3 / 4 / 7 / 5; }
+.tile-km { grid-area: 4 / 1; }
+.tile-ml { grid-area: 4 / 2; }
+.tile-tc { grid-area: 4 / 3; }
+.tile-ch { grid-area: 5 / 2; }
+.tile-nt { grid-area: 5 / 3; }
+.tile-ph { grid-area: 6 / 1; }
+.tile-yl { grid-area: 6 / 2; }
+.tile-cyy { grid-area: 6 / 3; }
+.tile-cyc { grid-area: 7 / 2; }
+.tile-ks { grid-area: 7 / 3 / 9 / 4; }
+.tile-tt { grid-area: 7 / 4 / 10 / 5; }
+.tile-tn { grid-area: 8 / 2; }
+.tile-pt { grid-area: 9 / 3; }
+
+.duel {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.125rem 1.125rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.duel-head { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.duel-head strong { font-family: var(--font-serif); font-size: 1.25rem; }
+.duel-head span { color: var(--muted); font-size: 0.9375rem; }
+.duel ul { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.duel li {
+  margin: 0.5rem 0 0;
+  padding: 0.375rem 0 0.375rem 0.75rem;
+  border-left: 0.375rem solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+.duel-name { font-weight: 700; font-size: 1.0625rem; }
+.duel-party { margin-left: 0.5rem; color: var(--muted); font-size: 0.875rem; font-weight: 500; }
+.duel-votes { font-variant-numeric: tabular-nums; font-weight: 700; }
+.duel-pct { color: var(--muted); font-variant-numeric: tabular-nums; }
+.duel-gap {
+  margin: 0.875rem 0 0;
+  padding: 0.5rem 0.875rem;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+.duel-gap strong { font-family: var(--font-serif); font-size: 1.35rem; }
+
+.cand-cards {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+}
+.cand-cards > li {
+  margin: 0;
+  padding: 0.875rem 1rem 1rem 1rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-left: 0.375rem solid var(--line);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.cand-cards p { margin: 0; }
+.cand-name { font-size: 1.125rem; }
+.cand-name strong { margin-right: 0.25rem; }
+.cand-meta { margin-top: 0.25rem !important; color: var(--muted); font-size: 0.9375rem; }
+.cand-votes { margin-top: 0.5rem !important; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cand-votes span { display: block; color: var(--muted); font-weight: 500; font-size: 0.9375rem; }
+.cand-note { margin-top: 0.5rem !important; padding-top: 0.5rem; border-top: 0.0625rem solid var(--line); font-size: 0.9375rem; }
+:is(.duel, .cand-cards) strong { background: none; padding: 0; }
+.table-wrap td .party-dot { margin-right: 0.3125em; }
+/* 有政黨色點的是數據表：不斷行、數字等寬，窄螢幕改左右捲動 */
+.table-wrap table:has(.party-dot) :is(th, td) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 30rem) {
+  .duel li { grid-template-columns: 1fr auto; }
+  .duel-pct { grid-column: 2; }
+}
+:root[data-text="3"] .duel li,
+:root[data-text="4"] .duel li { grid-template-columns: 1fr; }
+:root[data-text="3"] .cand-cards,
+:root[data-text="4"] .cand-cards { grid-template-columns: 1fr; }
+/* 縣市圖在大字級放不下，隱藏（同樣的資訊在下方表格，圖說也註明） */
+:root[data-text="3"] .seats-map,
+:root[data-text="4"] .seats-map { display: none; }
+:root[data-theme="high"] .stat-cards > li { border: 0.125rem solid var(--text); }
+:root[data-theme="high"] .duel { border: 0.125rem solid var(--text); }
+:root[data-theme="high"] .duel li { border-left: 0.125rem solid var(--text); }
+:root[data-theme="high"] .cand-cards > li { border: 0.125rem solid var(--text); }
+:root[data-theme="high"] .fill-kmt { border: 0.1875rem solid var(--text); }
+:root[data-theme="high"] .fill-dpp { border: 0.1875rem double var(--text); }
+:root[data-theme="high"] .fill-ind { border: 0.1875rem dotted var(--text); }
+:root[data-theme="high"] .fill-none { border: 0.1875rem dashed var(--text); }
+:root[data-theme="high"] .status-pending { border-color: var(--text); }
+:root[data-theme="high"] .status-lose { border-color: var(--text); color: var(--text); }
+:root[data-theme="high"] .party-dot { box-shadow: 0 0 0 0.0625rem var(--text); }
+
 /* ---------- 頁尾 ---------- */
 .site-footer {
   margin-top: 5rem;
@@ -841,6 +1095,17 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   :root:not([data-theme]) .timeline > li::before { outline: 0.125rem solid var(--text); }
   :root:not([data-theme]) .prose blockquote { border-left-color: var(--text); }
   :root:not([data-theme]) .pullquote { border-color: var(--text); }
+  :root:not([data-theme]) .stat-cards > li { border: 0.125rem solid var(--text); }
+  :root:not([data-theme]) .duel { border: 0.125rem solid var(--text); }
+  :root:not([data-theme]) .duel li { border-left: 0.125rem solid var(--text); }
+  :root:not([data-theme]) .cand-cards > li { border: 0.125rem solid var(--text); }
+  :root:not([data-theme]) .fill-kmt { border: 0.1875rem solid var(--text); }
+  :root:not([data-theme]) .fill-dpp { border: 0.1875rem double var(--text); }
+  :root:not([data-theme]) .fill-ind { border: 0.1875rem dotted var(--text); }
+  :root:not([data-theme]) .fill-none { border: 0.1875rem dashed var(--text); }
+  :root:not([data-theme]) .status-pending { border-color: var(--text); }
+  :root:not([data-theme]) .status-lose { border-color: var(--text); color: var(--text); }
+  :root:not([data-theme]) .party-dot { box-shadow: 0 0 0 0.0625rem var(--text); }
 }
 
 /* ---------- 系統強制色彩（Windows 高對比等） ---------- */
