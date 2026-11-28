@@ -26,14 +26,14 @@
   --ink: #26281f;           /* 名字標籤底 */
   --paper: #f8f6ec;         /* 名字標籤字 */
   --focus: #6b3f00;
-  --party-kmt: #000099;  /* 政黨色：取自維基百科 Module:Political_party（各黨沒有公開色碼規範）；台灣前進陣線沒有單一代表色，暫用青綠。色塊上不直接放字，字放在 --surface 小標籤裡 */
-  --party-dpp: #1b9431;
+  --party-kmt: #a5ccf0;  /* 政黨色：各黨代表色相的馬卡龍淡色（國民黨、民進黨、時代力量取品牌彩虹馬卡龍的藍、綠、黃）；台灣前進陣線沒有單一代表色，暫用淡青綠。淡色在淺色底上對比不足，色塊一律加 --border 細框，字放在 --surface 小標籤裡 */
+  --party-dpp: #a8ddb5;
   --party-ind: #dcdcdc;
-  --party-npp: #ffe31a;
-  --party-tsp: #a73f24;
-  --party-gpt: #3ab483;
+  --party-npp: #fce9a0;
+  --party-tsp: #e8b4a6;
+  --party-gpt: #a3dccb;
   --party-obs: #ebe4cd;
-  --party-tf: #2c7d86;
+  --party-tf: #a7d3d8;
   --shadow: 0 1px 2px rgba(60, 40, 10, .06), 0 6px 20px rgba(60, 40, 10, .06);
   color-scheme: light;
 }
@@ -55,14 +55,14 @@
   --ink: #f8f6ec;
   --paper: #1a1612;
   --focus: #f2b84b;
-  --party-kmt: #000099;
-  --party-dpp: #1b9431;
+  --party-kmt: #a5ccf0;
+  --party-dpp: #a8ddb5;
   --party-ind: #dcdcdc;
-  --party-npp: #ffe31a;
-  --party-tsp: #a73f24;
-  --party-gpt: #3ab483;
+  --party-npp: #fce9a0;
+  --party-tsp: #e8b4a6;
+  --party-gpt: #a3dccb;
   --party-obs: #ebe4cd;
-  --party-tf: #2c7d86;
+  --party-tf: #a7d3d8;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
   color-scheme: dark;
 }
@@ -85,14 +85,14 @@
     --ink: #f8f6ec;
     --paper: #1a1612;
     --focus: #f2b84b;
-    --party-kmt: #000099;
-    --party-dpp: #1b9431;
+    --party-kmt: #a5ccf0;
+    --party-dpp: #a8ddb5;
     --party-ind: #dcdcdc;
-    --party-npp: #ffe31a;
-    --party-tsp: #a73f24;
-    --party-gpt: #3ab483;
+    --party-npp: #fce9a0;
+    --party-tsp: #e8b4a6;
+    --party-gpt: #a3dccb;
     --party-obs: #ebe4cd;
-    --party-tf: #2c7d86;
+    --party-tf: #a7d3d8;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
     color-scheme: dark;
   }
@@ -898,10 +898,10 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 }
 .seats figcaption { font-weight: 700; }
 .seat-waffle { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.875rem; }
-.seat-waffle > span { width: 1.75rem; height: 1.75rem; border-radius: 0.3125rem; }
+.seat-waffle > span { width: 1.75rem; height: 1.75rem; border-radius: 0.3125rem; box-shadow: inset 0 0 0 0.0625rem var(--border); }
 .seat-legend { list-style: none; margin: 0.875rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9375rem; }
 .seat-legend li { margin: 0; display: flex; align-items: center; }
-.seat-key { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.4375rem; border-radius: 0.1875rem; }
+.seat-key { display: inline-block; width: 1rem; height: 1rem; margin-right: 0.4375rem; border-radius: 0.1875rem; box-shadow: inset 0 0 0 0.0625rem var(--border); }
 .tilemap {
   list-style: none;
   margin: 0.875rem auto 0;
@@ -918,6 +918,7 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   align-items: center;
   justify-content: center;
   border-radius: 0.375rem;
+  box-shadow: inset 0 0 0 0.0625rem var(--border);
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.2;

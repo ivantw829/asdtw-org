@@ -4,46 +4,81 @@
 <meta charset="utf-8">
 <title>election-2026-results og card</title>
 <!-- 〈2026 九合一開票整理〉的專屬分享圖（1200×630），由 authoring/build-og.py 截圖，不帶參數。
-     版面沿用 article-card.html（米白底、左側珊瑚紅條、炭灰字、標誌），另加 22 席縣市長的政黨色格。
-     政黨色與 assets/css/style.css 的 --party-* 淺色版相同；無黨籍的淺灰在米白底上對比不足，加暖灰框。
-     數字取自文章原稿，改了文章的縣市長席次要一起改這裡。 -->
+     米白底、左側珊瑚紅條、炭灰字與標誌沿用 article-card.html；政黨色與 assets/css/style.css 的 --party-* 相同（馬卡龍淡色），
+     淡色在白底上對比不足，色塊一律加炭灰半透明細框。民眾黨與「其他」只出現在這張圖，不在網站色票裡。
+     數字取自文章原稿（11 月 29 日凌晨 0 點的開票資料），文章數字改了要一起改這裡。 -->
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #FFF6EC; }
   body {
-    box-sizing: border-box; position: relative; padding: 64px 88px 56px 120px;
-    display: flex; flex-direction: column; color: #3A3A3C;
-    font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;
+    box-sizing: border-box; position: relative; padding: 34px 64px 26px 96px;
+    display: flex; flex-direction: column; gap: 14px; color: #3A3A3C;
+    font-family: "PingFang TC", "Noto Sans TC", sans-serif;
   }
   body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 32px; background: #E8695A; }
-  .sans { font-family: "PingFang TC", "Noto Sans TC", sans-serif; }
-  .eyebrow { display: flex; align-items: center; gap: 20px; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; }
-  .pill { padding: 6px 22px; border: 3px solid #E8695A; border-radius: 999px; }
-  h1 { margin: 30px 0 0; font-size: 76px; line-height: 1.2; font-weight: 700; letter-spacing: 0.02em; }
-  .sub { margin: 14px 0 0; font-size: 34px; font-weight: 500; letter-spacing: 0.04em; }
-  .seats { margin-top: 40px; display: flex; gap: 6px; }
-  .seats i { box-sizing: border-box; flex: 1; height: 40px; border-radius: 7px; }
-  .kmt { background: #000099; } .dpp { background: #1b9431; }
-  .ind { background: #dcdcdc; border: 3px solid #6B6460; }
-  .legend { margin-top: 16px; display: flex; align-items: center; gap: 34px; font-size: 28px; font-weight: 700; }
-  .legend span { display: flex; align-items: center; gap: 10px; }
-  .legend span i { box-sizing: border-box; width: 22px; height: 22px; border-radius: 5px; }
-  .legend .note { margin-left: auto; font-weight: 500; color: #6B6460; font-size: 26px; }
-  .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; }
-  .foot img { height: 88px; width: 352px; margin-left: -31px; } /* 標誌 SVG 左側自帶留白，對齊標題 */
-  .foot span { font-size: 26px; letter-spacing: 0.04em; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; }
+  .eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #6B6460; }
+  .eyebrow b { color: #E8695A; }
+  h1 { margin: 6px 0 0; font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;
+    font-size: 52px; line-height: 1.15; font-weight: 700; letter-spacing: 0.02em; }
+  header img { height: 64px; width: 256px; margin-right: -12px; }
+  .row { display: grid; gap: 16px; }
+  .a { grid-template-columns: 1fr 1fr; }
+  .b { grid-template-columns: 1fr 1fr 1.15fr; }
+  .card { background: #FFFFFF; border: 2px solid #E6DBCB; border-radius: 16px; padding: 14px 22px; }
+  .label { display: flex; justify-content: space-between; align-items: baseline; font-size: 24px; font-weight: 700; }
+  .label span { font-size: 21px; font-weight: 500; color: #6B6460; }
+  i { display: block; box-sizing: border-box; border-radius: 6px; box-shadow: inset 0 0 0 2px rgba(58,58,60,.38); }
+  .kmt { background: #a5ccf0; } .dpp { background: #a8ddb5; } .ind { background: #dcdcdc; }
+  .tpp { background: #a6e3e3; } .etc { background: #ebe4cd; }
+  .waffle { margin-top: 12px; display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
+  .waffle i { height: 28px; }
+  .bar { margin-top: 12px; display: flex; height: 62px; border-radius: 8px; overflow: hidden; gap: 3px; }
+  .bar i { height: 100%; border-radius: 0; }
+  .legend { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 21px; font-weight: 700; }
+  .legend span { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .legend i { width: 18px; height: 18px; border-radius: 4px; }
+  .big { margin-top: 4px; font-size: 48px; font-weight: 900; line-height: 1.1; letter-spacing: 0.02em; }
+  .big small { font-size: 26px; font-weight: 700; margin-left: 4px; }
+  .note { margin-top: 6px; font-size: 20px; font-weight: 500; color: #6B6460; line-height: 1.35; }
+  .pend { margin-top: 8px; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 2px 14px; font-size: 26px; font-weight: 700; }
+  .pend b { font-weight: 900; }
+  footer { margin-top: auto; display: flex; justify-content: space-between; font-size: 19px; color: #6B6460; }
+  footer b { color: #3A3A3C; font-weight: 700; letter-spacing: 0.04em; }
 </style>
 </head>
 <body>
-  <div class="eyebrow sans"><span class="pill">社群公告</span><span>開票整理</span></div>
-  <h1>2026 九合一開票整理</h1>
-  <p class="sub sans">縣市長、核電公投與前進陣線候選人結果</p>
-  <div class="seats" aria-hidden="true"><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="ind"></i></div>
-  <div class="legend sans">
-    <span><i class="kmt"></i>國民黨 11</span>
-    <span><i class="dpp"></i>民進黨 10</span>
-    <span><i class="ind"></i>無黨籍 1</span>
-    <span class="note">22 席縣市長</span>
+  <header>
+    <div><div class="eyebrow"><b>社群公告</b>｜開票整理</div><h1>2026 九合一開票結果</h1></div>
+    <img src="../../../assets/img/brand/lockup-dark.svg" alt="">
+  </header>
+  <div class="row a">
+    <div class="card">
+      <div class="label">縣市長<span>22 席</span></div>
+      <div class="waffle"><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="kmt"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="dpp"></i><i class="ind"></i></div>
+      <div class="legend"><span><i class="kmt"></i>國民黨 11</span><span><i class="dpp"></i>民進黨 10</span><span><i class="ind"></i>無黨籍 1</span></div>
+    </div>
+    <div class="card">
+      <div class="label">縣市議員<span>917 席</span></div>
+      <div class="bar"><i class="kmt" style="flex:341"></i><i class="dpp" style="flex:309"></i><i class="ind" style="flex:221"></i><i class="tpp" style="flex:34"></i><i class="etc" style="flex:12"></i></div>
+      <div class="legend"><span><i class="kmt"></i>國民黨 341</span><span><i class="dpp"></i>民進黨 309</span><span><i class="ind"></i>無黨籍 221</span><span><i class="tpp"></i>民眾黨 34</span><span><i class="etc"></i>其他 12</span></div>
+    </div>
   </div>
-  <div class="foot"><img src="../../../assets/img/brand/lockup-dark.svg" alt=""><span class="sans">asdtw.org</span></div>
+  <div class="row b">
+    <div class="card">
+      <div class="label">前進陣線議員</div>
+      <div class="big">4<small>席當選</small></div>
+      <div class="note">另 1 席暫列當選，剩 1 所未開</div>
+    </div>
+    <div class="card">
+      <div class="label">核電公投</div>
+      <div class="big">通過</div>
+      <div class="note">同意 743 萬票（37.17%）</div>
+    </div>
+    <div class="card">
+      <div class="label">待確認<span>可能重新計票</span></div>
+      <div class="pend"><span>雲林縣</span><span>相差 <b>173</b> 票</span><span>花蓮縣</span><span>相差 <b>357</b> 票</span></div>
+    </div>
+  </div>
+  <footer><span>依中選會 11 月 29 日凌晨開票資料整理，正式結果以中選會公告為準</span><b>asdtw.org</b></footer>
 </body>
 </html>
