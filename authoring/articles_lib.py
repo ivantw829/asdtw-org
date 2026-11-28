@@ -127,7 +127,12 @@ def og_file(slug: str, locale: str = DEFAULT_LOCALE) -> Path:
 
 
 def og_url(slug: str, locale: str = DEFAULT_LOCALE) -> str:
-    return f"{base()}/assets/img/og/{og_key(slug, locale)}.jpg"
+    """分享圖網址，後面加上輸入雜湊當版本（?v=…）。Discord 等平台依圖片網址快取預覽圖，
+    圖換了網址也跟著換，平台才會重新抓。雜湊由輸入直接算出，不依賴 manifest 是否已更新。"""
+    url = f"{base()}/assets/img/og/{og_key(slug, locale)}.jpg"
+    a = next((x for x in json.loads(DATA.read_text(encoding="utf-8")) if x.get("slug") == slug), None)
+    a = localized(a, locale) if a else None
+    return f"{url}?v={og_hash(a, locale)[:8]}" if a else url
 
 
 def og_alt(title: str, locale: str = DEFAULT_LOCALE) -> str:
