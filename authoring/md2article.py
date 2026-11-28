@@ -49,6 +49,7 @@
     [[縣市圖：標題]]          # 下接「- 縣市全名｜政黨｜當選人」（未定只寫「- 縣市｜未定」）→ 臺灣縣市格狀圖
     [[對決：縣市｜開票進度]]  # 下接「- 政黨｜姓名｜票數｜得票率」兩行以上 → 票數對照卡，自動算第一、二名票差
     [[候選人]]                # 下接「- 政黨｜姓名｜選區｜得票｜名次｜狀態｜補充（選填）」→ 候選人卡片
+    [[比例：標題｜甲｜乙]]    # 下接「- 名稱｜甲的票數｜乙的票數」→ 每列一條甲乙比例長條（如公投同意／不同意），附百分比文字
     以上區塊的清單到空行為止；色塊只是輔助，資訊一定也以文字呈現（WCAG 1.4.1）。
 """
 import difflib
@@ -179,6 +180,25 @@ def viz_block(kind: str, arg: str, items: list) -> str:
         return (f'<div class="duel">\n  <p class="duel-head"><strong>{inline(place)}</strong>'
                 + (f' <span>開票 {inline(progress)}</span>' if progress else "")
                 + f'</p>\n  <ul>\n{lis}\n  </ul>\n  <p class="duel-gap">第一、二名相差 <strong>{votes[0] - votes[1]:,}</strong> 票</p>\n</div>')
+    if kind == "比例":
+        title, a_lab, b_lab = (arg.split("｜") + ["", ""])[:3]
+        if not (a_lab and b_lab):
+            die("[[比例]] 要寫成 [[比例：標題｜甲｜乙]]")
+        lis = []
+        for x in items:
+            name, a, b = fields(x, 3, 3, kind)
+            a_n, b_n = num(a), num(b)
+            pa = a_n / (a_n + b_n) * 100
+            w = round(pa * 10)
+            lis.append(f'    <li><span class="ratio-name">{inline(name)}</span>'
+                       f'<svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+                       f'<rect class="ratio-a" width="{w}" height="10"/><rect class="ratio-b" x="{w}" width="{1000 - w}" height="10"/>'
+                       f'<line class="ratio-mid" x1="500" y1="0" x2="500" y2="10"/></svg>'
+                       f'<span class="ratio-text">{html.escape(a_lab)} {pa:.1f}%．{html.escape(b_lab)} {100 - pa:.1f}%</span></li>')
+        legend = (f'  <ul class="seat-legend">\n    <li><span class="seat-key ratio-key-a" aria-hidden="true"></span>{html.escape(a_lab)}</li>\n'
+                  f'    <li><span class="seat-key ratio-key-b" aria-hidden="true"></span>{html.escape(b_lab)}</li>\n  </ul>')
+        return (f'<figure class="seats">\n  <figcaption>{inline(title)}</figcaption>\n{legend}\n'
+                f'  <ul class="ratio-list">\n' + "\n".join(lis) + "\n  </ul>\n</figure>")
     if kind == "候選人":
         out = []
         for x in items:
@@ -384,7 +404,7 @@ def convert(body: str, slug: str, dims):
                        f'loading="lazy" width="{w}" height="{h}">\n  <figcaption>{c}</figcaption>\n</figure>')
             i += 1
             continue
-        m = re.match(r"\[\[(數字卡|候選人|席次|縣市圖|對決)(?:：(.*?))?\]\]$", s)
+        m = re.match(r"\[\[(數字卡|候選人|席次|縣市圖|對決|比例)(?:：(.*?))?\]\]$", s)
         if m:
             i += 1
             items = []
