@@ -299,7 +299,10 @@ for name, pg in pages.items():
     if d != pg.metas.get("og:description") or d != pg.metas.get("twitter:description"):
         err(name, "description、og:description、twitter:description 必須逐字一致")
     seo_checks(name, pg)
-    if raw.count("<img") != raw.count("<figcaption"):
+    # 圖表（席次圖等）也用 <figure>，所以逐一比對：有 <img> 的 figure 都要有 figcaption，且 <img> 都在 figure 內
+    figs = re.findall(r"<figure\b.*?</figure>", raw, re.S)
+    if (sum(f.count("<img") for f in figs) != raw.count("<img")
+            or any("<img" in f and "<figcaption" not in f for f in figs)):
         err(name, "每張 <img> 都要放在 <figure> 並附 <figcaption>")
     # 切頁轉場：需要 rel=expect 與 #page-end，否則切換瞬間會閃空白
     if name != "404.html":
@@ -448,7 +451,8 @@ TEXT_PAIRS = [("text", "bg"), ("text", "surface"), ("text", "surface-2"), ("text
               ("on-accent", "accent"), ("paper", "ink")]
 UI_PAIRS = [("border", "bg"), ("border", "surface"), ("border", "surface-2"), ("focus", "bg"), ("focus", "surface")]
 NEED = {"bg", "surface", "surface-2", "text", "muted", "line", "border", "accent", "accent-soft", "accent-ink",
-        "on-accent", "teal", "ink", "paper", "focus"}
+        "on-accent", "teal", "ink", "paper", "focus",
+        "party-kmt", "party-dpp", "party-ind", "party-npp", "party-tsp", "party-gpt", "party-obs", "party-tf"}
 for label, t in sets.items():
     if not NEED <= t.keys():
         err("style.css", f"{label} 色票缺少 token：{sorted(NEED - t.keys())}")
