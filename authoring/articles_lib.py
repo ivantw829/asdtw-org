@@ -16,6 +16,8 @@ OG_INPUT_FILES = (OG_CARD, ROOT / "assets" / "img" / "brand" / "lockup-dark.svg"
 # 譯文分享圖另用一份範本（含「文章」字樣與字體的語系切換），改它不會讓中文原文的分享圖過期
 OG_CARD_I18N = ROOT / "authoring" / "og" / "article-card-i18n.html"
 OG_INPUT_FILES_I18N = (OG_CARD_I18N, ROOT / "assets" / "img" / "brand" / "lockup-dark.svg")
+# 單篇文章的專屬分享圖範本：authoring/og/custom/<slug>.html 存在時，原文分享圖改用它（譯文仍用通用範本）
+OG_CUSTOM_DIR = ROOT / "authoring" / "og" / "custom"
 DEFAULT_LOCALE = "zh"
 TRANSLATION_LOCALES = ("en", "ja")  # 文章譯文：en/articles/<slug>.html、ja/articles/<slug>.html
 TRANSLATION_KEYS = ("title", "summary", "tags", "readingTime", "updated")  # translations.<語系> 可有的欄位
@@ -187,10 +189,19 @@ def action_title(anchor: str, locale: str = DEFAULT_LOCALE) -> str | None:
     return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else None
 
 
+def og_custom(slug: str, locale: str = DEFAULT_LOCALE) -> Path | None:
+    """這篇文章的專屬分享圖範本（只用於原文），沒有就回傳 None。"""
+    p = OG_CUSTOM_DIR / f"{slug}.html"
+    return p if locale == DEFAULT_LOCALE and p.exists() else None
+
+
 def og_hash(a: dict, locale: str = DEFAULT_LOCALE) -> str:
     """分享圖的輸入雜湊。a 是 localized() 之後的欄位。中文原文的算法維持不變（不讓既有分享圖過期）。"""
     key = {"title": a["title"], "category": a["category"]}
     files = OG_INPUT_FILES
+    custom = og_custom(a["slug"], locale)
+    if custom:
+        files = (custom, OG_INPUT_FILES[1])
     if locale != DEFAULT_LOCALE:
         key["locale"] = locale
         files = OG_INPUT_FILES_I18N
