@@ -31,6 +31,8 @@
   只填 title、slug、lang、tags（譯名）、summary、lead，選填 readingTime、updated；日期、分類、作者、行動沿用原文
   （原文必須先上架）。產生 en/articles/<slug>.html 或 ja/articles/<slug>.html，登錄在原文的 translations 欄位。
   內文的 `## 參考資料` 依語系寫成 `## References`／`## 参考資料`；`[[目錄]]` 等標記照用中文寫法。
+  選舉視覺化區塊的政黨、狀態（{{國民黨}}、{{當選}}、清單裡的政黨欄與狀態欄）與 [[縣市圖]] 的縣市欄也照寫中文代號，
+  頁面上會換成 i18n.py 的 LOCALES[語系]["viz"] 譯名；標題、姓名、選區等其他欄位寫譯文。
   內文 Markdown。支援：
     ## 大標、### 小標、#### 小小標、段落、- 清單、1. 清單、| 表格 |、> 引言、--- 分隔線、```程式碼區塊```
     ![替代文字](檔名.png "圖說")  # 輸出一律 .webp。只放示意圖，不放現場照片或社員截圖
@@ -39,7 +41,7 @@
     [[金句：一句話]]
     [[目錄]]                  # 在第一個大標前產生目錄
     `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加「（另開新視窗）」）
-    最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊
+    最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊；清單之後的一般文字（例如「本文由…協助撰寫。」）會接在清單下方
 
   選舉／政黨視覺化（政黨色票在 style.css 的 --party-*；政黨名稱見下方 PARTIES）：
     {{國民黨}}                # 行內：政黨色點（aria-hidden，旁邊一定要有政黨的文字）
@@ -113,7 +115,18 @@ def chip(status: str) -> str:
     status = status.strip()
     if status not in STATUSES:
         die(f"不認得的狀態「{status}」，只能用 {list(STATUSES)}")
-    return f'<span class="status status-{STATUSES[status]}">{status}</span>'
+    label = I.LOCALES[LOC]["viz"]["statuses"].get(status, status)
+    return f'<span class="status status-{STATUSES[status]}">{label}</span>'
+
+
+def V(key: str) -> str:
+    """選舉視覺化區塊的介面文字（authoring/i18n.py 的 LOCALES[語系]["viz"]）。"""
+    return I.LOCALES[LOC]["viz"][key]
+
+
+def pname(name: str) -> str:
+    """政黨顯示名稱（譯文用譯名；原稿一律寫中文政黨名）"""
+    return I.LOCALES[LOC]["viz"]["parties"].get(name.strip(), name.strip())
 
 
 def fields(line: str, n_min: int, n_max: int, what: str) -> list:
@@ -150,7 +163,7 @@ def viz_block(kind: str, arg: str, items: list) -> str:
             rank = list(PARTIES) + ["未定"]
             counts.sort(key=lambda pc: rank.index(pc[0]) if pc[0] in rank else 99)
         legend = ('  <ul class="seat-legend">\n' + "\n".join(
-            f'    <li><span class="seat-key fill-{party(p, True)}" aria-hidden="true"></span>{html.escape(p)} {c} 席</li>'
+            f'    <li><span class="seat-key fill-{party(p, True)}" aria-hidden="true"></span>{V("seats_one" if c == 1 else "seats").format(p=html.escape(pname(p)), c=c)}</li>'
             for p, c in counts) + "\n  </ul>")
         if kind == "席次":
             cells = "".join(f'<span class="fill-{party(p, True)}"></span>' for p, c in counts for _ in range(c))
@@ -161,9 +174,10 @@ def viz_block(kind: str, arg: str, items: list) -> str:
                 if r[0] not in COUNTIES:
                     die(f"[[縣市圖]] 不認得的縣市「{r[0]}」，請寫全名（如「臺北市」）")
                 code, short = COUNTIES[r[0]]
-                who = f"{r[1]}{r[2]}" if len(r) > 2 else r[1]
+                full, short = I.LOCALES[LOC]["viz"]["counties"].get(r[0], (r[0], short))
+                who = V("who").format(p=pname(r[1]), n=r[2]) if len(r) > 2 else pname(r[1])
                 lis.append(f'    <li class="tile tile-{code} fill-{party(r[1], True)}"><span aria-hidden="true">{short}</span>'
-                           f'<span class="visually-hidden">{html.escape(r[0])}：{html.escape(who)}</span></li>')
+                           f'<span class="visually-hidden">{html.escape(V("tile").format(county=full, who=who))}</span></li>')
             graphic = '  <ul class="tilemap">\n' + "\n".join(lis) + "\n  </ul>"
         cls = "seats" if kind == "席次" else "seats seats-map"
         return f'<figure class="{cls}">\n  <figcaption>{inline(arg)}</figcaption>\n{graphic}\n{legend}\n</figure>'
@@ -174,12 +188,12 @@ def viz_block(kind: str, arg: str, items: list) -> str:
             die("[[對決]] 至少要兩位候選人")
         votes = sorted((num(r[2]) for r in rows), reverse=True)
         lis = "\n".join(
-            f'    <li class="edge-{party(p)}"><span class="duel-name">{dot(p)}{inline(n)}<span class="duel-party">{html.escape(p)}</span></span>'
-            f'<span class="duel-votes">{inline(v)} 票</span><span class="duel-pct">{inline(pct)}</span></li>'
+            f'    <li class="edge-{party(p)}"><span class="duel-name">{dot(p)}{inline(n)}<span class="duel-party">{html.escape(pname(p))}</span></span>'
+            f'<span class="duel-votes">{V("votes").format(v=inline(v))}</span><span class="duel-pct">{inline(pct)}</span></li>'
             for p, n, v, pct in rows)
         return (f'<div class="duel">\n  <p class="duel-head"><strong>{inline(place)}</strong>'
-                + (f' <span>開票 {inline(progress)}</span>' if progress else "")
-                + f'</p>\n  <ul>\n{lis}\n  </ul>\n  <p class="duel-gap">第一、二名相差 <strong>{votes[0] - votes[1]:,}</strong> 票</p>\n</div>')
+                + (f' <span>{V("progress").format(p=inline(progress))}</span>' if progress else "")
+                + f'</p>\n  <ul>\n{lis}\n  </ul>\n  <p class="duel-gap">{V("gap").format(n=f"{votes[0] - votes[1]:,}")}</p>\n</div>')
     if kind == "比例":
         title, a_lab, b_lab = (arg.split("｜") + ["", ""])[:3]
         if not (a_lab and b_lab):
@@ -194,7 +208,7 @@ def viz_block(kind: str, arg: str, items: list) -> str:
                        f'<svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
                        f'<rect class="ratio-a" width="{w}" height="10"/><rect class="ratio-b" x="{w}" width="{1000 - w}" height="10"/>'
                        f'<line class="ratio-mid" x1="500" y1="0" x2="500" y2="10"/></svg>'
-                       f'<span class="ratio-text">{html.escape(a_lab)} {pa:.1f}%．{html.escape(b_lab)} {100 - pa:.1f}%</span></li>')
+                       f'<span class="ratio-text">{html.escape(a_lab)} {pa:.1f}%{V("sep")}{html.escape(b_lab)} {100 - pa:.1f}%</span></li>')
         legend = (f'  <ul class="seat-legend">\n    <li><span class="seat-key ratio-key-a" aria-hidden="true"></span>{html.escape(a_lab)}</li>\n'
                   f'    <li><span class="seat-key ratio-key-b" aria-hidden="true"></span>{html.escape(b_lab)}</li>\n  </ul>')
         return (f'<figure class="seats">\n  <figcaption>{inline(title)}</figcaption>\n{legend}\n'
@@ -206,7 +220,7 @@ def viz_block(kind: str, arg: str, items: list) -> str:
             p, n, dist, v, rank, st = f[:6]
             extra = f'\n    <p class="cand-note">{inline(f[6])}</p>' if len(f) > 6 else ""
             out.append(f'  <li class="cand edge-{party(p)}">\n    <p class="cand-name">{dot(p)}<strong>{inline(n)}</strong> {chip(st)}</p>\n'
-                       f'    <p class="cand-meta">{html.escape(p)}．{inline(dist)}</p>\n'
+                       f'    <p class="cand-meta">{html.escape(pname(p))}{V("sep")}{inline(dist)}</p>\n'
                        f'    <p class="cand-votes">{inline(v)}<span>{inline(rank)}</span></p>{extra}\n  </li>')
         return '<ul class="cand-cards">\n' + "\n".join(out) + "\n</ul>"
     die(f"不認得的區塊 [[{kind}]]")
@@ -437,6 +451,8 @@ def convert(body: str, slug: str, dims):
                     mm = re.match(r"\d+\. (.*)", lines[i].strip())
                     if mm:
                         items.append(mm.group(1))
+                    elif lines[i].strip():  # 清單後的一般文字（例如寫作說明）：放在參考資料清單之後
+                        items.append(("note", lines[i].strip()))
                     i += 1
                 sources = items
                 continue
@@ -566,8 +582,10 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     if sources:
         src = ('      <aside class="article-sources" aria-labelledby="sources-title">\n'
                f'        <h2 id="sources-title">{S("sources")}</h2>\n        <ol>\n'
-               + "\n".join(f"          <li>{inline(x)}</li>" for x in sources)
-               + "\n        </ol>\n      </aside>")
+               + "\n".join(f"          <li>{inline(x)}</li>" for x in sources if isinstance(x, str))
+               + "\n        </ol>\n"
+               + "".join(f'        <p class="sources-note">{inline(x[1])}</p>\n' for x in sources if not isinstance(x, str))
+               + "      </aside>")
     pres = []
     body = re.sub(r"<pre>.*?</pre>", lambda m: pres.append(m.group(0)) or f"@@PRE{len(pres) - 1}@@", body_html, flags=re.S)
     body = "\n".join((" " * 8 + x if x else x) for x in body.split("\n"))
@@ -642,14 +660,6 @@ def main() -> None:
 
     data = L.load_articles()
     tag_warnings(tags, [a for a in data if a["slug"] != slug])
-    out = L.ARTICLES_DIR / f"{slug}.html"
-    existed = out.exists()
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(build(entry, fm["lead"], body_html, sources), encoding="utf-8")
-    print(f"{'更新' if existed else '建立'} {out.relative_to(ROOT)}（閱讀約 {rt} 分鐘）")
-    if entry.get("draft"):
-        print("! 草稿：不會出現在列表、sitemap 與 feed，但知道網址的人仍看得到頁面，不要放敏感內容。")
-
     for k, a in enumerate(data):
         if a["slug"] == slug:
             if a.get("translations"):
@@ -660,7 +670,15 @@ def main() -> None:
     else:
         data.append(entry)
     data.sort(key=lambda a: (a["date"], a["slug"]))
-    L.save_articles(data)
+    L.save_articles(data)  # 先存 JSON 再產頁面：分享圖網址的版本雜湊（L.og_url）讀的是 JSON 裡的這筆
+
+    out = L.ARTICLES_DIR / f"{slug}.html"
+    existed = out.exists()
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(build(entry, fm["lead"], body_html, sources), encoding="utf-8")
+    print(f"{'更新' if existed else '建立'} {out.relative_to(ROOT)}（閱讀約 {rt} 分鐘）")
+    if entry.get("draft"):
+        print("! 草稿：不會出現在列表、sitemap 與 feed，但知道網址的人仍看得到頁面，不要放敏感內容。")
 
     py, au = sys.executable, ROOT / "authoring"
     subprocess.run([py, str(au / "build-og.py"), slug], check=True)
@@ -722,13 +740,13 @@ def main_translation(fm: dict, body: str, images_dir) -> None:
     src.setdefault("translations", {})[loc] = tr
     src["translations"] = {k: src["translations"][k] for k in L.TRANSLATION_LOCALES if k in src["translations"]}
     entry = L.localized(src, loc)
+    L.save_articles(data)  # 先存 JSON 再產頁面：分享圖網址的版本雜湊（L.og_url）讀的是 JSON 裡的譯文登錄
 
     out = L.article_path(slug, loc)
     existed = out.exists()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(build(entry, fm["lead"], body_html, sources), encoding="utf-8")
     print(f"{'更新' if existed else '建立'} {out.relative_to(ROOT)}（{I.fmt_reading_time(rt, loc)}）")
-    L.save_articles(data)
 
     py, au = sys.executable, ROOT / "authoring"
     subprocess.run([py, str(au / "build-og.py"), L.og_key(slug, loc)], check=True)

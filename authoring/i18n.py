@@ -46,6 +46,12 @@ LOCALES = {
             "draft": "這是草稿，尚未公開：不會出現在文章列表、網站地圖與訂閱源，也不會被搜尋引擎收錄。",
             "translation_note": "",
         },
+        # 選舉視覺化區塊（md2article.py）的介面文字；政黨、狀態、縣市在原稿一律寫中文代號，這裡是顯示用的譯名（中文沒寫即原樣）
+        "viz": {
+            "seats": "{p} {c} 席", "seats_one": "{p} {c} 席", "votes": "{v} 票", "progress": "開票 {p}",
+            "gap": "第一、二名相差 <strong>{n}</strong> 票", "sep": "．", "tile": "{county}：{who}", "who": "{p}{n}",
+            "parties": {}, "statuses": {}, "counties": {},
+        },
     },
     "en": {
         "html_lang": "en",
@@ -74,6 +80,24 @@ LOCALES = {
             "draft": "This is an unpublished draft: it is not listed, not in the sitemap or feed, and not indexed by search engines.",
             "translation_note": 'This is a translation of an article originally written in Traditional Chinese. If the two differ, the <a href="{href}" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a> (Chinese original) prevails.',
         },
+        "viz": {
+            "seats": "{p}: {c} seats", "seats_one": "{p}: {c} seat", "votes": "{v} votes", "progress": "Counted: {p}",
+            "gap": "Margin between first and second: <strong>{n}</strong> votes", "sep": " · ", "tile": "{county}: {who}",
+            "who": "{n} ({p})",
+            "parties": {"國民黨": "KMT", "民進黨": "DPP", "無黨籍": "Independent", "時代力量": "NPP", "台灣基進": "TSP",
+                        "台灣綠黨": "Green Party", "小歐盟": "OBA", "台灣前進": "Taiwan Go Go", "未定": "Undecided"},
+            "statuses": {"當選": "Elected", "未定": "Undecided", "未當選": "Not elected"},
+            "counties": {
+                "臺北市": ("Taipei City", "Taipei"), "新北市": ("New Taipei City", "N. Taipei"), "基隆市": ("Keelung City", "Keelung"),
+                "桃園市": ("Taoyuan City", "Taoyuan"), "新竹市": ("Hsinchu City", "HC City"), "新竹縣": ("Hsinchu County", "HC Cnty"),
+                "苗栗縣": ("Miaoli County", "Miaoli"), "臺中市": ("Taichung City", "Taich."), "彰化縣": ("Changhua County", "Changh."),
+                "南投縣": ("Nantou County", "Nantou"), "雲林縣": ("Yunlin County", "Yunlin"), "嘉義市": ("Chiayi City", "CY City"),
+                "嘉義縣": ("Chiayi County", "CY Cnty"), "臺南市": ("Tainan City", "Tainan"), "高雄市": ("Kaohsiung City", "Kaohs."),
+                "屏東縣": ("Pingtung County", "Pingt."), "宜蘭縣": ("Yilan County", "Yilan"), "花蓮縣": ("Hualien County", "Hualien"),
+                "臺東縣": ("Taitung County", "Taitung"), "澎湖縣": ("Penghu County", "Penghu"), "金門縣": ("Kinmen County", "Kinmen"),
+                "連江縣": ("Lienchiang County", "Matsu"),
+            },
+        },
     },
     "ja": {
         "html_lang": "ja",
@@ -101,6 +125,21 @@ LOCALES = {
             "table": "表", "scroll": "（横にスクロールできます）", "feed": "フォルモサ自閉大公社｜記事",
             "draft": "これは未公開の下書きです。記事一覧、サイトマップ、フィードには載らず、検索エンジンにも登録されません。",
             "translation_note": 'この記事は繁体字中国語の原文を翻訳したものです。内容に相違がある場合は<a href="{href}" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a>（原文）が優先されます。',
+        },
+        "viz": {
+            "seats": "{p} {c}議席", "seats_one": "{p} {c}議席", "votes": "{v}票", "progress": "開票 {p}",
+            "gap": "1位と2位の差 <strong>{n}</strong>票", "sep": "・", "tile": "{county}：{who}", "who": "{p}の{n}",
+            "parties": {"國民黨": "国民党", "民進黨": "民進党", "無黨籍": "無所属", "時代力量": "時代力量", "台灣基進": "台湾基進",
+                        "台灣綠黨": "台湾緑党", "小歐盟": "小欧盟", "台灣前進": "台湾前進", "未定": "未確定"},
+            "statuses": {"當選": "当選", "未定": "未確定", "未當選": "落選"},
+            "counties": {
+                "臺北市": ("台北市", "台北"), "新北市": ("新北市", "新北"), "基隆市": ("基隆市", "基隆"), "桃園市": ("桃園市", "桃園"),
+                "新竹市": ("新竹市", "竹市"), "新竹縣": ("新竹県", "竹県"), "苗栗縣": ("苗栗県", "苗栗"), "臺中市": ("台中市", "台中"),
+                "彰化縣": ("彰化県", "彰化"), "南投縣": ("南投県", "南投"), "雲林縣": ("雲林県", "雲林"), "嘉義市": ("嘉義市", "嘉市"),
+                "嘉義縣": ("嘉義県", "嘉県"), "臺南市": ("台南市", "台南"), "高雄市": ("高雄市", "高雄"), "屏東縣": ("屏東県", "屏東"),
+                "宜蘭縣": ("宜蘭県", "宜蘭"), "花蓮縣": ("花蓮県", "花蓮"), "臺東縣": ("台東県", "台東"), "澎湖縣": ("澎湖県", "澎湖"),
+                "金門縣": ("金門県", "金門"), "連江縣": ("連江県", "連江"),
+            },
         },
     },
 }
