@@ -4,8 +4,174 @@
   <link rel="alternate" type="text/html" href="https://asdtw.org/articles.html"/>
   <link rel="self" type="application/atom+xml" href="https://asdtw.org/feed.xml"/>
   <id>https://asdtw.org/</id>
-  <updated>2026-11-27T00:00:00+08:00</updated>
+  <updated>2026-11-28T00:00:00+08:00</updated>
   <author><name>福爾摩沙自閉大公社</name><uri>https://asdtw.org/</uri></author>
+  <entry>
+    <title>2026 九合一開票整理：縣市長與前進陣線候選人結果</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-results.html"/>
+    <id>https://asdtw.org/articles/election-2026-results.html</id>
+    <published>2026-11-28T00:00:00+08:00</published>
+    <updated>2026-11-28T00:00:00+08:00</updated>
+    <author><name>福爾摩沙自閉大公社</name></author>
+    <summary type="text">整理 2026 年 11 月 28 日晚間 10 點 12 分的開票情形。22 個縣市長已有 20 席勝負已定，國民黨 10 席、民進黨 9 席、無黨籍 1 席，雲林與花蓮票差都在千分之三內。前進陣線 29 位議員候選人有 3 人確定當選、3 人未定，6 位鄉鎮市民代表候選人有 2 人確定當選。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/election-2026-results.html">&lt;p class="lead"&gt;晚間 10 點 12 分的開票快照，22 席縣市長勝負已定 20 席，前進陣線議員確定當選 3 人。&lt;/p&gt;
+&lt;div class="note"&gt;
+          &lt;p class="note-title"&gt;開票還沒結束&lt;/p&gt;
+          &lt;p&gt;本文數字是 2026 年 11 月 28 日晚間 10 點 11 分到 12 分抓取的開票資料，中選會尚未公告當選名單，文中的「當選」是依票數判斷，正式結果以中選會公告為準。&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;2026 年地方公職人員選舉今天投票，開票到晚間 10 點多，22 個縣市長已有 20 席分出勝負，其中 11 席已經全部開完，國民黨拿下 10 席、民進黨 9 席、無黨籍 1 席，雲林縣和花蓮縣則因為票差太小還沒有結果。這篇先整理縣市長，以及列名前進陣線的議員與鄉鎮市民代表候選人的開票情形，我們對這次選舉的看法會另外寫成文章發表。&lt;/p&gt;
+
+        &lt;nav class="note toc" aria-label="本文目錄"&gt;
+          &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
+          &lt;ol&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s1"&gt;縣市長&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s2"&gt;前進陣線議員候選人&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s3"&gt;前進陣線鄉鎮市民代表候選人&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s4"&gt;資料說明&lt;/a&gt;&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/nav&gt;
+
+        &lt;h2 id="s1"&gt;縣市長&lt;/h2&gt;
+
+        &lt;p&gt;縣市長列為勝負已定的條件有兩種，一是已經全部開完且得票第一，二是雖然還沒開完，但領先的票數大到剩下的投開票所不可能翻盤。&lt;/p&gt;
+
+        &lt;div class="table-wrap" role="region" aria-label="表格：縣市長（可左右捲動）" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;縣市&lt;/th&gt;&lt;th scope="col"&gt;勝負已定者&lt;/th&gt;&lt;th scope="col"&gt;政黨&lt;/th&gt;&lt;th scope="col"&gt;得票（得票率）&lt;/th&gt;&lt;th scope="col"&gt;領先次高票&lt;/th&gt;&lt;th scope="col"&gt;開票所&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;蔣萬安&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;780,363（53.72%）&lt;/td&gt;&lt;td&gt;116,626&lt;/td&gt;&lt;td&gt;1788/1790&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;李四川&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;1,119,654（51.22%）&lt;/td&gt;&lt;td&gt;65,211&lt;/td&gt;&lt;td&gt;2726/2728&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;基隆市&lt;/td&gt;&lt;td&gt;謝國樑&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;99,915（51.26%）&lt;/td&gt;&lt;td&gt;7,125&lt;/td&gt;&lt;td&gt;288/288&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;桃園市&lt;/td&gt;&lt;td&gt;張善政&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;647,498（55.68%）&lt;/td&gt;&lt;td&gt;132,045&lt;/td&gt;&lt;td&gt;1479/1479&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹市&lt;/td&gt;&lt;td&gt;高虹安&lt;/td&gt;&lt;td&gt;無黨籍&lt;/td&gt;&lt;td&gt;129,159（57.44%）&lt;/td&gt;&lt;td&gt;39,898&lt;/td&gt;&lt;td&gt;359/359&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;鄭朝方&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;159,607（56.74%）&lt;/td&gt;&lt;td&gt;44,249&lt;/td&gt;&lt;td&gt;461/492&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;苗栗縣&lt;/td&gt;&lt;td&gt;鍾東錦&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;176,917（62.21%）&lt;/td&gt;&lt;td&gt;69,456&lt;/td&gt;&lt;td&gt;508/508&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;何欣純&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;775,945（50.68%）&lt;/td&gt;&lt;td&gt;35,066&lt;/td&gt;&lt;td&gt;1979/1980&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;彰化縣&lt;/td&gt;&lt;td&gt;陳素月&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;293,628（46.43%）&lt;/td&gt;&lt;td&gt;34,992&lt;/td&gt;&lt;td&gt;1059/1087&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;南投縣&lt;/td&gt;&lt;td&gt;許淑華&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;166,928（62.48%）&lt;/td&gt;&lt;td&gt;66,687&lt;/td&gt;&lt;td&gt;490/496&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;王美惠&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;69,815（53.28%）&lt;/td&gt;&lt;td&gt;14,451&lt;/td&gt;&lt;td&gt;221/221&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;嘉義縣&lt;/td&gt;&lt;td&gt;蔡易餘&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;148,764（55.88%）&lt;/td&gt;&lt;td&gt;31,301&lt;/td&gt;&lt;td&gt;539/540&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺南市&lt;/td&gt;&lt;td&gt;陳亭妃&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;521,419（52.49%）&lt;/td&gt;&lt;td&gt;77,321&lt;/td&gt;&lt;td&gt;1563/1563&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;賴瑞隆&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;774,882（52.90%）&lt;/td&gt;&lt;td&gt;104,154&lt;/td&gt;&lt;td&gt;2089/2089&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;屏東縣&lt;/td&gt;&lt;td&gt;周春米&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;269,354（61.48%）&lt;/td&gt;&lt;td&gt;100,583&lt;/td&gt;&lt;td&gt;737/740&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;宜蘭縣&lt;/td&gt;&lt;td&gt;林國漳&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;131,828（53.74%）&lt;/td&gt;&lt;td&gt;23,093&lt;/td&gt;&lt;td&gt;436/436&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺東縣&lt;/td&gt;&lt;td&gt;吳秀華&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;66,642（61.48%）&lt;/td&gt;&lt;td&gt;27,304&lt;/td&gt;&lt;td&gt;231/236&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;澎湖縣&lt;/td&gt;&lt;td&gt;陳振中&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;21,832（42.24%）&lt;/td&gt;&lt;td&gt;5,634&lt;/td&gt;&lt;td&gt;121/121&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;金門縣&lt;/td&gt;&lt;td&gt;陳玉珍&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;28,750（63.50%）&lt;/td&gt;&lt;td&gt;15,497&lt;/td&gt;&lt;td&gt;101/101&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;連江縣&lt;/td&gt;&lt;td&gt;王忠銘&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;4,494（58.33%）&lt;/td&gt;&lt;td&gt;1,283&lt;/td&gt;&lt;td&gt;12/12&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;六都之中，國民黨守住臺北、新北和桃園，民進黨拿下臺中、臺南和高雄，其中臺中市何欣純領先江啟臣 35,066 票，是六都裡差距最小的一席。&lt;/p&gt;
+
+        &lt;h3&gt;雲林縣與花蓮縣還沒有結果&lt;/h3&gt;
+
+        &lt;p&gt;雲林縣開到 634/638 所時，國民黨張嘉郡 176,571 票（49.19%），民進黨劉建國 176,511 票（49.17%），只差 60 票，還剩 4 個投開票所。稍早雙方的計票互有出入，張嘉郡陣營一度宣布當選，隨後又傳出劉建國反超 93 票，之後又有報導指張嘉郡自行宣布當選。目前的票差在有效票千分之三（約 1,076 票）以內，依報導，落後的一方可以聲請重新計票。&lt;/p&gt;
+
+        &lt;p&gt;花蓮縣開到 342/344 所時，國民黨游淑貞 62,540 票（37.68%），無黨籍張峻 62,212 票（37.48%），相差 328 票，還剩 2 個投開票所，票差同樣在千分之三（約 497 票）以內。據報導，游淑貞已經自行宣布當選，張峻則表示將聲請驗票，該報導引用的差距是 268 票，與本文抓取時的數字不同。&lt;/p&gt;
+
+        &lt;h2 id="s2"&gt;前進陣線議員候選人&lt;/h2&gt;
+
+        &lt;p&gt;依台灣前進網站的名單，列名前進陣線的候選人共 35 位，來自時代力量、台灣基進、小歐盟、台灣綠黨與台灣前進，其中 29 位參選縣市議員，6 位參選鄉鎮市民代表。議員候選人只有在選區 100% 開完、名次又落在當選範圍內（含婦女保障名額）時，本文才列為確定當選。&lt;/p&gt;
+
+        &lt;h3&gt;確定當選&lt;/h3&gt;
+
+        &lt;p&gt;三位確定當選的議員都在新竹市，也都是時代力量的候選人。&lt;/p&gt;
+
+        &lt;div class="table-wrap" role="region" aria-label="表格：確定當選（可左右捲動）" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;縣市&lt;/th&gt;&lt;th scope="col"&gt;選區&lt;/th&gt;&lt;th scope="col"&gt;候選人&lt;/th&gt;&lt;th scope="col"&gt;政黨&lt;/th&gt;&lt;th scope="col"&gt;得票（得票率）&lt;/th&gt;&lt;th scope="col"&gt;名次／應選&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;新竹市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;蔡惠婷&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;4,057（5.28%）&lt;/td&gt;&lt;td&gt;11／12&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;林彥甫&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;4,331（7.12%）&lt;/td&gt;&lt;td&gt;8／9&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹市&lt;/td&gt;&lt;td&gt;第 5 選區&lt;/td&gt;&lt;td&gt;廖子齊&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;4,793（11.86%）&lt;/td&gt;&lt;td&gt;4／6&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;h3&gt;還沒確定&lt;/h3&gt;
+
+        &lt;p&gt;新竹縣第 1 選區的李雅芬開到 44/49 所，得票 4,779 票（15.67%），排第 4 名，應選 4 席，暫列當選範圍。這個選區有 1 席婦女保障名額，李雅芬領先次高票的女性候選人鄭美琴 1,056 票，情勢有利。&lt;/p&gt;
+
+        &lt;p&gt;新竹縣第 2 選區的張育慈開到 75/96 所，得票 3,102 票（5.69%），暫居第 9 名，也就是最後一席，只領先第 10 名 86 票、第 11 名 91 票，還有 21 個投開票所沒開，非常膠著。&lt;/p&gt;
+
+        &lt;p&gt;雲林縣第 1 選區的廖昶淳開到 124/128 所，得票 4,145 票（5.14%），排第 12 名，應選 10 席，暫列落選。因為婦女保障名額的關係，廖昶淳實際上要超過第 9 名才能當選，目前還差 659 票，翻盤的機會很低。&lt;/p&gt;
+
+        &lt;h3&gt;未當選&lt;/h3&gt;
+
+        &lt;p&gt;其餘 23 位議員候選人沒有當選，其中有 5 位的選區還沒全部開完，但與當選門檻的差距已經不可能追上。&lt;/p&gt;
+
+        &lt;div class="table-wrap" role="region" aria-label="表格：未當選（可左右捲動）" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;縣市&lt;/th&gt;&lt;th scope="col"&gt;選區&lt;/th&gt;&lt;th scope="col"&gt;候選人&lt;/th&gt;&lt;th scope="col"&gt;政黨&lt;/th&gt;&lt;th scope="col"&gt;得票（得票率）&lt;/th&gt;&lt;th scope="col"&gt;名次／應選&lt;/th&gt;&lt;th scope="col"&gt;開票所&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;謝閔弘&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;2,407（0.82%）&lt;/td&gt;&lt;td&gt;17／12&lt;/td&gt;&lt;td&gt;363/364&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 2 選區&lt;/td&gt;&lt;td&gt;吳欣岱&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;9,373（4.18%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;248/248&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;td&gt;鄧樂強&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;368（0.16%）&lt;/td&gt;&lt;td&gt;12／9&lt;/td&gt;&lt;td&gt;303/303&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;李惠暄&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;5,310（2.75%）&lt;/td&gt;&lt;td&gt;11／8&lt;/td&gt;&lt;td&gt;250/250&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 5 選區&lt;/td&gt;&lt;td&gt;王振庭&lt;/td&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;857（0.47%）&lt;/td&gt;&lt;td&gt;13／8&lt;/td&gt;&lt;td&gt;254/254&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 6 選區&lt;/td&gt;&lt;td&gt;陳峙穎&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;8,064（2.63%）&lt;/td&gt;&lt;td&gt;15／13&lt;/td&gt;&lt;td&gt;370/371&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;td&gt;甘崇緯&lt;/td&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;3,265（1.49%）&lt;/td&gt;&lt;td&gt;9／7&lt;/td&gt;&lt;td&gt;285/285&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;陳宛毓&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;9,011（2.93%）&lt;/td&gt;&lt;td&gt;13／9&lt;/td&gt;&lt;td&gt;365/366&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 9 選區&lt;/td&gt;&lt;td&gt;張佑輔&lt;/td&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;476（0.25%）&lt;/td&gt;&lt;td&gt;9／5&lt;/td&gt;&lt;td&gt;268/268&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 11 選區&lt;/td&gt;&lt;td&gt;郭書成&lt;/td&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;13,317（9.93%）&lt;/td&gt;&lt;td&gt;5／4&lt;/td&gt;&lt;td&gt;170/170&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;基隆市&lt;/td&gt;&lt;td&gt;第 5 選區&lt;/td&gt;&lt;td&gt;吳程澤&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;254（0.60%）&lt;/td&gt;&lt;td&gt;12／7&lt;/td&gt;&lt;td&gt;54/54&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;桃園市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;沈佩玲&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;4,557（1.97%）&lt;/td&gt;&lt;td&gt;17／12&lt;/td&gt;&lt;td&gt;273/273&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;第 9 選區&lt;/td&gt;&lt;td&gt;林裙靜&lt;/td&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;1,463（3.27%）&lt;/td&gt;&lt;td&gt;9／5&lt;/td&gt;&lt;td&gt;85/88&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;苗栗縣&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;吳翌立&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;2,600（3.78%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;123/123&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;第 8 選區&lt;/td&gt;&lt;td&gt;蔡佩珊&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;2,829（1.74%）&lt;/td&gt;&lt;td&gt;10／7&lt;/td&gt;&lt;td&gt;219/219&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;第 13 選區&lt;/td&gt;&lt;td&gt;鄒明諺&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;9,955（6.79%）&lt;/td&gt;&lt;td&gt;8／6&lt;/td&gt;&lt;td&gt;171/171&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;陳玥妗&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,117（1.91%）&lt;/td&gt;&lt;td&gt;14／10&lt;/td&gt;&lt;td&gt;100/100&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;第 2 選區&lt;/td&gt;&lt;td&gt;林詩涵&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,359（1.88%）&lt;/td&gt;&lt;td&gt;16／13&lt;/td&gt;&lt;td&gt;121/121&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺南市&lt;/td&gt;&lt;td&gt;第 7 選區&lt;/td&gt;&lt;td&gt;吳依潔&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;6,178（5.12%）&lt;/td&gt;&lt;td&gt;8／7&lt;/td&gt;&lt;td&gt;161/161&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;薛兆基&lt;/td&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;1,485（0.75%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;266/266&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;第 10 選區&lt;/td&gt;&lt;td&gt;于仙玲&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;3,861（2.20%）&lt;/td&gt;&lt;td&gt;9／7&lt;/td&gt;&lt;td&gt;239/239&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;宜蘭縣&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;劉仲書&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,291（2.69%）&lt;/td&gt;&lt;td&gt;11／7&lt;/td&gt;&lt;td&gt;82/82&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;花蓮縣&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;td&gt;孟繁嘉&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;908（1.80%）&lt;/td&gt;&lt;td&gt;12／10&lt;/td&gt;&lt;td&gt;142/143&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;最接近當選的是臺南市第 7 選區的吳依潔，以第 8 名落選，距第 7 名 730 票，新北市第 11 選區的郭書成得票率 9.93%，排第 5 名，應選 4 席，也只差一個名次。&lt;/p&gt;
+
+        &lt;h2 id="s3"&gt;前進陣線鄉鎮市民代表候選人&lt;/h2&gt;
+
+        &lt;p&gt;6 位鄉鎮市民代表候選人中，新竹縣竹東鎮第 4 選區的彭致豪以 3,767 票（24.04%）拿下第 1 高票，彰化縣秀水鄉第 1 選區的陳昀志以 1,258 票（14.95%）排第 2 名，兩人都確定當選。&lt;/p&gt;
+
+        &lt;div class="table-wrap" role="region" aria-label="表格：前進陣線鄉鎮市民代表候選人（可左右捲動）" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;選區&lt;/th&gt;&lt;th scope="col"&gt;候選人&lt;/th&gt;&lt;th scope="col"&gt;政黨&lt;/th&gt;&lt;th scope="col"&gt;得票（得票率）&lt;/th&gt;&lt;th scope="col"&gt;名次／應選&lt;/th&gt;&lt;th scope="col"&gt;開票所&lt;/th&gt;&lt;th scope="col"&gt;結果&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣竹東鎮第 4 選區&lt;/td&gt;&lt;td&gt;彭致豪&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;3,767（24.04%）&lt;/td&gt;&lt;td&gt;1／5&lt;/td&gt;&lt;td&gt;25/25&lt;/td&gt;&lt;td&gt;當選&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;彰化縣秀水鄉第 1 選區&lt;/td&gt;&lt;td&gt;陳昀志&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,258（14.95%）&lt;/td&gt;&lt;td&gt;2／5&lt;/td&gt;&lt;td&gt;15/15&lt;/td&gt;&lt;td&gt;當選&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣竹北市第 1 選區&lt;/td&gt;&lt;td&gt;洪瑞瑾&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,172（3.49%）&lt;/td&gt;&lt;td&gt;11／10&lt;/td&gt;&lt;td&gt;46/62&lt;/td&gt;&lt;td&gt;未定，距第 10 名 224 票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣竹北市第 2 選區&lt;/td&gt;&lt;td&gt;許育綸&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,428（4.85%）&lt;/td&gt;&lt;td&gt;10／7&lt;/td&gt;&lt;td&gt;42/51&lt;/td&gt;&lt;td&gt;未定，距第 7 名 252 票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣新埔鎮第 4 選區&lt;/td&gt;&lt;td&gt;林旭良&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,016（27.50%）&lt;/td&gt;&lt;td&gt;3／2&lt;/td&gt;&lt;td&gt;7/7&lt;/td&gt;&lt;td&gt;未當選，距第 2 名 310 票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;屏東縣屏東市第 4 選區&lt;/td&gt;&lt;td&gt;游子昂&lt;/td&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;459（1.21%）&lt;/td&gt;&lt;td&gt;15／9&lt;/td&gt;&lt;td&gt;56/56&lt;/td&gt;&lt;td&gt;未當選&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;竹北市的兩個選區都還有不少投開票所沒開，洪瑞瑾和許育綸目前暫列落選，但差距都在 300 票以內，還有機會。&lt;/p&gt;
+
+        &lt;h2 id="s4"&gt;資料說明&lt;/h2&gt;
+
+        &lt;p&gt;縣市長票數、候選人性別與婦女保障名額取自中選會的計票資訊網站，前進陣線的名單與得票取自台灣前進網站，該站的數字轉引自中選會。婦女保障名額對名次的影響，是本文依目前票數推算的結果。臺中市第 8 選區蔡佩珊的得票，兩次抓取分別是 2,829 票（219/219 所）與 2,813 票（218/219 所），本文採用前者，兩者的名次與結果相同。&lt;/p&gt;
+&lt;aside class="article-sources" aria-labelledby="sources-title"&gt;
+        &lt;h2 id="sources-title"&gt;參考資料&lt;/h2&gt;
+        &lt;ol&gt;
+          &lt;li&gt;中央選舉委員會，〈2026 年地方公職人員選舉計票資訊〉，&lt;a href="https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html" target="_blank" rel="noopener"&gt;https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html（另開新視窗）&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;台灣前進，〈前進陣線候選人名單與得票〉，&lt;a href="https://taiwangogo.tw/?scope=tf" target="_blank" rel="noopener"&gt;https://taiwangogo.tw/?scope=tf（另開新視窗）&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;中時新聞網，雲林縣長開票即時新聞（2026 年 11 月 28 日），&lt;a href="https://www.chinatimes.com/realtimenews/20261128003790-260407" target="_blank" rel="noopener"&gt;https://www.chinatimes.com/realtimenews/20261128003790-260407（另開新視窗）&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;Yahoo 新聞，〈差距不到千票 劉建國惜敗張嘉郡〉，&lt;a href="https://tw.news.yahoo.com/%E5%B7%AE%E8%B7%9D%E4%B8%8D%E5%88%B0%E5%8D%83%E7%A5%A8-%E5%8A%89%E5%BB%BA%E5%9C%8B%E6%83%9C%E6%95%97%E5%BC%B5%E5%98%89%E9%83%A1-131200816.html" target="_blank" rel="noopener"&gt;https://tw.news.yahoo.com/%E5%B7%AE%E8%B7%9D%E4%B8%8D%E5%88%B0%E5%8D%83%E7%A5%A8-%E5%8A%89%E5%BB%BA%E5%9C%8B%E6%83%9C%E6%95%97%E5%BC%B5%E5%98%89%E9%83%A1-131200816.html（另開新視窗）&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;聯合新聞網，重新計票門檻相關報導（2026 年 11 月 28 日），&lt;a href="https://udn.com/news/story/124652/9908098" target="_blank" rel="noopener"&gt;https://udn.com/news/story/124652/9908098（另開新視窗）&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;Yahoo 新聞，〈花蓮史上最緊繃一役 游淑貞自行宣布當選 張峻差 268 票聲請驗票〉，&lt;a href="https://tw.news.yahoo.com/%E8%8A%B1%E8%93%AE%E5%8F%B2%E4%B8%8A%E6%9C%80%E7%B7%8A%E7%B9%83-%E5%BD%B9-%E6%B8%B8%E6%B7%91%E8%B2%9E%E8%87%AA%E8%A1%8C%E5%AE%A3%E5%B8%83%E7%95%B6%E9%81%B8-%E5%BC%B5%E5%B3%BB%E5%B7%AE268%E7%A5%A8%E8%81%B2%E8%AB%8B%E9%A9%97%E7%A5%A8-134600985.html" target="_blank" rel="noopener"&gt;https://tw.news.yahoo.com/%E8%8A%B1%E8%93%AE%E5%8F%B2%E4%B8%8A%E6%9C%80%E7%B7%8A%E7%B9%83-%E5%BD%B9-%E6%B8%B8%E6%B7%91%E8%B2%9E%E8%87%AA%E8%A1%8C%E5%AE%A3%E5%B8%83%E7%95%B6%E9%81%B8-%E5%BC%B5%E5%B3%BB%E5%B7%AE268%E7%A5%A8%E8%81%B2%E8%AB%8B%E9%A9%97%E7%A5%A8-134600985.html（另開新視窗）&lt;/a&gt;&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/aside&gt;</content>
+    <category term="社群公告"/>
+  </entry>
   <entry>
     <title>投票日一整天不拉票：選罷法第 56 條第 2 款整理</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html"/>
