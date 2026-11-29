@@ -85,7 +85,7 @@ git push
 
 ## 4.1 發表文章
 
-文章頁由 Markdown 原稿產生，不要手寫或手改產生的 HTML（重跑會被覆蓋）。
+文章頁由 Markdown 原稿產生，不要手寫或手改產生的 HTML（重跑會被覆蓋）。原稿不進 repo，由作者或站長自行保管；改已上架的文章時，要先拿到原稿、改原稿再重跑。只能直接改 HTML 時，要通知站長把同樣的修改同步回原稿。
 
 1. 照 `authoring/article-sample.md` 的格式寫原稿（想先看版型，可在本機對它跑 md2article，看完刪掉產出的頁面與 JSON 那一筆，不要提交）（frontmatter：`title`、`slug`、`date`、`category`、`tags`、`summary`、`lead`，選填 `author`、`action`、`updated`、`draft`）。分類只有「行動記事、社群公告、議題觀點、技術教學」；副標籤先看 `data/articles.json` 已有哪些，意思相近就沿用。
 2. `python3 authoring/md2article.py 原稿.md --images 圖片資料夾`：產生 `articles/<slug>.html`、登錄 `data/articles.json`、轉 webp、產分享圖（需 Chrome）、更新列表／上下篇／訂閱源／sitemap，最後跑 `check.py`。改稿後重跑同一份原稿即更新。
