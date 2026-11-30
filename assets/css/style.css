@@ -821,6 +821,13 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .article-nav-next { grid-column: 2; text-align: right; }
 .article-nav-all { grid-column: 1 / -1; }
 
+/* ---------- 文章留言（assets/js/comments.js 把 giscus 載入 [data-comments-mount]） ---------- */
+.comments { max-width: 40rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 0.0625rem solid var(--line); }
+.comments h2 { font-size: 1.3rem; margin-top: 0; }
+.comments .muted { font-size: 0.95rem; }
+.comments-mount { margin-top: 1.5rem; }
+.comments-mount:empty { display: none; }
+
 /* ---------- 選舉視覺化（md2article 的 [[數字卡]]、[[席次]]、[[縣市圖]]、[[對決]]、[[候選人]]、{{政黨}}、{{狀態}}） ----------
  * 色塊只是輔助：政黨與狀態一定同時有文字。高對比配色下政黨色全部換成黑底白框，改以框線樣式（實線、雙線、點線、虛線）區分。 */
 .party-dot {
@@ -1153,6 +1160,6 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 /* ---------- 列印 ---------- */
 @media print {
   :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000; --accent: #fff; --accent-soft: #fff; }
-  .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-nav, .category-nav { display: none !important; }
+  .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-nav, .comments, .category-nav { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
 }
