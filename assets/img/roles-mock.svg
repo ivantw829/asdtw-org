@@ -1,45 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 722" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1088" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
 <title id="t">身分組領取頁面示意圖</title>
-<desc id="d">示意圖：「頻道與身分組」頁面，分為「神經多樣性」與「性取向」兩區，每區是可複選的選項方塊，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
-<rect width="960" height="722" rx="28" fill="#232325"/>
+<desc id="d">示意圖：「頻道與身分組」頁面，分為「神經多樣性」「精神障礙（以診斷為主）」「性別認同」「性取向」四區，每區是可複選的選項方塊，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
+<rect width="1200" height="1088" rx="28" fill="#232325"/>
 <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Heiti TC',sans-serif">
 <text x="40" y="60" font-size="32" font-weight="700" fill="#FFF6EC">頻道與身分組</text>
-<rect x="772" y="26" width="148" height="46" rx="23" fill="#F2C230"/>
-<text x="846" y="58" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">示意圖</text>
-<rect x="0" y="92" width="960" height="2" fill="#3A3A3C"/>
+<rect x="1012" y="26" width="148" height="46" rx="23" fill="#F2C230"/>
+<text x="1086" y="58" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">示意圖</text>
+<rect x="0" y="92" width="1200" height="2" fill="#3A3A3C"/>
 <text x="40" y="146" font-size="28" font-weight="700" fill="#FFF6EC">神經多樣性</text>
-<rect x="40" y="168" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="64" y="203" font-size="24" font-weight="500" fill="#FFF6EC">自閉症</text>
-<rect x="490" y="168" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="203" font-size="24" font-weight="500" fill="#FFF6EC">過動症</text>
-<rect x="40" y="232" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="64" y="267" font-size="24" font-weight="500" fill="#FFF6EC">雙相</text>
-<rect x="490" y="232" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="514" y="267" font-size="24" font-weight="700" fill="#FFF6EC">妥瑞</text>
-<circle cx="914" cy="238" r="15" fill="#E8695A"/>
-<path d="M907 239l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="40" y="296" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="64" y="331" font-size="24" font-weight="500" fill="#FFF6EC">強迫症</text>
-<rect x="490" y="296" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="514" y="331" font-size="24" font-weight="700" fill="#FFF6EC">閱讀／學習障礙</text>
-<circle cx="914" cy="302" r="15" fill="#E8695A"/>
-<path d="M907 303l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="40" y="360" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="64" y="395" font-size="24" font-weight="500" fill="#FFF6EC">選擇性緘默症</text>
-<text x="40" y="480" font-size="28" font-weight="700" fill="#FFF6EC">性取向</text>
-<rect x="40" y="502" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="64" y="537" font-size="24" font-weight="500" fill="#FFF6EC">泛性戀</text>
-<rect x="490" y="502" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="537" font-size="24" font-weight="500" fill="#FFF6EC">無性戀</text>
-<rect x="40" y="566" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="64" y="601" font-size="24" font-weight="700" fill="#FFF6EC">雙性戀</text>
-<circle cx="464" cy="572" r="15" fill="#E8695A"/>
-<path d="M457 573l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="490" y="566" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="601" font-size="24" font-weight="500" fill="#FFF6EC">同性戀</text>
-<rect x="40" y="630" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="64" y="665" font-size="24" font-weight="500" fill="#FFF6EC">流性戀</text>
-<rect x="490" y="630" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="665" font-size="24" font-weight="500" fill="#FFF6EC">異性戀</text>
+<rect x="40" y="168" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="202" font-size="22" font-weight="500" fill="#FFF6EC">自閉症</text>
+<rect x="420" y="168" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="442" y="202" font-size="22" font-weight="700" fill="#FFF6EC">過動症</text>
+<circle cx="774" cy="174" r="15" fill="#E8695A"/>
+<path d="M767 175l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="800" y="168" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="822" y="202" font-size="22" font-weight="500" fill="#FFF6EC">妥瑞</text>
+<rect x="40" y="232" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="266" font-size="22" font-weight="500" fill="#FFF6EC">閱讀／學習障礙</text>
+<text x="40" y="358" font-size="28" font-weight="700" fill="#FFF6EC">精神障礙（以診斷為主）</text>
+<rect x="40" y="380" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="414" font-size="22" font-weight="500" fill="#FFF6EC">雙相</text>
+<rect x="420" y="380" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="442" y="414" font-size="22" font-weight="500" fill="#FFF6EC">強迫症</text>
+<rect x="800" y="380" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="822" y="414" font-size="22" font-weight="500" fill="#FFF6EC">選擇性緘默症</text>
+<rect x="40" y="444" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="478" font-size="22" font-weight="500" fill="#FFF6EC">重度憂鬱症</text>
+<rect x="420" y="444" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="442" y="478" font-size="22" font-weight="500" fill="#FFF6EC">持續性憂鬱症</text>
+<rect x="800" y="444" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="822" y="478" font-size="22" font-weight="700" fill="#FFF6EC">廣泛性焦慮症</text>
+<circle cx="1154" cy="450" r="15" fill="#E8695A"/>
+<path d="M1147 451l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="508" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="542" font-size="22" font-weight="500" fill="#FFF6EC">恐慌症</text>
+<rect x="420" y="508" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="442" y="542" font-size="22" font-weight="500" fill="#FFF6EC">創傷後壓力症</text>
+<rect x="800" y="508" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="822" y="542" font-size="22" font-weight="500" fill="#FFF6EC">適應障礙症</text>
+<rect x="40" y="572" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="606" font-size="22" font-weight="500" fill="#FFF6EC">思覺失調症</text>
+<rect x="420" y="572" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="442" y="606" font-size="22" font-weight="500" fill="#FFF6EC">失眠障礙症</text>
+<text x="40" y="698" font-size="28" font-weight="700" fill="#FFF6EC">性別認同</text>
+<rect x="40" y="720" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="754" font-size="22" font-weight="500" fill="#FFF6EC">跨性別</text>
+<rect x="420" y="720" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="442" y="754" font-size="22" font-weight="700" fill="#FFF6EC">性別流動</text>
+<circle cx="774" cy="726" r="15" fill="#E8695A"/>
+<path d="M767 727l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="800" y="720" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="822" y="754" font-size="22" font-weight="500" fill="#FFF6EC">無性別</text>
+<rect x="40" y="784" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="818" font-size="22" font-weight="500" fill="#FFF6EC">順性別</text>
+<text x="40" y="910" font-size="28" font-weight="700" fill="#FFF6EC">性取向</text>
+<rect x="40" y="932" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="966" font-size="22" font-weight="500" fill="#FFF6EC">泛性戀</text>
+<rect x="420" y="932" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="442" y="966" font-size="22" font-weight="500" fill="#FFF6EC">無性戀</text>
+<rect x="800" y="932" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="822" y="966" font-size="22" font-weight="700" fill="#FFF6EC">雙性戀</text>
+<circle cx="1154" cy="938" r="15" fill="#E8695A"/>
+<path d="M1147 939l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="996" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="62" y="1030" font-size="22" font-weight="500" fill="#FFF6EC">同性戀</text>
+<rect x="420" y="996" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="442" y="1030" font-size="22" font-weight="500" fill="#FFF6EC">流性戀</text>
+<rect x="800" y="996" width="360" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="822" y="1030" font-size="22" font-weight="500" fill="#FFF6EC">異性戀</text>
 </g>
 </svg>
