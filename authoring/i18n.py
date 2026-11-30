@@ -263,6 +263,14 @@ def fmt_external_suffix(locale: str = DEFAULT_LOCALE) -> str:
     return f"（{marker}）"
 
 
+def fmt_external_html(locale: str = DEFAULT_LOCALE) -> str:
+    """連結文字裡的另開提示：畫面上由 CSS 換成圖示（a[target="_blank"]::after），文字留給輔助科技讀。
+    英文的前導空格放在 span 外，螢幕閱讀器才不會把連結文字與提示黏在一起。"""
+    suffix = fmt_external_suffix(locale)
+    lead = " " if suffix.startswith(" ") else ""
+    return f'{lead}<span class="visually-hidden">{suffix.strip()}</span>'
+
+
 def fmt_cat_count(name: str, count: int, locale: str = DEFAULT_LOCALE) -> str:
     display = LOCALES[locale]["categories"][name]
     if locale == "en":

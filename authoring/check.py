@@ -36,6 +36,7 @@ class Page(HTMLParser):
         self.title = ""
         self._in_title = False
         self._cur_a: dict | None = None
+        self._in_vh = False  # 在 <a> 裡的 .visually-hidden span 中（另開提示）
         self.lang = ""
         self.first_focusable: dict | None = None
         self.ldjson: list[str] = []
@@ -64,9 +65,11 @@ class Page(HTMLParser):
         if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
             self.alternates[a["hreflang"]] = a.get("href", "")
         if tag == "a":
-            self._cur_a = {"attrs": a, "text": ""}
+            self._cur_a = {"attrs": a, "text": "", "hidden": ""}
             if self.first_focusable is None:
                 self.first_focusable = a
+        if tag == "span" and self._cur_a is not None and "visually-hidden" in a.get("class", "").split():
+            self._in_vh = True
         if tag == "button" and self.first_focusable is None:
             self.first_focusable = a
 
@@ -75,6 +78,8 @@ class Page(HTMLParser):
             self._in_title = False
         if tag == "script":
             self._in_ld = False
+        if tag == "span":
+            self._in_vh = False
         if tag == "a" and self._cur_a is not None:
             self.links.append(self._cur_a)
             self._cur_a = None
@@ -87,6 +92,8 @@ class Page(HTMLParser):
             self.title += data
         if self._cur_a is not None:
             self._cur_a["text"] += data
+            if self._in_vh:
+                self._cur_a["hidden"] += data
 
 
 def load(p: Path) -> Page:
@@ -335,6 +342,11 @@ for name, pg in pages.items():
                 marker = linfo["external_marker"]
                 if marker not in text:
                     err(name, f"另開新視窗的連結文字須註明「{marker}」：{text}")
+                else:
+                    # 提示文字放在連結結尾的 .visually-hidden 裡，畫面上由 CSS 顯示成圖示（style.css 的 a[target="_blank"]::after）
+                    suffix = I.fmt_external_suffix(loc).strip()
+                    if not (text.endswith(suffix) and lk["hidden"].endswith(suffix)):
+                        err(name, f'「{suffix}」要放在連結結尾的 <span class="visually-hidden"> 裡（畫面上顯示為圖示）：{text}')
             elif f"//{domain}" not in href:
                 err(name, f"外部連結必須 target=_blank rel=noopener：{href}")
         elif href.startswith("mailto:"):
