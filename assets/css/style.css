@@ -734,23 +734,11 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .figure figcaption { margin-top: 0.625rem; font-size: 0.95rem; color: var(--muted); }
 
 /* ---------- 文章（列表與文章頁；由 authoring/md2article.py、build-lists.py 產生） ---------- */
-.category-nav ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.category-nav li { margin: 0; }
-.category-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.25rem 1rem;
-  border: 0.09375rem solid var(--border);
-  border-radius: 62.5rem;
-  color: var(--text);
-  text-decoration: none;
-}
-.category-nav a:hover { background: var(--surface-2); text-decoration: underline; }
 .article-list p { margin-top: 0.375rem; }
 /* 列表頁卡片：沿用 .cards；資訊列在 DOM 裡排在標題後，畫面上移到標題上方，標籤貼齊卡片底部 */
 .article-cards > li { display: flex; flex-direction: column; }
-.article-cards h3 { line-height: 1.5; }
+/* 卡片標題是 h2（列表不分區），外觀沿用一般卡片的 h3：不要 h2 的左邊框與大字級 */
+.article-cards h2 { font-size: 1.2rem; line-height: 1.5; margin: 0; padding-left: 0; border-left: 0; }
 .article-cards .article-card-meta { order: -1; margin: 0 0 0.5rem; font-size: 0.9rem; }
 /* 分隔點不可 nowrap：它前後的空格是唯一的換行點，鎖住後 Safari 整列不換行、超出卡片 */
 .article-cards .article-card-meta span:not([aria-hidden]) { white-space: nowrap; }
@@ -1160,6 +1148,6 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 /* ---------- 列印 ---------- */
 @media print {
   :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000; --accent: #fff; --accent-soft: #fff; }
-  .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-nav, .comments, .category-nav { display: none !important; }
+  .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-nav, .comments { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
 }

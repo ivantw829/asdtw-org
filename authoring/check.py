@@ -230,6 +230,11 @@ for name, pg in pages.items():
         if prev and h > prev + 1:
             err(name, f"標題跳級：h{prev} 之後直接 h{h}")
         prev = h
+    # 局部語言（WCAG 3.1.2）：中文／日文頁的純英文 eyebrow 標籤要標 lang="en"，報讀器才會用英文發音
+    if loc != "en":
+        for attrs, text in re.findall(r'<p class="eyebrow"([^>]*)>([^<]*)</p>', raw):
+            if re.fullmatch(r"[A-Za-z][A-Za-z ]*", text.strip()) and 'lang="en"' not in attrs:
+                err(name, f'英文標籤「{text.strip()}」要加 lang="en"（WCAG 3.1.2 局部語言）')
     if count("main") != 1:
         err(name, "必須恰好一個 <main>")
     for t in ("header", "nav", "footer"):
@@ -646,7 +651,7 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
     is_noindex = "noindex" in pg.metas.get("robots", "")
     if bool(a.get("draft")) != is_noindex:
         err(name, "draft 與 robots 不一致：草稿必須 noindex，正式文章必須 index")
-    cat_href = f'{I.page_href(loc, "articles.html")}#{AL.CATEGORIES.get(a.get("category"), "")}'
+    cat_href = I.page_href(loc, "articles.html")
     if f'href="{cat_href}"' not in raw:
         err(name, f"分類標籤必須連到 {cat_href}")
     if "<!--articlenav:start-->" not in raw:
