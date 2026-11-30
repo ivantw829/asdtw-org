@@ -23,8 +23,10 @@ TRANSLATION_LOCALES = ("en", "ja")  # 文章譯文：en/articles/<slug>.html、j
 TRANSLATION_KEYS = ("title", "summary", "tags", "readingTime", "updated")  # translations.<語系> 可有的欄位
 
 SITE_NAME = "福爾摩沙自閉大公社"
-# 分類（列表頁不分類、新到舊，卡片與文章頁標示分類）。改分類只改這裡，譯名在 i18n.py 的 categories。
+# 分類（列表頁新到舊、可依分類篩選，卡片與文章頁標示分類）。改分類只改這裡，譯名在 i18n.py 的 categories。
 CATEGORIES = ("社群公告", "議題觀點", "技術教學", "行動記事")
+# 列表頁分類篩選用的英數代號（data-category 與網址 ?category=）；新增分類時要一起加
+CATEGORY_KEYS = {"社群公告": "announcements", "議題觀點": "perspectives", "技術教學": "tutorials", "行動記事": "action-reports"}
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 

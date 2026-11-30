@@ -775,6 +775,11 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .article-cards .article-card-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: auto; padding-top: 1rem; }
 :root[data-text="3"] .article-cards,
 :root[data-text="4"] .article-cards { grid-template-columns: 1fr; }
+/* 分類篩選（build-lists.py 產生，預設 hidden，有 JS 才顯示）：按鈕沿用全站 button 與 aria-pressed 樣式 */
+.article-filter { border: 0; margin: 0; padding: 0; min-width: 0; }
+.article-filter[hidden], .article-cards > li[hidden] { display: none; }
+.article-filter legend { padding: 0; font-weight: 700; }
+.article-filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 
 .article { max-width: 40rem; }
 .article-head { padding-block: 3.5rem 0.5rem; }

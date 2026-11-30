@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """把文章列表靜態寫進 HTML（本站內容不依賴 JS）。改寫的區塊：
 
-  [en/|ja/]articles.html  <!--lists:all--> … <!--/lists:all-->                     全部文章，不分類、新到舊（卡片標示分類）
+  [en/|ja/]articles.html  <!--lists:all--> … <!--/lists:all-->                     全部文章，新到舊（卡片標示分類），前面是分類篩選按鈕
+                                                                                   （預設 hidden，由 assets/js/article-filter.js 顯示；沒有 JS 時列出全部）
   [en/|ja/]index.html     <!--lists:latest--> … <!--/lists:latest-->               最新三篇
   [en/|ja/]articles/*.html <!--articlenav:start--> … <!--articlenav:end-->         上一篇／下一篇（同語系之間；草稿只有「回到文章列表」）
                           <!--alternates:start--> … <!--alternates:end-->         原文與譯文互指的 hreflang（只有一種語系時留空）
@@ -98,7 +99,7 @@ def card(a: dict, locale: str = "zh") -> str:
             + "</p>"
         )
     return (
-        f'\n        <li>'
+        f'\n        <li data-category="{L.CATEGORY_KEYS[a["category"]]}">'
         f'\n          <h2>{link}</h2>'
         f'\n          <p class="article-card-meta muted">{info}</p>'
         f'\n          <p{lang_attr}>{e(a["summary"])}</p>{tags}'
@@ -106,11 +107,37 @@ def card(a: dict, locale: str = "zh") -> str:
     )
 
 
+def category_filter(items: list[dict], locale: str = "zh") -> str:
+    """分類篩選按鈕（WAI-ARIA 切換按鈕 aria-pressed，與閱讀設定同樣式）。
+    預設 hidden：沒有 JS 時不顯示、列表照常列出全部；按鈕只列有文章的分類，按鈕文字含篇數。
+    篩選結果以 role="status" 告知報讀器（WCAG 4.1.3）；訊息範本放在 data-* 屬性，JS 不另存介面文字。"""
+    f = I.LOCALES[locale]["filter"]
+    names = I.LOCALES[locale]["categories"]
+    counts = {c: sum(1 for a in items if a["category"] == c) for c in L.CATEGORIES}
+    buttons = [f'<button type="button" data-category="" data-label="{e(f["all"])}" aria-pressed="true">'
+               f'{e(f["button"].format(c=f["all"], n=len(items)))}</button>']
+    for c in L.CATEGORIES:
+        if counts[c]:
+            buttons.append(f'<button type="button" data-category="{L.CATEGORY_KEYS[c]}" data-label="{e(names[c])}" '
+                           f'aria-pressed="false">{e(f["button"].format(c=names[c], n=counts[c]))}</button>')
+    return (
+        f'\n      <fieldset class="article-filter" data-article-filter hidden '
+        f'data-status="{e(f["status"])}" data-status-all="{e(f["status_all"])}">'
+        f'\n        <legend>{e(f["legend"])}</legend>'
+        f'\n        <div class="article-filter-buttons">'
+        + "".join(f"\n          {b}" for b in buttons)
+        + '\n        </div>'
+        '\n        <p class="visually-hidden" role="status" aria-live="polite" data-article-filter-status></p>'
+        '\n      </fieldset>'
+    )
+
+
 def all_list(items: list[dict], locale: str = "zh") -> str:
-    """文章列表頁：全部已發布文章，不分類，依日期新到舊（items 已由 published() 排好）。"""
+    """文章列表頁：分類篩選＋全部已發布文章，依日期新到舊（items 已由 published() 排好）。"""
     if not items:
         return f'\n      <p class="muted">{e(I.LOCALES[locale]["empty_latest"])}</p>\n      '
-    return '\n      <ul class="cards article-cards">' + "".join(card(a, locale) for a in items) + "\n      </ul>\n      "
+    return (category_filter(items, locale)
+            + '\n      <ul class="cards article-cards">' + "".join(card(a, locale) for a in items) + "\n      </ul>\n      ")
 
 
 def latest(items: list[dict], locale: str = "zh") -> str:
