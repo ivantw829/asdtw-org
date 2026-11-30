@@ -572,7 +572,8 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     metas.append(f'<meta property="article:section" content="{e(cat_name)}">')
     metas += [f'<meta property="article:tag" content="{e(x)}">' for x in a["tags"]]
     tags = (f'<span class="visually-hidden">{S("category")}</span>'
-            f'<a class="tag" href="{I.page_href(LOC, "articles.html")}">{e(cat_name)}</a>'
+            # 連到列表頁並預先篩選此分類（assets/js/article-filter.js；沒有 JS 時列出全部）
+            f'<a class="tag" href="{I.page_href(LOC, "articles.html")}?category={L.CATEGORY_KEYS[cat]}">{e(cat_name)}</a>'
             f'<span class="visually-hidden">{S("tags")}</span>'
             + "".join(f'<span class="tag tag-sub">{e(x)}</span>' for x in a["tags"]))
     action = ""

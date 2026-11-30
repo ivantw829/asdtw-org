@@ -4,6 +4,7 @@
 檢查：頁面結構與地標、標題層級、跳過連結、外部資源、連結與錨點、導覽／頁尾一致、
 meta 一致、sitemap、CSS 色票對比（WCAG 相對亮度）、字級單位、文章（資料、分享圖、列表、訂閱源）。
 """
+import html
 import json
 import re
 import subprocess
@@ -369,6 +370,7 @@ for name, pg in pages.items():
             if a.get("target") == "_blank":
                 err(name, f"站內連結不應另開新視窗：{href}")
             path, _, frag = href.partition("#")
+            path = path.partition("?")[0]  # 查詢字串（如文章分類標籤的 ?category=）不影響目標頁面
             if path == "":
                 target_name = name
             elif path == "/":
@@ -676,9 +678,11 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
     is_noindex = "noindex" in pg.metas.get("robots", "")
     if bool(a.get("draft")) != is_noindex:
         err(name, "draft 與 robots 不一致：草稿必須 noindex，正式文章必須 index")
-    cat_href = I.page_href(loc, "articles.html")
-    if f'href="{cat_href}"' not in raw:
-        err(name, f"分類標籤必須連到 {cat_href}")
+    # 分類標籤連到列表頁並預先篩選該分類（?category=<CATEGORY_KEYS>）
+    cat_key = AL.CATEGORY_KEYS.get(a.get("category"), "")
+    cat_href = f'{I.page_href(loc, "articles.html")}?category={cat_key}'
+    if f'<a class="tag" href="{cat_href}">{html.escape(cat_name)}</a>' not in raw:
+        err(name, f"分類標籤必須是連到 {cat_href} 的「{cat_name}」（請用 authoring/md2article.py 重新產生）")
     if "<!--articlenav:start-->" not in raw:
         err(name, "缺少上一篇／下一篇的 articlenav 標記")
     if '<script src="/assets/js/comments.js" defer></script>' not in raw:
