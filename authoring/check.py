@@ -237,6 +237,11 @@ for name, pg in pages.items():
         if prev and h > prev + 1:
             err(name, f"標題跳級：h{prev} 之後直接 h{h}")
         prev = h
+    # 局部語言（WCAG 3.1.2）：中文／日文頁的純英文 eyebrow 標籤要標 lang="en"，報讀器才會用英文發音
+    if loc != "en":
+        for attrs, text in re.findall(r'<p class="eyebrow"([^>]*)>([^<]*)</p>', raw):
+            if re.fullmatch(r"[A-Za-z][A-Za-z ]*", text.strip()) and 'lang="en"' not in attrs:
+                err(name, f'英文標籤「{text.strip()}」要加 lang="en"（WCAG 3.1.2 局部語言）')
     if count("main") != 1:
         err(name, "必須恰好一個 <main>")
     for t in ("header", "nav", "footer"):
