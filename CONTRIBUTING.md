@@ -115,6 +115,8 @@ git push
 - 站內連結或錨點指向不存在的目標；sitemap 缺頁。
 - 加入 `<video>` `<audio>` `<iframe>` 等多媒體：必須先補上字幕／文字稿規範與更新 `check.py`。
 
+點擊範圍至少 44px 見方（WCAG 2.5.5）：句子中的內文連結不受此限；手寫頁面中獨立成段的連結要加 `class="link-standalone"`，文章由 `md2article.py` 自動處理。這項目前沒有自動檢查。
+
 自動檢查無法取代人工測試。涉及互動的變更，請在 PR 勾選：鍵盤走完整頁、字級最大與高對比下不破版；有條件時用 VoiceOver 或 NVDA 讀過。
 
 ## 6. Meta／SEO 規範（CI 強制）
