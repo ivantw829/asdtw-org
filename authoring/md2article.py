@@ -40,7 +40,7 @@
     [[提示框：標題]] 下一段文字（到空行為止）
     [[金句：一句話]]
     [[目錄]]                  # 在第一個大標前產生目錄
-    `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加「（另開新視窗）」）
+    `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加另開新視窗的圖示與螢幕閱讀器文字）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊；清單之後的一般文字（例如「本文由…協助撰寫。」）會接在清單下方
 
   選舉／政黨視覺化（政黨色票在 style.css 的 --party-*；政黨名稱見下方 PARTIES）：
@@ -74,7 +74,8 @@ MAX_IMG_KB = 300
 MAX_W = 1600
 IMG_EXT = (".png", ".jpg", ".jpeg")
 LOC = "zh"  # 目前產生的語系；main() 依 frontmatter 的 lang 設定
-NEW_WINDOW = I.fmt_external_suffix("zh")
+NEW_WINDOW = I.fmt_external_suffix("zh")  # 純文字（plain() 拿掉提示用）
+NEW_WINDOW_HTML = I.fmt_external_html("zh")  # 連結裡的提示：畫面上是圖示，文字給螢幕閱讀器
 
 # 政黨 → CSS 代碼（色票 --party-<代碼>）。fill=True 的政黨可用在席次圖與縣市圖的色塊（要在 style.css 有 .fill-<代碼>）
 PARTIES = {
@@ -358,12 +359,12 @@ def inline(t: str) -> str:
         if href.startswith("http://"):
             die(f"外部連結請用 https：{href}")
         if href.startswith("https://") and f"//{L.domain()}" not in href:
-            return keep(f'<a href="{href.replace(chr(34), "&quot;")}" target="_blank" rel="noopener">{text}{NEW_WINDOW}</a>')
+            return keep(f'<a href="{href.replace(chr(34), "&quot;")}" target="_blank" rel="noopener">{text}{NEW_WINDOW_HTML}</a>')
         return keep(f'<a href="{href.replace(chr(34), "&quot;")}">{text}</a>')
 
     t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
     t = re.sub(r"(https://[^\s<）」，。、；：]+)",
-               lambda m: keep(f'<a href="{m.group(1)}" target="_blank" rel="noopener">{m.group(1)}{NEW_WINDOW}</a>'), t)
+               lambda m: keep(f'<a href="{m.group(1)}" target="_blank" rel="noopener">{m.group(1)}{NEW_WINDOW_HTML}</a>'), t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     while "\x00" in t:
         t = re.sub(r"\x00(\d+)\x00", lambda m: stash[int(m.group(1))], t)
@@ -698,11 +699,11 @@ def rebuild() -> None:
 
 def main_translation(fm: dict, body: str, images_dir) -> None:
     """英／日文譯文：登錄在原文的 translations.<語系>，產生 <語系>/articles/<slug>.html。"""
-    global LOC, NEW_WINDOW
+    global LOC, NEW_WINDOW, NEW_WINDOW_HTML
     loc = fm["lang"]
     if loc not in L.TRANSLATION_LOCALES:
         die(f"lang 必須是 {'、'.join(L.TRANSLATION_LOCALES)}（中文原文不寫 lang）")
-    LOC, NEW_WINDOW = loc, I.fmt_external_suffix(loc)
+    LOC, NEW_WINDOW, NEW_WINDOW_HTML = loc, I.fmt_external_suffix(loc), I.fmt_external_html(loc)
     for k in ("title", "slug", "tags", "summary", "lead"):
         if not fm.get(k):
             die(f"frontmatter 缺少 {k}")
