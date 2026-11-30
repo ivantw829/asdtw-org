@@ -34,7 +34,6 @@ LOCALES = {
             "技術教學": "技術教學",
             "行動記事": "行動記事",
         },
-        "empty_category": "這個分類還沒有文章。",
         "empty_latest": "還沒有文章，敬請期待。",
         "tags_label": "標籤：",
         "skip_link": "跳到主要內容",
@@ -70,7 +69,6 @@ LOCALES = {
             "技術教學": "Tutorials",
             "行動記事": "Action Reports",
         },
-        "empty_category": "No articles in this category yet.",
         "empty_latest": "No articles yet. Stay tuned.",
         "tags_label": "Tags: ",
         "skip_link": "Skip to main content",
@@ -118,7 +116,6 @@ LOCALES = {
             "技術教學": "技術ガイド",
             "行動記事": "活動レポート",
         },
-        "empty_category": "このカテゴリにはまだ記事がありません。",
         "empty_latest": "記事はまだありません。今後の公開をお待ちください。",
         "tags_label": "タグ：",
         "skip_link": "メインコンテンツへ移動",
@@ -269,15 +266,6 @@ def fmt_external_html(locale: str = DEFAULT_LOCALE) -> str:
     suffix = fmt_external_suffix(locale)
     lead = " " if suffix.startswith(" ") else ""
     return f'{lead}<span class="visually-hidden">{suffix.strip()}</span>'
-
-
-def fmt_cat_count(name: str, count: int, locale: str = DEFAULT_LOCALE) -> str:
-    display = LOCALES[locale]["categories"][name]
-    if locale == "en":
-        return f"{display} ({count})"
-    if locale == "ja":
-        return f"{display}（{count}件）"
-    return f"{display}（{count} 篇）"
 
 
 def fmt_member_count(n: int, locale: str = DEFAULT_LOCALE) -> str:

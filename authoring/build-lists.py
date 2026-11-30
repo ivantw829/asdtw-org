@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """把文章列表靜態寫進 HTML（本站內容不依賴 JS）。改寫的區塊：
 
-  [en/|ja/]articles.html  <!--lists:category-nav--> … <!--/lists:category-nav-->   分類跳轉（含篇數）
-                          <!--lists:<分類 id>--> … <!--/lists:<分類 id>-->           各分類的文章，新到舊
+  [en/|ja/]articles.html  <!--lists:all--> … <!--/lists:all-->                     全部文章，不分類、新到舊（卡片標示分類）
   [en/|ja/]index.html     <!--lists:latest--> … <!--/lists:latest-->               最新三篇
   [en/|ja/]articles/*.html <!--articlenav:start--> … <!--articlenav:end-->         上一篇／下一篇（同語系之間；草稿只有「回到文章列表」）
                           <!--alternates:start--> … <!--alternates:end-->         原文與譯文互指的 hreflang（只有一種語系時留空）
@@ -76,7 +75,7 @@ def row(a: dict, locale: str = "zh", with_category: bool = False) -> str:
 
 
 def card(a: dict, locale: str = "zh") -> str:
-    """文章列表頁的卡片：標題（h3）、灰字資訊、摘要、標籤。
+    """文章列表頁的卡片：標題（h2）、灰字資訊（含分類）、摘要、標籤。
     資訊在 DOM 裡排在標題後面（報讀器先聽到標題），畫面上由 CSS 移到標題上方。"""
     link = title_link(a, locale)
     a, foreign = view(a, locale)
@@ -84,6 +83,7 @@ def card(a: dict, locale: str = "zh") -> str:
         f'<time datetime="{a["date"]}">{I.fmt_date(a["date"], locale)}</time>',
         author_html(a, locale),
         I.fmt_reading_time(a["readingTime"], locale),
+        e(I.LOCALES[locale]["categories"][a["category"]]),
     ]
     if a.get("externalSite"):
         meta_parts.append(e(a["externalSite"]))
@@ -99,26 +99,18 @@ def card(a: dict, locale: str = "zh") -> str:
         )
     return (
         f'\n        <li>'
-        f'\n          <h3>{link}</h3>'
+        f'\n          <h2>{link}</h2>'
         f'\n          <p class="article-card-meta muted">{info}</p>'
         f'\n          <p{lang_attr}>{e(a["summary"])}</p>{tags}'
         f'\n        </li>'
     )
 
 
-def category_nav(items: list[dict], locale: str = "zh") -> str:
-    lis = "".join(
-        f'\n        <li><a href="#{cid}">{e(I.fmt_cat_count(name, sum(a["category"] == name for a in items), locale))}</a></li>'
-        for name, cid in L.CATEGORIES.items()
-    )
-    return f'\n      <ul>{lis}\n      </ul>\n      '
-
-
-def category_list(items: list[dict], name: str, locale: str = "zh") -> str:
-    rows = [a for a in items if a["category"] == name]
-    if not rows:
-        return f'\n      <p class="muted">{e(I.LOCALES[locale]["empty_category"])}</p>\n      '
-    return '\n      <ul class="cards article-cards">' + "".join(card(a, locale) for a in rows) + "\n      </ul>\n      "
+def all_list(items: list[dict], locale: str = "zh") -> str:
+    """文章列表頁：全部已發布文章，不分類，依日期新到舊（items 已由 published() 排好）。"""
+    if not items:
+        return f'\n      <p class="muted">{e(I.LOCALES[locale]["empty_latest"])}</p>\n      '
+    return '\n      <ul class="cards article-cards">' + "".join(card(a, locale) for a in items) + "\n      </ul>\n      "
 
 
 def latest(items: list[dict], locale: str = "zh") -> str:
@@ -173,10 +165,7 @@ def render() -> dict[Path, str]:
         if p.exists():
             rel = p.relative_to(ROOT).as_posix()
             t = p.read_text(encoding="utf-8")
-            t = replace(t, "<!--lists:category-nav-->", "<!--/lists:category-nav-->", category_nav(items, locale), rel)
-            for name, cid in L.CATEGORIES.items():
-                t = replace(t, f"<!--lists:{cid}-->", f"<!--/lists:{cid}-->", category_list(items, name, locale), rel)
-            out[p] = t
+            out[p] = replace(t, "<!--lists:all-->", "<!--/lists:all-->", all_list(items, locale), rel)
 
         p = base_dir / "index.html"
         if p.exists():

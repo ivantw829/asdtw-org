@@ -663,7 +663,7 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
     is_noindex = "noindex" in pg.metas.get("robots", "")
     if bool(a.get("draft")) != is_noindex:
         err(name, "draft 與 robots 不一致：草稿必須 noindex，正式文章必須 index")
-    cat_href = f'{I.page_href(loc, "articles.html")}#{AL.CATEGORIES.get(a.get("category"), "")}'
+    cat_href = I.page_href(loc, "articles.html")
     if f'href="{cat_href}"' not in raw:
         err(name, f"分類標籤必須連到 {cat_href}")
     if "<!--articlenav:start-->" not in raw:
