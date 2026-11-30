@@ -111,6 +111,7 @@ git push
 - 另開新視窗的連結沒有 `rel="noopener"`，或連結結尾沒有放在 `<span class="visually-hidden">` 裡的該語系另開提示（「（另開新視窗）」／`(opens in a new tab)`／「（新しいタブで開きます）」）。畫面上這段文字由 CSS 換成另開新視窗的圖示，螢幕閱讀器仍會讀出來；Markdown 原稿與 `build-lists.py` 會自動加，手寫 HTML 要自己加。
 - 頁首／頁尾／閱讀設定（含頂部右側語言切換器）與 `authoring/partials/{zh,en,ja}/` 不一致（只改片段檔，再執行 `python3 authoring/build-shared.py`）；各語系公開頁導覽沒有恰好一個 `aria-current="page"`，或語言切換器沒有恰好一個 `aria-current="true"`。
 - 中文或日文頁面的純英文標籤（如 `<p class="eyebrow">ABOUT</p>`）沒有標 `lang="en"`。其他內文中的外語片段也要標 `lang`（專有名詞、人名與網址除外），這部分靠人工注意。
+- 內文出現與頁面 `<html lang>` 相同的 `lang`（數位部 Freego 檢測碼 HM2310200C 會判為不合規）；語言切換器中目前語言的連結只標 `hreflang`。
 - 站內連結或錨點指向不存在的目標；sitemap 缺頁。
 - 加入 `<video>` `<audio>` `<iframe>` 等多媒體：必須先補上字幕／文字稿規範與更新 `check.py`。
 
