@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 722" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">Role selection page illustration</title>
+<desc id="d">Illustration: the Channels &amp; Roles page, with two sections, Neurodiversity and Sexual Orientation. Each section has multiple-choice option tiles; selected tiles have a coral-red border and a checkmark. The selections are examples only.</desc>
+<rect width="960" height="722" rx="28" fill="#232325"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<text x="40" y="60" font-size="32" font-weight="700" fill="#FFF6EC">Channels &amp; Roles</text>
+<rect x="740" y="26" width="180" height="46" rx="23" fill="#F2C230"/>
+<text x="830" y="58" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">Illustration</text>
+<rect x="0" y="92" width="960" height="2" fill="#3A3A3C"/>
+<text x="40" y="146" font-size="28" font-weight="700" fill="#FFF6EC">Neurodiversity</text>
+<rect x="40" y="168" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="64" y="203" font-size="24" font-weight="500" fill="#FFF6EC">Autism</text>
+<rect x="490" y="168" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="203" font-size="24" font-weight="500" fill="#FFF6EC">ADHD</text>
+<rect x="40" y="232" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="64" y="267" font-size="24" font-weight="500" fill="#FFF6EC">Bipolar</text>
+<rect x="490" y="232" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="514" y="267" font-size="24" font-weight="700" fill="#FFF6EC">Tourette’s</text>
+<circle cx="914" cy="238" r="15" fill="#E8695A"/>
+<path d="M907 239l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="296" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="64" y="331" font-size="24" font-weight="500" fill="#FFF6EC">OCD</text>
+<rect x="490" y="296" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="514" y="331" font-size="24" font-weight="700" fill="#FFF6EC">Dyslexia / Learning disabilities</text>
+<circle cx="914" cy="302" r="15" fill="#E8695A"/>
+<path d="M907 303l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="360" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="64" y="395" font-size="24" font-weight="500" fill="#FFF6EC">Selective mutism</text>
+<text x="40" y="480" font-size="28" font-weight="700" fill="#FFF6EC">Sexual Orientation</text>
+<rect x="40" y="502" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="64" y="537" font-size="24" font-weight="500" fill="#FFF6EC">Pansexual</text>
+<rect x="490" y="502" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="537" font-size="24" font-weight="500" fill="#FFF6EC">Asexual</text>
+<rect x="40" y="566" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="64" y="601" font-size="24" font-weight="700" fill="#FFF6EC">Bisexual</text>
+<circle cx="464" cy="572" r="15" fill="#E8695A"/>
+<path d="M457 573l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="490" y="566" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="601" font-size="24" font-weight="500" fill="#FFF6EC">Gay / Lesbian</text>
+<rect x="40" y="630" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="64" y="665" font-size="24" font-weight="500" fill="#FFF6EC">Abrosexual</text>
+<rect x="490" y="630" width="430" height="52" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="665" font-size="24" font-weight="500" fill="#FFF6EC">Heterosexual</text>
+</g>
+</svg>
