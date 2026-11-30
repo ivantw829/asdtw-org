@@ -355,14 +355,17 @@ def inline(t: str) -> str:
     t = re.sub(r"\{\{(.+?)\}\}", lambda m: keep(chip(m.group(1)) if m.group(1).strip() in STATUSES else dot(m.group(1))), t)
 
     def link(m):
-        text, href = m.group(1), m.group(2)
+        text, href, hint = m.group(1), m.group(2), m.group(3)
         if href.startswith("http://"):
             die(f"外部連結請用 https：{href}")
+        # [文字](網址 "補充")：補充只給螢幕閱讀器（visually-hidden），讓文字相同的連結也能分辨目的（WCAG 2.4.9）
+        if hint:
+            text += f'<span class="visually-hidden">{": " if LOC == "en" else "："}{hint}</span>'
         if href.startswith("https://") and f"//{L.domain()}" not in href:
             return keep(f'<a href="{href.replace(chr(34), "&quot;")}" target="_blank" rel="noopener">{text}{NEW_WINDOW_HTML}</a>')
         return keep(f'<a href="{href.replace(chr(34), "&quot;")}">{text}</a>')
 
-    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
+    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]+)")?\)', link, t)
     t = re.sub(r"(https://[^\s<）」，。、；：]+)",
                lambda m: keep(f'<a href="{m.group(1)}" target="_blank" rel="noopener">{m.group(1)}{NEW_WINDOW_HTML}</a>'), t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
