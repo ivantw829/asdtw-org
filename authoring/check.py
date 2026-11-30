@@ -577,25 +577,26 @@ for name, pg in pages.items():
             err(name, f'裝飾元素 .{deco} 必須有 aria-hidden="true"')
 
 # ---------------------------------------------------------------- 8. 說明性圖片（身分組示意圖）
-mock = ROOT / "assets/img/roles-mock.svg"
-if not mock.exists():
-    err("assets/img/roles-mock.svg", "不存在（關於頁的身分組示意圖）")
-else:
+for mock_name in ("roles-mock.svg", "roles-mock-en.svg", "roles-mock-ja.svg"):
+    mock = ROOT / "assets/img" / mock_name
+    if not mock.exists():
+        err(f"assets/img/{mock_name}", "不存在（關於頁的身分組示意圖，三語各一）")
+        continue
     svg = mock.read_text(encoding="utf-8")
     if mock.stat().st_size > 60 * 1024:
-        err("roles-mock.svg", "超過 60KB")
+        err(mock_name, "超過 60KB")
     if re.search(r"<(image|script|style|filter|linearGradient|radialGradient|mask|pattern|foreignObject)\b|href=", svg):
-        err("roles-mock.svg", "不得含 <image>、<script>、<style>、濾鏡、漸層、外部連結")
+        err(mock_name, "不得含 <image>、<script>、<style>、濾鏡、漸層、外部連結")
     if "<title" not in svg or "<desc" not in svg:
-        err("roles-mock.svg", "需要 <title> 與 <desc>")
+        err(mock_name, "需要 <title> 與 <desc>")
     used = {c.upper() for c in re.findall(r"#[0-9A-Fa-f]{6}\b", svg)}
     allowed = {"#232325", "#3A3A3C", "#4A4A4D", "#CFC8BC", "#E8695A", "#F2C230", "#FFF6EC"}
     if not used <= allowed:
-        err("roles-mock.svg", f"使用了色票以外的顏色：{sorted(used - allowed)}")
+        err(mock_name, f"使用了色票以外的顏色：{sorted(used - allowed)}")
     # 隱私：示意圖不得出現政黨名稱
     for bad in ("共產黨", "民進黨", "國民黨", "民眾黨", "時代力量", "綠黨", "社會民主黨", "親民黨", "新黨"):
         if bad in svg:
-            err("roles-mock.svg", f"示意圖不得出現政黨名稱：{bad}")
+            err(mock_name, f"示意圖不得出現政黨名稱：{bad}")
 
 # ---------------------------------------------------------------- 9. 文章（data/articles.json ⇄ articles/*.html）
 articles = AL.load_articles()
