@@ -35,6 +35,11 @@ LOCALES = {
             "行動記事": "行動記事",
         },
         "empty_latest": "還沒有文章，敬請期待。",
+        # 文章列表頁的分類篩選（build-lists.py 寫進 data-* 屬性，assets/js/article-filter.js 讀取）
+        "filter": {
+            "legend": "依分類篩選", "all": "全部", "button": "{c}（{n}）",
+            "status": "目前顯示「{c}」分類，共 {n} 篇。", "status_all": "目前顯示全部文章，共 {n} 篇。",
+        },
         "tags_label": "標籤：",
         "skip_link": "跳到主要內容",
         "article": {
@@ -70,6 +75,10 @@ LOCALES = {
             "行動記事": "Action Reports",
         },
         "empty_latest": "No articles yet. Stay tuned.",
+        "filter": {
+            "legend": "Filter by category", "all": "All", "button": "{c} ({n})",
+            "status": "Articles shown: {n} ({c}).", "status_all": "Articles shown: {n} (all).",
+        },
         "tags_label": "Tags: ",
         "skip_link": "Skip to main content",
         "article": {
@@ -117,6 +126,10 @@ LOCALES = {
             "行動記事": "活動レポート",
         },
         "empty_latest": "記事はまだありません。今後の公開をお待ちください。",
+        "filter": {
+            "legend": "カテゴリで絞り込む", "all": "すべて", "button": "{c}（{n}）",
+            "status": "「{c}」の記事を {n} 件表示しています。", "status_all": "すべての記事 {n} 件を表示しています。",
+        },
         "tags_label": "タグ：",
         "skip_link": "メインコンテンツへ移動",
         "article": {

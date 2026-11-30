@@ -273,8 +273,14 @@ for name, pg in pages.items():
         # 唯一例外：文章頁以 defer 載入留言（comments.js → giscus），見隱私說明
         if is_article and s.get("src") == "/assets/js/comments.js" and "defer" in s:
             continue
+        # 文章列表頁的分類篩選（只在本機操作 DOM，不連外部）
+        if name.split("/")[-1] == "articles.html" and s.get("src") == "/assets/js/article-filter.js" and "defer" in s:
+            continue
         if s.get("src") != "/assets/js/prefs.js":
-            err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js）（發現：{s}）")
+            err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js，"
+                      f"文章列表頁另可 defer 載入 /assets/js/article-filter.js）（發現：{s}）")
+    if "data-article-filter" in raw and '<script src="/assets/js/article-filter.js" defer></script>' not in raw:
+        err(name, '有分類篩選按鈕，但缺少 <script src="/assets/js/article-filter.js" defer></script>（接在 prefs.js 後）')
     if "<script>" in raw:
         err(name, "不得有行內 <script>")
     for x, a in tags:
@@ -783,6 +789,11 @@ for script, what in (("build-shared.py", "共用區塊"), ("build-lists.py", "�
     r = subprocess.run([sys.executable, str(ROOT / "authoring" / script), "--check"], capture_output=True, text=True)
     if r.returncode:
         err(script, (r.stderr.strip() or f"{what}過期") + "")
+
+# 分類篩選程式不得連外、不得存資料（隱私說明沒有揭露）
+_fjs = ROOT / "assets" / "js" / "article-filter.js"
+if _fjs.exists() and re.search(r"https?://|fetch\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie", _fjs.read_text(encoding="utf-8")):
+    err("assets/js/article-filter.js", "分類篩選程式不得連到外部、發出請求或儲存資料")
 
 # 留言程式只能連到 giscus（隱私說明只揭露 giscus 與 GitHub）
 _cjs = ROOT / "assets" / "js" / "comments.js"

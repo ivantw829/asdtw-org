@@ -36,6 +36,7 @@
 <link rel="alternate" type="application/atom+xml" title="フォルモサ自閉大公社｜記事" href="/feed.xml">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script src="/assets/js/prefs.js"></script>
+<script src="/assets/js/article-filter.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -125,68 +126,78 @@
       <p>記事は繁体字中国語で書かれています。日本語訳がある記事は日本語版を、それ以外は原文ページを開きます。</p>
     </div>
     <div class="section"><!--lists:all-->
+      <fieldset class="article-filter" data-article-filter hidden data-status="「{c}」の記事を {n} 件表示しています。" data-status-all="すべての記事 {n} 件を表示しています。">
+        <legend>カテゴリで絞り込む</legend>
+        <div class="article-filter-buttons">
+          <button type="button" data-category="" data-label="すべて" aria-pressed="true">すべて（11）</button>
+          <button type="button" data-category="announcements" data-label="お知らせ" aria-pressed="false">お知らせ（5）</button>
+          <button type="button" data-category="perspectives" data-label="視点・論考" aria-pressed="false">視点・論考（5）</button>
+          <button type="button" data-category="tutorials" data-label="技術ガイド" aria-pressed="false">技術ガイド（1）</button>
+        </div>
+        <p class="visually-hidden" role="status" aria-live="polite" data-article-filter-status></p>
+      </fieldset>
       <ul class="cards article-cards">
-        <li>
+        <li data-category="perspectives">
           <h2><a href="/articles/seeking-mental-health-help.html" lang="zh-Hant-TW">我想去看心理醫生：心理困擾求助指南</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-30">2026年11月30日</time></span><span aria-hidden="true"> · </span><span><span lang="zh-Hant-TW">Zyreny</span></span><span aria-hidden="true"> · </span><span>約6分で読めます</span><span aria-hidden="true"> · </span><span>視点・論考</span></p>
           <p lang="zh-Hant-TW">想看「心理醫生」卻不知道從哪裡開始？本文說明身心科、精神科、兒童心智科與心理諮商、心理治療的差異，介紹醫院、診所、心理諮商所與政府補助等求助管道，以及就診前要準備什麼。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub" lang="zh-Hant-TW">精神疾病</span><span class="tag tag-sub" lang="zh-Hant-TW">心理醫療</span></p>
         </li>
-        <li>
+        <li data-category="perspectives">
           <h2><a href="/articles/reporting-child-sexual-exploitation.html" lang="zh-Hant-TW">從疑似兒少性剝削事件反思社會安全網</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-30">2026年11月30日</time></span><span aria-hidden="true"> · </span><span><span lang="zh-Hant-TW">書書</span></span><span aria-hidden="true"> · </span><span>約7分で読めます</span><span aria-hidden="true"> · </span><span>視点・論考</span></p>
           <p lang="zh-Hant-TW">我與一位社友在網路上發現疑似涉及兒少性剝削的社群，向警方提供線索時卻被指為「釣魚執法」，沒有得到明確的後續處理。本文記錄經過，區分已知資訊與個人推論，並反思犯罪通報、跨機關協作與求助可近性的制度問題。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub" lang="zh-Hant-TW">兒少保護</span><span class="tag tag-sub" lang="zh-Hant-TW">法律</span><span class="tag tag-sub" lang="zh-Hant-TW">數位治理</span></p>
         </li>
-        <li>
+        <li data-category="announcements">
           <h2><a href="/ja/articles/election-2026-results.html">2026年統一地方選挙（九合一選挙）開票まとめ：県市長、原発住民投票と前進陣線候補者の結果</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-28">2026年11月28日</time></span><span aria-hidden="true"> · </span><span><span lang="zh-Hant-TW">賴奕帆</span></span><span aria-hidden="true"> · </span><span>約15分で読めます</span><span aria-hidden="true"> · </span><span>お知らせ</span></p>
           <p>11月29日未明に開票がすべて終わった後のまとめです。県市長は国民党11、民進党10、無所属1で、雲林と花蓮は票差が400票未満でした。議員は国民党341、民進党309議席で、原発住民投票は成立要件を満たしました。前進陣線の候補者、弁護士の蕭告氏の結果と嘉義市長選後の一幕も収録します。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub">選挙</span><span class="tag tag-sub">開票</span></p>
         </li>
-        <li>
+        <li data-category="announcements">
           <h2><a href="/ja/articles/election-2026-voting-day-no-campaigning.html">投票日は一日中、選挙運動禁止：選挙罷免法第56条第2号のまとめ</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-27">2026年11月27日</time></span><span aria-hidden="true"> · </span><span>フォルモサ自閉大公社</span><span aria-hidden="true"> · </span><span>約6分で読めます</span><span aria-hidden="true"> · </span><span>お知らせ</span></p>
           <p>11月28日の統一地方選挙（九合一選挙）の投票日は、午前0時から誰であっても候補者、政党、リコール案への支持を呼びかけてはいけません。FacebookやLINEグループ、Discordも対象です。選挙罷免法第56条第2号の条文、2023年改正後の罰則、対象となる範囲と、実際に処罰された事例をまとめます。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub">選挙</span><span class="tag tag-sub">法律</span></p>
         </li>
-        <li>
+        <li data-category="perspectives">
           <h2><a href="https://me.asdtw.org/articles/autism-youth-identity-essay.html" target="_blank" rel="noopener"><span lang="zh-Hant-TW">自閉症青少年的自我認同與社交互動分析</span><span class="visually-hidden">（新しいタブで開きます）</span></a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-26">2026年11月26日</time></span><span aria-hidden="true"> · </span><span><span lang="zh-Hant-TW">賴奕帆</span></span><span aria-hidden="true"> · </span><span>約20分で読めます</span><span aria-hidden="true"> · </span><span>視点・論考</span><span aria-hidden="true"> · </span><span>me.asdtw.org</span></p>
           <p lang="zh-Hant-TW">1151015 高中生小論文比賽獲甲等的作品全文。以文獻分析探討自閉症青少年的診斷延遲、自我認同中的冒牌者感受與神經多樣性，以及以雙重同理心問題重新理解友誼與同儕互動，並對學校、同儕與家庭提出建議。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub" lang="zh-Hant-TW">小論文</span><span class="tag tag-sub" lang="zh-Hant-TW">自閉症</span><span class="tag tag-sub" lang="zh-Hant-TW">神經多樣性</span></p>
         </li>
-        <li>
+        <li data-category="announcements">
           <h2><a href="/articles/kh-pride-2026.html" lang="zh-Hant-TW">福爾摩沙自閉大公社確定參與 2026 高雄同志大遊行</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-22">2026年11月22日</time></span><span aria-hidden="true"> · </span><span>フォルモサ自閉大公社</span><span aria-hidden="true"> · </span><span>約2分で読めます</span><span aria-hidden="true"> · </span><span>お知らせ</span></p>
           <p lang="zh-Hant-TW">第 17 屆高雄同志大遊行將於 2026 年 12 月 5 日（六）在鹽埕舉行，福爾摩沙自閉大公社已確定隨紫隊參與。本文整理遊行資訊、交通與路況、到場社員登記方式，以及出發前的準備。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub" lang="zh-Hant-TW">同志遊行</span><span class="tag tag-sub" lang="zh-Hant-TW">行動</span></p>
         </li>
-        <li>
+        <li data-category="perspectives">
           <h2><a href="/articles/military-hairstyle-lawsuit.html" lang="zh-Hant-TW">賴永承髮式限制訴訟回顧</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-18">2026年11月18日</time></span><span aria-hidden="true"> · </span><span><span lang="zh-Hant-TW">賴奕帆</span></span><span aria-hidden="true"> · </span><span>約12分で読めます</span><span aria-hidden="true"> · </span><span>視点・論考</span></p>
           <p lang="zh-Hant-TW">賴永承服常備兵役期間七度被要求自費理髮，他主張軍中髮式標準沒有法律授權，男女標準不同也違反平等原則，並提起國家賠償訴訟，兩審都判決敗訴。本文回顧訴訟經過與法院見解，作為後續憲法訴訟的背景。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub" lang="zh-Hant-TW">兵役</span><span class="tag tag-sub" lang="zh-Hant-TW">髮式限制</span><span class="tag tag-sub" lang="zh-Hant-TW">憲法訴訟</span></p>
         </li>
-        <li>
+        <li data-category="announcements">
           <h2><a href="/ja/articles/election-2026-legal-reminders.html">統一地方選挙の投票前後の法律に関する注意点：世論調査の公表禁止と投票日の選挙運動禁止</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-17">2026年11月17日</time></span><span aria-hidden="true"> · </span><span>フォルモサ自閉大公社</span><span aria-hidden="true"> · </span><span>約4分で読めます</span><span aria-hidden="true"> · </span><span>お知らせ</span></p>
           <p>2026年の統一地方選挙（九合一選挙）の投票日は11月28日です。11月18日からは選挙の世論調査を公表、転載、論評してはならず、投票日当日は候補者のための投票依頼もできません。Discord、LINE、Threadsでの投稿や転載も対象です。一般の人が最も違反しやすい選挙罷免法の規定と罰則をまとめます。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub">選挙</span><span class="tag tag-sub">法律</span></p>
         </li>
-        <li>
+        <li data-category="tutorials">
           <h2><a href="/articles/writing-guide.html" lang="zh-Hant-TW">投稿指引：怎麼寫一篇本站文章</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-16">2026年11月16日</time></span><span aria-hidden="true"> · </span><span>フォルモサ自閉大公社</span><span aria-hidden="true"> · </span><span>約8分で読めます</span><span aria-hidden="true"> · </span><span>技術ガイド</span></p>
           <p lang="zh-Hant-TW">想在福爾摩沙自閉大公社網站發表文章嗎？本文說明四個分類、原稿格式與 Markdown 寫法、排版用字、內容守則與無障礙寫作，以及怎麼在 HackMD 寫稿、公開連結，再到 Discord 開工單投稿。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub" lang="zh-Hant-TW">投稿</span><span class="tag tag-sub" lang="zh-Hant-TW">寫作指引</span></p>
         </li>
-        <li>
+        <li data-category="announcements">
           <h2><a href="/articles/unmasking-autism-giveaway-626.html" lang="zh-Hant-TW">群組 626 人抽獎預告：《自閉者的面具，為何戴上，如何卸下》</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-16">2026年11月16日</time></span><span aria-hidden="true"> · </span><span>フォルモサ自閉大公社</span><span aria-hidden="true"> · </span><span>約1分で読めます</span><span aria-hidden="true"> · </span><span>お知らせ</span></p>
           <p lang="zh-Hant-TW">福爾摩沙自閉大公社目前有 411 位社員。群組人數達到 626 人時，將在群組內抽出 1 位社員，送出《自閉者的面具，為何戴上，如何卸下》一本，平裝書或電子書由獲獎者自選。</p>
           <p class="article-card-tags"><span class="visually-hidden">タグ：</span><span class="tag tag-sub" lang="zh-Hant-TW">抽獎</span><span class="tag tag-sub" lang="zh-Hant-TW">社群宣傳</span></p>
         </li>
-        <li>
+        <li data-category="perspectives">
           <h2><a href="/articles/mental-health-crisis-in-public.html" lang="zh-Hant-TW">在外遇到疑似精神疾病患者應對指南</a></h2>
           <p class="article-card-meta muted"><span><time datetime="2026-11-15">2026年11月15日</time></span><span aria-hidden="true"> · </span><span><span lang="zh-Hant-TW">賴奕帆</span></span><span aria-hidden="true"> · </span><span>約14分で読めます</span><span aria-hidden="true"> · </span><span>視点・論考</span></p>
           <p lang="zh-Hant-TW">路上遇到行為怪異的人，拍下來上傳只會傷害當事人，對公共安全也沒有幫助。本文說明為什麼不要拍、不要傳，以及對方需要幫忙、帶有敵意或有立即危險時，你可以怎麼站、怎麼說、什麼時候該離開，還有怎麼報案。</p>
