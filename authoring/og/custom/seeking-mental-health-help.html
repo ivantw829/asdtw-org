@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <title>seeking-mental-health-help og card</title>
 <!-- 〈我想去看心理醫生：心理困擾求助指南〉的專屬分享圖（1200×630），由 authoring/build-og.py 截圖，不帶參數。
-     版面沿用 election-2026-results.html：米白底、左側珊瑚紅條、炭灰字、白底卡片與 lockup-dark 標誌；只用品牌色票，珊瑚紅不拿來排文字。
-     內容取自文章原稿（醫師與心理師的分工、青壯世代方案、危急時的專線），文章改了要一起改這裡。
-     方案補助只寫到 2026 年底，方案續辦或改版時要更新這張圖。 -->
+     版面沿用 election-2026-results.html：米白底、左側珊瑚紅條、炭灰字、白底卡片與 lockup-dark 標誌；只用品牌色票，珊瑚紅只當條列方塊與框線，不拿來排文字。
+     內容取自文章原稿「要準備什麼？」一節（要帶的證件、想說的事、過去的紀錄、出發前要確認的事）與危急時的專線，文章改了要一起改這裡。 -->
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #FFF6EC; }
   body {
     box-sizing: border-box; position: relative; padding: 40px 64px 30px 96px;
-    display: flex; flex-direction: column; gap: 24px; color: #3A3A3C;
+    display: flex; flex-direction: column; gap: 22px; color: #3A3A3C;
     font-family: "PingFang TC", "Noto Sans TC", sans-serif;
   }
   body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 32px; background: #E8695A; }
@@ -22,15 +21,15 @@
     font-size: 60px; line-height: 1.15; font-weight: 700; letter-spacing: 0.02em; }
   header img { height: 64px; width: 256px; margin-right: -12px; }
   .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-  .card { background: #FFFFFF; border: 2px solid #E6DBCB; border-radius: 16px; padding: 20px 26px 22px; }
-  .label { font-size: 23px; font-weight: 700; color: #6B6460; letter-spacing: 0.04em; }
-  .big { margin-top: 8px; font-size: 50px; font-weight: 900; line-height: 1.1; letter-spacing: 0.02em; }
-  .big small { font-size: 26px; font-weight: 700; margin-left: 6px; }
-  .note { margin-top: 12px; font-size: 23px; font-weight: 500; color: #6B6460; line-height: 1.4; }
-  .start { display: flex; align-items: center; gap: 24px; background: #3A3A3C; color: #FFF6EC;
-    border-radius: 16px; padding: 24px 30px; }
-  .start b { flex: none; font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: #C9C3BA; }
-  .start span { font-size: 34px; font-weight: 900; letter-spacing: 0.02em; }
+  .card { background: #FFFFFF; border: 2px solid #E6DBCB; border-radius: 16px; padding: 20px 24px 22px; }
+  .card h2 { margin: 0; font-size: 36px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+  ul { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  li { position: relative; padding-left: 24px; font-size: 23px; font-weight: 500; line-height: 1.4; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 11px; height: 11px; background: #E8695A; }
+  li.opt { color: #6B6460; }
+  .start { display: flex; align-items: baseline; gap: 22px; border-left: 8px solid #E8695A; padding: 6px 0 6px 26px; }
+  .start b { flex: none; font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: #6B6460; }
+  .start span { font-size: 30px; font-weight: 700; letter-spacing: 0.02em; }
   footer { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; font-size: 23px; color: #6B6460; }
   footer span b { color: #3A3A3C; font-weight: 900; }
   footer > b { color: #3A3A3C; font-weight: 700; letter-spacing: 0.04em; }
@@ -38,27 +37,24 @@
 </head>
 <body>
   <header>
-    <div><div class="eyebrow"><span class="pill">議題觀點</span><span>心理困擾求助指南</span></div><h1>我想去看心理醫生</h1></div>
+    <div><div class="eyebrow"><span class="pill">議題觀點</span><span>我想去看心理醫生</span></div><h1>看診前要準備什麼？</h1></div>
     <img src="../../../assets/img/brand/lockup-dark.svg" alt="">
   </header>
   <div class="row">
     <div class="card">
-      <div class="label">身心科／精神科</div>
-      <div class="big">精神科醫師</div>
-      <div class="note">評估診斷、開立藥物，<br>轉介心理治療或衡鑑</div>
+      <h2>帶在身上</h2>
+      <ul><li>健保卡、身分證件</li><li>看診費用</li><li class="opt">如果有：<br>身心障礙證明、轉診單</li></ul>
     </div>
     <div class="card">
-      <div class="label">心理諮商／心理治療</div>
-      <div class="big">心理師</div>
-      <div class="note">以晤談為主，不能開藥，<br>多半需要自費</div>
+      <h2>記下想說的</h2>
+      <ul><li>遇到什麼困擾</li><li>從何時開始、多常發生</li><li>對睡眠、生活的影響</li></ul>
     </div>
     <div class="card">
-      <div class="label">青壯世代方案</div>
-      <div class="big">3 次<small>諮商補助</small></div>
-      <div class="note">15～45 歲，<br>本期實施至 2026 年底</div>
+      <h2>過去的紀錄</h2>
+      <ul><li>之前的診斷</li><li>心理衡鑑或治療資料</li><li>目前服用的藥名</li></ul>
     </div>
   </div>
-  <div class="start"><b>不知道從哪開始</b><span>先掛身心科，由醫師評估後再討論下一步</span></div>
+  <div class="start"><b>出發前</b><span>先確認掛號或預約方式、費用與要帶的資料</span></div>
   <footer><span>危急時撥安心專線 <b>1925</b>（24 小時、免付費），立即危險請撥 <b>119</b></span><b>asdtw.org</b></footer>
 </body>
 </html>
