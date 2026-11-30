@@ -266,6 +266,21 @@ a[target="_blank"]::after {
   -webkit-mask: url("/assets/img/icons/external-link.svg") center / contain no-repeat;
   mask: url("/assets/img/icons/external-link.svg") center / contain no-repeat;
 }
+/* 點擊範圍至少 44px 見方（WCAG 2.5.5，AAA）：句子中的內文連結不受此限；
+   不在句子裡、獨立成行的連結（目錄、參考資料、上下篇、行動紀錄的相關連結、單獨成段的連結）撐高到 2.75rem */
+.toc li > a,
+.article-sources li > a,
+.article-nav a,
+.timeline dd > a,
+.link-standalone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+/* 文章頁的分類標籤：外觀維持小膠囊，以透明的 ::before 把可點範圍上下各延伸到 44px 以上 */
+a.tag { position: relative; }
+a.tag::before { content: ""; position: absolute; inset: -0.5rem 0; }
 
 .btn,
 button {

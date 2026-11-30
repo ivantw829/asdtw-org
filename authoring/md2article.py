@@ -514,7 +514,11 @@ def convert(body: str, slug: str, dims):
                 i += 1
             out.append(f"<{tag}>\n" + "\n".join(f"  <li>{inline(x)}</li>" for x in items) + f"\n</{tag}>")
             continue
-        out.append(f"<p>{inline(s)}</p>")
+        para = inline(s)
+        # 整段只有一個連結：不在句子裡，點擊範圍要撐到 44px（WCAG 2.5.5），見 style.css 的 .link-standalone
+        if re.fullmatch(r"<a [^>]*>(?:(?!</a>).)*</a>", para):
+            para = para.replace("<a ", '<a class="link-standalone" ', 1)
+        out.append(f"<p>{para}</p>")
         i += 1
 
     toc = ""
