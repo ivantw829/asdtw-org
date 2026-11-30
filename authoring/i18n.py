@@ -46,7 +46,7 @@ LOCALES = {
             "draft": "這是草稿，尚未公開：不會出現在文章列表、網站地圖與訂閱源，也不會被搜尋引擎收錄。",
             "translation_note": "",
             "comments": "留言",
-            "comments_note": '留言由 giscus 提供，需以 GitHub 帳號登入，內容公開存放在 <a href="https://github.com/ivantw829/asdtw-org/discussions" target="_blank" rel="noopener">GitHub Discussions（另開新視窗）</a>，原文與譯文共用同一個留言區。開啟本頁時，你的瀏覽器會連到 giscus 與 GitHub，詳見<a href="{privacy}">隱私說明</a>。',
+            "comments_note": '留言需以 GitHub 帳號登入，請先閱讀<a href="{privacy}">隱私說明</a>。',
         },
         # 選舉視覺化區塊（md2article.py）的介面文字；政黨、狀態、縣市在原稿一律寫中文代號，這裡是顯示用的譯名（中文沒寫即原樣）
         "viz": {
@@ -82,7 +82,7 @@ LOCALES = {
             "draft": "This is an unpublished draft: it is not listed, not in the sitemap or feed, and not indexed by search engines.",
             "translation_note": 'This is a translation of an article originally written in Traditional Chinese. If the two differ, the <a href="{href}" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a> (Chinese original) prevails.',
             "comments": "Comments",
-            "comments_note": 'Comments are provided by giscus. Posting requires a GitHub account, and comments are stored publicly in <a href="https://github.com/ivantw829/asdtw-org/discussions" target="_blank" rel="noopener">GitHub Discussions (opens in a new tab)</a>. The Chinese original and its translations share the same comment thread. Opening this page connects your browser to giscus and GitHub; see the <a href="{privacy}">privacy notice</a>.',
+            "comments_note": 'Commenting requires a GitHub account. Please read the <a href="{privacy}">privacy notice</a> first.',
         },
         "viz": {
             "seats": "{p}: {c} seats", "seats_one": "{p}: {c} seat", "votes": "{v} votes", "progress": "Counted: {p}",
@@ -130,7 +130,7 @@ LOCALES = {
             "draft": "これは未公開の下書きです。記事一覧、サイトマップ、フィードには載らず、検索エンジンにも登録されません。",
             "translation_note": 'この記事は繁体字中国語の原文を翻訳したものです。内容に相違がある場合は<a href="{href}" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a>（原文）が優先されます。',
             "comments": "コメント",
-            "comments_note": 'コメント欄は giscus を利用しています。投稿には GitHub アカウントが必要で、コメントは <a href="https://github.com/ivantw829/asdtw-org/discussions" target="_blank" rel="noopener">GitHub Discussions（新しいタブで開きます）</a>に公開で保存されます。原文と各翻訳で同じコメント欄を共有しています。このページを開くと、ブラウザが giscus と GitHub に接続します。詳しくは<a href="{privacy}">プライバシーについて</a>をご覧ください。',
+            "comments_note": 'コメントには GitHub アカウントが必要です。先に<a href="{privacy}">プライバシーについて</a>をご確認ください。',
         },
         "viz": {
             "seats": "{p} {c}議席", "seats_one": "{p} {c}議席", "votes": "{v}票", "progress": "開票 {p}",
