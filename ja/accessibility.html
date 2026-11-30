@@ -76,7 +76,8 @@
         <fieldset class="prefs-group">
           <legend>配色</legend>
           <div class="prefs-buttons">
-            <button type="button" data-pref-theme="default" aria-pressed="true">標準配色</button>
+            <button type="button" data-pref-theme="system" aria-pressed="true">システムに合わせる</button>
+            <button type="button" data-pref-theme="default" aria-pressed="false">標準配色</button>
             <button type="button" data-pref-theme="dark" aria-pressed="false">ダーク</button>
             <button type="button" data-pref-theme="high" aria-pressed="false">ハイコントラスト</button>
             <button type="button" data-pref-reset>初期設定に戻す</button>
@@ -126,7 +127,7 @@
       <li>文字サイズ：標準、大（125%）、特大（150%）、最大（200%）。</li>
       <li>配色：標準配色（生成りの紙のような背景）、ダーク（温かみのある暗褐色）、ハイコントラスト（黒背景に白文字と黄色のリンク）。</li>
       <li>設定はお使いのブラウザのローカルストレージのみに保存され、次回訪問時に自動で適用されます。</li>
-      <li>OS 側で「コントラストを上げる」または「ダークモード」が有効になっている場合、対応する配色が自動的に適用されます。</li>
+      <li>配色は初期状態で「システムに合わせる」になっています。OS 側で「コントラストを上げる」または「ダークモード」が有効になっている場合、対応する配色が自動的に適用され、OS の設定を変えるとそれに合わせて切り替わります。ほかの配色を選んだあとも、「システムに合わせる」を押せば元に戻せます。</li>
     </ul>
 
     <h2 id="measures">実施済みの対策</h2>
