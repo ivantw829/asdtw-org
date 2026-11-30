@@ -222,9 +222,11 @@ def render_lang_switch(rel: str) -> str:
     for code in LOCALE_ORDER:
         info = LOCALES[code]
         href = lang_switch_target(rel, code)
+        # 目前語言的連結不標 lang：與 <html lang> 相同的宣告會被 Freego 判為不合規（HM2310200C）
+        lang = "" if code == cur else f' lang="{info["html_lang"]}"'
         attr = ' aria-current="true"' if code == cur else ""
         items.append(
-            f'        <li><a href="{href}" lang="{info["html_lang"]}" hreflang="{info["html_lang"]}"{attr}>{info["name"]}</a></li>'
+            f'        <li><a href="{href}"{lang} hreflang="{info["html_lang"]}"{attr}>{info["name"]}</a></li>'
         )
     return (
         f'    <nav class="lang-switch" aria-label="{label}">\n'

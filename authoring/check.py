@@ -382,12 +382,19 @@ for name, pg in pages.items():
 # 內容是否與 authoring/partials/ 一致由 build-shared.py --check 驗證（見第 9 節末尾）；這裡只驗 aria-current
 
 # 導覽：各語系的公開頁恰好一個 aria-current="page"，且指向自己；文章頁與未公開頁沒有
-# 語言切換器：每頁恰好一個 aria-current="true"，且 lang 符合該頁語系
+# 語言切換器：每頁恰好一個 aria-current="true"，hreflang 符合該頁語系，且不標 lang
+# （與 <html lang> 相同的 lang 宣告會被數位部 Freego 判為不合規，HM2310200C）
+# 局部語言：任何元素的 lang 都不得與該頁 <html lang> 相同
 for name in pages:
     loc = I.locale_of(name)
+    page_lang = I.LOCALES[loc]["html_lang"]
     cur_lang = [lk for lk in pages[name].links if lk["attrs"].get("aria-current") == "true"]
-    if len(cur_lang) != 1 or cur_lang[0]["attrs"].get("lang") != I.LOCALES[loc]["html_lang"]:
-        err(name, f'語言切換器必須恰好有一個 aria-current="true"，且 lang 為 {I.LOCALES[loc]["html_lang"]}')
+    if len(cur_lang) != 1 or cur_lang[0]["attrs"].get("hreflang") != page_lang or "lang" in cur_lang[0]["attrs"]:
+        err(name, f'語言切換器必須恰好有一個 aria-current="true"，hreflang 為 {page_lang}，且不標 lang')
+    raw = (ROOT / name).read_text(encoding="utf-8")
+    body = raw[raw.find("<body"):]
+    if re.search(rf'\slang="{re.escape(page_lang)}"', body):
+        err(name, f'內文的 lang="{page_lang}" 與頁面語言相同，不要重複宣告（Freego HM2310200C）')
     if name in nav_public:
         cur = [lk for lk in pages[name].links if lk["attrs"].get("aria-current") == "page"]
         expect = I.page_href(loc, I.base_page(name))
