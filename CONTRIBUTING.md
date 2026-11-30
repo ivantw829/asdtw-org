@@ -106,7 +106,7 @@ git push
 
 - 頁面缺少對應語系的 `<html lang>`（`zh-Hant-TW`／`en`／`ja`）、`<main>`、`<nav aria-label>`、跳到主要內容連結；`<h1>` 不是恰好一個；標題跳級。
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
-- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS。
+- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言）。
 - `<img>` 沒有 `alt`；`<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」。
 - 另開新視窗的連結沒有 `rel="noopener"`，或文字沒註明該語系的另開提示（「另開新視窗」／`opens in a new tab`／「新しいタブで開きます」）。
 - 頁首／頁尾／閱讀設定（含頂部右側語言切換器）與 `authoring/partials/{zh,en,ja}/` 不一致（只改片段檔，再執行 `python3 authoring/build-shared.py`）；各語系公開頁導覽沒有恰好一個 `aria-current="page"`，或語言切換器沒有恰好一個 `aria-current="true"`。
@@ -137,7 +137,7 @@ git push
 - 說明社群設計（例如身分組）時，用**重畫的示意圖**，不用站長或社員的截圖。示意圖不得出現真實社員的選擇、頭像或政黨名稱，圖說要標明「示意圖」，圖中的資訊在正文也要有同樣內容的文字。目前只有 `assets/img/roles-mock.svg`（關於頁）。
 - 排版：全形標點，中文與英數之間加半形空格，引號用「」；語氣認真正式，一律使用繁體中文。
 - 不提交：金鑰、私人信件、社員的全名與聯絡方式、可辨識的未成年人資訊。已提交的敏感內容即使刪除仍留在歷史裡，提交前請確認。
-- 不使用 Cookie、分析或追蹤碼，不載入外部字體與腳本；若要新增，須先更新「隱私說明」。
+- 不使用 Cookie、分析或追蹤碼，不載入外部字體與腳本；若要新增，須先更新「隱私說明」。目前唯一的例外是文章頁的 giscus 留言（留言存放在本 repo 的 GitHub Discussions「文章留言」分類，原文與譯文以 slug 共用一串），已寫進三語的隱私說明。
 - 提交信箱使用 GitHub noreply 位址。
 
 ## 8. 設計與品牌

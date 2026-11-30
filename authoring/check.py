@@ -254,11 +254,15 @@ for name, pg in pages.items():
     if re.search(r"\son[a-z]+\s*=", raw):
         err(name, "不得使用行內事件屬性（onclick 等）")
     scripts = [a for x, a in tags if x == "script"]
+    is_article = name.split("/")[-2:-1] == ["articles"]
     for s in scripts:
         if s.get("type") == "application/ld+json" and "src" not in s:
             continue
+        # 唯一例外：文章頁以 defer 載入留言（comments.js → giscus），見隱私說明
+        if is_article and s.get("src") == "/assets/js/comments.js" and "defer" in s:
+            continue
         if s.get("src") != "/assets/js/prefs.js":
-            err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（發現：{s}）")
+            err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js）（發現：{s}）")
     if "<script>" in raw:
         err(name, "不得有行內 <script>")
     for x, a in tags:
@@ -646,6 +650,10 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
         err(name, f"分類標籤必須連到 {cat_href}")
     if "<!--articlenav:start-->" not in raw:
         err(name, "缺少上一篇／下一篇的 articlenav 標記")
+    if '<script src="/assets/js/comments.js" defer></script>' not in raw:
+        err(name, '缺少留言程式 <script src="/assets/js/comments.js" defer></script>（接在 prefs.js 後）')
+    if f'data-comments data-term="{slug}"' not in raw or "data-comments-mount" not in raw:
+        err(name, f'缺少留言區 <section class="comments" … data-comments data-term="{slug}">（含 data-comments-mount）')
     if "<!--alternates:start-->" not in raw:
         err(name, "缺少 hreflang 的 alternates 標記（<!--alternates:start--><!--alternates:end-->，接在 canonical 後）")
     locs = [c for c in I.LOCALE_ORDER if c == AL.DEFAULT_LOCALE or c in AL.translations(orig)]
@@ -750,6 +758,16 @@ for script, what in (("build-shared.py", "共用區塊"), ("build-lists.py", "�
     r = subprocess.run([sys.executable, str(ROOT / "authoring" / script), "--check"], capture_output=True, text=True)
     if r.returncode:
         err(script, (r.stderr.strip() or f"{what}過期") + "")
+
+# 留言程式只能連到 giscus（隱私說明只揭露 giscus 與 GitHub）
+_cjs = ROOT / "assets" / "js" / "comments.js"
+if not _cjs.exists():
+    err("assets/js/comments.js", "找不到留言程式")
+else:
+    _hosts = set(re.findall(r"https?://([^/\"'\s]+)", _cjs.read_text(encoding="utf-8")))
+    if _hosts - {"giscus.app"}:
+        err("assets/js/comments.js", f"留言程式只能連到 giscus.app（發現：{sorted(_hosts - {'giscus.app'})}）；新增第三方前要先改隱私說明")
+
 
 # ---------------------------------------------------------------- 10. 社員數（build-members.py 寫入的靜態文字）
 for loc in I.LOCALE_ORDER:
