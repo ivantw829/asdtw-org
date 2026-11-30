@@ -108,7 +108,7 @@ git push
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
 - `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言）。
 - `<img>` 沒有 `alt`；`<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」。
-- 另開新視窗的連結沒有 `rel="noopener"`，或文字沒註明該語系的另開提示（「另開新視窗」／`opens in a new tab`／「新しいタブで開きます」）。
+- 另開新視窗的連結沒有 `rel="noopener"`，或連結結尾沒有放在 `<span class="visually-hidden">` 裡的該語系另開提示（「（另開新視窗）」／`(opens in a new tab)`／「（新しいタブで開きます）」）。畫面上這段文字由 CSS 換成另開新視窗的圖示，螢幕閱讀器仍會讀出來；Markdown 原稿與 `build-lists.py` 會自動加，手寫 HTML 要自己加。
 - 頁首／頁尾／閱讀設定（含頂部右側語言切換器）與 `authoring/partials/{zh,en,ja}/` 不一致（只改片段檔，再執行 `python3 authoring/build-shared.py`）；各語系公開頁導覽沒有恰好一個 `aria-current="page"`，或語言切換器沒有恰好一個 `aria-current="true"`。
 - 中文或日文頁面的純英文標籤（如 `<p class="eyebrow">ABOUT</p>`）沒有標 `lang="en"`。其他內文中的外語片段也要標 `lang`（專有名詞、人名與網址除外），這部分靠人工注意。
 - 站內連結或錨點指向不存在的目標；sitemap 缺頁。

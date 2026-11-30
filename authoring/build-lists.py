@@ -44,7 +44,7 @@ def title_link(a: dict, locale: str) -> str:
     lang_attr = ' lang="zh-Hant-TW"' if foreign else ""
     if a.get("externalUrl"):
         href = e(a["externalUrl"])
-        suffix = e(I.fmt_external_suffix(locale))
+        suffix = I.fmt_external_html(locale)
         if locale == "zh":
             return f'<a href="{href}" target="_blank" rel="noopener">{e(a["title"])}{suffix}</a>'
         return f'<a href="{href}" target="_blank" rel="noopener"><span lang="zh-Hant-TW">{e(a["title"])}</span>{suffix}</a>'

@@ -253,6 +253,19 @@ a {
   text-underline-offset: 0.2em;
 }
 a:hover { text-decoration-thickness: 0.125rem; }
+/* 另開新視窗：連結文字結尾的「（另開新視窗）」放在 .visually-hidden 裡給螢幕閱讀器，畫面上改顯示圖示。
+   圖示是 assets/img/icons/external-link.svg（Feather Icons，MIT），以 mask 裁出，顏色跟著連結文字，字級跟著 em 縮放 */
+a[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.2em;
+  vertical-align: -0.05em;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/img/icons/external-link.svg") center / contain no-repeat;
+  mask: url("/assets/img/icons/external-link.svg") center / contain no-repeat;
+}
 
 .btn,
 button {
@@ -1132,6 +1145,8 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 /* ---------- 系統強制色彩（Windows 高對比等） ---------- */
 @media (forced-colors: active) {
   .btn-primary, button[aria-pressed="true"] { border: 0.1875rem solid ButtonText; }
+  a[target="_blank"]::after { forced-color-adjust: none; background-color: LinkText; }
+  .btn-primary[target="_blank"]::after { background-color: ButtonText; }
 }
 
 /* ---------- 只給輔助科技讀的文字 ---------- */
@@ -1150,4 +1165,5 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000; --accent: #fff; --accent-soft: #fff; }
   .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-nav, .comments { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
+  a[target="_blank"]::after { display: inline; width: auto; height: auto; margin: 0; background: none; -webkit-mask: none; mask: none; }
 }
