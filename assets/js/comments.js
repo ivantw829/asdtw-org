@@ -48,6 +48,17 @@
   Object.keys(attrs).forEach(function (k) { s.setAttribute("data-" + k, attrs[k]); });
   mount.appendChild(s);
 
+  // giscus 的 iframe 標題固定是英文「Comments」：改用本區的標題（已依頁面語系），讓螢幕閱讀器念出同語言的頁框名稱
+  var heading = section.querySelector("h2");
+  var label = heading ? heading.textContent.trim() : "";
+  function retitle() {
+    var frame = mount.querySelector("iframe.giscus-frame");
+    if (frame && label && frame.getAttribute("title") !== label) frame.setAttribute("title", label);
+  }
+  if (label && window.MutationObserver) {
+    new MutationObserver(retitle).observe(mount, { childList: true, subtree: true, attributes: true, attributeFilter: ["title"] });
+  }
+
   var current = attrs.theme;
   function sync() {
     var next = theme();
