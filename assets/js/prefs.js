@@ -10,17 +10,17 @@
   var MSG = {
     zh: {
       text: { "1": "已切換為標準字級", "2": "已切換為大字級", "3": "已切換為特大字級", "4": "已切換為最大字級" },
-      theme: { "system": "已切換為跟隨系統配色", "default": "已切換為預設配色", "dark": "已切換為深色", "high": "已切換為高對比" },
+      theme: { "system": "已切換為跟隨系統配色", "default": "已切換為淺色", "dark": "已切換為深色", "high": "已切換為高對比" },
       reset: "已還原為預設設定"
     },
     en: {
       text: { "1": "Switched to default text size", "2": "Switched to large text size", "3": "Switched to extra large text size", "4": "Switched to largest text size" },
-      theme: { "system": "Switched to match system theme", "default": "Switched to default theme", "dark": "Switched to dark theme", "high": "Switched to high contrast theme" },
+      theme: { "system": "Switched to match system theme", "default": "Switched to light theme", "dark": "Switched to dark theme", "high": "Switched to high contrast theme" },
       reset: "Reset to default settings"
     },
     ja: {
       text: { "1": "標準の文字サイズに切り替えました", "2": "大の文字サイズに切り替えました", "3": "特大の文字サイズに切り替えました", "4": "最大の文字サイズに切り替えました" },
-      theme: { "system": "システムに合わせた配色に切り替えました", "default": "標準配色に切り替えました", "dark": "ダーク配色に切り替えました", "high": "ハイコントラスト配色に切り替えました" },
+      theme: { "system": "システムに合わせた配色に切り替えました", "default": "ライト配色に切り替えました", "dark": "ダーク配色に切り替えました", "high": "ハイコントラスト配色に切り替えました" },
       reset: "初期設定に戻しました"
     }
   };
