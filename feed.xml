@@ -7,6 +7,56 @@
   <updated>2026-12-01T00:00:00+08:00</updated>
   <author><name>福爾摩沙自閉大公社</name><uri>https://asdtw.org/</uri></author>
   <entry>
+    <title>如何減少自閉大公社的通知？</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/notification-roles.html"/>
+    <id>https://asdtw.org/articles/notification-roles.html</id>
+    <published>2026-12-01T00:00:00+08:00</published>
+    <updated>2026-12-01T00:00:00+08:00</updated>
+    <author><name>福爾摩沙自閉大公社</name></author>
+    <summary type="text">福爾摩沙自閉大公社已劃分五類通知身分組：議題、公告、文章、活動與全域通知，預設所有社員都會持有全部五個身分組。若想減少特定通知，請至 Discord 的「頻道與身分組」點選該項目後，再解除點選即可取消。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/notification-roles.html">&lt;p class="lead"&gt;社群已劃分五類通知身分組，預設全數開啟；想取消某項通知，請至「頻道與身分組」先點選、再解除點選。&lt;/p&gt;
+&lt;p&gt;福爾摩沙自閉大公社已在 Discord 劃分五種新的通知類別，讓社員可以自行決定要接收哪些類型的標記通知。&lt;strong&gt;預設所有社員都會持有全部五個通知身分組。&lt;/strong&gt; 如果覺得通知太多、希望取消其中幾項，請至 Discord 的「頻道與身分組」點選該項目後，再解除點選即可。&lt;/p&gt;
+
+        &lt;h2 id="s1"&gt;五類通知身分組&lt;/h2&gt;
+
+        &lt;p&gt;本社群目前劃分的通知類別共有以下五項：&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;&lt;strong&gt;議題通知&lt;/strong&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;公告通知&lt;/strong&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;文章通知&lt;/strong&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;活動通知&lt;/strong&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;全域通知&lt;/strong&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;所有社員預設都會同時擁有上述五個身分組，可以依照自己的閱讀與參與習慣，決定保留哪些類別的通知。&lt;/p&gt;
+
+        &lt;h2 id="s2"&gt;如何取消特定通知&lt;/h2&gt;
+
+        &lt;ol&gt;
+          &lt;li&gt;在 Discord 伺服器頂端開啟「頻道與身分組」，切換到「自訂」分頁。&lt;/li&gt;
+          &lt;li&gt;在「自訂問題」下找到「通知偏好」區塊。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;先點選一次&lt;/strong&gt;想取消的通知類別（畫面會顯示已選取，並出現「您已收到 @…… 身分組。」的提示）。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;再點選一次解除選取&lt;/strong&gt;，即可移除該通知身分組，不再收到該類別的標記通知。&lt;/li&gt;
+          &lt;li&gt;若日後想重新接收該類別的通知，回到同一頁面重新點選即可。&lt;/li&gt;
+        &lt;/ol&gt;
+
+        &lt;div class="note"&gt;
+          &lt;p class="note-title"&gt;為什麼要點選後再解除點選？&lt;/p&gt;
+          &lt;p&gt;因為系統預設已為所有社員加上全部五個通知身分組，但「通知偏好」頁面一開始可能尚未顯示為已勾選狀態。先點選一次、再解除點選，才會確實將該通知身分組移除。&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;figure class="figure"&gt;
+          &lt;img src="https://asdtw.org/assets/img/articles/notification-roles/notification-roles.webp" alt="示意圖：取消不需要的通知身分組的三個步驟。步驟一、開啟 Discord「頻道與身分組」的「自訂」分頁，找到「通知偏好」，內有議題通知、公告通知、文章通知、活動通知與全域通知五個選項。步驟二、以全域通知為例，先點選一次想取消的類別，選項出現勾選記號與「您已收到 @全域通知 身分組。」提示。步驟三、再點選一次解除選取，即可移除該通知身分組；右側提示框說明因預設已持有全部五個身分組，需點選後再解除才能移除。" loading="lazy" width="1600" height="1420"&gt;
+          &lt;figcaption&gt;示意圖：於「頻道與身分組」取消不需要的通知身分組（以全域通知為例）。&lt;/figcaption&gt;
+        &lt;/figure&gt;
+
+        &lt;hr&gt;
+
+        &lt;p&gt;本文由 Gemini 輔助撰寫。&lt;/p&gt;</content>
+    <category term="社群公告"/>
+  </entry>
+  <entry>
     <title>2026 九合一開票整理：縣市長、核電公投與前進陣線候選人結果</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-results.html"/>
     <id>https://asdtw.org/articles/election-2026-results.html</id>
