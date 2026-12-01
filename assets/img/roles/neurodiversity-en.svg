@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 334" role="img" aria-labelledby="t d" xml:lang="en">
+<title id="t">Neurodiversity roles illustration</title>
+<desc id="d">Illustration: the Neurodiversity section under Channels &amp; Roles, listing five multi-select tiles: Autism, ADHD, Tourette’s, Dyslexia / Learning disabilities, and Down syndrome. Selected tiles have a coral-red border and checkmark; selections shown are examples only.</desc>
+<rect width="960" height="334" rx="24" fill="#232325"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">Neurodiversity</text>
+<rect x="744" y="24" width="180" height="46" rx="23" fill="#F2C230"/>
+<text x="834" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">Illustration</text>
+<rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
+<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">Autism</text>
+<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="514" y="143" font-size="22" font-weight="700" fill="#FFF6EC">ADHD</text>
+<circle cx="918" cy="114" r="15" fill="#E8695A"/>
+<path d="M911 115l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="211" font-size="22" font-weight="500" fill="#FFF6EC">Tourette’s</text>
+<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="211" font-size="22" font-weight="500" fill="#FFF6EC">Dyslexia / Learning disabilities</text>
+<rect x="36" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="279" font-size="22" font-weight="500" fill="#FFF6EC">Down syndrome</text>
+</g>
+</svg>

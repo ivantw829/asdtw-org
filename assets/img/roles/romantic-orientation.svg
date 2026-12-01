@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 402" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
+<title id="t">浪漫傾向身分組示意圖</title>
+<desc id="d">示意圖：「頻道與身分組」中的「浪漫傾向」區塊，列出異性浪漫、同性浪漫、雙性浪漫、泛浪漫、無浪漫、灰浪漫、半浪漫、流浪漫八個可複選方塊，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
+<rect width="960" height="402" rx="24" fill="#232325"/>
+<g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Heiti TC',sans-serif">
+<text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">浪漫傾向</text>
+<rect x="776" y="24" width="148" height="46" rx="23" fill="#F2C230"/>
+<text x="850" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">示意圖</text>
+<rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
+<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">異性浪漫</text>
+<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="143" font-size="22" font-weight="500" fill="#FFF6EC">同性浪漫</text>
+<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="211" font-size="22" font-weight="500" fill="#FFF6EC">雙性浪漫</text>
+<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="514" y="211" font-size="22" font-weight="700" fill="#FFF6EC">泛浪漫</text>
+<circle cx="918" cy="182" r="15" fill="#E8695A"/>
+<path d="M911 183l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="279" font-size="22" font-weight="500" fill="#FFF6EC">無浪漫</text>
+<rect x="490" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="279" font-size="22" font-weight="500" fill="#FFF6EC">灰浪漫</text>
+<rect x="36" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="347" font-size="22" font-weight="500" fill="#FFF6EC">半浪漫</text>
+<rect x="490" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="347" font-size="22" font-weight="500" fill="#FFF6EC">流浪漫</text>
+</g>
+</svg>

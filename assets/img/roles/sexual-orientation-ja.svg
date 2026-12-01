@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 334" role="img" aria-labelledby="t d" xml:lang="ja">
+<title id="t">性的指向ロールの模式図</title>
+<desc id="d">模式図：「チャンネル＆ロール」内の「性的指向」区分。パンセクシュアル、アセクシュアル、バイセクシュアル、ゲイ・レズビアン、アブロセクシュアル、ヘテロセクシュアルの6つの複数選択タイルが並び、選択されたタイルにはコーラルレッドの枠線とチェックマークが付きます。図中の選択は例示です。</desc>
+<rect width="960" height="334" rx="24" fill="#232325"/>
+<g font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
+<text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">性的指向</text>
+<rect x="776" y="24" width="148" height="46" rx="23" fill="#F2C230"/>
+<text x="850" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">模式図</text>
+<rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
+<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">パンセクシュアル</text>
+<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="143" font-size="22" font-weight="500" fill="#FFF6EC">アセクシュアル</text>
+<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="60" y="211" font-size="22" font-weight="700" fill="#FFF6EC">バイセクシュアル</text>
+<circle cx="464" cy="182" r="15" fill="#E8695A"/>
+<path d="M457 183l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="211" font-size="22" font-weight="500" fill="#FFF6EC">ゲイ・レズビアン</text>
+<rect x="36" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="60" y="279" font-size="22" font-weight="500" fill="#FFF6EC">アブロセクシュアル</text>
+<rect x="490" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="514" y="279" font-size="22" font-weight="500" fill="#FFF6EC">ヘテロセクシュアル</text>
+</g>
+</svg>
