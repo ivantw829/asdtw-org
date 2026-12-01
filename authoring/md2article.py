@@ -459,7 +459,7 @@ def convert(body: str, slug: str, dims):
             dl = f' download="{html.escape(fname)}"' if fname else " download"
             body_ps = "".join(f"\n  <p>{inline(p)}</p>" for p in ps)
             out.append(f'<div class="article-download">{body_ps}\n'
-                       f'  <p><a class="btn btn-primary" href="{html.escape(href)}"{dl}>{inline(label)}</a></p>\n</div>')
+                       f'  <p><a class="btn" href="{html.escape(href)}"{dl}>{inline(label)}</a></p>\n</div>')
             continue
         m = re.match(r"\[\[金句：(.*?)\]\]$", s)
         if m:

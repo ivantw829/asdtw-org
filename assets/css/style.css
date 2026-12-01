@@ -302,6 +302,25 @@ button {
   text-decoration: none;
 }
 .btn:hover, button:hover { background: var(--surface-2); }
+.btn[download] {
+  gap: 0.4375rem;
+  padding: 0.4375rem 1rem;
+  font-size: 0.96875rem;
+  font-weight: 600;
+  background: var(--bg);
+  text-spacing-trim: trim-both;
+}
+.btn[download]:hover { background: var(--surface-2); }
+/* 下載按鈕圖示：assets/img/icons/download.svg（Feather Icons，MIT），以 mask 裁出，顏色跟著按鈕文字 */
+.btn[download]::before {
+  content: "";
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/img/icons/download.svg") center / contain no-repeat;
+  mask: url("/assets/img/icons/download.svg") center / contain no-repeat;
+}
 
 .btn-primary,
 button[aria-pressed="true"] {
@@ -791,14 +810,14 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .article > .note { margin-top: 1.5rem; }
 .article-download {
   margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
+  padding: 1.125rem 1.25rem;
   background: var(--surface);
   border: 0.0625rem solid var(--line);
   border-radius: 0.75rem;
   box-shadow: var(--shadow);
 }
 .article-download > :first-child { margin-top: 0; }
-.article-download .btn { margin-top: 0.25rem; }
+.article-download p + p { margin-top: 0.75rem; }
 :root[data-theme="high"] .article-download { border: 0.125rem solid var(--text); }
 
 .note-title { font-weight: 700; }
@@ -1177,7 +1196,7 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 /* ---------- 系統強制色彩（Windows 高對比等） ---------- */
 @media (forced-colors: active) {
   .btn-primary, button[aria-pressed="true"] { border: 0.1875rem solid ButtonText; }
-  a[target="_blank"]::after { forced-color-adjust: none; background-color: LinkText; }
+  a[target="_blank"]::after, .btn[download]::before { forced-color-adjust: none; background-color: LinkText; }
   .btn-primary[target="_blank"]::after { background-color: ButtonText; }
 }
 
