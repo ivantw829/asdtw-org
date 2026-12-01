@@ -789,6 +789,17 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .article-meta { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
 .article-action { margin-top: 0.5rem; font-size: 0.95rem; }
 .article > .note { margin-top: 1.5rem; }
+.article-download {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.article-download > :first-child { margin-top: 0; }
+.article-download .btn { margin-top: 0.25rem; }
+:root[data-theme="high"] .article-download { border: 0.125rem solid var(--text); }
 
 .note-title { font-weight: 700; }
 .toc ol { margin-top: 0.5rem; }
@@ -1146,6 +1157,7 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   :root:not([data-theme]) .timeline { border-left-color: var(--text); }
   :root:not([data-theme]) .timeline > li::before { outline: 0.125rem solid var(--text); }
   :root:not([data-theme]) .prose blockquote { border-left-color: var(--text); }
+  :root:not([data-theme]) .article-download { border: 0.125rem solid var(--text); }
   :root:not([data-theme]) .pullquote { border-color: var(--text); }
   :root:not([data-theme]) .stat-cards > li { border: 0.125rem solid var(--text); }
   :root:not([data-theme]) .duel { border: 0.125rem solid var(--text); }
@@ -1183,7 +1195,7 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 /* ---------- 列印 ---------- */
 @media print {
   :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000; --accent: #fff; --accent-soft: #fff; }
-  .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-nav, .comments { display: none !important; }
+  .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-download, .article-nav, .comments { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
   a[target="_blank"]::after { display: inline; width: auto; height: auto; margin: 0; background: none; -webkit-mask: none; mask: none; }
 }

@@ -38,6 +38,7 @@
     ![替代文字](檔名.png "圖說")  # 輸出一律 .webp。只放示意圖，不放現場照片或社員截圖
                               # 省略 "圖說" 時替代文字兼作圖說；兩者都有時報讀器才不會重複念同一段
     [[提示框：標題]] 下一段文字（到空行為止）
+    [[下載：按鈕文字｜/路徑｜下載檔名（選填）]] 下一段說明文字（選填，到空行為止）
     [[金句：一句話]]
     [[目錄]]                  # 在第一個大標前產生目錄
     `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加另開新視窗的圖示與螢幕閱讀器文字）
@@ -440,6 +441,25 @@ def convert(body: str, slug: str, dims):
                 i += 1
             out.append(f'<div class="note">\n  <p class="note-title">{inline(m.group(1))}</p>\n'
                        + "\n".join(f"  <p>{inline(p)}</p>" for p in ps) + "\n</div>")
+            continue
+        m = re.match(r"\[\[下載：(.*?)\]\]$", s)
+        if m:
+            parts = [x.strip() for x in m.group(1).split("｜")]
+            if len(parts) < 2 or not parts[0] or not parts[1]:
+                die(f"[[下載：…]] 格式應為 [[下載：按鈕文字｜/路徑｜下載檔名（選填）]]：{s}")
+            label, href = parts[0], parts[1]
+            fname = parts[2] if len(parts) >= 3 and parts[2] else ""
+            if not href.startswith("/"):
+                die(f"[[下載：…]] 的路徑必須以 / 開頭：{href}")
+            i += 1
+            ps = []
+            while i < len(lines) and lines[i].strip():
+                ps.append(lines[i].strip())
+                i += 1
+            dl = f' download="{html.escape(fname)}"' if fname else " download"
+            body_ps = "".join(f"\n  <p>{inline(p)}</p>" for p in ps)
+            out.append(f'<div class="article-download">{body_ps}\n'
+                       f'  <p><a class="btn btn-primary" href="{html.escape(href)}"{dl}>{inline(label)}</a></p>\n</div>')
             continue
         m = re.match(r"\[\[金句：(.*?)\]\]$", s)
         if m:
