@@ -1,35 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 538" role="img" aria-labelledby="t d" xml:lang="ja">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 892" role="img" aria-labelledby="t d" xml:lang="ja">
 <title id="t">精神障害ロールの模式図</title>
-<desc id="d">模式図：「チャンネル＆ロール」内の「精神障害（診断に基づく）」区分。双極症、強迫症、場面緘黙症、うつ病、持続性抑うつ障害、全般不安症、パニック症、PTSD、適応障害、統合失調症、不眠障害の11個の複数選択タイルが並び、選択されたタイルにはコーラルレッドの枠線とチェックマークが付きます。図中の選択は例示です。</desc>
-<rect width="960" height="538" rx="24" fill="#232325"/>
+<desc id="d">模式図：「チャンネル＆ロール」内の「精神障害（診断に基づく）」区分。双極症、強迫症、場面緘黙症、うつ病、持続性抑うつ障害、全般不安症、パニック症、PTSD、適応障害、統合失調症、不眠障害、境界性パーソナリティ障害の12個の複数選択タイルと説明が並び、選択されたタイルにはコーラルレッドの枠線とチェックマークが付きます。図中の選択は例示です。</desc>
+<rect width="960" height="892" rx="24" fill="#232325"/>
 <g font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic','Meiryo',sans-serif">
 <text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">精神障害（診断に基づく）</text>
 <rect x="776" y="24" width="148" height="46" rx="23" fill="#F2C230"/>
 <text x="850" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">模式図</text>
 <rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
-<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">双極症</text>
-<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="143" font-size="22" font-weight="500" fill="#FFF6EC">強迫症</text>
-<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="211" font-size="22" font-weight="500" fill="#FFF6EC">場面緘黙症</text>
-<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="211" font-size="22" font-weight="500" fill="#FFF6EC">うつ病</text>
-<rect x="36" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="279" font-size="22" font-weight="500" fill="#FFF6EC">持続性抑うつ障害</text>
-<rect x="490" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="514" y="279" font-size="22" font-weight="700" fill="#FFF6EC">全般不安症</text>
-<circle cx="918" cy="250" r="15" fill="#E8695A"/>
-<path d="M911 251l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="36" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="347" font-size="22" font-weight="500" fill="#FFF6EC">パニック症</text>
-<rect x="490" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="347" font-size="22" font-weight="500" fill="#FFF6EC">PTSD</text>
-<rect x="36" y="380" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="415" font-size="22" font-weight="500" fill="#FFF6EC">適応障害</text>
-<rect x="490" y="380" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="415" font-size="22" font-weight="500" fill="#FFF6EC">統合失調症</text>
-<rect x="36" y="448" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="483" font-size="22" font-weight="500" fill="#FFF6EC">不眠障害</text>
+<rect x="36" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="146" font-size="20" font-weight="700" fill="#FFF6EC">双極症</text>
+<text x="58" y="170" font-size="14.5" fill="#CFC8BC">躁状態（または軽躁状態）とうつ状態の間で気分が大きく</text>
+<text x="58" y="191" font-size="14.5" fill="#CFC8BC">変動する気分障害。</text>
+<rect x="490" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="512" y="146" font-size="20" font-weight="700" fill="#FFF6EC">強迫症</text>
+<text x="512" y="170" font-size="14.5" fill="#CFC8BC">制御しにくい強迫観念や強迫行為が繰り返し現れ、時間を</text>
+<text x="512" y="191" font-size="14.5" fill="#CFC8BC">奪い苦痛をもたらす。</text>
+<circle cx="918" cy="114" r="15" fill="#E8695A"/>
+<path d="M911 115l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="236" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="274" font-size="20" font-weight="700" fill="#FFF6EC">場面緘黙症</text>
+<text x="58" y="298" font-size="14.5" fill="#CFC8BC">特定の場面（学校など）で継続的に話せない一方、他の場面</text>
+<text x="58" y="319" font-size="14.5" fill="#CFC8BC">では普通に話せる不安関連の障害。</text>
+<rect x="490" y="236" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="274" font-size="20" font-weight="700" fill="#FFF6EC">うつ病</text>
+<text x="512" y="298" font-size="14.5" fill="#CFC8BC">2週間以上ほぼ毎日続く気分の落ち込みや興味の喪失に加え、</text>
+<text x="512" y="319" font-size="14.5" fill="#CFC8BC">睡眠・食欲・気力などの変化を伴う。</text>
+<rect x="36" y="364" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="402" font-size="20" font-weight="700" fill="#FFF6EC">持続性抑うつ障害</text>
+<text x="58" y="426" font-size="14.5" fill="#CFC8BC">長期間（成人では2年以上）続く抑うつ気分。症状は比較的</text>
+<text x="58" y="447" font-size="14.5" fill="#CFC8BC">軽いが長く持続する。</text>
+<rect x="490" y="364" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="402" font-size="20" font-weight="700" fill="#FFF6EC">全般不安症</text>
+<text x="512" y="426" font-size="14.5" fill="#CFC8BC">さまざまな事柄に対する制御しにくい過度な心配が6か月以</text>
+<text x="512" y="447" font-size="14.5" fill="#CFC8BC">上続き、緊張や疲労などを伴う。</text>
+<rect x="36" y="492" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="530" font-size="20" font-weight="700" fill="#FFF6EC">パニック症</text>
+<text x="58" y="554" font-size="14.5" fill="#CFC8BC">突然のパニック発作を繰り返し、再発への不安が続いたり</text>
+<text x="58" y="575" font-size="14.5" fill="#CFC8BC">生活行動が変わったりする。</text>
+<rect x="490" y="492" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="530" font-size="20" font-weight="700" fill="#FFF6EC">PTSD</text>
+<text x="512" y="554" font-size="14.5" fill="#CFC8BC">トラウマ体験や目撃の後に、侵入記憶・回避・気分や認知の</text>
+<text x="512" y="575" font-size="14.5" fill="#CFC8BC">変化・過覚醒が生じる。</text>
+<rect x="36" y="620" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="658" font-size="20" font-weight="700" fill="#FFF6EC">適応障害</text>
+<text x="58" y="682" font-size="14.5" fill="#CFC8BC">明確なストレス因から3か月以内に生じ、予測を超える反応</text>
+<text x="58" y="703" font-size="14.5" fill="#CFC8BC">や機能低下を伴う情緒・行動の症状。</text>
+<rect x="490" y="620" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="658" font-size="20" font-weight="700" fill="#FFF6EC">統合失調症</text>
+<text x="512" y="682" font-size="14.5" fill="#CFC8BC">幻覚・妄想・思考や行動のまとまりのなさなどを特徴とす</text>
+<text x="512" y="703" font-size="14.5" fill="#CFC8BC">る精神病性障害。</text>
+<rect x="36" y="748" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="786" font-size="20" font-weight="700" fill="#FFF6EC">不眠障害</text>
+<text x="58" y="810" font-size="14.5" fill="#CFC8BC">入眠困難・中途覚醒・早朝覚醒が週3晩以上、3か月以上持</text>
+<text x="58" y="831" font-size="14.5" fill="#CFC8BC">続する状態。</text>
+<rect x="490" y="748" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="786" font-size="20" font-weight="700" fill="#FFF6EC">境界性パーソナリティ障害</text>
+<text x="512" y="810" font-size="14.5" fill="#CFC8BC">感情・対人関係・自己像の持続的な不安定さがあり、激しい</text>
+<text x="512" y="831" font-size="14.5" fill="#CFC8BC">気分の波や見捨てられ不安を伴うことが多い。</text>
 </g>
 </svg>

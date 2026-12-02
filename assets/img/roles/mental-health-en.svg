@@ -1,35 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 538" role="img" aria-labelledby="t d" xml:lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 976" role="img" aria-labelledby="t d" xml:lang="en">
 <title id="t">Mental Health Conditions roles illustration</title>
-<desc id="d">Illustration: the Mental Health Conditions (mainly diagnosed) section under Channels &amp; Roles, listing eleven multi-select tiles: Bipolar, OCD, Selective mutism, Major depressive disorder, Persistent depressive disorder, Generalized anxiety disorder, Panic disorder, PTSD, Adjustment disorder, Schizophrenia, and Insomnia disorder. Selected tiles have a coral-red border and checkmark; selections shown are examples only.</desc>
-<rect width="960" height="538" rx="24" fill="#232325"/>
+<desc id="d">Illustration: the Mental Health Conditions (Mainly Diagnosed) section under Channels &amp; Roles, listing twelve multi-select tiles with descriptions: Bipolar, OCD, Selective mutism, Major depressive disorder, Persistent depressive disorder, Generalized anxiety disorder, Panic disorder, PTSD, Adjustment disorder, Schizophrenia, Insomnia disorder, and Borderline personality disorder. Selected tiles have a coral-red border and checkmark; selections shown are examples only.</desc>
+<rect width="960" height="976" rx="24" fill="#232325"/>
 <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
-<text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">Mental Health Conditions (mainly diagnosed)</text>
+<text x="36" y="58" font-size="25" font-weight="700" fill="#FFF6EC">Mental Health Conditions (Mainly Diagnosed)</text>
 <rect x="744" y="24" width="180" height="46" rx="23" fill="#F2C230"/>
 <text x="834" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">Illustration</text>
 <rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
-<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">Bipolar</text>
-<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="143" font-size="22" font-weight="500" fill="#FFF6EC">OCD</text>
-<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="211" font-size="22" font-weight="500" fill="#FFF6EC">Selective mutism</text>
-<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="211" font-size="22" font-weight="500" fill="#FFF6EC">Major depressive disorder</text>
-<rect x="36" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="279" font-size="22" font-weight="500" fill="#FFF6EC">Persistent depressive disorder</text>
-<rect x="490" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="514" y="279" font-size="22" font-weight="700" fill="#FFF6EC">Generalized anxiety disorder</text>
-<circle cx="918" cy="250" r="15" fill="#E8695A"/>
-<path d="M911 251l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="36" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="347" font-size="22" font-weight="500" fill="#FFF6EC">Panic disorder</text>
-<rect x="490" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="347" font-size="22" font-weight="500" fill="#FFF6EC">PTSD</text>
-<rect x="36" y="380" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="415" font-size="22" font-weight="500" fill="#FFF6EC">Adjustment disorder</text>
-<rect x="490" y="380" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="415" font-size="22" font-weight="500" fill="#FFF6EC">Schizophrenia</text>
-<rect x="36" y="448" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="483" font-size="22" font-weight="500" fill="#FFF6EC">Insomnia disorder</text>
+<rect x="36" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="146" font-size="20" font-weight="700" fill="#FFF6EC">Bipolar</text>
+<text x="58" y="170" font-size="14.5" fill="#CFC8BC">A mood disorder marked by pronounced shifts between</text>
+<text x="58" y="191" font-size="14.5" fill="#CFC8BC">manic (or hypomanic) and depressive episodes.</text>
+<rect x="490" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="512" y="146" font-size="20" font-weight="700" fill="#FFF6EC">OCD</text>
+<text x="512" y="170" font-size="14.5" fill="#CFC8BC">Recurrent, hard-to-control obsessions or compulsions</text>
+<text x="512" y="191" font-size="14.5" fill="#CFC8BC">that are time-consuming and distressing.</text>
+<circle cx="918" cy="114" r="15" fill="#E8695A"/>
+<path d="M911 115l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="236" width="434" height="133" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="274" font-size="20" font-weight="700" fill="#FFF6EC">Selective mutism</text>
+<text x="58" y="298" font-size="14.5" fill="#CFC8BC">An anxiety condition with a persistent inability to speak</text>
+<text x="58" y="319" font-size="14.5" fill="#CFC8BC">in certain settings (like school) while speaking normally</text>
+<text x="58" y="340" font-size="14.5" fill="#CFC8BC">elsewhere.</text>
+<rect x="490" y="236" width="434" height="133" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="284" font-size="20" font-weight="700" fill="#FFF6EC">Major depressive disorder</text>
+<text x="512" y="308" font-size="14.5" fill="#CFC8BC">Depressed mood or loss of interest nearly daily for at</text>
+<text x="512" y="330" font-size="14.5" fill="#CFC8BC">least two weeks, with sleep, appetite, or energy changes.</text>
+<rect x="36" y="385" width="434" height="133" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="434" font-size="20" font-weight="700" fill="#FFF6EC">Persistent depressive disorder</text>
+<text x="58" y="458" font-size="14.5" fill="#CFC8BC">Long-term depressed mood (at least two years in adults)</text>
+<text x="58" y="478" font-size="14.5" fill="#CFC8BC">with milder but persistent symptoms.</text>
+<rect x="490" y="385" width="434" height="133" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="423" font-size="20" font-weight="700" fill="#FFF6EC">Generalized anxiety disorder</text>
+<text x="512" y="447" font-size="14.5" fill="#CFC8BC">Long-term (at least six months) hard-to-control</text>
+<text x="512" y="468" font-size="14.5" fill="#CFC8BC">excessive worry across many areas, with tension or</text>
+<text x="512" y="489" font-size="14.5" fill="#CFC8BC">fatigue.</text>
+<rect x="36" y="534" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="572" font-size="20" font-weight="700" fill="#FFF6EC">Panic disorder</text>
+<text x="58" y="596" font-size="14.5" fill="#CFC8BC">Recurrent, unexpected panic attacks with ongoing worry</text>
+<text x="58" y="617" font-size="14.5" fill="#CFC8BC">about future attacks or related lifestyle changes.</text>
+<rect x="490" y="534" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="572" font-size="20" font-weight="700" fill="#FFF6EC">PTSD</text>
+<text x="512" y="596" font-size="14.5" fill="#CFC8BC">After a traumatic event, involves intrusive memories,</text>
+<text x="512" y="617" font-size="14.5" fill="#CFC8BC">avoidance, mood or cognition shifts, and hypervigilance.</text>
+<rect x="36" y="662" width="434" height="133" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="700" font-size="20" font-weight="700" fill="#FFF6EC">Adjustment disorder</text>
+<text x="58" y="724" font-size="14.5" fill="#CFC8BC">Emotional or behavioral symptoms within three months of</text>
+<text x="58" y="745" font-size="14.5" fill="#CFC8BC">a stressor, exceeding expected reactions and impairing</text>
+<text x="58" y="766" font-size="14.5" fill="#CFC8BC">function.</text>
+<rect x="490" y="662" width="434" height="133" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="710" font-size="20" font-weight="700" fill="#FFF6EC">Schizophrenia</text>
+<text x="512" y="734" font-size="14.5" fill="#CFC8BC">A psychotic disorder characterized by hallucinations,</text>
+<text x="512" y="756" font-size="14.5" fill="#CFC8BC">delusions, and disorganized thinking or behavior.</text>
+<rect x="36" y="811" width="434" height="133" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="860" font-size="20" font-weight="700" fill="#FFF6EC">Insomnia disorder</text>
+<text x="58" y="884" font-size="14.5" fill="#CFC8BC">Difficulty falling asleep, staying asleep, or waking too</text>
+<text x="58" y="904" font-size="14.5" fill="#CFC8BC">early at least three nights a week for three+ months.</text>
+<rect x="490" y="811" width="434" height="133" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="849" font-size="20" font-weight="700" fill="#FFF6EC">Borderline personality disorder</text>
+<text x="512" y="873" font-size="14.5" fill="#CFC8BC">Persistent instability in emotions, relationships, and</text>
+<text x="512" y="894" font-size="14.5" fill="#CFC8BC">self-image, often with intense mood swings and fear of</text>
+<text x="512" y="915" font-size="14.5" fill="#CFC8BC">abandonment.</text>
 </g>
 </svg>
