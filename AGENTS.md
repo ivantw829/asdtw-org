@@ -64,7 +64,7 @@ python3 authoring/build-og.py      # 重產分享圖 og.jpg＋過期的文章分
 - 關於頁「社群秩序」（`about.html#order`）原文：「管理員依本社群的綱領維持秩序。當社員的言行讓其他社員，特別是障礙者與性少數，無法安心參與時，管理員會介入處理，必要時可將其移出社群。」不要改寫成其他規則。
 - 歡迎對象措辭為「當事人優先」：歡迎各程度身心障礙者、任何性別與性傾向；健全者與異性戀者可加入但以當事人需求為優先。不要寫成「不歡迎」。
 - 網站不列出創辦人（關於頁、頁尾、首頁文案與 JSON-LD 都不寫），也不另寫簡介；文章署名不在此限。
-- **授權**：網站原始碼採 MIT（`LICENSE`）；文章採 CC BY-NC-ND 4.0，著作權屬作者（社群名義的文章屬社群）；綱領、標誌、品牌素材與各頁文案保留所有權利。範圍寫在 README「授權」、頁尾（`authoring/partials/footer.html`）與投稿指引「文章的授權」，改授權時三處一起改，並取得已刊出文章作者的同意。
+- **授權**：網站原始碼採 MIT（`LICENSE`）；文章採 CC BY-NC-ND 4.0，著作權屬作者（社群名義的文章屬社群）；綱領、標誌、品牌素材與各頁文案保留所有權利，所有繪師皆不接受 AI 二次創作。範圍寫在 README「授權」、頁尾（`authoring/partials/footer.html`）與投稿指引「文章的授權」，改授權時三處一起改，並取得已刊出文章作者的同意。
 - 排版：全形標點，中文與英數之間加半形空格，引號用「」；外部連結 `target="_blank" rel="noopener"`，連結文字結尾加 `<span class="visually-hidden">（另開新視窗）</span>`（英文 ` <span class="visually-hidden">(opens in a new tab)</span>`，日文「（新しいタブで開きます）」；`i18n.fmt_external_html()` 產生）：畫面上由 `style.css` 的 `a[target="_blank"]::after` 顯示成 `assets/img/icons/external-link.svg` 圖示（Feather Icons，MIT），文字留給螢幕閱讀器，`check.py` 會驗證。
 - 點擊範圍至少 44px 見方（WCAG 2.5.5）：句子中的內文連結不受此限；獨立成段、不在句子裡的連結加 `class="link-standalone"`（手寫頁面自己加，文章由 `md2article.py` 在「整段只有一個連結」時自動加）；目錄、參考資料、上下篇、行動紀錄相關連結與分類標籤已由 `style.css` 處理。
 - 文章原稿中文字相同、目的不同的連結（如參考資料的「全文」「PubMed」）寫成 `[全文](網址 "Fazel 等（2009）")`：`md2article.py` 把引號裡的補充放進 `visually-hidden`，只給螢幕閱讀器讀（WCAG 2.4.9）。
