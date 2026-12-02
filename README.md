@@ -43,7 +43,7 @@
 |---|---|
 | 網站原始碼（HTML 結構、CSS、JavaScript 與 `authoring/` 的腳本） | [MIT 授權](LICENSE) |
 | 文章（`articles/` 與 `data/articles.json`） | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant)，著作權屬各篇作者，以社群名義發表的文章屬福爾摩沙自閉大公社 |
-| 綱領、標誌與其他品牌素材、各頁文案 | 福爾摩沙自閉大公社保留所有權利 |
+| 綱領、標誌與其他品牌素材、各頁文案 | 福爾摩沙自閉大公社保留所有權利；所有繪師皆不接受 AI 二次創作 |
 | 另開新視窗圖示（`assets/img/icons/external-link.svg`） | 取自 [Feather Icons](https://github.com/feathericons/feather)，MIT 授權，Copyright (c) 2013-2017 Cole Bemis |
 
 依 CC BY-NC-ND 4.0，你可以在非商業用途下完整轉載文章，但要標明作者、原文連結與授權方式，不得改寫或節錄後改作。商業使用或其他用途，請來信 <info@asdtw.org>。
