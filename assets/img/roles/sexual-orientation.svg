@@ -1,25 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 334" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 573" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
 <title id="t">性取向身分組示意圖</title>
-<desc id="d">示意圖：「頻道與身分組」中的「性取向」區塊，列出泛性戀、無性戀、雙性戀、同性戀、流性戀、異性戀六個可複選方塊，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
-<rect width="960" height="334" rx="24" fill="#232325"/>
+<desc id="d">示意圖：「頻道與身分組」中的「性取向」區塊，列出泛性戀、無性戀、雙性戀、同性戀、流性戀、異性戀、疑性戀七個附旗幟與說明的可複選方塊，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
+<defs><clipPath id="f0"><rect x="56" y="151" width="36" height="26" rx="4"/></clipPath><clipPath id="f1"><rect x="510" y="151" width="36" height="26" rx="4"/></clipPath><clipPath id="f2"><rect x="56" y="268" width="36" height="26" rx="4"/></clipPath><clipPath id="f3"><rect x="510" y="268" width="36" height="26" rx="4"/></clipPath><clipPath id="f4"><rect x="56" y="375" width="36" height="26" rx="4"/></clipPath><clipPath id="f6"><rect x="56" y="482" width="36" height="26" rx="4"/></clipPath></defs>
+<rect width="960" height="573" rx="24" fill="#232325"/>
 <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Heiti TC',sans-serif">
 <text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">性取向</text>
 <rect x="776" y="24" width="148" height="46" rx="23" fill="#F2C230"/>
 <text x="850" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">示意圖</text>
 <rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
-<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">泛性戀</text>
-<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="143" font-size="22" font-weight="500" fill="#FFF6EC">無性戀</text>
-<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="60" y="211" font-size="22" font-weight="700" fill="#FFF6EC">雙性戀</text>
-<circle cx="464" cy="182" r="15" fill="#E8695A"/>
-<path d="M457 183l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="211" font-size="22" font-weight="500" fill="#FFF6EC">同性戀</text>
-<rect x="36" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="279" font-size="22" font-weight="500" fill="#FFF6EC">流性戀</text>
-<rect x="490" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="279" font-size="22" font-weight="500" fill="#FFF6EC">異性戀</text>
+<rect x="36" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f0)"><rect x="56" y="151.00" width="36" height="9.07" fill="#FF218C"/><rect x="56" y="159.67" width="36" height="9.07" fill="#FFD800"/><rect x="56" y="168.33" width="36" height="8.67" fill="#21B1FF"/></g><rect x="56" y="151" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="146" font-size="20" font-weight="700" fill="#FFF6EC">泛性戀</text>
+<text x="106" y="170" font-size="14.5" fill="#CFC8BC">可能受到任何性別的人吸引，吸引力不受對方性別限</text>
+<text x="106" y="191" font-size="14.5" fill="#CFC8BC">制。</text>
+<rect x="490" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f1)"><rect x="510" y="151.00" width="36" height="6.90" fill="#000000"/><rect x="510" y="157.50" width="36" height="6.90" fill="#A3A3A3"/><rect x="510" y="164.00" width="36" height="6.90" fill="#FFFFFF"/><rect x="510" y="170.50" width="36" height="6.50" fill="#800080"/></g><rect x="510" y="151" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="560" y="146" font-size="20" font-weight="700" fill="#FFF6EC">無性戀</text>
+<text x="560" y="170" font-size="14.5" fill="#CFC8BC">對任何性別都不產生或很少產生性吸引力，不等於禁</text>
+<text x="560" y="191" font-size="14.5" fill="#CFC8BC">慾。</text>
+<rect x="36" y="236" width="434" height="91" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<g clip-path="url(#f2)"><rect x="56" y="268.00" width="36" height="10.80" fill="#D60270"/><rect x="56" y="278.40" width="36" height="5.60" fill="#9B4F96"/><rect x="56" y="283.60" width="36" height="10.40" fill="#0038A8"/></g><rect x="56" y="268" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="274" font-size="20" font-weight="700" fill="#FFF6EC">雙性戀</text>
+<text x="106" y="298" font-size="14.5" fill="#CFC8BC">可能受到兩種或兩種以上性別的人吸引。</text>
+<circle cx="464" cy="242" r="15" fill="#E8695A"/>
+<path d="M457 243l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="490" y="236" width="434" height="91" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f3)"><rect x="510" y="268.00" width="36" height="4.73" fill="#E40303"/><rect x="510" y="272.33" width="36" height="4.73" fill="#FF8C00"/><rect x="510" y="276.67" width="36" height="4.73" fill="#FFED00"/><rect x="510" y="281.00" width="36" height="4.73" fill="#008026"/><rect x="510" y="285.33" width="36" height="4.73" fill="#24408E"/><rect x="510" y="289.67" width="36" height="4.33" fill="#732982"/></g><rect x="510" y="268" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="560" y="274" font-size="20" font-weight="700" fill="#FFF6EC">同性戀</text>
+<text x="560" y="298" font-size="14.5" fill="#CFC8BC">主要受到與自己相同性別的人吸引。</text>
+<rect x="36" y="343" width="434" height="91" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f4)"><rect x="56" y="375.00" width="36" height="5.60" fill="#75CA92"/><rect x="56" y="380.20" width="36" height="5.60" fill="#B2E4C5"/><rect x="56" y="385.40" width="36" height="5.60" fill="#FFFFFF"/><rect x="56" y="390.60" width="36" height="5.60" fill="#E695B5"/><rect x="56" y="395.80" width="36" height="5.20" fill="#DA446C"/></g><rect x="56" y="375" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="381" font-size="20" font-weight="700" fill="#FFF6EC">流性戀</text>
+<text x="106" y="405" font-size="14.5" fill="#CFC8BC">性吸引的對象或強度可能隨時間或情境改變。</text>
+<rect x="490" y="343" width="434" height="91" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g><rect x="516" y="377" width="3" height="23" rx="1.5" fill="#99AAB5"/><path d="M519 378c5-2 10 2 16 0v14c-6 2-11-2-16 0z" fill="#232325" stroke="#4A4A4D" stroke-width="1" stroke-linejoin="round"/></g>
+<text x="560" y="381" font-size="20" font-weight="700" fill="#FFF6EC">異性戀</text>
+<text x="560" y="405" font-size="14.5" fill="#CFC8BC">主要受到與自己不同性別的人吸引。</text>
+<rect x="36" y="450" width="434" height="91" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f6)"><rect x="56" y="482.00" width="36" height="4.73" fill="#E40303"/><rect x="56" y="486.33" width="36" height="4.73" fill="#FF8C00"/><rect x="56" y="490.67" width="36" height="4.73" fill="#FFED00"/><rect x="56" y="495.00" width="36" height="4.73" fill="#008026"/><rect x="56" y="499.33" width="36" height="4.73" fill="#24408E"/><rect x="56" y="503.67" width="36" height="4.33" fill="#732982"/><path d="M70 491.5c0-2.5 1.8-4 4.2-4 2.4 0 4 1.4 4 3.6 0 1.8-1 2.9-2.4 3.8-1.1.7-1.5 1.3-1.5 2.4v.7" fill="none" stroke="#232325" stroke-width="4" stroke-linecap="round"/><circle cx="74.3" cy="501.5" r="2.1" fill="#232325"/><path d="M70 491.5c0-2.5 1.8-4 4.2-4 2.4 0 4 1.4 4 3.6 0 1.8-1 2.9-2.4 3.8-1.1.7-1.5 1.3-1.5 2.4v.7" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="74.3" cy="501.5" r="1.4" fill="#FFFFFF"/></g><rect x="56" y="482" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="488" font-size="20" font-weight="700" fill="#FFF6EC">疑性戀</text>
+<text x="106" y="512" font-size="14.5" fill="#CFC8BC">還在探索、不確定自己的性傾向。</text>
 </g>
 </svg>

@@ -1,21 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 266" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 466" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
 <title id="t">性別認同身分組示意圖</title>
-<desc id="d">示意圖：「頻道與身分組」中的「性別認同」區塊，列出跨性別、性別流動、無性別、順性別四個可複選方塊，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
-<rect width="960" height="266" rx="24" fill="#232325"/>
+<desc id="d">示意圖：「頻道與身分組」中的「性別認同」區塊，列出跨性別、性別流動、無性別、順性別、性別存疑五個附旗幟與說明的可複選方塊，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
+<defs><clipPath id="f0"><rect x="56" y="151" width="36" height="26" rx="4"/></clipPath><clipPath id="f1"><rect x="510" y="151" width="36" height="26" rx="4"/></clipPath><clipPath id="f2"><rect x="56" y="268" width="36" height="26" rx="4"/></clipPath><clipPath id="f4"><rect x="56" y="375" width="36" height="26" rx="4"/></clipPath></defs>
+<rect width="960" height="466" rx="24" fill="#232325"/>
 <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Heiti TC',sans-serif">
 <text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">性別認同</text>
 <rect x="776" y="24" width="148" height="46" rx="23" fill="#F2C230"/>
 <text x="850" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">示意圖</text>
 <rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
-<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">跨性別</text>
-<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="514" y="143" font-size="22" font-weight="700" fill="#FFF6EC">性別流動</text>
+<rect x="36" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f0)"><rect x="56" y="151.00" width="36" height="5.60" fill="#5BCEFA"/><rect x="56" y="156.20" width="36" height="5.60" fill="#F5A9B8"/><rect x="56" y="161.40" width="36" height="5.60" fill="#FFFFFF"/><rect x="56" y="166.60" width="36" height="5.60" fill="#F5A9B8"/><rect x="56" y="171.80" width="36" height="5.20" fill="#5BCEFA"/></g><rect x="56" y="151" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="156" font-size="20" font-weight="700" fill="#FFF6EC">跨性別</text>
+<text x="106" y="180" font-size="14.5" fill="#CFC8BC">性別認同與出生時被指定的性別不一致的人。</text>
+<rect x="490" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<g clip-path="url(#f1)"><rect x="510" y="151.00" width="36" height="5.60" fill="#FF75A2"/><rect x="510" y="156.20" width="36" height="5.60" fill="#FFFFFF"/><rect x="510" y="161.40" width="36" height="5.60" fill="#BE18D6"/><rect x="510" y="166.60" width="36" height="5.60" fill="#000000"/><rect x="510" y="171.80" width="36" height="5.20" fill="#333EBD"/></g><rect x="510" y="151" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="560" y="146" font-size="20" font-weight="700" fill="#FFF6EC">性別流動</text>
+<text x="560" y="170" font-size="14.5" fill="#CFC8BC">性別認同或性別表達不固定，可能隨時間或情境而變</text>
+<text x="560" y="191" font-size="14.5" fill="#CFC8BC">動。</text>
 <circle cx="918" cy="114" r="15" fill="#E8695A"/>
 <path d="M911 115l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="211" font-size="22" font-weight="500" fill="#FFF6EC">無性別</text>
-<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="211" font-size="22" font-weight="500" fill="#FFF6EC">順性別</text>
+<rect x="36" y="236" width="434" height="91" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f2)"><rect x="56" y="268.00" width="36" height="4.11" fill="#000000"/><rect x="56" y="271.71" width="36" height="4.11" fill="#BCC4C7"/><rect x="56" y="275.43" width="36" height="4.11" fill="#FFFFFF"/><rect x="56" y="279.14" width="36" height="4.11" fill="#B7F684"/><rect x="56" y="282.86" width="36" height="4.11" fill="#FFFFFF"/><rect x="56" y="286.57" width="36" height="4.11" fill="#BCC4C7"/><rect x="56" y="290.29" width="36" height="3.71" fill="#000000"/></g><rect x="56" y="268" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="274" font-size="20" font-weight="700" fill="#FFF6EC">無性別</text>
+<text x="106" y="298" font-size="14.5" fill="#CFC8BC">覺得自己沒有性別，或不認同任何性別。</text>
+<rect x="490" y="236" width="434" height="91" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g><rect x="516" y="270" width="3" height="23" rx="1.5" fill="#99AAB5"/><path d="M519 271c5-2 10 2 16 0v14c-6 2-11-2-16 0z" fill="#E6E6E6" stroke="#BCC4C7" stroke-width="1" stroke-linejoin="round"/></g>
+<text x="560" y="274" font-size="20" font-weight="700" fill="#FFF6EC">順性別</text>
+<text x="560" y="298" font-size="14.5" fill="#CFC8BC">性別認同與出生時被指定的性別一致的人。</text>
+<rect x="36" y="343" width="434" height="91" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f4)"><rect x="56" y="375.00" width="36" height="4.73" fill="#F5A9B8"/><rect x="56" y="379.33" width="36" height="4.73" fill="#F7C6A3"/><rect x="56" y="383.67" width="36" height="4.73" fill="#F9EC9E"/><rect x="56" y="388.00" width="36" height="4.73" fill="#B8E6A8"/><rect x="56" y="392.33" width="36" height="4.73" fill="#8ED6F5"/><rect x="56" y="396.67" width="36" height="4.33" fill="#5BCEFA"/></g><rect x="56" y="375" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="381" font-size="20" font-weight="700" fill="#FFF6EC">性別存疑</text>
+<text x="106" y="405" font-size="14.5" fill="#CFC8BC">還在探索、不確定自己的性別認同。</text>
 </g>
 </svg>

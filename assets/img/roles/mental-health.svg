@@ -1,35 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 538" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 892" role="img" aria-labelledby="t d" xml:lang="zh-Hant-TW">
 <title id="t">精神障礙身分組示意圖</title>
-<desc id="d">示意圖：「頻道與身分組」中的「精神障礙（以診斷為主）」區塊，列出雙相、強迫症、選擇性緘默症、重度憂鬱症、持續性憂鬱症、廣泛性焦慮症、恐慌症、創傷後壓力症、適應障礙症、思覺失調症、失眠障礙症共十一個可複選方塊，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
-<rect width="960" height="538" rx="24" fill="#232325"/>
+<desc id="d">示意圖：「頻道與身分組」中的「精神障礙（以診斷為主）」區塊，列出雙相、強迫症、選擇性緘默症、重度憂鬱症、持續性憂鬱症、廣泛性焦慮症、恐慌症、創傷後壓力症、適應障礙症、思覺失調症、失眠障礙症、邊緣型人格障礙十二個可複選方塊與各自說明，被選取的方塊有珊瑚紅外框與勾選記號。圖中的選取只是範例。</desc>
+<rect width="960" height="892" rx="24" fill="#232325"/>
 <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei','Heiti TC',sans-serif">
 <text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">精神障礙（以診斷為主）</text>
 <rect x="776" y="24" width="148" height="46" rx="23" fill="#F2C230"/>
 <text x="850" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">示意圖</text>
 <rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
-<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">雙相</text>
-<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="143" font-size="22" font-weight="500" fill="#FFF6EC">強迫症</text>
-<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="211" font-size="22" font-weight="500" fill="#FFF6EC">選擇性緘默症</text>
-<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="211" font-size="22" font-weight="500" fill="#FFF6EC">重度憂鬱症</text>
-<rect x="36" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="279" font-size="22" font-weight="500" fill="#FFF6EC">持續性憂鬱症</text>
-<rect x="490" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="514" y="279" font-size="22" font-weight="700" fill="#FFF6EC">廣泛性焦慮症</text>
-<circle cx="918" cy="250" r="15" fill="#E8695A"/>
-<path d="M911 251l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="36" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="347" font-size="22" font-weight="500" fill="#FFF6EC">恐慌症</text>
-<rect x="490" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="347" font-size="22" font-weight="500" fill="#FFF6EC">創傷後壓力症</text>
-<rect x="36" y="380" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="415" font-size="22" font-weight="500" fill="#FFF6EC">適應障礙症</text>
-<rect x="490" y="380" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="415" font-size="22" font-weight="500" fill="#FFF6EC">思覺失調症</text>
-<rect x="36" y="448" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="483" font-size="22" font-weight="500" fill="#FFF6EC">失眠障礙症</text>
+<rect x="36" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="146" font-size="20" font-weight="700" fill="#FFF6EC">雙相</text>
+<text x="58" y="170" font-size="14.5" fill="#CFC8BC">情緒在躁期（或輕躁期）與憂鬱期之間明顯波動的情緒障礙</text>
+<text x="58" y="191" font-size="14.5" fill="#CFC8BC">症。</text>
+<rect x="490" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<text x="512" y="146" font-size="20" font-weight="700" fill="#FFF6EC">強迫症</text>
+<text x="512" y="170" font-size="14.5" fill="#CFC8BC">反覆出現難以控制的強迫思考或強迫行為，且耗時、造成困</text>
+<text x="512" y="191" font-size="14.5" fill="#CFC8BC">擾。</text>
+<circle cx="918" cy="114" r="15" fill="#E8695A"/>
+<path d="M911 115l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="236" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="274" font-size="20" font-weight="700" fill="#FFF6EC">選擇性緘默症</text>
+<text x="58" y="298" font-size="14.5" fill="#CFC8BC">在特定情境（如學校）持續無法說話，其他情境卻能正常說話，</text>
+<text x="58" y="319" font-size="14.5" fill="#CFC8BC">屬焦慮相關障礙。</text>
+<rect x="490" y="236" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="274" font-size="20" font-weight="700" fill="#FFF6EC">重度憂鬱症</text>
+<text x="512" y="298" font-size="14.5" fill="#CFC8BC">至少兩週幾乎每天情緒低落或失去興趣，並伴隨睡眠、食慾、</text>
+<text x="512" y="319" font-size="14.5" fill="#CFC8BC">精力等改變。</text>
+<rect x="36" y="364" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="412" font-size="20" font-weight="700" fill="#FFF6EC">持續性憂鬱症</text>
+<text x="58" y="436" font-size="14.5" fill="#CFC8BC">長期（成人至少兩年）持續低落的情緒，症狀較輕但時間很長。</text>
+<rect x="490" y="364" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="402" font-size="20" font-weight="700" fill="#FFF6EC">廣泛性焦慮症</text>
+<text x="512" y="426" font-size="14.5" fill="#CFC8BC">對多種事情長期（至少六個月）難以控制地過度擔憂，並伴隨</text>
+<text x="512" y="447" font-size="14.5" fill="#CFC8BC">緊繃、疲倦等症狀。</text>
+<rect x="36" y="492" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="530" font-size="20" font-weight="700" fill="#FFF6EC">恐慌症</text>
+<text x="58" y="554" font-size="14.5" fill="#CFC8BC">反覆出現突發的恐慌發作，並持續擔心再次發作或因此改變</text>
+<text x="58" y="575" font-size="14.5" fill="#CFC8BC">生活。</text>
+<rect x="490" y="492" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="530" font-size="20" font-weight="700" fill="#FFF6EC">創傷後壓力症</text>
+<text x="512" y="554" font-size="14.5" fill="#CFC8BC">經歷或目睹創傷事件後，出現侵入性記憶、逃避、情緒認知改</text>
+<text x="512" y="575" font-size="14.5" fill="#CFC8BC">變與過度警覺。</text>
+<rect x="36" y="620" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="658" font-size="20" font-weight="700" fill="#FFF6EC">適應障礙症</text>
+<text x="58" y="682" font-size="14.5" fill="#CFC8BC">在可辨識的壓力事件後三個月內出現，超出預期反應並影響</text>
+<text x="58" y="703" font-size="14.5" fill="#CFC8BC">功能的情緒或行為症狀。</text>
+<rect x="490" y="620" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="668" font-size="20" font-weight="700" fill="#FFF6EC">思覺失調症</text>
+<text x="512" y="692" font-size="14.5" fill="#CFC8BC">以幻覺、妄想、思考與行為紊亂等為特徵的精神病性障礙。</text>
+<rect x="36" y="748" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="58" y="786" font-size="20" font-weight="700" fill="#FFF6EC">失眠障礙症</text>
+<text x="58" y="810" font-size="14.5" fill="#CFC8BC">入睡困難、難以維持睡眠或過早醒來，每週至少三晚、持續三</text>
+<text x="58" y="831" font-size="14.5" fill="#CFC8BC">個月以上。</text>
+<rect x="490" y="748" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<text x="512" y="786" font-size="20" font-weight="700" fill="#FFF6EC">邊緣型人格障礙</text>
+<text x="512" y="810" font-size="14.5" fill="#CFC8BC">情緒、人際關係與自我形象持續不穩定，常有強烈的情緒起</text>
+<text x="512" y="831" font-size="14.5" fill="#CFC8BC">伏與被拋棄的恐懼。</text>
 </g>
 </svg>

@@ -1,29 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 402" role="img" aria-labelledby="t d" xml:lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 636" role="img" aria-labelledby="t d" xml:lang="en">
 <title id="t">Romantic Orientation roles illustration</title>
-<desc id="d">Illustration: the Romantic Orientation section under Channels &amp; Roles, listing eight multi-select tiles: Heteroromantic, Homoromantic, Biromantic, Panromantic, Aromantic, Grayromantic, Demiromantic, and Abroromantic. Selected tiles have a coral-red border and checkmark; selections shown are examples only.</desc>
-<rect width="960" height="402" rx="24" fill="#232325"/>
+<desc id="d">Illustration: the Romantic Orientation section under Channels &amp; Roles, listing eight multi-select tiles with flags and descriptions: Heteroromantic, Homoromantic, Biromantic, Panromantic, Aromantic, Grayromantic, Demiromantic, and Abroromantic. Selected tiles have a coral-red border and checkmark; selections shown are examples only.</desc>
+<defs><clipPath id="f1"><rect x="510" y="151" width="36" height="26" rx="4"/></clipPath><clipPath id="f2"><rect x="56" y="279" width="36" height="26" rx="4"/></clipPath><clipPath id="f3"><path d="M528 303C528 303 515 295.5 515 287.5C515 283.2 518.4 280.5 522.2 280.5C524.8 280.5 526.9 282.0 528 284.0C529.1 282.0 531.2 280.5 533.8 280.5C537.6 280.5 541 283.2 541 287.5C541 295.5 528 303 528 303Z"/></clipPath><clipPath id="f4"><rect x="56" y="407" width="36" height="26" rx="4"/></clipPath><clipPath id="f5"><rect x="510" y="407" width="36" height="26" rx="4"/></clipPath><clipPath id="f6"><rect x="56" y="535" width="36" height="26" rx="4"/></clipPath><clipPath id="f7"><rect x="510" y="535" width="36" height="26" rx="4"/></clipPath></defs>
+<rect width="960" height="636" rx="24" fill="#232325"/>
 <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
 <text x="36" y="58" font-size="28" font-weight="700" fill="#FFF6EC">Romantic Orientation</text>
 <rect x="744" y="24" width="180" height="46" rx="23" fill="#F2C230"/>
 <text x="834" y="55" font-size="22" font-weight="700" fill="#3A3A3C" text-anchor="middle">Illustration</text>
 <rect x="36" y="86" width="888" height="2" fill="#3A3A3C"/>
-<rect x="36" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="143" font-size="22" font-weight="500" fill="#FFF6EC">Heteroromantic</text>
-<rect x="490" y="108" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="143" font-size="22" font-weight="500" fill="#FFF6EC">Homoromantic</text>
-<rect x="36" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="211" font-size="22" font-weight="500" fill="#FFF6EC">Biromantic</text>
-<rect x="490" y="176" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
-<text x="514" y="211" font-size="22" font-weight="700" fill="#FFF6EC">Panromantic</text>
-<circle cx="918" cy="182" r="15" fill="#E8695A"/>
-<path d="M911 183l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="36" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="279" font-size="22" font-weight="500" fill="#FFF6EC">Aromantic</text>
-<rect x="490" y="244" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="279" font-size="22" font-weight="500" fill="#FFF6EC">Grayromantic</text>
-<rect x="36" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="60" y="347" font-size="22" font-weight="500" fill="#FFF6EC">Demiromantic</text>
-<rect x="490" y="312" width="434" height="54" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
-<text x="514" y="347" font-size="22" font-weight="500" fill="#FFF6EC">Abroromantic</text>
+<rect x="36" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g><rect x="62" y="153" width="3" height="23" rx="1.5" fill="#99AAB5"/><path d="M65 154c5-2 10 2 16 0v14c-6 2-11-2-16 0z" fill="#232325" stroke="#4A4A4D" stroke-width="1" stroke-linejoin="round"/></g>
+<text x="106" y="146" font-size="20" font-weight="700" fill="#FFF6EC">Heteroromantic</text>
+<text x="106" y="170" font-size="14.5" fill="#CFC8BC">Romantically attracted to people of a different</text>
+<text x="106" y="191" font-size="14.5" fill="#CFC8BC">gender.</text>
+<rect x="490" y="108" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f1)"><rect x="510" y="151.00" width="36" height="4.73" fill="#E40303"/><rect x="510" y="155.33" width="36" height="4.73" fill="#FF8C00"/><rect x="510" y="159.67" width="36" height="4.73" fill="#FFED00"/><rect x="510" y="164.00" width="36" height="4.73" fill="#008026"/><rect x="510" y="168.33" width="36" height="4.73" fill="#24408E"/><rect x="510" y="172.67" width="36" height="4.33" fill="#732982"/></g><rect x="510" y="151" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="560" y="146" font-size="20" font-weight="700" fill="#FFF6EC">Homoromantic</text>
+<text x="560" y="170" font-size="14.5" fill="#CFC8BC">Romantically attracted to people of the same</text>
+<text x="560" y="191" font-size="14.5" fill="#CFC8BC">gender.</text>
+<rect x="36" y="236" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f2)"><rect x="56" y="279.00" width="36" height="10.80" fill="#D60270"/><rect x="56" y="289.40" width="36" height="5.60" fill="#9B4F96"/><rect x="56" y="294.60" width="36" height="10.40" fill="#0038A8"/><path d="M64.5 289.5C64.5 289.5 60 286.8 60 284.3C60 283.0 61.1 282 62.4 282C63.3 282 64.1 282.5 64.5 283.3C64.9 282.5 65.7 282 66.6 282C67.9 282 69 283.0 69 284.3C69 286.8 64.5 289.5 64.5 289.5Z" fill="#FFFFFF"/></g><rect x="56" y="279" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="274" font-size="20" font-weight="700" fill="#FFF6EC">Biromantic</text>
+<text x="106" y="298" font-size="14.5" fill="#CFC8BC">Romantically attracted to people of two or more</text>
+<text x="106" y="319" font-size="14.5" fill="#CFC8BC">genders.</text>
+<rect x="490" y="236" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#E8695A" stroke-width="3"/>
+<g clip-path="url(#f3)"><rect x="514" y="280.00" width="28" height="4.40" fill="#E40303"/><rect x="514" y="284.00" width="28" height="4.40" fill="#FF8C00"/><rect x="514" y="288.00" width="28" height="4.40" fill="#FFED00"/><rect x="514" y="292.00" width="28" height="4.40" fill="#008026"/><rect x="514" y="296.00" width="28" height="4.40" fill="#24408E"/><rect x="514" y="300.00" width="28" height="4.00" fill="#732982"/></g>
+<text x="560" y="284" font-size="20" font-weight="700" fill="#FFF6EC">Panromantic</text>
+<text x="560" y="308" font-size="14.5" fill="#CFC8BC">Romantic attraction is not limited by gender.</text>
+<circle cx="918" cy="242" r="15" fill="#E8695A"/>
+<path d="M911 243l5 5 9-10" fill="none" stroke="#FFF6EC" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="364" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f4)"><rect x="56" y="407.00" width="36" height="5.60" fill="#3DA542"/><rect x="56" y="412.20" width="36" height="5.60" fill="#A7D379"/><rect x="56" y="417.40" width="36" height="5.60" fill="#FFFFFF"/><rect x="56" y="422.60" width="36" height="5.60" fill="#A9A9A9"/><rect x="56" y="427.80" width="36" height="5.20" fill="#000000"/></g><rect x="56" y="407" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="412" font-size="20" font-weight="700" fill="#FFF6EC">Aromantic</text>
+<text x="106" y="436" font-size="14.5" fill="#CFC8BC">Does not experience romantic attraction to others.</text>
+<rect x="490" y="364" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f5)"><rect x="510" y="407.00" width="36" height="5.60" fill="#3DA542"/><rect x="510" y="412.20" width="36" height="5.60" fill="#A9A9A9"/><rect x="510" y="417.40" width="36" height="5.60" fill="#FFFFFF"/><rect x="510" y="422.60" width="36" height="5.60" fill="#A9A9A9"/><rect x="510" y="427.80" width="36" height="5.20" fill="#3DA542"/></g><rect x="510" y="407" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="560" y="402" font-size="20" font-weight="700" fill="#FFF6EC">Grayromantic</text>
+<text x="560" y="426" font-size="14.5" fill="#CFC8BC">Experiences romantic attraction rarely, weakly, or</text>
+<text x="560" y="447" font-size="14.5" fill="#CFC8BC">conditionally.</text>
+<rect x="36" y="492" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f6)"><rect x="56" y="535.00" width="36" height="11.32" fill="#FFFFFF"/><rect x="56" y="545.92" width="36" height="4.56" fill="#3DA542"/><rect x="56" y="550.08" width="36" height="10.92" fill="#D2D2D2"/><polygon points="56,535 71,548 56,561" fill="#000000"/></g><rect x="56" y="535" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="106" y="530" font-size="20" font-weight="700" fill="#FFF6EC">Demiromantic</text>
+<text x="106" y="554" font-size="14.5" fill="#CFC8BC">Experiences romantic attraction only after forming</text>
+<text x="106" y="575" font-size="14.5" fill="#CFC8BC">a deep emotional bond.</text>
+<rect x="490" y="492" width="434" height="112" rx="14" fill="#3A3A3C" stroke="#4A4A4D" stroke-width="2"/>
+<g clip-path="url(#f7)"><rect x="510" y="535.00" width="36" height="4.73" fill="#E85D75"/><rect x="510" y="539.33" width="36" height="4.73" fill="#EC8C7A"/><rect x="510" y="543.67" width="36" height="4.73" fill="#EBB678"/><rect x="510" y="548.00" width="36" height="4.73" fill="#CBD47D"/><rect x="510" y="552.33" width="36" height="4.73" fill="#94D17E"/><rect x="510" y="556.67" width="36" height="4.33" fill="#62C47C"/></g><rect x="510" y="535" width="36" height="26" rx="4" fill="none" stroke="#4A4A4D" stroke-width="1"/>
+<text x="560" y="530" font-size="20" font-weight="700" fill="#FFF6EC">Abroromantic</text>
+<text x="560" y="554" font-size="14.5" fill="#CFC8BC">Romantic orientation shifts and changes over time</text>
+<text x="560" y="575" font-size="14.5" fill="#CFC8BC">or across contexts.</text>
 </g>
 </svg>

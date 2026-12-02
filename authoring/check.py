@@ -617,6 +617,8 @@ ROLE_MOCK_SLUGS = (
     "sexual-orientation",
     "romantic-orientation",
 )
+# 性別認同、性取向、浪漫傾向附多元性別旗幟圖示，色票不限於品牌七色
+ROLE_FLAG_SLUGS = ("gender-identity", "sexual-orientation", "romantic-orientation")
 ROLE_MOCK_FILES = tuple(
     f"{slug}{suffix}.svg"
     for slug in ROLE_MOCK_SLUGS
@@ -634,10 +636,11 @@ for mock_name in ROLE_MOCK_FILES:
         err(mock_name, "不得含 <image>、<script>、<style>、濾鏡、漸層、外部連結")
     if "<title" not in svg or "<desc" not in svg:
         err(mock_name, "需要 <title> 與 <desc>")
-    used = {c.upper() for c in re.findall(r"#[0-9A-Fa-f]{6}\b", svg)}
-    allowed = {"#232325", "#3A3A3C", "#4A4A4D", "#CFC8BC", "#E8695A", "#F2C230", "#FFF6EC"}
-    if not used <= allowed:
-        err(mock_name, f"使用了色票以外的顏色：{sorted(used - allowed)}")
+    if not any(mock_name.startswith(f"{s}.") or mock_name.startswith(f"{s}-") for s in ROLE_FLAG_SLUGS):
+        used = {c.upper() for c in re.findall(r"#[0-9A-Fa-f]{6}\b", svg)}
+        allowed = {"#232325", "#3A3A3C", "#4A4A4D", "#CFC8BC", "#E8695A", "#F2C230", "#FFF6EC"}
+        if not used <= allowed:
+            err(mock_name, f"使用了色票以外的顏色：{sorted(used - allowed)}")
     # 隱私：示意圖不得出現政黨名稱
     for bad in ("共產黨", "民進黨", "國民黨", "民眾黨", "時代力量", "綠黨", "社會民主黨", "親民黨", "新黨", "基進", "歐巴桑聯盟", "前進陣線", "青年黨"):
         if bad in svg:
