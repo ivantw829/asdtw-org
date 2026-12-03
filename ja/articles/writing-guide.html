@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>投稿ガイド：このサイトの記事を書く方法｜フォルモサ自閉大公社</title>
+<meta name="description" content="福爾摩沙自閉大公社のウェブサイトへ記事を投稿する人向けに、分類、原稿形式、Markdown、表記、内容規則、アクセシブルな執筆、HackMD、Discordでの投稿方法を説明します。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://asdtw.org/ja/articles/writing-guide.html">
+<!--alternates:start-->
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles/writing-guide.html">
+<link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/writing-guide.html">
+<link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/writing-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/writing-guide.html">
+<!--alternates:end-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="フォルモサ自閉大公社">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="投稿ガイド：このサイトの記事を書く方法｜フォルモサ自閉大公社">
+<meta property="og:description" content="福爾摩沙自閉大公社のウェブサイトへ記事を投稿する人向けに、分類、原稿形式、Markdown、表記、内容規則、アクセシブルな執筆、HackMD、Discordでの投稿方法を説明します。">
+<meta property="og:url" content="https://asdtw.org/ja/articles/writing-guide.html">
+<meta property="og:image" content="https://asdtw.org/assets/img/og/ja/writing-guide.jpg?v=6bce2404">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="投稿ガイド：このサイトの記事を書く方法｜フォルモサ自閉大公社の記事シェアカード">
+<meta property="article:published_time" content="2026-11-16">
+<meta property="article:modified_time" content="2026-12-01">
+<meta property="article:section" content="技術ガイド">
+<meta property="article:tag" content="投稿">
+<meta property="article:tag" content="執筆ガイド">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="投稿ガイド：このサイトの記事を書く方法｜フォルモサ自閉大公社">
+<meta name="twitter:description" content="福爾摩沙自閉大公社のウェブサイトへ記事を投稿する人向けに、分類、原稿形式、Markdown、表記、内容規則、アクセシブルな執筆、HackMD、Discordでの投稿方法を説明します。">
+<meta name="twitter:image" content="https://asdtw.org/assets/img/og/ja/writing-guide.jpg?v=6bce2404">
+<meta name="twitter:image:alt" content="投稿ガイド：このサイトの記事を書く方法｜フォルモサ自閉大公社の記事シェアカード">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f6ec">
+<link rel="expect" href="#page-end" blocking="render">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="フォルモサ自閉大公社｜記事" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/prefs.js"></script>
+<script src="/assets/js/comments.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "投稿ガイド：このサイトの記事を書く方法",
+      "description": "福爾摩沙自閉大公社のウェブサイトへ記事を投稿する人向けに、分類、原稿形式、Markdown、表記、内容規則、アクセシブルな執筆、HackMD、Discordでの投稿方法を説明します。",
+      "datePublished": "2026-11-16",
+      "dateModified": "2026-12-01",
+      "inLanguage": "ja",
+      "articleSection": "技術ガイド",
+      "keywords": "投稿、執筆ガイド",
+      "image": [
+        "https://asdtw.org/assets/img/og/ja/writing-guide.jpg?v=6bce2404"
+      ],
+      "mainEntityOfPage": "https://asdtw.org/ja/articles/writing-guide.html",
+      "author": {
+        "@type": "Organization",
+        "name": "フォルモサ自閉大公社",
+        "url": "https://asdtw.org/ja/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "フォルモサ自閉大公社",
+        "url": "https://asdtw.org/ja/",
+        "logo": "https://asdtw.org/assets/img/icon-192.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://asdtw.org/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "記事",
+          "item": "https://asdtw.org/ja/articles.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "投稿ガイド：このサイトの記事を書く方法",
+          "item": "https://asdtw.org/ja/articles/writing-guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">メインコンテンツへ移動</a>
+<!--shared:prefs-->
+<div class="prefs">
+  <div class="wrap prefs-bar">
+    <details class="prefs-details" data-prefs hidden>
+      <summary>閲覧設定<span class="prefs-sub">：文字サイズと配色</span></summary>
+      <div class="prefs-panel">
+        <fieldset class="prefs-group">
+          <legend>文字サイズ</legend>
+          <div class="prefs-buttons">
+            <button type="button" data-pref-text="1" aria-pressed="true">標準</button>
+            <button type="button" data-pref-text="2" aria-pressed="false">大</button>
+            <button type="button" data-pref-text="3" aria-pressed="false">特大</button>
+            <button type="button" data-pref-text="4" aria-pressed="false">最大</button>
+          </div>
+        </fieldset>
+        <fieldset class="prefs-group">
+          <legend>配色</legend>
+          <div class="prefs-buttons">
+            <button type="button" data-pref-theme="system" aria-pressed="true">システムに合わせる</button>
+            <button type="button" data-pref-theme="default" aria-pressed="false">ライト</button>
+            <button type="button" data-pref-theme="dark" aria-pressed="false">ダーク</button>
+            <button type="button" data-pref-theme="high" aria-pressed="false">ハイコントラスト</button>
+            <button type="button" data-pref-reset>初期設定に戻す</button>
+          </div>
+        </fieldset>
+        <p class="visually-hidden" role="status" aria-live="polite" data-prefs-status></p>
+      </div>
+    </details>
+    <nav class="lang-switch" aria-label="言語切り替え">
+      <ul>
+        <li><a href="/articles/writing-guide.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a></li>
+        <li><a href="/en/articles/writing-guide.html" lang="en" hreflang="en">English</a></li>
+        <li><a href="/ja/articles/writing-guide.html" hreflang="ja" aria-current="true">日本語</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<!--/shared:prefs-->
+<!--shared:header-->
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="/ja/">フォルモサ自閉大公社</a>
+    <nav aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/about.html">概要・参加案内</a></li>
+        <li><a href="/ja/positions.html">私たちの立場</a></li>
+        <li><a href="/ja/actions.html">行動記録</a></li>
+        <li><a href="/ja/articles.html">記事</a></li>
+        <li><a href="/ja/accessibility.html">アクセシビリティ・連絡先</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!--/shared:header-->
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <article class="article" data-slug="writing-guide">
+      <div class="article-head">
+        <p class="article-tags"><span class="visually-hidden">カテゴリ：</span><a class="tag" href="/ja/articles.html?category=tutorials">技術ガイド</a><span class="visually-hidden">；タグ：</span><span class="tag tag-sub">投稿</span><span class="tag tag-sub">執筆ガイド</span></p>
+        <h1>投稿ガイド：このサイトの記事を書く方法</h1>
+        <p class="lead">HackMDで原稿を書き、公開リンクをDiscordの工単に送って投稿します。</p>
+        <p class="article-meta"><time datetime="2026-11-16">2026年11月16日</time><span aria-hidden="true"> · </span>著者：フォルモサ自閉大公社<span aria-hidden="true"> · </span>約10分で読めます<span aria-hidden="true"> · </span>更新：<time datetime="2026-12-01">2026年12月1日</time></p>
+        <p class="article-translation muted">この記事は繁体字中国語の原文を翻訳したものです。内容に相違がある場合は<a href="/articles/writing-guide.html" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a>（原文）が優先されます。</p>
+      </div>
+      <div class="prose">
+
+        <p>この記事は、福爾摩沙自閉大公社のサイトに記事を掲載したい執筆者向けです。HackMDでMarkdown形式の原稿を書き、公開リンクをDiscordの工単に送ってください。運営者がウェブページに変換し、シェア画像を作成して公開します。プログラミングや GitHub の知識は必要ありません。</p>
+
+        <p>以下の形式と規則に従えば、修正の往復を減らせます。迷う場合は推測せず、運営者に確認してください。</p>
+
+        <nav class="note toc" aria-label="目次">
+          <p class="note-title">目次</p>
+          <ol>
+            <li><a href="#s1">全体の流れ</a></li>
+            <li><a href="#s2">分類</a></li>
+            <li><a href="#s3">原稿形式</a></li>
+            <li><a href="#s4">本文の書き方</a></li>
+            <li><a href="#s5">表記と用語</a></li>
+            <li><a href="#s6">内容規則</a></li>
+            <li><a href="#s7">アクセシブルな執筆</a></li>
+            <li><a href="#s8">投稿手続き</a></li>
+            <li><a href="#s9">投稿前チェックリスト</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="s1">全体の流れ</h2>
+
+        <ol>
+          <li>分類とテーマを決める。</li>
+          <li>HackMDで「原稿形式」に従って原稿を書く。</li>
+          <li>文末の「投稿前チェックリスト」で自分自身を確認する。</li>
+          <li>HackMDのリンクを公開し、Discordの <strong>#回報工單</strong> チャンネルで工単を開く。</li>
+          <li>運営者が変換・プレビュー・確認を行い、公開する。</li>
+        </ol>
+
+        <h2 id="s2">分類</h2>
+
+        <p>記事には分類を1つだけ選びます。分類は固定で、新しく作ることはできません。どの分類にするか迷う場合は運営者に確認してください。</p>
+
+        <div class="table-wrap" role="region" aria-label="表：分類（横にスクロールできます）" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">分類</th><th scope="col">適した内容</th></tr></thead>
+          <tbody>
+            <tr><td>行動記事</td><td>社群が参加したデモ、対面集会、技術支援などの活動記録と感想</td></tr>
+            <tr><td>社群公告</td><td>募集、抽選、企画中の活動、社群の変更事項</td></tr>
+            <tr><td>議題観点</td><td>障害、自閉、ジェンダーなどの議論や対応ガイド</td></tr>
+            <tr><td>技術教學</td><td>ソフトウェア、補助具、Discordなどの操作ガイド</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>「行動記事」の場合、その活動がすでに<a href="/ja/actions.html">行動記録</a>に掲載されているなら、工単で運営者に伝えてください。記事ページから該当記録へリンクできます。</p>
+
+        <h2 id="s3">原稿形式</h2>
+
+        <p>HackMDに原稿を1件分のノートとして書きます。冒頭で、タイトルとタグを2本の <code>---</code> で囲みます。続けて任意の著者名を記し、その後に本文を書きます。<code>title</code> と <code>tags</code> は英語表記を維持し、コロンは半角にしてください。</p>
+
+        <pre><code>---
+title: 記事タイトル
+tags: 議題観点, タグ1, タグ2
+---
+
+&gt; 著者：ペンネーム
+
+[[目錄]]
+
+冒頭の段落……
+
+## 最初の大見出し
+
+本文……</code></pre>
+
+        <div class="table-wrap" role="region" aria-label="表：原稿形式（横にスクロールできます）" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">項目</th><th scope="col">必須</th><th scope="col">規則</th></tr></thead>
+          <tbody>
+            <tr><td><code>title</code></td><td>はい</td><td>記事タイトル。シェア画像にも表示されます。原文は30字以内を目安にします。</td></tr>
+            <tr><td><code>tags</code></td><td>はい</td><td>最初に分類の4名称のいずれかを完全に一致させて記述し、続けて1～3個のタグを半角コンマで区切ります。<a href="/ja/articles.html">既存記事</a>を確認し、似た意味のタグを再利用してください。</td></tr>
+            <tr><td>著者</td><td>任意</td><td><code>&gt; 著者：ペンネーム</code> を独立した行に書き、次は空行にします。ペンネーム可です。未記載の場合は福爾摩沙自閉大公社名義で公開します。</td></tr>
+            <tr><td>概要</td><td>任意</td><td>記事一覧、検索結果、シェアプレビュー用の50～160字。工単に記載できます。未記載の場合は運営者が作成します。</td></tr>
+            <tr><td>リード文</td><td>任意</td><td>タイトル下に表示する30～60字程度の1文。工単に記載できます。未記載の場合は運営者が作成します。</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>公開日やURL名などの技術項目は運営者が処理するため、執筆者は記入する必要ありません。</p>
+
+        <h2 id="s4">本文の書き方</h2>
+
+        <p>このサイトは下表に示した書式だけに対応します。斜体、多層リスト、HTMLなどの表外の構文は正しく表示されません。</p>
+
+        <div class="table-wrap" role="region" aria-label="表：本文の書き方（横にスクロールできます）" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">目的</th><th scope="col">書き方</th></tr></thead>
+          <tbody>
+            <tr><td>大見出し</td><td><code>## 見出し</code></td></tr>
+            <tr><td>小見出し</td><td><code>### 見出し</code>（大見出しの後に置く）</td></tr>
+            <tr><td>小小見出し</td><td><code>#### 見出し</code>（小見出しの後に置く）</td></tr>
+            <tr><td>太字強調</td><td><code>**強調**</code></td></tr>
+            <tr><td>行内コード</td><td>`<code> </code>コマンドまたは構文<code> </code>`</td></tr>
+            <tr><td>複数行コード</td><td>上下を単独行の <code> </code>`<code> </code> で囲み、中にコードや設定を記述</td></tr>
+            <tr><td>箇条書き</td><td>各項目の先頭に <code>- </code></td></tr>
+            <tr><td>番号付きリスト</td><td>各項目を <code>1. </code>、<code>2. </code> で始める</td></tr>
+            <tr><td>リンク</td><td><code>[文字](https://example.com)</code></td></tr>
+            <tr><td>引用</td><td>各行を <code>&gt; </code> で始める。出典がある場合は最終行に <code>&gt; — 出典</code></td></tr>
+            <tr><td>表</td><td>各行の先頭と末尾を半角 `</td><td><code> にし、列の間も </code></td><td><code> で区切る。区切り行の各セルは </code>---`</td></tr>
+            <tr><td>注意ボックス</td><td><code>[[提示框：見出し]]</code> の次の行から空行まで内容を記述</td></tr>
+            <tr><td>金句</td><td><code>[[金句：印象的な一文]]</code></td></tr>
+            <tr><td>目次</td><td>最初の大見出し前に <code>[[目錄]]</code></td></tr>
+            <tr><td>区切り線</td><td>単独行の <code>---</code></td></tr>
+            <tr><td>図解</td><td>HackMDに画像を貼り、角括弧内の文字を画像説明に置き換える</td></tr>
+            <tr><td>参考資料</td><td>文末に <code>## 参考資料</code> を置き、<code>1. </code>、<code>2. </code> の番号リスト</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>よくある誤りは次のとおりです。</p>
+
+        <ul>
+          <li>段落は1行だけにします。段落途中でEnterを押すと複数の段落に分かれます。段落と段落の間には空行を入れます。</li>
+          <li>見出しレベルを飛ばさないでください。本文は <code>##</code> から始め、<code>#</code> は使いません。<code>###</code> の前には必ず <code>##</code> を置きます。</li>
+          <li>リストは1階層だけにします。細項目が必要な場合は小見出しとリストに分けるか、表にします。</li>
+          <li>外部リンクはHTTPSを使います。サイト内ページは <code>/about.html</code> のように <code>/</code> で始まるパスで記述します。</li>
+          <li>単独行のリンクの前後に文字や句読点を置かないでください。タップしやすいクリック範囲はページ側で拡大します。</li>
+          <li>同じ表示文字でも目的の違うリンクが複数ある場合は、URL後に補足を引用符で付けます。例：<code>[全文](https://example.com "Fazelら（2009）")</code>。補足は画面には表示せず、スクリーンリーダー利用者が目的を区別できるようにします。</li>
+          <li>説明用の図は直接描き直した図解を使います。HackMDへ貼るか、PNG・JPG・WebPの原本を工單へ送ってください。他のウェブサイトの画像を参照しないでください。</li>
+          <li>角括弧内には完全な代替テキストを書きます。必要に応じて「図解」と明記してください。短い表示用キャプションと詳細な代替テキストを分ける場合は、画像構文で詳細な代替テキストと短い引用キャプションを記述し、スクリーンリーダーが同じ内容を二度読まないようにします。</li>
+        </ul>
+
+        <p>HackMDでは <code>[[提示框]]</code>、<code>[[金句]]</code>、<code>[[目錄]]</code> が元の文字列として表示される場合があります。これは正常で、ウェブページへの変換時に対応する部品へ置き換えられます。</p>
+
+        <h2 id="s5">表記と用語</h2>
+
+        <p>全ページで繁体字中国語と台湾の用語を使い、文体は真剣で正式にします。英語・日本語の訳文も、それぞれ専門的で読みやすい表記にします。</p>
+
+        <div class="table-wrap" role="region" aria-label="表：表記と用語（横にスクロールできます）" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">規則</th><th scope="col">正しい例</th><th scope="col">誤った例</th></tr></thead>
+          <tbody>
+            <tr><td>全角句読点</td><td>今天，我們出發。</td><td>今天,我們出發.</td></tr>
+            <tr><td>引用符</td><td>她說「我聽到『加油』了」</td><td>她說“我聽到‘加油’了”</td></tr>
+            <tr><td>中国語と英数字の間のスペース</td><td>第 17 屆高雄同志大遊行在 Discord 公告</td><td>第17屆高雄同志大遊行在Discord公告</td></tr>
+            <tr><td>全角句読点の前後に余分なスペースを置かない</td><td>使用 Discord。</td><td>使用 Discord 。</td></tr>
+            <tr><td>日付</td><td>2026 年 12 月 5 日（六）</td><td>2026/12/5</td></tr>
+            <tr><td>書籍・映画名</td><td>《自閉者的面具》</td><td>自閉者的面具</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>次の点にも注意してください。</p>
+
+        <ul>
+          <li>社群名は初出で「福爾摩沙自閉大公社」と完全に記し、以後は「本社群」とできます。</li>
+          <li>歓迎対象は「当事者優先」の表現で説明します。あらゆる程度の障害者、あらゆる性別や性的指向の人を歓迎します。健常者や異性愛者も参加できますが、当事者のニーズを優先し、「歓迎しない」とは書きません。</li>
+          <li>社群の秩序については、<a href="/ja/about.html#order">社群秩序</a>の原文を改変せず引用します。</li>
+          <li>外来の固有名詞は初出時に中国語訳や簡単な説明を添えます。</li>
+        </ul>
+
+        <h2 id="s6">内容規則</h2>
+
+        <p>次の4項目は必須の編集原則で、違反する原稿は修正を求めて差し戻します。残りは執筆上の推奨事項です。</p>
+
+        <ul>
+          <li>活動については、社群自身の参加だけを書きます。ほかの団体と共同参加した場合も、本社群が行ったことだけを記し、ほかの団体に代わって発言しません。</li>
+          <li>写真や社員名簿を掲載しません。活動の現場写真、集合写真、社員のDiscordニックネームも含みます。著者名にペンネームを使うことは例外です。</li>
+          <li>説明用の画像は描き直した図解にします。運営者や社員のスクリーンショットは使いません。図解に実在する社員の選択、肖像、政党名を載せず、キャプションに「図解」を明記します。</li>
+          <li>事実を創作しません。日付、人数、場所、経歴には根拠が必要です。不確かな場合は書かないか運営者に確認し、場所など提供されていない情報も補わないでください。</li>
+          <li>引用には出典を示します。重要な論点やデータは文末の「参考資料」に記し、他人の文章は短い引用にとどめ、全段を複写しません。</li>
+          <li>本名、学校、病歴、連絡先など、個人を特定できる情報を載せません。ほかの人の経験を書く前に本人の同意を得て、身元が特定できる情報を削除します。</li>
+          <li>社群名義、つまり著者名を記さない記事は社群全体を代表します。個人的な意見は著者名を付けて発表してください。</li>
+        </ul>
+
+        <h2 id="s7">アクセシブルな執筆</h2>
+
+        <p>読者にはスクリーンリーダー利用者、文字拡大利用者、読みやすさを必要とする人がいます。以下を確認してください。</p>
+
+        <ul>
+          <li>長すぎる文は分けます。1つの段落は概ね3～4文以内にします。</li>
+          <li>結論を先に示します。冒頭でこの記事を読んで何を知り、何をするかを明確にします。</li>
+          <li>説明的な見出しを使います。スクリーンリーダー利用者は見出しから本文を探すため、「その他」のような曖昧な見出しではなく単独でも意味が分かる見出しにします。</li>
+          <li>リンク文字は「クリック」「ここ」「もっと読む」ではなく、<a href="/ja/about.html">参加案内</a>のように接続先が分かる表現にします。</li>
+          <li>画像は補足です。図中の情報は本文にも同じ内容で示し、キャプションも完全な文にします。</li>
+          <li>色、位置、絵文字など単一の感覚的手掛かりだけに依存しません。「右側の赤い文字を参照」のような表現は避けます。</li>
+          <li>創傷的な内容では冒頭で注意ボックスを使い、自傷や暴力など何に触れるかを示し、読者が読み進めるかを自分で選べるようにします。</li>
+          <li>略語は初出時に正式名称を示します。例：「自閉症スペクトラム障害（ASD）」。</li>
+        </ul>
+
+        <h2 id="s8">投稿手続き</h2>
+
+        <p>HackMDで原稿を書き、一般公開した後、Discordの工単にリンクを送ります。</p>
+
+        <h3>HackMDで原稿を公開する</h3>
+
+        <ol>
+          <li><a href="https://hackmd.io/" target="_blank" rel="noopener">HackMD<span class="visually-hidden">（新しいタブで開きます）</span></a> を開き、新しいノートを作成し、上記の「原稿形式」に従って書きます。</li>
+          <li>右上の「共有」を選びます。</li>
+          <li>「閲覧権限」を「すべての人」に設定し、「共有リンクをコピー」を押します。</li>
+          <li>シークレットウィンドウでリンクを開き、ログインしなくても閲覧できることを確認します。</li>
+        </ol>
+
+        <p>「編集権限」も「すべての人」に設定すると、リンクを知る人が原稿を編集できます。公開範囲は執筆者自身で判断してください。</p>
+
+        <figure class="figure">
+          <img src="/assets/img/articles/writing-guide/hackmd-share.webp" alt="図解：HackMDで原稿を書いて公開する3つの手順。手順1、新しいノートを作成し形式に従って原稿を書く。手順2、右上の「共有」を押す。手順3、「閲覧権限」を「すべての人」に設定し共有リンクをコピーする。右側の注意では、投稿前にシークレットウィンドウで開いて閲覧できることを確認する。" loading="lazy" width="1600" height="1376">
+          <figcaption>図解：HackMDで原稿を書いた後、「共有」を押し、閲覧権限を「すべての人」に設定してリンクをコピーします。</figcaption>
+        </figure>
+
+        <h3>リンクを工単に送る</h3>
+
+        <ol>
+          <li>Discordの <strong>#回報工單</strong> チャンネルに入ります。</li>
+          <li>OuO BOTのカスタマーサービスメニューで「工單を開く」を押します。</li>
+          <li>プライベートスレッドに、タイトル、分類、HackMDリンクを貼ります。記事1本につき工単を1件開きます。図解の原本も工単に添付できます。</li>
+          <li>運営者が変換とプレビューを終えると工単で返信します。修正が必要な場合は、HackMDの同じ原稿を直接編集してください。</li>
+        </ol>
+
+        <figure class="figure">
+          <img src="/assets/img/articles/writing-guide/ticket-submit.webp" alt="図解：Discordの工単から投稿する3つの手順。手順1、チャンネル一覧で「#回報工單」に入る。手順2、OuO BOTのカスタマーサービスメニューで「工單を開く」を押す。手順3、プライベートスレッドにタイトル、分類、HackMDリンクを貼る。右側の注意では、記事1本につき1件の工単を開き、修正時は同じ原稿を編集する。" loading="lazy" width="1600" height="1344">
+          <figcaption>図解：Discordの「#回報工單」で工単を開き、プライベートスレッドにタイトル、分類、HackMDリンクを貼ります。</figcaption>
+        </figure>
+
+        <h3>記事のライセンス</h3>
+
+        <p>掲載された記事の著作権は執筆者に帰属し、<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-ND 4.0<span class="visually-hidden">（新しいタブで開きます）</span></a>で公開します。第三者は非商用目的で全文を転載できますが、著者名と原文へのリンクを明記し、文章を改変してはいけません。投稿は、このライセンスでの公開に同意したものとみなします。同意しない場合は工単でその旨を伝えてください。</p>
+
+        <p>まだ社員でない場合は、<a href="/ja/about.html">参加案内</a>を確認してください。</p>
+
+        <h2 id="s9">投稿前チェックリスト</h2>
+
+        <ul>
+          <li>[ ] 分類は4つの分類のいずれかで、タグが1～3個ある。</li>
+          <li>[ ] 本文は <code>##</code> から始まり、見出しレベルを飛ばしていない。</li>
+          <li>[ ] 各段落は1行で、リストは1階層のみで、サイトが未対応の構文を使っていない。</li>
+          <li>[ ] 全角句読点と「」を使い、中国語と英数字の間に半角スペースがある。</li>
+          <li>[ ] リンクはHTTPSで、接続先が分かる文字を使い、同じ表示文字の目的が異なる場合は補足を付けた。</li>
+          <li>[ ] 写真、スクリーンショット、社員名簿がなく、図解のキャプションに「図解」がある。</li>
+          <li>[ ] 活動は社群自身の参加だけを記し、個人を特定できる情報がない。</li>
+          <li>[ ] 日付や人数を確認し、引用には出典を記した。</li>
+          <li>[ ] HackMDのリンクはシークレットウィンドウでも開ける。</li>
+        </ul>
+
+      </div>
+    </article>
+    <nav class="article-nav" aria-label="前後の記事"><!--articlenav:start-->
+      <ul>
+        <li class="article-nav-next"><span class="muted">次の記事</span><a href="/ja/articles/election-2026-legal-reminders.html">統一地方選挙の投票前後の法律に関する注意点：世論調査の公表禁止と投票日の選挙運動禁止</a></li>
+        <li class="article-nav-all"><a href="/ja/articles.html">記事一覧に戻る</a></li>
+      </ul>
+    <!--articlenav:end--></nav>
+    <section class="comments" aria-labelledby="comments-title" data-comments data-term="writing-guide">
+      <h2 id="comments-title">コメント</h2>
+      <p class="muted">コメントには GitHub アカウントが必要です。先に<a href="/ja/accessibility.html#privacy">プライバシーについて</a>をご確認ください。</p>
+      <div class="comments-mount" data-comments-mount></div>
+    </section>
+  </div>
+</main>
+<!--shared:footer-->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-lockup" aria-hidden="true"></div>
+    <p>フォルモサ自閉大公社　2026年7月31日設立</p>
+    <ul>
+      <li><a href="https://discord.gg/NV6Y4vcUNt" target="_blank" rel="noopener">Discord に参加<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+      <li><a href="https://bsky.app/profile/asdtw.org" target="_blank" rel="noopener">Bluesky<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+      <li><a href="https://www.instagram.com/asdtw_org/" target="_blank" rel="noopener">Instagram<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+      <li><a href="https://www.threads.com/@asdtw_org" target="_blank" rel="noopener">Threads<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+      <li><a href="mailto:info@asdtw.org">info@asdtw.org</a></li>
+      <li><a href="/ja/accessibility.html#privacy">プライバシーについて</a></li>
+    </ul>
+    <p class="license">本サイトの記事は <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC-ND 4.0 ライセンス<span class="visually-hidden">（新しいタブで開きます）</span></a>のもとで提供されています。綱領、ロゴおよびその他のコンテンツについては、すべての権利を留保し、本サイトのイラストレーターは全員、AI による二次創作を認めていません。サイトのソースコードは <a href="https://github.com/ivantw829/asdtw-org/blob/main/LICENSE" target="_blank" rel="noopener">MIT ライセンス<span class="visually-hidden">（新しいタブで開きます）</span></a>です。</p>
+  </div>
+</footer>
+<!--/shared:footer-->
+<span id="page-end" hidden></span>
+</body>
+</html>
