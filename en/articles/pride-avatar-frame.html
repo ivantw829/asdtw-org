@@ -191,7 +191,7 @@
           <p class="avatar-maker-hint muted">Your image is processed entirely on your device and never uploaded to any server. Drag the preview or use the sliders below to fine-tune position.</p>
           <div class="avatar-stage-wrap" data-avatar-dropzone>
             <div class="avatar-stage">
-              <canvas class="avatar-canvas" width="1024" height="1024" role="img" aria-label="Avatar preview: Open rainbow ring, Crop outside outer ring (sample preview, no image selected)" data-avatar-canvas></canvas>
+              <canvas class="avatar-canvas" width="1024" height="1024" role="img" aria-label="Avatar preview: Open ring, Crop outside outer ring (sample preview, no image selected)" data-avatar-canvas></canvas>
             </div>
             <div class="avatar-upload-row">
               <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" data-avatar-input>
@@ -203,8 +203,22 @@
             <fieldset class="prefs-group avatar-group">
               <legend>Frame style</legend>
               <div class="prefs-buttons">
-                <button type="button" data-frame-style="ring" data-label="Open rainbow ring" aria-pressed="true">Open rainbow ring</button>
-                <button type="button" data-frame-style="band" data-label="Rainbow ring with name band" aria-pressed="false">Rainbow ring with name band</button>
+                <button type="button" data-frame-style="ring" data-label="Open ring" aria-pressed="true">Open ring</button>
+                <button type="button" data-frame-style="band" data-label="Ring with name band" aria-pressed="false">Ring with name band</button>
+              </div>
+            </fieldset>
+            <fieldset class="prefs-group avatar-group">
+              <legend>Frame color</legend>
+              <div class="prefs-buttons">
+                <button type="button" data-frame-color="rainbow" data-label="Rainbow" aria-pressed="true"><span class="avatar-swatch swatch-frame-rainbow" aria-hidden="true"></span>Rainbow</button>
+                <button type="button" data-frame-color="sky" data-label="Sky blue" aria-pressed="false"><span class="avatar-swatch swatch-frame-sky" aria-hidden="true"></span>Sky blue</button>
+                <button type="button" data-frame-color="cream" data-label="Cream yellow" aria-pressed="false"><span class="avatar-swatch swatch-frame-cream" aria-hidden="true"></span>Cream yellow</button>
+                <button type="button" data-frame-color="charcoal" data-label="Charcoal" aria-pressed="false"><span class="avatar-swatch swatch-frame-charcoal" aria-hidden="true"></span>Charcoal</button>
+                <button type="button" data-frame-color="coral" data-label="Coral red" aria-pressed="false"><span class="avatar-swatch swatch-frame-coral" aria-hidden="true"></span>Coral red</button>
+                <button type="button" data-frame-color="ivory" data-label="Ivory" aria-pressed="false"><span class="avatar-swatch swatch-frame-ivory" aria-hidden="true"></span>Ivory</button>
+                <button type="button" data-frame-color="pink" data-label="Pink" aria-pressed="false"><span class="avatar-swatch swatch-frame-pink" aria-hidden="true"></span>Pink</button>
+                <button type="button" data-frame-color="mint" data-label="Mint green" aria-pressed="false"><span class="avatar-swatch swatch-frame-mint" aria-hidden="true"></span>Mint green</button>
+                <button type="button" data-frame-color="lavender" data-label="Lavender" aria-pressed="false"><span class="avatar-swatch swatch-frame-lavender" aria-hidden="true"></span>Lavender</button>
               </div>
             </fieldset>
             <fieldset class="prefs-group avatar-group">
@@ -273,6 +287,7 @@
         <ul>
           <li><strong>Open rainbow ring</strong>: Keeps only the outer open rainbow ring and upper-right dot, leaving maximum space in the center for close-up portraits, illustrations, or detailed avatars.</li>
           <li><strong>Rainbow ring with name band</strong>: Adds an inner charcoal-gray circular band inscribed with “福爾摩沙自閉大公社” at the top, “FORMOSA AUTISTIC COMMUNE” at the bottom, and our open-infinity emblem on both sides.</li>
+          <li><strong>Solid-color versions</strong>: Both styles also come in solid colors without the rainbow palette, in eight frame colors: sky blue, cream yellow, charcoal, coral red, ivory, pink, mint green, and lavender. Choose a solid color under “Frame color” in the composer for a quieter, single-tone look that matches your picture.</li>
         </ul>
 
         <figure class="figure">

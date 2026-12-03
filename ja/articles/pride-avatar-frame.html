@@ -191,7 +191,7 @@
           <p class="avatar-maker-hint muted">画像はお使いの端末内でのみ合成され、サーバーへ送信されることはありません。プレビューをドラッグするか、下のスライダーで位置を微調整できます。</p>
           <div class="avatar-stage-wrap" data-avatar-dropzone>
             <div class="avatar-stage">
-              <canvas class="avatar-canvas" width="1024" height="1024" role="img" aria-label="プレビュー：オープンレインボーリング、外枠で切り抜く（四隅透過）（サンプル表示、画像未選択）" data-avatar-canvas></canvas>
+              <canvas class="avatar-canvas" width="1024" height="1024" role="img" aria-label="プレビュー：オープンリング、外枠で切り抜く（四隅透過）（サンプル表示、画像未選択）" data-avatar-canvas></canvas>
             </div>
             <div class="avatar-upload-row">
               <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" data-avatar-input>
@@ -203,8 +203,22 @@
             <fieldset class="prefs-group avatar-group">
               <legend>フレームの種類</legend>
               <div class="prefs-buttons">
-                <button type="button" data-frame-style="ring" data-label="オープンレインボーリング" aria-pressed="true">オープンレインボーリング</button>
-                <button type="button" data-frame-style="band" data-label="レインボーリング＋文字帯" aria-pressed="false">レインボーリング＋文字帯</button>
+                <button type="button" data-frame-style="ring" data-label="オープンリング" aria-pressed="true">オープンリング</button>
+                <button type="button" data-frame-style="band" data-label="リング＋文字帯" aria-pressed="false">リング＋文字帯</button>
+              </div>
+            </fieldset>
+            <fieldset class="prefs-group avatar-group">
+              <legend>フレームの色</legend>
+              <div class="prefs-buttons">
+                <button type="button" data-frame-color="rainbow" data-label="レインボー" aria-pressed="true"><span class="avatar-swatch swatch-frame-rainbow" aria-hidden="true"></span>レインボー</button>
+                <button type="button" data-frame-color="sky" data-label="スカイブルー" aria-pressed="false"><span class="avatar-swatch swatch-frame-sky" aria-hidden="true"></span>スカイブルー</button>
+                <button type="button" data-frame-color="cream" data-label="クリームイエロー" aria-pressed="false"><span class="avatar-swatch swatch-frame-cream" aria-hidden="true"></span>クリームイエロー</button>
+                <button type="button" data-frame-color="charcoal" data-label="チャコール" aria-pressed="false"><span class="avatar-swatch swatch-frame-charcoal" aria-hidden="true"></span>チャコール</button>
+                <button type="button" data-frame-color="coral" data-label="コーラルレッド" aria-pressed="false"><span class="avatar-swatch swatch-frame-coral" aria-hidden="true"></span>コーラルレッド</button>
+                <button type="button" data-frame-color="ivory" data-label="アイボリー" aria-pressed="false"><span class="avatar-swatch swatch-frame-ivory" aria-hidden="true"></span>アイボリー</button>
+                <button type="button" data-frame-color="pink" data-label="ピンク" aria-pressed="false"><span class="avatar-swatch swatch-frame-pink" aria-hidden="true"></span>ピンク</button>
+                <button type="button" data-frame-color="mint" data-label="ミントグリーン" aria-pressed="false"><span class="avatar-swatch swatch-frame-mint" aria-hidden="true"></span>ミントグリーン</button>
+                <button type="button" data-frame-color="lavender" data-label="ラベンダー" aria-pressed="false"><span class="avatar-swatch swatch-frame-lavender" aria-hidden="true"></span>ラベンダー</button>
               </div>
             </fieldset>
             <fieldset class="prefs-group avatar-group">
@@ -273,6 +287,7 @@
         <ul>
           <li><strong>オープンレインボーリング</strong>：外周の開口レインボーリングと右上のドットのみを配し、中央の表示領域を広く確保したデザインです。顔のアップやイラストなど、細部を見せたいアイコンに向いています。</li>
           <li><strong>レインボーリング＋文字帯</strong>：レインボーリングの内側にチャコールグレーの帯を加え、上部に「福爾摩沙自閉大公社」、下部に「FORMOSA AUTISTIC COMMUNE」、左右に開口無限記号マークを配したデザインです。</li>
+          <li><strong>単色バージョン</strong>：2種類のデザインには、レインボー配色を使わない単色版もあり、スカイブルー、クリームイエロー、チャコール、コーラルレッド、アイボリー、ピンク、ミントグリーン、ラベンダーの8色から選べます。合成ツールの「フレームの色」で単色を選ぶと、控えめで統一感のあるアイコンに仕上がります。</li>
         </ul>
 
         <figure class="figure">

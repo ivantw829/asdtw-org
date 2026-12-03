@@ -190,7 +190,7 @@
           <p class="avatar-maker-hint muted">圖片全程在你的裝置本機合成，不會上傳至任何伺服器。可用滑鼠或手指拖曳預覽圖調整位置，或使用下方滑桿微調。</p>
           <div class="avatar-stage-wrap" data-avatar-dropzone>
             <div class="avatar-stage">
-              <canvas class="avatar-canvas" width="1024" height="1024" role="img" aria-label="頭像框合成預覽：開口彩虹環，裁切外圈（透明四角）（示意預覽，尚未選擇圖片）" data-avatar-canvas></canvas>
+              <canvas class="avatar-canvas" width="1024" height="1024" role="img" aria-label="頭像框合成預覽：開口環，裁切外圈（透明四角）（示意預覽，尚未選擇圖片）" data-avatar-canvas></canvas>
             </div>
             <div class="avatar-upload-row">
               <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" data-avatar-input>
@@ -202,8 +202,22 @@
             <fieldset class="prefs-group avatar-group">
               <legend>頭像框款式</legend>
               <div class="prefs-buttons">
-                <button type="button" data-frame-style="ring" data-label="開口彩虹環" aria-pressed="true">開口彩虹環</button>
-                <button type="button" data-frame-style="band" data-label="彩虹環加字帶" aria-pressed="false">彩虹環加字帶</button>
+                <button type="button" data-frame-style="ring" data-label="開口環" aria-pressed="true">開口環</button>
+                <button type="button" data-frame-style="band" data-label="環加字帶" aria-pressed="false">環加字帶</button>
+              </div>
+            </fieldset>
+            <fieldset class="prefs-group avatar-group">
+              <legend>框色</legend>
+              <div class="prefs-buttons">
+                <button type="button" data-frame-color="rainbow" data-label="彩虹" aria-pressed="true"><span class="avatar-swatch swatch-frame-rainbow" aria-hidden="true"></span>彩虹</button>
+                <button type="button" data-frame-color="sky" data-label="天藍" aria-pressed="false"><span class="avatar-swatch swatch-frame-sky" aria-hidden="true"></span>天藍</button>
+                <button type="button" data-frame-color="cream" data-label="奶油黃" aria-pressed="false"><span class="avatar-swatch swatch-frame-cream" aria-hidden="true"></span>奶油黃</button>
+                <button type="button" data-frame-color="charcoal" data-label="炭灰" aria-pressed="false"><span class="avatar-swatch swatch-frame-charcoal" aria-hidden="true"></span>炭灰</button>
+                <button type="button" data-frame-color="coral" data-label="珊瑚紅" aria-pressed="false"><span class="avatar-swatch swatch-frame-coral" aria-hidden="true"></span>珊瑚紅</button>
+                <button type="button" data-frame-color="ivory" data-label="米白" aria-pressed="false"><span class="avatar-swatch swatch-frame-ivory" aria-hidden="true"></span>米白</button>
+                <button type="button" data-frame-color="pink" data-label="粉紅" aria-pressed="false"><span class="avatar-swatch swatch-frame-pink" aria-hidden="true"></span>粉紅</button>
+                <button type="button" data-frame-color="mint" data-label="薄荷綠" aria-pressed="false"><span class="avatar-swatch swatch-frame-mint" aria-hidden="true"></span>薄荷綠</button>
+                <button type="button" data-frame-color="lavender" data-label="薰衣草紫" aria-pressed="false"><span class="avatar-swatch swatch-frame-lavender" aria-hidden="true"></span>薰衣草紫</button>
               </div>
             </fieldset>
             <fieldset class="prefs-group avatar-group">
@@ -272,6 +286,7 @@
         <ul>
           <li><strong>開口彩虹環</strong>：僅保留外圈開口彩虹環與右上角圓點，中央留出最大範圍的畫面空間，適合人物特寫、插畫或構圖細節較多的大頭貼。</li>
           <li><strong>彩虹環加字帶</strong>：在開口彩虹環內側加上一圈炭灰色圓環字帶，上方印有米白色「福爾摩沙自閉大公社」，下方印有「FORMOSA AUTISTIC COMMUNE」，左右兩側配置本社群的開口無限符號標誌，辨識度更高。</li>
+          <li><strong>純色版本</strong>：兩款設計另有不含彩虹配色的純色版，共八種框色：天藍、奶油黃、炭灰、珊瑚紅、米白、粉紅、薄荷綠、薰衣草紫。在合成器的「框色」選擇純色即可套用，適合想要低調、單色風格的頭貼，或搭配個人頭貼色調。</li>
         </ul>
 
         <figure class="figure">

@@ -902,6 +902,15 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .swatch-charcoal { background: #3a3a3c; }
 .swatch-white { background: #ffffff; }
 .swatch-black { background: #000000; }
+.swatch-frame-rainbow { background: linear-gradient(90deg, #f7a8a8, #fbd0a0, #fbeaa0, #b4e3b4, #a8d2f4, #c8b6ec); }
+.swatch-frame-sky { background: #A5CCF0; }
+.swatch-frame-cream { background: #FCE9A0; }
+.swatch-frame-charcoal { background: #3A3A3C; }
+.swatch-frame-coral { background: #E8695A; }
+.swatch-frame-ivory { background: #FFF6EC; }
+.swatch-frame-pink { background: #F8C8DC; }
+.swatch-frame-mint { background: #A8DDB5; }
+.swatch-frame-lavender { background: #C9B3E6; }
 
 .avatar-sliders {
   padding: 1rem 1.125rem;

@@ -5,10 +5,13 @@
 (function () {
   "use strict";
 
-  var FRAMES = {
-    ring: "/assets/img/frames/ring.svg",
-    band: "/assets/img/frames/band.svg"
-  };
+  var STYLES = ["ring", "band"];
+  var COLORS = ["sky", "cream", "charcoal", "coral", "ivory", "pink", "mint", "lavender"];
+  var FRAMES = {};
+  STYLES.forEach(function (st) {
+    FRAMES[st + "-rainbow"] = "/assets/img/frames/" + st + ".svg";
+    COLORS.forEach(function (c) { FRAMES[st + "-" + c] = "/assets/img/frames/solid/" + st + "-" + c + ".svg"; });
+  });
 
   var BG_COLORS = {
     transparent: "",
@@ -42,6 +45,7 @@
 
     var state = {
       style: "ring",
+      color: "rainbow",
       crop: "outer",
       bg: "transparent",
       size: 1024,
@@ -89,6 +93,9 @@
     function syncButtons() {
       box.querySelectorAll("button[data-frame-style]").forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-frame-style") === state.style));
+      });
+      box.querySelectorAll("button[data-frame-color]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-frame-color") === state.color));
       });
       box.querySelectorAll("button[data-frame-crop]").forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-frame-crop") === state.crop));
@@ -176,7 +183,7 @@
       }
       ctx.restore();
 
-      var frame = frameImgs[state.style];
+      var frame = frameImgs[state.style + "-" + state.color];
       if (frame && frame.complete && (frame.naturalWidth || frame.width)) {
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
@@ -261,6 +268,9 @@
       if (btn.hasAttribute("data-frame-style")) {
         state.style = btn.getAttribute("data-frame-style");
         changedLabel = activeLabel("data-frame-style", state.style);
+      } else if (btn.hasAttribute("data-frame-color")) {
+        state.color = btn.getAttribute("data-frame-color");
+        changedLabel = activeLabel("data-frame-color", state.color);
       } else if (btn.hasAttribute("data-frame-crop")) {
         state.crop = btn.getAttribute("data-frame-crop");
         changedLabel = activeLabel("data-frame-crop", state.crop);
@@ -349,7 +359,7 @@
       out.height = outSize;
       drawTo(out, outSize);
 
-      var fname = "asdtw-avatar-" + state.style + "-" + outSize + ".png";
+      var fname = "asdtw-avatar-" + state.style + (state.color === "rainbow" ? "" : "-" + state.color) + "-" + outSize + ".png";
       function triggerDownload(href, revoke) {
         var a = document.createElement("a");
         a.href = href;
