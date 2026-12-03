@@ -5,11 +5,11 @@
 (function () {
   "use strict";
 
-  var STYLES = ["ring", "band"];
+  var STYLES = ["ring", "band", "strip"];
   var COLORS = ["sky", "cream", "charcoal", "coral", "ivory", "pink", "mint", "lavender"];
   var FRAMES = {};
   STYLES.forEach(function (st) {
-    FRAMES[st + "-rainbow"] = "/assets/img/frames/" + st + ".svg";
+    if (st !== "strip") FRAMES[st + "-rainbow"] = "/assets/img/frames/" + st + ".svg";
     COLORS.forEach(function (c) { FRAMES[st + "-" + c] = "/assets/img/frames/solid/" + st + "-" + c + ".svg"; });
   });
 
@@ -117,7 +117,7 @@
 
     function clipRadius(size) {
       if (state.crop === "outer") return size * (500 / 1024);
-      if (state.crop === "inner") return size * ((state.style === "band" ? 400 : 433) / 1024);
+      if (state.crop === "inner") return size * ((state.style === "band" ? 400 : state.style === "strip" ? 400 : 433) / 1024);
       return 0;
     }
 
@@ -267,9 +267,11 @@
       var changedLabel = "";
       if (btn.hasAttribute("data-frame-style")) {
         state.style = btn.getAttribute("data-frame-style");
+        if (state.style === "strip" && state.color === "rainbow") state.color = "coral";
         changedLabel = activeLabel("data-frame-style", state.style);
       } else if (btn.hasAttribute("data-frame-color")) {
         state.color = btn.getAttribute("data-frame-color");
+        if (state.color === "rainbow" && state.style === "strip") state.style = "band";
         changedLabel = activeLabel("data-frame-color", state.color);
       } else if (btn.hasAttribute("data-frame-crop")) {
         state.crop = btn.getAttribute("data-frame-crop");
