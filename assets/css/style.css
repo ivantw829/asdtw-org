@@ -820,6 +820,156 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .article-download p + p { margin-top: 0.75rem; }
 :root[data-theme="high"] .article-download { border: 0.125rem solid var(--text); }
 
+/* ---------- 頭像框合成器（md2article 的 [[頭像框合成器]]，由 assets/js/avatar-frame.js 啟用） ---------- */
+.avatar-maker[hidden],
+[data-avatar-frame-fallback][hidden],
+.avatar-download-hint[hidden] { display: none; }
+
+.avatar-maker {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow);
+}
+:root[data-theme="high"] .avatar-maker { border: 0.125rem solid var(--text); }
+
+.avatar-maker-hint { margin: 0; font-size: 0.95rem; }
+
+.avatar-stage-wrap {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.avatar-stage {
+  width: min(100%, 20rem);
+  aspect-ratio: 1 / 1;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  border: 0.09375rem solid var(--border);
+  background: repeating-conic-gradient(var(--surface-2) 0% 25%, var(--surface) 0% 50%) 0 0 / 1.25rem 1.25rem;
+}
+.avatar-stage-wrap.is-dragover .avatar-stage {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 0.1875rem;
+}
+.avatar-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.avatar-canvas.is-dragging { cursor: grabbing; }
+
+.avatar-upload-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.avatar-file-input:focus-visible + .avatar-upload-btn {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 0.1875rem;
+}
+.avatar-filename { margin: 0; font-size: 0.9375rem; }
+
+.avatar-controls {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 0.0625rem solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.avatar-group legend { padding: 0; font-weight: 700; }
+
+.avatar-swatch {
+  display: inline-block;
+  flex: none;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.09375rem var(--border);
+}
+:root[data-theme="high"] .avatar-swatch { box-shadow: inset 0 0 0 0.09375rem var(--text); }
+.swatch-transparent { background: repeating-conic-gradient(#b5aca0 0% 25%, #ffffff 0% 50%) 0 0 / 0.46875rem 0.46875rem; }
+.swatch-paper { background: #f8f6ec; }
+.swatch-charcoal { background: #3a3a3c; }
+.swatch-white { background: #ffffff; }
+.swatch-black { background: #000000; }
+
+.avatar-sliders {
+  padding: 1rem 1.125rem;
+  background: var(--surface-2);
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+:root[data-theme="high"] .avatar-sliders { border: 0.125rem solid var(--text); }
+.avatar-slider-row { display: flex; flex-direction: column; gap: 0.125rem; }
+.avatar-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-weight: 700;
+}
+.avatar-slider-head output {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 600;
+}
+.avatar-range {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--accent-ink);
+  cursor: pointer;
+}
+.avatar-reset-row { padding-top: 0.25rem; }
+
+.avatar-actions {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 0.0625rem solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.avatar-download-hint { margin: 0; font-size: 0.9375rem; }
+.avatar-download-btn:not(:disabled)::before {
+  content: "";
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/img/icons/download.svg") center / contain no-repeat;
+  mask: url("/assets/img/icons/download.svg") center / contain no-repeat;
+}
+button:disabled,
+button:disabled:hover {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: var(--border);
+  border-style: dashed;
+  cursor: not-allowed;
+  filter: none;
+}
+
+@media (max-width: 30rem) {
+  .avatar-maker { padding: 1.125rem; }
+}
+
 .note-title { font-weight: 700; }
 .toc ol { margin-top: 0.5rem; }
 .prose blockquote { margin-inline: 0; padding-left: 1rem; border-left: 0.25rem solid var(--accent); }
@@ -1177,6 +1327,9 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   :root:not([data-theme]) .timeline > li::before { outline: 0.125rem solid var(--text); }
   :root:not([data-theme]) .prose blockquote { border-left-color: var(--text); }
   :root:not([data-theme]) .article-download { border: 0.125rem solid var(--text); }
+  :root:not([data-theme]) .avatar-maker { border: 0.125rem solid var(--text); }
+  :root:not([data-theme]) .avatar-swatch { box-shadow: inset 0 0 0 0.09375rem var(--text); }
+  :root:not([data-theme]) .avatar-sliders { border: 0.125rem solid var(--text); }
   :root:not([data-theme]) .pullquote { border-color: var(--text); }
   :root:not([data-theme]) .stat-cards > li { border: 0.125rem solid var(--text); }
   :root:not([data-theme]) .duel { border: 0.125rem solid var(--text); }
@@ -1197,7 +1350,7 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 @media (forced-colors: active) {
   .btn-primary, button[aria-pressed="true"] { border: 0.1875rem solid ButtonText; }
   a[target="_blank"]::after, .btn[download]::before { forced-color-adjust: none; background-color: LinkText; }
-  .btn-primary[target="_blank"]::after { background-color: ButtonText; }
+  .btn-primary[target="_blank"]::after, .avatar-download-btn:not(:disabled)::before { forced-color-adjust: none; background-color: ButtonText; }
 }
 
 /* ---------- 只給輔助科技讀的文字 ---------- */
@@ -1214,7 +1367,7 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 /* ---------- 列印 ---------- */
 @media print {
   :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000; --accent: #fff; --accent-soft: #fff; }
-  .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-download, .article-nav, .comments { display: none !important; }
+  .prefs, .skip-link, .hero-art, .brand-lockup, .badge-pride, .article-download, .avatar-maker, .article-nav, .comments { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
   a[target="_blank"]::after { display: inline; width: auto; height: auto; margin: 0; background: none; -webkit-mask: none; mask: none; }
 }

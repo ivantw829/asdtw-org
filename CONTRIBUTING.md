@@ -93,6 +93,7 @@ git push
 
 - 作者可用筆名，沒填就是社群名義；未經本人同意不寫社員的真名。
 - 選舉、開票這類數據文章可用視覺化區塊：行內 `{{國民黨}}`（政黨色點）與 `{{當選}}`／`{{未定}}`／`{{未當選}}`（狀態標籤），區塊 `[[數字卡]]`、`[[席次：標題]]`、`[[縣市圖：標題]]`、`[[對決：縣市｜開票進度]]`、`[[候選人]]`，格式寫在 `md2article.py` 開頭。政黨色票是 `style.css` 的 `--party-*`（五組配色都要有，高對比改用框線樣式區分），新政黨要同時登錄 `md2article.py` 的 `PARTIES` 與色票。色塊只是輔助，政黨與狀態一定也要有文字。
+- 需要內嵌頭像框合成器的文章可用 `[[頭像框合成器]]`：`md2article.py` 會產生無 JS 提示框與預設 `hidden` 的合成器區塊（介面文字在 `i18n.py` 的 `avatar_frame`），並在該頁以 defer 載入 `assets/js/avatar-frame.js`，全程在訪客瀏覽器本機 `<canvas>` 合成、不連外也不存資料；訂閱源會自動移除互動表單、保留提示框。
 - 不放現場照片與社員截圖；說明用的圖重畫成示意圖，圖說標明「示意圖」，圖中資訊在正文也要有文字。
 - 文章列表、上下篇與首頁「最新文章」都由腳本產生（見第 9 節），不要手改。列表頁全部文章由新到舊排列，卡片標示分類；文章頁的分類標籤連到列表頁並預先篩選該分類（`articles.html?category=<代號>`，`check.py` 會驗證）。列表前有分類篩選按鈕（也由 `build-lists.py` 產生，只列有文章的分類），由 `assets/js/article-filter.js` 啟用：沒有 JavaScript 時按鈕不顯示、列出全部文章；篩選結果會告知報讀器，所選分類保留在網址 `?category=<代號>`。新增分類時，要在 `articles_lib.py` 的 `CATEGORY_KEYS` 加英數代號、在 `i18n.py` 的 `categories` 加譯名。`articles.html` 公開（index）時導覽必須有「文章」，反之亦然，`check.py` 會驗證。
 - 草稿（`draft: true`）不會出現在列表、sitemap 與訂閱源，但知道網址的人看得到，不要放敏感內容。
@@ -106,7 +107,7 @@ git push
 
 - 頁面缺少對應語系的 `<html lang>`（`zh-Hant-TW`／`en`／`ja`）、`<main>`、`<nav aria-label>`、跳到主要內容連結；`<h1>` 不是恰好一個；標題跳級。
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
-- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言）。
+- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許列表頁載入本機 `article-filter.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
 - `<img>` 沒有 `alt`；`<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」。
 - 另開新視窗的連結沒有 `rel="noopener"`，或連結結尾沒有放在 `<span class="visually-hidden">` 裡的該語系另開提示（「（另開新視窗）」／`(opens in a new tab)`／「（新しいタブで開きます）」）。畫面上這段文字由 CSS 換成另開新視窗的圖示，螢幕閱讀器仍會讀出來；Markdown 原稿與 `build-lists.py` 會自動加，手寫 HTML 要自己加。
 - 頁首／頁尾／閱讀設定（含頂部右側語言切換器）與 `authoring/partials/{zh,en,ja}/` 不一致（只改片段檔，再執行 `python3 authoring/build-shared.py`）；各語系公開頁導覽沒有恰好一個 `aria-current="page"`，或語言切換器沒有恰好一個 `aria-current="true"`。
@@ -151,7 +152,7 @@ git push
 - 視覺沿用 [me.asdtw.org](https://me.asdtw.org/)（奶白紙張、琥珀黃、青綠、襯線標題、膠囊導覽），但灰字與琥珀褐文字色已加深到 AAA 對比，**不要換回個人站的原色票**。字體只用系統字體，不載入 Google Fonts（隱私）。
 - **色票只在 `assets/css/style.css` 頂端的 token**。深色與高對比各有兩份（`[data-theme=…]` 按鈕版與 media query 系統版），改色時兩處要一起改。互動元件的外框用 `--border`，`--line` 只用於裝飾。
 - 首頁主視覺是設計師交付的三個 SVG（`assets/img/hero-light/dark/high.svg`），依配色以 CSS 背景圖載入，字級調到「特大」以上時隱藏。換圖須符合規格：只用指定色票、viewBox `0 0 600 800`、小於 50KB、不得有 text、漸層或濾鏡（`check.py` 會驗證）。
-- 品牌素材在 `assets/img/brand/`：`lockup-dark.svg`／`lockup-light.svg` 用於頁尾（淺色配色用 dark，深色與高對比用 light）。彩虹版 `lockup-rainbow.svg`（淺色用）與 `lockup-rainbow-clear.svg`（深色、高對比用）**只能放在 `.badge-pride` 內**，目前僅用於行動紀錄頁。404 的品牌橫幅 `.err-banner` 用 `banner-coral.svg`（淺色）、`banner-dark.svg`（深色與高對比），滑鼠滑過時淡入 `banner-rainbow.svg`。
+- 品牌素材在 `assets/img/brand/` 與 `assets/img/frames/`：`lockup-dark.svg`／`lockup-light.svg` 用於頁尾（淺色配色用 dark，深色與高對比用 light）。彩虹版 `lockup-rainbow.svg`（淺色用）與 `lockup-rainbow-clear.svg`（深色、高對比用）**只能放在 `.badge-pride` 內**，目前僅用於行動紀錄頁。404 的品牌橫幅 `.err-banner` 用 `banner-coral.svg`（淺色）、`banner-dark.svg`（深色與高對比），滑鼠滑過時淡入 `banner-rainbow.svg`。`frames/ring.svg`／`frames/band.svg` 為兩款頭像框 SVG，供頭像框合成器繪製。
 - 裝飾性元素一律 `aria-hidden="true"`；**頁首站名維持真文字**，不要改成圖片。
 - 網站圖示（`assets/img/favicon.svg`、`apple-touch-icon.png`、`icon-192.png`、根目錄 `favicon.ico`）來自品牌識別交件，不由腳本產生。`favicon.ico` 必須含 16／32／48 三種尺寸；換圖示時這些檔案一起換。
 - 品牌原始檔（含設計規格書）在 repo 之外，色票與使用規範以規格書為準；需要時向站長索取。

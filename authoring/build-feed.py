@@ -32,7 +32,8 @@ def full_html(a: dict) -> str:
     if i < 0 or j < 0:
         sys.exit(f"✗ {path.relative_to(L.ROOT)} 找不到正文區塊（<div class=\"prose\">），無法產生訂閱源全文")
     lead = LEAD_RE.search(text, 0, i)
-    parts = [lead.group(0) if lead else "", text[i + len(PROSE_START):j].strip()]
+    prose_body = re.sub(r'\n*\s*<section class="avatar-maker"[^>]*>.*?</section>', "", text[i + len(PROSE_START):j], flags=re.S).strip()
+    parts = [lead.group(0) if lead else "", prose_body]
     m = SOURCES_RE.search(text, j)
     if m:
         parts.append(m.group(0))

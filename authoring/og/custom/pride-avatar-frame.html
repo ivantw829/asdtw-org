@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>pride-avatar-frame og card</title>
+<!-- 〈神經多樣驕傲 × 多元性別頭像框〉專屬分享圖（1200×630），由 authoring/build-og.py 截圖，不帶參數。
+     沿用品牌色票：米白底 #FFF6EC、左側珊瑚紅條 #E8695A、炭灰字 #3A3A3C，右側展示兩款頭像框 SVG。 -->
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #FFF6EC; }
+  body {
+    box-sizing: border-box; position: relative; padding: 56px 64px 48px 104px;
+    display: grid; grid-template-columns: 1.08fr 1fr; gap: 36px; align-items: stretch; color: #3A3A3C;
+    font-family: "PingFang TC", "Noto Sans TC", sans-serif;
+  }
+  body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 32px; background: #E8695A; }
+  .left { display: flex; flex-direction: column; }
+  .eyebrow { display: flex; align-items: center; gap: 18px; font-size: 26px; font-weight: 700; letter-spacing: 0.08em; }
+  .pill { padding: 5px 20px; border: 3px solid #E8695A; border-radius: 999px; }
+  h1 {
+    margin: 34px 0 0; font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;
+    font-size: 58px; line-height: 1.28; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .sub { margin: 22px 0 0; font-size: 26px; line-height: 1.55; color: #52493C; font-weight: 500; }
+  .foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .foot img { height: 84px; width: 336px; margin-left: -30px; }
+  .foot span { font-size: 25px; font-weight: 700; letter-spacing: 0.04em; padding-bottom: 10px; }
+  .right {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-content: center;
+  }
+  .frame-card {
+    background: #FFFFFF; border: 2px solid #E6DBCB; border-radius: 24px;
+    padding: 24px 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .disc {
+    position: relative; width: 204px; height: 204px;
+  }
+  .disc::before {
+    content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #9FB7C9;
+  }
+  .disc img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
+  .frame-card b { font-size: 23px; font-weight: 700; letter-spacing: 0.03em; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="eyebrow"><span class="pill">社群公告</span><span>線上頭像框合成器</span></div>
+    <h1>神經多樣驕傲 ×<br>多元性別頭像框</h1>
+    <p class="sub">上傳大頭貼、選擇款式與裁切方式，<br>在瀏覽器本機合成下載，圖片不外傳。</p>
+    <div class="foot">
+      <img src="../../../assets/img/brand/lockup-dark.svg" alt="">
+      <span>asdtw.org</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="frame-card">
+      <div class="disc"><img src="../../../assets/img/frames/ring.svg" alt=""></div>
+      <b>開口彩虹環</b>
+    </div>
+    <div class="frame-card">
+      <div class="disc"><img src="../../../assets/img/frames/band.svg" alt=""></div>
+      <b>彩虹環加字帶</b>
+    </div>
+  </div>
+</body>
+</html>
