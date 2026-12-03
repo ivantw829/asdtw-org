@@ -295,5 +295,25 @@
   <url>
     <loc>https://asdtw.org/articles/writing-guide.html</loc>
     <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/writing-guide.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/articles/writing-guide.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/writing-guide.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/articles/writing-guide.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/writing-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/writing-guide.html"/>
   </url>
 </urlset>
