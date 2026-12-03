@@ -4,8 +4,64 @@
   <link rel="alternate" type="text/html" href="https://asdtw.org/articles.html"/>
   <link rel="self" type="application/atom+xml" href="https://asdtw.org/feed.xml"/>
   <id>https://asdtw.org/</id>
-  <updated>2026-12-01T00:00:00+08:00</updated>
+  <updated>2026-12-03T00:00:00+08:00</updated>
   <author><name>福爾摩沙自閉大公社</name><uri>https://asdtw.org/</uri></author>
+  <entry>
+    <title>神經多樣驕傲 × 多元性別頭像框</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/pride-avatar-frame.html"/>
+    <id>https://asdtw.org/articles/pride-avatar-frame.html</id>
+    <published>2026-12-03T00:00:00+08:00</published>
+    <updated>2026-12-03T00:00:00+08:00</updated>
+    <author><name>福爾摩沙自閉大公社</name></author>
+    <summary type="text">福爾摩沙自閉大公社推出「神經多樣驕傲 × 多元性別頭像框」，提供「開口彩虹環」與「彩虹環加字帶」兩款設計。可直接在網頁上傳大頭貼、自訂圓框外裁切、縮放位置、去背底色與輸出尺寸，於瀏覽器本機合成下載，圖片不會外傳。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/pride-avatar-frame.html">&lt;p class="lead"&gt;選擇你原本的大頭貼，套上結合神經多樣性無限符號與多元性別色環的社群頭像框，全程在瀏覽器本機合成下載。&lt;/p&gt;
+&lt;p&gt;福爾摩沙自閉大公社是以身心障礙者與性別、性傾向少數為主體的社群。我們設計了「神經多樣驕傲 × 多元性別頭像框」，讓社員與認同本社群理念的朋友，可以直接在這個頁面將自己的大頭貼疊加上頭像框，用於 Discord、Threads、Instagram、Bluesky 等社群平台。&lt;/p&gt;
+
+        &lt;h2 id="s1"&gt;線上合成你的頭像&lt;/h2&gt;
+
+        &lt;div class="note" data-avatar-frame-fallback&gt;
+          &lt;p class="note-title"&gt;需要啟用 JavaScript 才能使用頭像框合成器&lt;/p&gt;
+          &lt;p&gt;本頁的頭像框合成器會在你的瀏覽器本機合成圖片，不會上傳檔案。請在支援 JavaScript 的瀏覽器開啟&lt;a href="https://asdtw.org/articles/pride-avatar-frame.html"&gt;本文網頁&lt;/a&gt;使用。&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;h2 id="s2"&gt;兩款設計與象徵意涵&lt;/h2&gt;
+
+        &lt;p&gt;頭像框外圈採用馬卡龍色調的多元性別驕傲色環：環身融合彩虹六色、跨性別淺藍粉白條紋，以及象徵有色人種與多元處境的棕、深灰條紋；右上角開口處嵌入黃底紫環的雙性人驕傲圓點，整體構成與本社群標誌相同的「左閉右開無限符號」，將神經多樣性運動的無限意象與多元性別驕傲結合在一起。&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;&lt;strong&gt;開口彩虹環&lt;/strong&gt;：僅保留外圈開口彩虹環與右上角圓點，中央留出最大範圍的畫面空間，適合人物特寫、插畫或構圖細節較多的大頭貼。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;彩虹環加字帶&lt;/strong&gt;：在開口彩虹環內側加上一圈炭灰色圓環字帶，上方印有米白色「福爾摩沙自閉大公社」，下方印有「FORMOSA AUTISTIC COMMUNE」，左右兩側配置本社群的開口無限符號標誌，辨識度更高。&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;figure class="figure"&gt;
+          &lt;img src="https://asdtw.org/assets/img/articles/pride-avatar-frame/frame-preview.webp" alt="示意圖：四格對照展示兩款頭像框在淺色奶白背景與深色背景下的套用外觀，中央以灰藍色圓形代表大頭貼。上排為「開口彩虹環」，外圈為粉紅、粉橘、鵝黃、粉綠、粉藍、粉紫彩虹環，左側斜紋含深灰、棕、淺藍、粉紅、白色，右上角開口嵌有黃底紫環圓點；下排為「彩虹環加字帶」，在彩虹環內側加上炭灰色圓環，印有福爾摩沙自閉大公社中英文名稱與左右無限符號。" loading="lazy" width="1024" height="1024"&gt;
+          &lt;figcaption&gt;示意圖：上排為「開口彩虹環」、下排為「彩虹環加字帶」，分別在淺色與深色背景下的套用效果。&lt;/figcaption&gt;
+        &lt;/figure&gt;
+
+        &lt;h2 id="s3"&gt;裁切與自訂選項說明&lt;/h2&gt;
+
+        &lt;p&gt;不同社群平台對頭貼的顯示方式不同，合成器提供以下自訂選項，可依你的原圖與使用場合調整：&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;&lt;strong&gt;圓框外裁切&lt;/strong&gt;：預設為「裁切外圈（透明四角）」，會將正方形四個角落裁除為透明，只保留外框圓弧內的畫面；若選「裁切內圈（開口處透明）」，畫面僅保留在內圈範圍，右上角彩虹環開口處也會保持透明；若選「不裁切（保留方形）」，則保留完整的正方形底圖，適合上傳後會由平台自動裁成圓形的場合。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;透明處底色&lt;/strong&gt;：若你原本的大頭貼是去背的 PNG 插畫或標誌，可選擇保留透明，或在底層襯上奶白、炭灰、純白、純黑底色。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;縮放與位置微調&lt;/strong&gt;：支援 50% 至 300% 縮放與水平、垂直位移。若選用「彩虹環加字帶」時原圖邊緣被字帶遮住，可將縮放比例調小（例如 70% 至 85%）並搭配底色，讓主體完整呈現於字帶內圈。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;輸出尺寸&lt;/strong&gt;：提供 &lt;code&gt;1024 × 1024&lt;/code&gt;（高畫質保存與多數平台通用）與 &lt;code&gt;512 × 512&lt;/code&gt;（輕量檔案，適合 Discord 等平台）兩種 PNG 尺寸。&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;h2 id="s4"&gt;使用規範與隱私保護&lt;/h2&gt;
+
+        &lt;div class="note"&gt;
+          &lt;p class="note-title"&gt;本機處理，圖片不外傳&lt;/p&gt;
+          &lt;p&gt;你在合成器選擇的大頭貼全程只在你自己的裝置瀏覽器內繪製與匯出，不會上傳到本站或任何外部伺服器，網站也不會記錄或儲存你的圖片。&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;&lt;strong&gt;個人頭貼使用&lt;/strong&gt;：歡迎本社群社員及支持身心障礙者、神經多樣性與性別少數平權的朋友，將合成後的圖片用於個人社群帳號頭貼。&lt;/li&gt;
+          &lt;li&gt;&lt;strong&gt;權利保留與禁止事項&lt;/strong&gt;：頭像框圖樣與本社群標誌由福爾摩沙自閉大公社保留所有權利。請勿將頭像框用於商業用途、販售或拆解改作，亦請勿冒用本社群官方或管理員名義發言；本站所有繪師與設計師皆不接受將素材輸入 AI 進行二次創作。&lt;/li&gt;
+        &lt;/ul&gt;</content>
+    <category term="社群公告"/>
+  </entry>
   <entry>
     <title>如何減少自閉大公社的通知？</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/notification-roles.html"/>

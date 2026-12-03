@@ -39,6 +39,7 @@
                               # 省略 "圖說" 時替代文字兼作圖說；兩者都有時報讀器才不會重複念同一段
     [[提示框：標題]] 下一段文字（到空行為止）
     [[下載：按鈕文字｜/路徑｜下載檔名（選填）]] 下一段說明文字（選填，到空行為止）
+    [[頭像框合成器]]          # 內嵌本機頭像框圖片合成器（自動在該頁載入 /assets/js/avatar-frame.js）
     [[金句：一句話]]
     [[目錄]]                  # 在第一個大標前產生目錄
     `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加另開新視窗的圖示與螢幕閱讀器文字）
@@ -235,6 +236,115 @@ def S(key: str) -> str:
     return I.LOCALES[LOC]["article"][key]
 
 
+def avatar_frame_block(slug: str) -> str:
+    """[[頭像框合成器]]：無 JS 提示框＋預設 hidden 的本機 Canvas 合成器（介面文字取自 i18n.py）。"""
+    af = I.LOCALES[LOC]["avatar_frame"]
+    e = L.esc
+    href = "/" + L.article_rel(slug, LOC)
+    init_label = af["canvas_sample"].format(style=af["style_ring"], crop=af["crop_outer"])
+    swatches = [
+        ("transparent", af["bg_transparent"], "true"),
+        ("paper", af["bg_paper"], "false"),
+        ("charcoal", af["bg_charcoal"], "false"),
+        ("white", af["bg_white"], "false"),
+        ("black", af["bg_black"], "false"),
+    ]
+    bg_btns = "\n".join(
+        f'        <button type="button" data-frame-bg="{k}" data-label="{e(lbl)}" aria-pressed="{pr}">'
+        f'<span class="avatar-swatch swatch-{k}" aria-hidden="true"></span>{e(lbl)}</button>'
+        for k, lbl, pr in swatches
+    )
+    return (
+        f'<div class="note" data-avatar-frame-fallback>\n'
+        f'  <p class="note-title">{e(af["fallback_title"])}</p>\n'
+        f'  <p>{af["fallback_body"].format(href=e(href))}</p>\n'
+        f'</div>\n\n'
+        f'<section class="avatar-maker" aria-label="{e(af["title"])}" data-avatar-frame hidden\n'
+        f'  data-msg-no-file="{e(af["no_file"])}"\n'
+        f'  data-msg-file-chosen="{e(af["file_chosen"])}"\n'
+        f'  data-msg-file-error="{e(af["file_error"])}"\n'
+        f'  data-msg-canvas-sample="{e(af["canvas_sample"])}"\n'
+        f'  data-msg-canvas-ready="{e(af["canvas_ready"])}"\n'
+        f'  data-msg-status-updated="{e(af["status_updated"])}"\n'
+        f'  data-msg-status-reset="{e(af["status_reset"])}"\n'
+        f'  data-msg-status-downloaded="{e(af["status_downloaded"])}">\n'
+        f'  <p class="avatar-maker-hint muted">{e(af["privacy_hint"])}</p>\n'
+        f'  <div class="avatar-stage-wrap" data-avatar-dropzone>\n'
+        f'    <div class="avatar-stage">\n'
+        f'      <canvas class="avatar-canvas" width="1024" height="1024" role="img" '
+        f'aria-label="{e(init_label)}" data-avatar-canvas></canvas>\n'
+        f'    </div>\n'
+        f'    <div class="avatar-upload-row">\n'
+        f'      <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" data-avatar-input>\n'
+        f'      <label class="btn btn-primary avatar-upload-btn" for="avatar-file">{e(af["upload_btn"])}</label>\n'
+        f'      <p class="avatar-filename muted" data-avatar-filename>{e(af["no_file"])}</p>\n'
+        f'    </div>\n'
+        f'  </div>\n'
+        f'  <div class="avatar-controls">\n'
+        f'    <fieldset class="prefs-group avatar-group">\n'
+        f'      <legend>{e(af["style_legend"])}</legend>\n'
+        f'      <div class="prefs-buttons">\n'
+        f'        <button type="button" data-frame-style="ring" data-label="{e(af["style_ring"])}" aria-pressed="true">{e(af["style_ring"])}</button>\n'
+        f'        <button type="button" data-frame-style="band" data-label="{e(af["style_band"])}" aria-pressed="false">{e(af["style_band"])}</button>\n'
+        f'      </div>\n'
+        f'    </fieldset>\n'
+        f'    <fieldset class="prefs-group avatar-group">\n'
+        f'      <legend>{e(af["crop_legend"])}</legend>\n'
+        f'      <div class="prefs-buttons">\n'
+        f'        <button type="button" data-frame-crop="outer" data-label="{e(af["crop_outer"])}" aria-pressed="true">{e(af["crop_outer"])}</button>\n'
+        f'        <button type="button" data-frame-crop="inner" data-label="{e(af["crop_inner"])}" aria-pressed="false">{e(af["crop_inner"])}</button>\n'
+        f'        <button type="button" data-frame-crop="none" data-label="{e(af["crop_none"])}" aria-pressed="false">{e(af["crop_none"])}</button>\n'
+        f'      </div>\n'
+        f'    </fieldset>\n'
+        f'    <fieldset class="prefs-group avatar-group">\n'
+        f'      <legend>{e(af["bg_legend"])}</legend>\n'
+        f'      <div class="prefs-buttons">\n'
+        f'{bg_btns}\n'
+        f'      </div>\n'
+        f'    </fieldset>\n'
+        f'    <div class="avatar-sliders">\n'
+        f'      <div class="avatar-slider-row">\n'
+        f'        <div class="avatar-slider-head">\n'
+        f'          <label for="avatar-zoom">{e(af["zoom_label"])}</label>\n'
+        f'          <output for="avatar-zoom" data-avatar-zoom-out>100%</output>\n'
+        f'        </div>\n'
+        f'        <input class="avatar-range" type="range" id="avatar-zoom" min="50" max="300" step="1" value="100" data-avatar-zoom>\n'
+        f'      </div>\n'
+        f'      <div class="avatar-slider-row">\n'
+        f'        <div class="avatar-slider-head">\n'
+        f'          <label for="avatar-pan-x">{e(af["pan_x_label"])}</label>\n'
+        f'          <output for="avatar-pan-x" data-avatar-x-out>0%</output>\n'
+        f'        </div>\n'
+        f'        <input class="avatar-range" type="range" id="avatar-pan-x" min="-100" max="100" step="1" value="0" data-avatar-x>\n'
+        f'      </div>\n'
+        f'      <div class="avatar-slider-row">\n'
+        f'        <div class="avatar-slider-head">\n'
+        f'          <label for="avatar-pan-y">{e(af["pan_y_label"])}</label>\n'
+        f'          <output for="avatar-pan-y" data-avatar-y-out>0%</output>\n'
+        f'        </div>\n'
+        f'        <input class="avatar-range" type="range" id="avatar-pan-y" min="-100" max="100" step="1" value="0" data-avatar-y>\n'
+        f'      </div>\n'
+        f'      <div class="avatar-reset-row">\n'
+        f'        <button type="button" data-avatar-reset>{e(af["reset_btn"])}</button>\n'
+        f'      </div>\n'
+        f'    </div>\n'
+        f'    <fieldset class="prefs-group avatar-group">\n'
+        f'      <legend>{e(af["size_legend"])}</legend>\n'
+        f'      <div class="prefs-buttons">\n'
+        f'        <button type="button" data-frame-size="1024" data-label="{e(af["size_1024"])}" aria-pressed="true">{e(af["size_1024"])}</button>\n'
+        f'        <button type="button" data-frame-size="512" data-label="{e(af["size_512"])}" aria-pressed="false">{e(af["size_512"])}</button>\n'
+        f'      </div>\n'
+        f'    </fieldset>\n'
+        f'  </div>\n'
+        f'  <div class="avatar-actions">\n'
+        f'    <button type="button" class="btn btn-primary avatar-download-btn" data-avatar-download disabled>{e(af["download_btn"])}</button>\n'
+        f'    <p class="avatar-download-hint muted" data-avatar-download-hint>{e(af["download_need_img"])}</p>\n'
+        f'  </div>\n'
+        f'  <p class="visually-hidden" role="status" aria-live="polite" data-avatar-status></p>\n'
+        f'</section>'
+    )
+
+
 def die(msg: str) -> None:
     sys.exit(f"✗ {msg}")
 
@@ -257,7 +367,7 @@ def webp_size(path: Path):
 
 
 def to_webp(src: Path, dst: Path) -> None:
-    cwebp = shutil.which("cwebp")
+    cwebp = shutil.which("cwebp") or next((p for p in ("/opt/homebrew/bin/cwebp", "/usr/local/bin/cwebp") if Path(p).exists()), None)
     if not cwebp:
         die("找不到 cwebp，請先安裝：brew install webp（或先把圖片轉成 webp 再放進 --images 資料夾）")
     out = subprocess.run(["sips", "-g", "pixelWidth", str(src)], capture_output=True, text=True).stdout
@@ -406,6 +516,10 @@ def convert(body: str, slug: str, dims):
             continue
         if s == "[[目錄]]":
             want_toc = True
+            i += 1
+            continue
+        if s == "[[頭像框合成器]]":
+            out.append(avatar_frame_block(slug))
             i += 1
             continue
         if s == "---":
@@ -619,6 +733,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     body = re.sub(r"<pre>.*?</pre>", lambda m: pres.append(m.group(0)) or f"@@PRE{len(pres) - 1}@@", body_html, flags=re.S)
     body = "\n".join((" " * 8 + x if x else x) for x in body.split("\n"))
     body = re.sub(r"@@PRE(\d+)@@", lambda m: pres[int(m.group(1))], body)
+    extra_scripts = '<script src="/assets/js/avatar-frame.js" defer></script>' if "data-avatar-frame" in body_html else ""
     rep = {
         "TITLE": e(a["title"]), "PAGE_TITLE": e(L.page_title(a["title"], LOC)), "SUMMARY": e(a["summary"]),
         "URL": L.article_url(a["slug"], LOC), "ALTERNATES": "",
@@ -626,7 +741,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
         "FEED_TITLE": e(S("feed")), "SKIP": e(info["skip_link"]), "NAV_LABEL": e(S("nav")),
         "ROBOTS": "noindex,follow" if a.get("draft") else "index,follow,max-image-preview:large",
         "OG_IMAGE": L.og_url(a["slug"], LOC), "OG_ALT": e(L.og_alt(a["title"], LOC)), "DATE": a["date"],
-        "ARTICLE_METAS": "\n".join(metas), "LDJSON": ldjson(a), "SLUG": a["slug"],
+        "ARTICLE_METAS": "\n".join(metas), "EXTRA_SCRIPTS": extra_scripts, "LDJSON": ldjson(a), "SLUG": a["slug"],
         "PREFS": shared["prefs"], "HEADER": shared["header"], "FOOTER": shared["footer"],
         "TAGS": tags, "LEAD": e(lead), "META": meta, "ACTION": action, "TRANSLATION_NOTE": note, "DRAFT_NOTE": draft,
         "BODY": body, "SOURCES": src,
