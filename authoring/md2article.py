@@ -254,6 +254,13 @@ def avatar_frame_block(slug: str) -> str:
         f'<span class="avatar-swatch swatch-{k}" aria-hidden="true"></span>{e(lbl)}</button>'
         for k, lbl, pr in swatches
     )
+    color_keys = ["rainbow", "sky", "cream", "charcoal", "coral", "ivory", "pink", "mint", "lavender"]
+    color_btns = "\n".join(
+        f'        <button type="button" data-frame-color="{k}" data-label="{e(af["color_" + k])}" '
+        f'aria-pressed="{"true" if k == "rainbow" else "false"}">'
+        f'<span class="avatar-swatch swatch-frame-{k}" aria-hidden="true"></span>{e(af["color_" + k])}</button>'
+        for k in color_keys
+    )
     return (
         f'<div class="note" data-avatar-frame-fallback>\n'
         f'  <p class="note-title">{e(af["fallback_title"])}</p>\n'
@@ -286,6 +293,12 @@ def avatar_frame_block(slug: str) -> str:
         f'      <div class="prefs-buttons">\n'
         f'        <button type="button" data-frame-style="ring" data-label="{e(af["style_ring"])}" aria-pressed="true">{e(af["style_ring"])}</button>\n'
         f'        <button type="button" data-frame-style="band" data-label="{e(af["style_band"])}" aria-pressed="false">{e(af["style_band"])}</button>\n'
+        f'      </div>\n'
+        f'    </fieldset>\n'
+        f'    <fieldset class="prefs-group avatar-group">\n'
+        f'      <legend>{e(af["color_legend"])}</legend>\n'
+        f'      <div class="prefs-buttons">\n'
+        f'{color_btns}\n'
         f'      </div>\n'
         f'    </fieldset>\n'
         f'    <fieldset class="prefs-group avatar-group">\n'

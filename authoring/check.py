@@ -583,6 +583,22 @@ BRAND_ASSETS = {
     "assets/img/brand/banner-rainbow.svg": None,   # 404 橫幅滑過時淡入的彩虹馬卡龍版
     "assets/img/frames/ring.svg": None,            # 頭像框 A：開口彩虹環（彩虹馬卡龍＋雙性人圓點）
     "assets/img/frames/band.svg": None,            # 頭像框 B：彩虹環加字帶（文字皆已轉路徑）
+    "assets/img/frames/solid/ring-sky.svg": None,
+    "assets/img/frames/solid/ring-cream.svg": None,
+    "assets/img/frames/solid/ring-charcoal.svg": None,
+    "assets/img/frames/solid/ring-coral.svg": None,
+    "assets/img/frames/solid/ring-ivory.svg": None,
+    "assets/img/frames/solid/ring-pink.svg": None,
+    "assets/img/frames/solid/ring-mint.svg": None,
+    "assets/img/frames/solid/ring-lavender.svg": None,
+    "assets/img/frames/solid/band-sky.svg": None,
+    "assets/img/frames/solid/band-cream.svg": None,
+    "assets/img/frames/solid/band-charcoal.svg": None,
+    "assets/img/frames/solid/band-coral.svg": None,
+    "assets/img/frames/solid/band-ivory.svg": None,
+    "assets/img/frames/solid/band-pink.svg": None,
+    "assets/img/frames/solid/band-mint.svg": None,
+    "assets/img/frames/solid/band-lavender.svg": None,
     "authoring/og/banner-coral.svg": {"#E8695A", "#EE8576", "#FFF6EC"},
 }
 for rel, allowed in BRAND_ASSETS.items():
