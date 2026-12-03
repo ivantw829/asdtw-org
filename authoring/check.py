@@ -599,6 +599,14 @@ BRAND_ASSETS = {
     "assets/img/frames/solid/band-pink.svg": None,
     "assets/img/frames/solid/band-mint.svg": None,
     "assets/img/frames/solid/band-lavender.svg": None,
+    "assets/img/frames/solid/strip-sky.svg": None,
+    "assets/img/frames/solid/strip-cream.svg": None,
+    "assets/img/frames/solid/strip-charcoal.svg": None,
+    "assets/img/frames/solid/strip-coral.svg": None,
+    "assets/img/frames/solid/strip-ivory.svg": None,
+    "assets/img/frames/solid/strip-pink.svg": None,
+    "assets/img/frames/solid/strip-mint.svg": None,
+    "assets/img/frames/solid/strip-lavender.svg": None,
     "authoring/og/banner-coral.svg": {"#E8695A", "#EE8576", "#FFF6EC"},
 }
 for rel, allowed in BRAND_ASSETS.items():

@@ -293,6 +293,7 @@ def avatar_frame_block(slug: str) -> str:
         f'      <div class="prefs-buttons">\n'
         f'        <button type="button" data-frame-style="ring" data-label="{e(af["style_ring"])}" aria-pressed="true">{e(af["style_ring"])}</button>\n'
         f'        <button type="button" data-frame-style="band" data-label="{e(af["style_band"])}" aria-pressed="false">{e(af["style_band"])}</button>\n'
+        f'        <button type="button" data-frame-style="strip" data-label="{e(af["style_strip"])}" aria-pressed="false">{e(af["style_strip"])}</button>\n'
         f'      </div>\n'
         f'    </fieldset>\n'
         f'    <fieldset class="prefs-group avatar-group">\n'
