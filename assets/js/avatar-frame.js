@@ -9,7 +9,7 @@
   var COLORS = ["sky", "cream", "charcoal", "coral", "ivory", "pink", "mint", "lavender"];
   var FRAMES = {};
   STYLES.forEach(function (st) {
-    if (st !== "strip") FRAMES[st + "-rainbow"] = "/assets/img/frames/" + st + ".svg";
+    FRAMES[st + "-rainbow"] = "/assets/img/frames/" + st + ".svg";
     COLORS.forEach(function (c) { FRAMES[st + "-" + c] = "/assets/img/frames/solid/" + st + "-" + c + ".svg"; });
   });
 
@@ -267,11 +267,9 @@
       var changedLabel = "";
       if (btn.hasAttribute("data-frame-style")) {
         state.style = btn.getAttribute("data-frame-style");
-        if (state.style === "strip" && state.color === "rainbow") state.color = "coral";
         changedLabel = activeLabel("data-frame-style", state.style);
       } else if (btn.hasAttribute("data-frame-color")) {
         state.color = btn.getAttribute("data-frame-color");
-        if (state.color === "rainbow" && state.style === "strip") state.style = "band";
         changedLabel = activeLabel("data-frame-color", state.color);
       } else if (btn.hasAttribute("data-frame-crop")) {
         state.crop = btn.getAttribute("data-frame-crop");
