@@ -582,6 +582,7 @@ BRAND_ASSETS = {
     "assets/img/brand/banner-dark.svg": {"#3A3A3C", "#4A4A4D", "#FFF6EC"},
     "assets/img/brand/banner-rainbow.svg": None,   # 404 橫幅滑過時淡入的彩虹馬卡龍版
     "assets/img/frames/ring.svg": None,            # 頭像框 A：開口彩虹環（彩虹馬卡龍＋雙性人圓點）
+    "assets/img/frames/strip.svg": None,           # 頭像框 C：只有字帶（彩虹馬卡龍）
     "assets/img/frames/band.svg": None,            # 頭像框 B：彩虹環加字帶（文字皆已轉路徑）
     "assets/img/frames/solid/ring-sky.svg": None,
     "assets/img/frames/solid/ring-cream.svg": None,
