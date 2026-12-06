@@ -1,8 +1,23 @@
 #!/usr/bin/env bash
-# 禁止直接推送到遠端 main，一律經由 PR
+# 推送 main：只允許非結構性變更（文章、行動紀錄、文案等），且推送前再跑一次 check.py（防 --no-verify）；結構性變更一律經由 PR
+zero=0000000000000000000000000000000000000000
 while read -r local_ref local_sha remote_ref remote_sha; do
-  if [ "$remote_ref" = "refs/heads/main" ] && [ -z "$ALLOW_MAIN_PUSH" ]; then
-    echo "✗ 不直接推送 main，請推分支並開 PR。（緊急情況：ALLOW_MAIN_PUSH=1 git push）" >&2
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  [ "$local_sha" = "$zero" ] && continue
+  [ -n "$ALLOW_MAIN_PUSH" ] && continue
+  if [ "$remote_sha" = "$zero" ] || ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    echo "✗ 無法比對遠端 main，請先 git fetch。（緊急情況：ALLOW_MAIN_PUSH=1 git push）" >&2
+    exit 1
+  fi
+  structural=$(git diff --name-only "$remote_sha" "$local_sha" | bash authoring/structural.sh)
+  if [ -n "$structural" ]; then
+    echo "✗ 以下是結構性變更，要走 PR，不能直接推 main：" >&2
+    echo "$structural" | sed 's/^/    /' >&2
+    echo "  請推分支並開 PR。（緊急情況：ALLOW_MAIN_PUSH=1 git push）" >&2
+    exit 1
+  fi
+  if ! python3 authoring/check.py >/dev/null; then
+    echo "✗ check.py 未通過，不推 main。請執行 python3 authoring/check.py 看錯誤。" >&2
     exit 1
   fi
 done

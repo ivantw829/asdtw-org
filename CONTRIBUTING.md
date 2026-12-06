@@ -2,7 +2,11 @@
 
 > 這份文件是接手維護的完整指引，不需要用 Claude 也能照著做。`AGENTS.md` 內容與本檔重疊（給 Claude Code、Gemini、Copilot、Cursor 等 AI agent 讀）；**改規則時兩份要同步改**。
 
-採 **trunk-based development**：`main` 永遠可部署（推到 `main` 即自動上線 asdtw.org），所有變更都在短命分支完成，經 PR 與 CI 通過後 squash merge。
+採 **trunk-based development**：`main` 永遠可部署（推到 `main` 即自動上線 asdtw.org），**日常內容（文章、行動紀錄、文案）直接 commit 到 `main` 並推送；結構性變更在短命分支完成，經 PR 與 CI 通過後 squash merge。**
+
+結構性變更指：`assets/css/`、`assets/js/`、`authoring/`（`og/manifest.json` 與 `og/custom/` 除外）、`.githooks/`、`.github/`、`CNAME`、`LICENSE`、`README.md`、`AGENTS.md`／`CLAUDE.md`／`CONTRIBUTING.md`、三語 `accessibility.html`（隱私說明）。判斷規則在 `authoring/structural.sh`，hooks 與 `ship.sh` 共用，要改規則改這一處。
+
+直推 `main` 就是上線，沒有 CI 緩衝；所以推送前 pre-commit 與 pre-push 都會跑 `check.py`，commit 訊息仍須符合約定式 commit。壞了就 `git revert` 新增還原 commit（不 force push）。
 
 ## 1. 分支
 
@@ -16,7 +20,7 @@
 | `docs/` `chore/` `ci/` | 文件、雜項、自動化 | `docs/update-claude-md` |
 
 - 從最新的 `main` 開分支，存活不超過幾天；分支名只用小寫英數與連字號。
-- 不直接在 `main` 提交或推送（本機 hook 會擋，GitHub 端也有分支保護）。
+- 結構性變更不直接在 `main` 提交或推送（本機 hook 會擋；GitHub 端的分支保護對站長帳號可繞過，所以主要靠本機 hook）。日常內容可以直接在 `main` 上提交，不必開分支。
 
 ## 2. Commit 訊息（約定式 commit）
 
@@ -42,12 +46,14 @@ fix(a11y): 修正高對比模式下按鈕焦點框不明顯
 bash authoring/ship.sh "content(actions): 新增某某行動紀錄"
 ```
 
-開分支 → 檢查 → commit → push → 開 PR → CI 通過後自動 squash merge → 同步本機。**執行後就會直接上線**；只想開 PR 給人審查時請用下面的手動流程。
+在 `main` 上執行時自動判斷：只有日常內容 → 檢查 → commit → 直接推 `main`；含結構性變更 → 開分支 → commit → push → 開 PR → CI 通過後自動 squash merge；最後同步本機。**兩條路徑執行後都會直接上線**；只想開 PR 給人審查時請用下面的手動流程。`--direct` 強制直推（遇結構性變更會拒絕），`--pr` 強制走 PR。
 
 - `ship.sh` 會 `git add -A`，工作區所有未提交的變更（包含別人直接改的文案）都會一起進這個 PR。執行前先 `git status`，確認都是要一起發布的。
-- 如果同樣的變更已經在另一個流程合併過，`ship.sh` 會回報「沒有任何變更可以發布」並留下一個空分支，用 `git switch main && git branch -d <分支>` 清掉即可。
+- 如果同樣的變更已經在另一個流程合併過，`ship.sh` 會回報「沒有任何變更可以發布」（PR 路徑會留下一個空分支），用 `git switch main && git branch -d <分支>` 清掉即可。
 
 ### 手動流程
+
+日常內容直推：在 `main` 上 `git pull`、修改、`git add -A && git commit`、`git push`（hook 會擋結構性變更）。以下是結構性變更的 PR 流程：
 
 ```bash
 git switch main && git pull
@@ -59,7 +65,7 @@ gh pr create --fill && gh pr merge --auto --squash
 bash authoring/sync.sh
 ```
 
-- **一個 PR 做一件事**。PR 標題就是 `main` 上的 commit 訊息，必須符合約定式 commit。
+- **一個 PR（或一次直推）做一件事**。PR 標題就是 `main` 上的 commit 訊息，必須符合約定式 commit。
 - 還原用 `git revert` 開 PR，不改歷史；`main` 不得 force push 或 rebase。
 - pre-commit 會執行 `build-members.py`，在本機向 Discord 取得人數，更新首頁與關於頁的「逾 N 位」（往下取整到十位數，見第 9 節）。為了不讓人數在十位邊界晃動時污染無關的 PR，只有即時人數 ≥ N + 11 才往上、≤ N − 5 才往下，其餘維持原數字；關於頁的年月只在數字改寫時更新。連不上 Discord 只警告，不擋提交。
 - pre-commit 也會更新 sitemap 日期，這些變更會跟著進 commit。提交後用 `git show --stat` 看一下，跟這次工作無關的變更請拆到另一個 PR。
@@ -77,11 +83,11 @@ git push
 
 ## 4. 新增一場行動紀錄
 
-1. `git switch -c content/<slug>`
+1. 在 `main` 上 `git pull`（日常內容不必開分支）
 2. 在 `actions.html`、`en/actions.html`、`ja/actions.html` 的時間軸 `<ol class="timeline">` **最上方**（新到舊）複製一個 `<li>`，三語使用相同 `id`（如 `tywd-2026`），改標籤（線下聚會、技術支援等）、標題、`<time datetime>` 與說明。**地點等沒有提供的資訊不要寫，也不要自己推測。**
 3. 標題上方的「共 N 場」（`N Actions`／`全 N 件`）要同步 +1。
 4. 三語首頁（`index.html`、`en/index.html`、`ja/index.html`）「最近的行動」固定列最新 3 場，每筆連到對應語系的 `actions.html#<id>`；新的放最上面，最舊的那筆移出首頁。
-5. `bash authoring/ship.sh "content(actions): 新增〈行動名稱〉紀錄"`
+5. 先預覽確認，再 `bash authoring/ship.sh "content(actions): 新增〈行動名稱〉紀錄"`
 
 ## 4.1 發表文章
 
@@ -195,4 +201,4 @@ GitHub 端（CI 已在 main 跑過一次後）：`bash authoring/setup-github.sh
 
 ## 12. 緊急情況
 
-站長可用 `ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1` 略過本機 hook，僅限網站壞掉需要立刻處理時；事後補 PR 或 issue 說明。
+日常內容已可直推 `main`；`ALLOW_MAIN_COMMIT=1` / `ALLOW_MAIN_PUSH=1` 只用來略過「結構性變更要走 PR」的限制（網站壞掉要立刻修 CSS／JS 時），事後補 PR 或 issue 說明。
