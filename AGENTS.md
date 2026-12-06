@@ -25,7 +25,7 @@ python3 authoring/build-shared.py  # 把閱讀設定、頁首、頁尾從 author
 python3 authoring/build-lists.py   # 把文章列表、上下篇（與上線後首頁「最新文章」）靜態寫進 HTML（pre-commit 自動）
 python3 authoring/build-feed.py    # 重建 Atom 訂閱源 feed.xml（含全文，取自 articles/*.html；pre-commit 自動）
 python3 authoring/build-members.py # 本機向 Discord 取得社員數，寫進首頁與關於頁的 <!--members:…--> 標記（pre-commit 自動；連不上只警告）
-bash authoring/ship.sh "type(scope): 描述"  # 一鍵：分支→commit→push→PR→等 CI→squash merge→同步（CO_AUTHOR、PR_BODY 環境變數可選）
+bash authoring/ship.sh [--direct|--pr] "type(scope): 描述"  # 一鍵發布：日常內容直推 main；含結構性變更則分支→PR→等 CI→squash merge；最後同步（CO_AUTHOR、PR_BODY 環境變數可選）
 bash authoring/sync.sh             # 本機與 GitHub 對齊
 python3 authoring/resolve-generated.py  # PR 與 main 衝突時：在 PR 分支上合併最新 main、自動解決產物（列表、feed、sitemap、articles.json 等）的衝突、重建並 commit，之後 git push；真正的內容衝突會列出來交給人
 python3 authoring/build-og.py      # 重產分享圖 og.jpg＋過期的文章分享圖（需 Chrome 與 macOS sips；CI 沒有，產物要一併提交）；--articles 只補文章圖、<slug> 只產該篇
@@ -71,11 +71,14 @@ python3 authoring/build-og.py      # 重產分享圖 og.jpg＋過期的文章分
 
 ## 工作流程（完整版見 CONTRIBUTING.md）
 
-- `main` 受保護：只能經 PR、CI（`check`、`pr-title`）通過後 squash merge。PR 標題即 `main` 的 commit 訊息，必須是約定式 commit：`type(scope): 描述`；分支前綴對應 type。
-- 本機 hooks 在 `.githooks/`，每個 clone 要自己啟用：`git config core.hooksPath .githooks`。pre-commit 拒絕在 `main` 提交、更新 sitemap、跑 `check.py`；pre-push 拒絕推 `main`。
-- **`ship.sh` 會在 CI 通過後自動 squash merge，等於直接上線**；使用者只要求 commit 或開 PR 時不要用它，改用 `git commit`／`git push`／`gh pr create`。
+- **兩條發布路徑，以變更內容區分**（判斷規則在 `authoring/structural.sh`，hooks 與 `ship.sh` 共用）：
+  - **日常內容直接 commit 到 `main` 並推送**（文章、行動紀錄、文案、社員數、產物、分享圖）：commit 訊息仍須是約定式 commit（`commit-msg` hook 檢查），推送前 pre-commit 與 pre-push 都會跑 `check.py`。
+  - **結構性變更走 PR**：`assets/css/`、`assets/js/`、`authoring/`（`og/manifest.json` 與 `og/custom/` 除外）、`.githooks/`、`.github/`、`CNAME`、`LICENSE`、`README.md`、`AGENTS.md`／`CLAUDE.md`／`CONTRIBUTING.md`、三語 `accessibility.html`（隱私說明）。hooks 會在 `main` 上擋下這類變更；PR 需 CI（`check`、`pr-title`）通過後 squash merge，PR 標題即 commit 訊息，分支前綴對應 type。
+  - 一次變更同時含兩類時，整包走 PR，或拆成兩次。
+- 本機 hooks 在 `.githooks/`，每個 clone 要自己啟用：`git config core.hooksPath .githooks`。pre-commit 在 `main` 上拒絕結構性變更、更新產物與 sitemap、跑 `check.py`；pre-push 推 `main` 時拒絕結構性變更並再跑一次 `check.py`。
+- **`ship.sh` 會依變更自動選路徑並直接上線**：在 `main` 且只有非結構性變更 → 直接推 `main`；含結構性變更或在功能分支上 → 開 PR、CI 通過後自動 squash merge（`--direct`／`--pr` 可強制，`--direct` 遇結構性變更會拒絕）。使用者只要求 commit 或開 PR 時不要用它，改用 `git commit`／`git push`／`gh pr create`。直接推 `main` 就是上線，壞了用 `git revert` 新增一個 commit 還原，不得 force push。
 - **pre-commit 會把社員數（`build-members.py` 連 Discord）與 sitemap 日期的變更一起帶進 commit**。提交後用 `git show --stat` 檢查，與本次工作無關的變更要告知使用者，必要時拆成另一個 PR。
-- **`ship.sh` 會 `git add -A`，把工作區所有未提交的變更都帶進這個 PR**（包含站長直接改的文案）。發布前先 `git status`，確認內容都是要一起發布的；站長可能在另一個流程已經合併過同樣的變更，這時 `ship.sh` 會回報「沒有任何變更可以發布」，並留下一個空分支，用 `git switch main && git branch -d <分支>` 清掉即可。
-- 一個 PR 做一件事。不要 force push、不要在 `main` 上 rebase。
+- **`ship.sh` 會 `git add -A`，把工作區所有未提交的變更都帶進這次發布（直推或 PR）**（包含站長直接改的文案）。發布前先 `git status`，確認內容都是要一起發布的；站長可能在另一個流程已經合併過同樣的變更，這時 `ship.sh` 會回報「沒有任何變更可以發布」，（PR 路徑可能留下一個空分支），用 `git switch main && git branch -d <分支>` 清掉即可。
+- 一個 PR（或一次直推）做一件事。不要 force push、不要在 `main` 上 rebase。
 - PR 與 `main` 衝突（通常是兩篇文章同時進行，產物互撞）時，在 PR 分支上執行 `python3 authoring/resolve-generated.py`，不要手改產物的衝突標記。
 - 沒有被要求就不要 commit、push 或開 PR。
