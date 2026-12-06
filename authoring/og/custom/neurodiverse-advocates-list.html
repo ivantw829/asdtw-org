@@ -4,13 +4,33 @@
 <meta charset="utf-8">
 <title>neurodiverse-advocates-list og card</title>
 <!-- 〈中文區神經多樣自我倡議者名錄〉的專屬分享圖（1200×630），由 authoring/build-og.py 截圖，不帶參數。
-     直接使用站長提供的 1200×630 圖（neurodiverse-advocates-list.png，同資料夾）；圖換了要重跑 build-og.py --force 或 <slug>。 -->
+     底圖是站長提供的 neurodiverse-advocates-list.png（同資料夾），名單區塊以深色底覆蓋後用文字重畫，
+     新增倡議者時只要改下面的 <li> 並重跑 build-og.py <slug>。 -->
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #3A3A3C; }
-  img { width: 1200px; height: 630px; display: block; }
+  img { position: absolute; left: 0; top: 0; width: 1200px; height: 630px; display: block; }
+  .names { position: absolute; left: 72px; top: 246px; width: 1056px; height: 170px; margin: 0; padding: 0;
+    background: #3A3A3C; list-style: none; display: flex; flex-wrap: wrap; align-content: flex-start;
+    gap: 14px 38px; font: 700 31px/1.5 "Noto Sans TC", "PingFang TC", sans-serif; color: #fff; }
+  .names li { display: flex; align-items: center; white-space: nowrap; }
+  .names li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--c); margin-right: 14px; }
+  .names small { font-size: 22px; font-weight: 500; color: #B9B9BD; margin-left: 10px; }
 </style>
 </head>
 <body>
 <img src="neurodiverse-advocates-list.png" alt="">
+<ul class="names">
+  <li style="--c:#F4A5A0">Neuroqueer Worlding 神經酷兒造世<small>廖希文</small></li>
+  <li style="--c:#F9C79A">Zyreny</li>
+  <li style="--c:#FBE59A">大染缸</li>
+  <li style="--c:#A8D9B5">憂奇</li>
+  <li style="--c:#A9CBF0">紙箱喵</li>
+  <li style="--c:#C3B1E6">老鼠</li>
+  <li style="--c:#F5BCD5">蛋</li>
+  <li style="--c:#F4A5A0">賴奕帆</li>
+  <li style="--c:#F9C79A">邱靖鏵</li>
+  <li style="--c:#FBE59A">隊長</li>
+  <li style="--c:#A8D9B5">離真</li>
+</ul>
 </body>
 </html>
