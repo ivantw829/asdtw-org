@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""從「中文區神經多樣自我倡議者名錄登錄表」回應檔與 followers.csv 產生名錄文章 Markdown。
+"""從「中文區神經多樣自我倡議者名錄登錄表」回應檔產生名錄文章 Markdown。
 
-用法：
-  1. 建立或更新 followers.csv（自動查詢 Bluesky、YouTube 公開追蹤數，其餘留空待手動填寫）：
-     python3 scripts/build_directory.py --init-followers 回應檔.ods --followers followers.csv
-
-  2. 產生名錄文章 Markdown（送給 authoring/md2article.py 轉成網頁）：
-     python3 scripts/build_directory.py 回應檔.ods --followers followers.csv -o neurodiverse-advocates-list.md
+用法（產生後送給 authoring/md2article.py 轉成網頁；名單依名稱排序）：
+  python3 scripts/build_directory.py 回應檔.ods -o neurodiverse-advocates-list.md
 
 支援 .ods、.csv、.xlsx，僅使用 Python 標準函式庫。
 """
@@ -15,7 +11,6 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
-import json
 import re
 import sys
 import urllib.parse
@@ -31,8 +26,6 @@ USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 )
-
-FOLLOWERS_FIELDS = ["倡議者名稱", "平台", "帳號網址", "追蹤人數", "資料來源", "取得日期"]
 
 # ---------------------------------------------------------------- 讀取試算表
 
@@ -199,7 +192,7 @@ def split_entries(raw: str) -> list[str]:
 
 
 def normalize_link(platform: str, raw: str, owner: str) -> tuple[str, str, str, bool] | None:
-    """回傳 (顯示文字, https 網址, WCAG 補充說明, 是否可計追蹤數)。
+    """回傳 (顯示文字, https 網址, WCAG 補充說明, 是否為帳號連結)。
 
     不接受 http:// 網址（回傳 None）。
     """
@@ -294,97 +287,6 @@ def normalize_link(platform: str, raw: str, owner: str) -> tuple[str, str, str, 
             return (label, url, owner, False)
         return (label, url, "", False)
 
-    return None
-
-
-# ---------------------------------------------------------------- 公開追蹤數查詢
-
-
-def _http_get(url: str, timeout: int = 15) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
-
-
-def parse_human_count(text: str) -> int | None:
-    m = re.search(r"([\d,.]+)\s*([KMB]|thousand|million)?", text, re.I)
-    if not m:
-        return None
-    val = float(m.group(1).replace(",", ""))
-    unit = (m.group(2) or "").lower()
-    mult = {"": 1, "k": 1_000, "thousand": 1_000, "m": 1_000_000, "million": 1_000_000, "b": 1_000_000_000}.get(unit, 1)
-    return int(round(val * mult))
-
-
-def fetch_bluesky_followers(url: str) -> int | None:
-    m = re.search(r"/profile/([^/?#]+)", url)
-    if not m:
-        return None
-    actor = urllib.parse.quote(m.group(1))
-    api_url = f"https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={actor}"
-    try:
-        data = json.loads(_http_get(api_url))
-        cnt = data.get("followersCount")
-        return int(cnt) if cnt is not None else None
-    except Exception:
-        return None
-
-
-def fetch_youtube_subscribers(url: str) -> int | None:
-    try:
-        body = _http_get(url)
-    except Exception:
-        return None
-    # 從 ytInitialData 讀取頻道頁首本身的訂閱數，避免誤抓頁面其他頻道
-    m = re.search(r"var ytInitialData\s*=\s*(\{.*?\});\s*</script>", body, re.S)
-    if m:
-        try:
-            data = json.loads(m.group(1))
-            header = data.get("header", {})
-            # 新版 pageHeaderRenderer
-            rows = (
-                header.get("pageHeaderRenderer", {})
-                .get("content", {})
-                .get("pageHeaderViewModel", {})
-                .get("metadata", {})
-                .get("contentMetadataViewModel", {})
-                .get("metadataRows", [])
-            )
-            for row in rows:
-                for part in row.get("metadataParts", []):
-                    txt = part.get("text", {}).get("content", "")
-                    if "subscriber" in txt.lower():
-                        cnt = parse_human_count(txt)
-                        if cnt is not None:
-                            return cnt
-            # 舊版 c4TabbedHeaderRenderer
-            sub = header.get("c4TabbedHeaderRenderer", {}).get("subscriberCountText", {})
-            txt = sub.get("simpleText") or sub.get("accessibility", {}).get("accessibilityData", {}).get("label", "")
-            if txt:
-                cnt = parse_human_count(txt)
-                if cnt is not None:
-                    return cnt
-        except Exception:
-            pass
-    m2 = re.search(r'"subscriberCountText":\{"simpleText":"([^"]*subscriber[^"]*)"', body, re.I)
-    if not m2:
-        m2 = re.search(r'"subscriberCountText":\{"accessibility":\{"accessibilityData":\{"label":"([^"]*subscriber[^"]*)"', body, re.I)
-    if m2:
-        return parse_human_count(m2.group(1))
-    return None
-
-
-def fetch_public_followers(platform: str, url: str) -> int | None:
-    if platform == "Bluesky":
-        return fetch_bluesky_followers(url)
-    if platform == "YouTube":
-        return fetch_youtube_subscribers(url)
     return None
 
 
@@ -492,70 +394,6 @@ def parse_responses(path: Path, exclude_urls: set[str] | None = None) -> tuple[l
     return entries, stats
 
 
-# ---------------------------------------------------------------- followers.csv
-
-
-def load_followers(path: Path) -> dict[tuple[str, str, str], dict]:
-    existing: dict[tuple[str, str, str], dict] = {}
-    if not path.exists():
-        return existing
-    with path.open("r", encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            key = (row["倡議者名稱"].strip(), row["平台"].strip(), row["帳號網址"].strip())
-            existing[key] = {k: (v or "").strip() for k, v in row.items()}
-    return existing
-
-
-def init_followers_csv(entries: list[dict], out_path: Path, today: str, fetch_api: bool = True) -> list[dict]:
-    existing = load_followers(out_path)
-    out_rows: list[dict] = []
-    for e in entries:
-        for lk in e["links"]:
-            if not lk["countable"]:
-                continue
-            key = (e["name"], lk["platform"], lk["url"])
-            prev = existing.get(key)
-            if prev and prev.get("追蹤人數"):
-                out_rows.append(prev)
-                continue
-            count_str = ""
-            source = "手動"
-            fetched_date = ""
-            if fetch_api:
-                cnt = fetch_public_followers(lk["platform"], lk["url"])
-                if cnt is not None:
-                    count_str = str(cnt)
-                    source = "api"
-                    fetched_date = today
-            out_rows.append(
-                {
-                    "倡議者名稱": e["name"],
-                    "平台": lk["platform"],
-                    "帳號網址": lk["url"],
-                    "追蹤人數": count_str,
-                    "資料來源": source,
-                    "取得日期": fetched_date,
-                }
-            )
-    with out_path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FOLLOWERS_FIELDS, lineterminator="\n")
-        w.writeheader()
-        w.writerows(out_rows)
-    return out_rows
-
-
-def follower_totals(entries: list[dict], followers_path: Path) -> dict[str, int]:
-    rows = load_followers(followers_path)
-    totals: dict[str, int] = {e["name"]: 0 for e in entries}
-    for (name, _plat, _url), row in rows.items():
-        if name not in totals:
-            continue
-        raw = row.get("追蹤人數", "").replace(",", "").strip()
-        if raw.isdigit():
-            totals[name] += int(raw)
-    return totals
-
-
 # ---------------------------------------------------------------- 產生 Markdown
 
 
@@ -585,17 +423,15 @@ def format_person(entry: dict) -> str:
 
 def render_markdown(
     entries: list[dict],
-    totals: dict[str, int],
     *,
     slug: str,
     date_str: str,
-    stats_date: str,
     updated_str: str = "",
 ) -> str:
     advocates = [e for e in entries if not e["is_ally_only"]]
     allies = [e for e in entries if e["is_ally_only"]]
 
-    sort_key = lambda e: (-totals.get(e["name"], 0), e["ts"], e["row_i"])
+    sort_key = lambda e: (e["name"].casefold(), e["ts"], e["row_i"])
     advocates.sort(key=sort_key)
     allies.sort(key=sort_key)
 
@@ -621,7 +457,7 @@ def render_markdown(
 
     intro = (
         f"本名錄收錄同意公開的中文區神經多樣自我倡議者，資料皆由本人填寫。"
-        f"名單依各社群平台追蹤人數總和排序，統計至 {fmt_zh_date(stats_date)}。"
+        "名單依名稱排序。"
         "想登錄這份名錄，請看[〈中文區神經多樣自我倡議者名錄開放登錄〉](/articles/neurodiverse-advocates-directory.html)；"
         "若想修改或移除自己的資料，請寫信至 [info@asdtw.org](mailto:info@asdtw.org)。"
     )
@@ -644,46 +480,20 @@ def render_markdown(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="產生中文區神經多樣自我倡議者名錄 Markdown 與 followers.csv")
+    ap = argparse.ArgumentParser(description="產生中文區神經多樣自我倡議者名錄 Markdown ")
     ap.add_argument("form_file", type=Path, help="Google 表單匯出檔（.ods、.csv 或 .xlsx，勿放入 repo）")
-    ap.add_argument("--followers", type=Path, default=Path("followers.csv"), help="追蹤數 CSV 路徑（預設：followers.csv）")
-    ap.add_argument("--init-followers", action="store_true", help="產生或更新 followers.csv 後結束")
-    ap.add_argument("--no-fetch", action="store_true", help="搭配 --init-followers，不連網查詢公開 API")
     ap.add_argument("-o", "--output", type=Path, help="輸出的 Markdown 檔案路徑（省略則印到標準輸出）")
     ap.add_argument("--slug", default="neurodiverse-advocates-list", help="文章 slug")
     ap.add_argument("--date", default=dt.date.today().isoformat(), help="發布日期 YYYY-MM-DD")
-    ap.add_argument("--stats-date", default="", help="追蹤數統計日期 YYYY-MM-DD（預設同 --date）")
     ap.add_argument("--updated", default="", help="更新日期 YYYY-MM-DD（選填）")
     ap.add_argument("--exclude-url", action="append", default=[], help="排除不刊登的特定網址（可重複指定）")
     args = ap.parse_args()
 
     entries, stats = parse_responses(args.form_file.expanduser(), set(args.exclude_url))
-    today = args.stats_date or args.date
-
-    if args.init_followers:
-        rows = init_followers_csv(entries, args.followers, today, fetch_api=not args.no_fetch)
-        blank = [r for r in rows if not r["追蹤人數"]]
-        print(
-            f"已寫入 {args.followers}：共 {len(rows)} 筆帳號（已自動取得 {len(rows) - len(blank)} 筆，待手動填寫 {len(blank)} 筆）",
-            file=sys.stderr,
-        )
-        print(
-            f"收錄：{stats['included_total']} 人（自我倡議者 {stats['included_advocates']} 人、盟友 {stats['included_allies']} 人）；"
-            f"排除：未同意公開 {stats['excluded_non_public']} 人、重複 {stats['duplicates']} 筆",
-            file=sys.stderr,
-        )
-        return
-
-    if not args.followers.exists():
-        raise SystemExit(f"找不到 {args.followers}，請先執行 --init-followers 建立並填寫追蹤數")
-
-    totals = follower_totals(entries, args.followers)
     md = render_markdown(
         entries,
-        totals,
         slug=args.slug,
         date_str=args.date,
-        stats_date=today,
         updated_str=args.updated,
     )
     if args.output:
