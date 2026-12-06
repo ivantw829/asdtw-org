@@ -1380,3 +1380,35 @@ button:disabled:hover {
   a[href^="http"]::after { content: " (" attr(href) ")"; }
   a[target="_blank"]::after { display: inline; width: auto; height: auto; margin: 0; background: none; -webkit-mask: none; mask: none; }
 }
+
+/* 名錄卡片（[[卡片]]）：每位倡議者一張卡，連結列不用清單符號 */
+.profile-cards {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+}
+.profile-card {
+  margin: 0;
+  padding: 1.375rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow);
+}
+.profile-card h3 { margin: 0; font-size: 1.2rem; line-height: 1.5; overflow-wrap: anywhere; }
+.profile-card p { margin: 0.5rem 0 0; }
+.profile-card .profile-traits { font-size: 0.9rem; font-weight: 700; }
+.profile-links { list-style: none; padding: 0; margin: auto 0 0; padding-top: 1rem; }
+.profile-links li { margin: 0; }
+.profile-links a { display: inline-block; min-height: 2.75rem; padding: 0.5rem 0; overflow-wrap: anywhere; }
+:root[data-theme="high"] .profile-card { border: 0.125rem solid var(--text); }
+:root[data-text="3"] .profile-cards,
+:root[data-text="4"] .profile-cards { grid-template-columns: 1fr; }
+@media (prefers-contrast: more) {
+  :root:not([data-theme]) .profile-card { border: 0.125rem solid var(--text); }
+}

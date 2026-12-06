@@ -39,6 +39,7 @@
                               # 省略 "圖說" 時替代文字兼作圖說；兩者都有時報讀器才不會重複念同一段
     [[提示框：標題]] 下一段文字（到空行為止）
     [[下載：按鈕文字｜/路徑｜下載檔名（選填）]] 下一段說明文字（選填，到空行為止）
+    [[卡片]] … [[卡片結束]]   # 之間每個 ### 小標＋其下段落與清單成為一張卡片（名錄用）；「身份與特質：」開頭的段落會標成特質列
     [[頭像框合成器]]          # 內嵌本機頭像框圖片合成器（自動在該頁載入 /assets/js/avatar-frame.js）
     [[金句：一句話]]
     [[目錄]]                  # 在第一個大標前產生目錄
@@ -504,6 +505,25 @@ def plain(t: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", inline(t))).replace(NEW_WINDOW, "").strip()
 
 
+def profile_cards(blocks: list) -> str:
+    """[[卡片]]…[[卡片結束]]：以 <h3> 為界把區塊分成卡片，輸出 <ul class="profile-cards">。"""
+    cards = []
+    for b in blocks:
+        if b.startswith("<h3>"):
+            cards.append([b])
+        elif not cards:
+            die("[[卡片]] 之後必須先有 ### 小標")
+        else:
+            if b.startswith("<p>身份與特質：") or b.startswith("<p>Identities"):
+                b = b.replace("<p>", '<p class="profile-traits">', 1)
+            elif b.startswith("<ul>"):
+                b = b.replace("<ul>", '<ul class="profile-links">', 1)
+            cards[-1].append(b)
+    return ('<ul class="profile-cards">\n'
+            + "\n".join('<li class="profile-card">\n' + "\n".join(c) + "\n</li>" for c in cards)
+            + "\n</ul>")
+
+
 def convert(body: str, slug: str, dims):
     """回傳 (內文 HTML, 參考資料清單)"""
     lines = body.strip("\n").split("\n")
@@ -512,6 +532,7 @@ def convert(body: str, slug: str, dims):
     want_toc = False
     tables = 0
     last_head, head_tables = "", {}  # 表格的區域名稱用最近的標題，報讀器才知道是哪張表
+    card_start = None  # [[卡片]] 開始時 out 的長度
     seen_h3 = -1  # 最近一個 ### 所屬的 ## 序號，用來擋 ## 之後直接 ####
     i = 0
     while i < len(lines):
@@ -530,6 +551,17 @@ def convert(body: str, slug: str, dims):
             continue
         if s == "[[目錄]]":
             want_toc = True
+            i += 1
+            continue
+        if s == "[[卡片]]":
+            card_start = len(out)
+            i += 1
+            continue
+        if s == "[[卡片結束]]":
+            if card_start is None:
+                die("[[卡片結束]] 前面沒有 [[卡片]]")
+            out[card_start:] = [profile_cards(out[card_start:])]
+            card_start = None
             i += 1
             continue
         if s == "[[頭像框合成器]]":
