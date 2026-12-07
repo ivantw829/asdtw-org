@@ -3,7 +3,8 @@
 
 DEFAULT_LOCALE = "zh"
 LOCALE_ORDER = ("zh", "en", "ja")
-PUBLIC_PAGES = (
+# 頁首主要導覽的頁面（每頁導覽有 aria-current="page" 指向自己）
+NAV_PAGES = (
     "index.html",
     "about.html",
     "positions.html",
@@ -11,6 +12,8 @@ PUBLIC_PAGES = (
     "articles.html",
     "accessibility.html",
 )
+# 三語對應的公開頁：導覽頁面＋只從頁尾連結的網站導覽（sitemap.html，定位點與快速鍵說明）
+PUBLIC_PAGES = NAV_PAGES + ("sitemap.html",)
 
 MONTHS_EN = (
     "",
@@ -49,7 +52,7 @@ LOCALES = {
             "table": "表格", "scroll": "（可左右捲動）", "feed": "福爾摩沙自閉大公社｜文章",
             "draft": "這是草稿，尚未公開：不會出現在文章列表、網站地圖與訂閱源，也不會被搜尋引擎收錄。",
             "translation_note": "",
-            "comments": "留言",
+            "comments": "留言", "figure_desc": "圖片完整說明",
             "comments_note": '留言需以 GitHub 帳號登入，請先閱讀<a href="{privacy}">隱私說明</a>。',
         },
         # 選舉視覺化區塊（md2article.py）的介面文字；政黨、狀態、縣市在原稿一律寫中文代號，這裡是顯示用的譯名（中文沒寫即原樣）
@@ -136,7 +139,7 @@ LOCALES = {
             "table": "Table", "scroll": " (scrolls horizontally)", "feed": "Formosa Autistic Commune | Articles",
             "draft": "This is an unpublished draft: it is not listed, not in the sitemap or feed, and not indexed by search engines.",
             "translation_note": 'This is a translation of an article originally written in Traditional Chinese. If the two differ, the <a href="{href}" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a> (Chinese original) prevails.',
-            "comments": "Comments",
+            "comments": "Comments", "figure_desc": "Full image description",
             "comments_note": 'Commenting requires a GitHub account. Please read the <a href="{privacy}">privacy notice</a> first.',
         },
         "viz": {
@@ -235,7 +238,7 @@ LOCALES = {
             "table": "表", "scroll": "（横にスクロールできます）", "feed": "フォルモサ自閉大公社｜記事",
             "draft": "これは未公開の下書きです。記事一覧、サイトマップ、フィードには載らず、検索エンジンにも登録されません。",
             "translation_note": 'この記事は繁体字中国語の原文を翻訳したものです。内容に相違がある場合は<a href="{href}" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a>（原文）が優先されます。',
-            "comments": "コメント",
+            "comments": "コメント", "figure_desc": "画像の詳しい説明",
             "comments_note": 'コメントには GitHub アカウントが必要です。先に<a href="{privacy}">プライバシーについて</a>をご確認ください。',
         },
         "viz": {

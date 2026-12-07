@@ -38,7 +38,8 @@
     ![替代文字](檔名.png "圖說")  # 輸出一律 .webp。現場照片須先模糊人臉，不放社員截圖；說明用的圖放示意圖
                               # 省略 "圖說" 時替代文字兼作圖說；兩者都有時報讀器才不會重複念同一段
     [[提示框：標題]] 下一段文字（到空行為止）
-    [[下載：按鈕文字｜/路徑｜下載檔名（選填）]] 下一段說明文字（選填，到空行為止）
+    [[下載：按鈕文字｜/路徑或 https:// 網址｜下載檔名（選填，只對站內路徑有效）]] 下一段說明文字（選填，到空行為止）
+                              # 非 HTML 檔（如 .md）放站內會被數位部 Freego 當成網頁檢測而不合格，請放外部（如 HackMD 的 /download）
     [[卡片]] … [[卡片結束]]   # 之間每個 ### 小標＋其下段落與清單成為一張卡片（名錄用）；「身份與特質：」開頭的段落會標成特質列
     [[頭像框合成器]]          # 內嵌本機頭像框圖片合成器（自動在該頁載入 /assets/js/avatar-frame.js）
     [[金句：一句話]]
@@ -484,6 +485,8 @@ def inline(t: str) -> str:
         text, href, hint = m.group(1), m.group(2), m.group(3)
         if href.startswith("http://"):
             die(f"外部連結請用 https：{href}")
+        if re.match(r"(?:https?://|www\.)", text):
+            die(f"連結文字不能直接用網址（數位部檢測 GN1240401E），請寫成 [描述連結目的的文字](網址)：{text}")
         # [文字](網址 "補充")：補充只給螢幕閱讀器（visually-hidden），讓文字相同的連結也能分辨目的（WCAG 2.4.9）
         if hint:
             text += f'<span class="visually-hidden">{": " if LOC == "en" else "："}{hint}</span>'
@@ -492,8 +495,9 @@ def inline(t: str) -> str:
         return keep(f'<a href="{href.replace(chr(34), "&quot;")}">{text}</a>')
 
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]+)")?\)', link, t)
-    t = re.sub(r"(https://[^\s<）」，。、；：]+)",
-               lambda m: keep(f'<a href="{m.group(1)}" target="_blank" rel="noopener">{m.group(1)}{NEW_WINDOW_HTML}</a>'), t)
+    m = re.search(r"https?://[^\s<）」，。、；：]+", t)
+    if m:
+        die(f"原稿不能直接放網址當連結（數位部檢測 GN1240401E），請寫成 [描述連結目的的文字](網址)：{m.group(0)}")
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     while "\x00" in t:
         t = re.sub(r"\x00(\d+)\x00", lambda m: stash[int(m.group(1))], t)
@@ -577,11 +581,22 @@ def convert(body: str, slug: str, dims):
             alt, fname, cap = m.group(1).strip(), m.group(2), (m.group(3) or "").strip()
             if not alt:
                 die(f"圖片 {fname} 缺少替代文字（![替代文字](檔名 \"圖說\")），不能空白")
+            alt_max = 150 if LOC == "en" else 75
+            if len(alt) > alt_max:
+                die(f"圖片 {fname} 的替代文字超過 {alt_max} 字（數位部檢測 HM1110103E）：請縮短，"
+                    f"詳細描述寫在下一行的 [[圖片完整說明：……]]")
             w, h = dims[fname]
             a, c = html.escape(alt), html.escape(cap or alt)
             out.append(f'<figure class="figure">\n  <img src="/assets/img/articles/{slug}/{fname}" alt="{a}" '
                        f'loading="lazy" width="{w}" height="{h}">\n  <figcaption>{c}</figcaption>\n</figure>')
             i += 1
+            # 緊接的 [[圖片完整說明：…]]：收合在圖片下方，給需要詳細描述的讀者
+            if i < len(lines):
+                d = re.match(r"\[\[圖片完整說明：(.+)\]\]$", lines[i].strip())
+                if d:
+                    out.append(f'<details class="figure-desc">\n  <summary>{S("figure_desc")}</summary>\n'
+                               f'  <p>{inline(d.group(1).strip())}</p>\n</details>')
+                    i += 1
             continue
         m = re.match(r"\[\[(數字卡|候選人|席次|縣市圖|對決|比例)(?:：(.*?))?\]\]$", s)
         if m:
@@ -609,17 +624,21 @@ def convert(body: str, slug: str, dims):
                 die(f"[[下載：…]] 格式應為 [[下載：按鈕文字｜/路徑｜下載檔名（選填）]]：{s}")
             label, href = parts[0], parts[1]
             fname = parts[2] if len(parts) >= 3 and parts[2] else ""
-            if not href.startswith("/"):
-                die(f"[[下載：…]] 的路徑必須以 / 開頭：{href}")
+            external = href.startswith("https://")
+            if not (href.startswith("/") or external):
+                die(f"[[下載：…]] 的路徑必須以 / 或 https:// 開頭：{href}")
             i += 1
             ps = []
             while i < len(lines) and lines[i].strip():
                 ps.append(lines[i].strip())
                 i += 1
-            dl = f' download="{html.escape(fname)}"' if fname else " download"
+            # 外部網址：跨網域時瀏覽器不理會 download 屬性，改用另開新視窗的外部連結慣例（由對方網站決定下載）
+            dl = (' target="_blank" rel="noopener"' if external
+                  else f' download="{html.escape(fname)}"' if fname else " download")
+            tail = NEW_WINDOW_HTML if external else ""
             body_ps = "".join(f"\n  <p>{inline(p)}</p>" for p in ps)
             out.append(f'<div class="article-download">{body_ps}\n'
-                       f'  <p><a class="btn" href="{html.escape(href)}"{dl}>{inline(label)}</a></p>\n</div>')
+                       f'  <p><a class="btn" href="{html.escape(href)}"{dl}>{inline(label)}{tail}</a></p>\n</div>')
             continue
         m = re.match(r"\[\[金句：(.*?)\]\]$", s)
         if m:

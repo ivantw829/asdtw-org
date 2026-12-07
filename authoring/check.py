@@ -114,7 +114,7 @@ for _code in AL.TRANSLATION_LOCALES:
 pages = {p.relative_to(ROOT).as_posix(): load(p) for p in html_files}
 # 公開頁：404 以外、沒有 noindex 的頁面（未公開的文章列表與草稿文章是 noindex）
 public = [n for n in pages if n != "404.html" and "noindex" not in pages[n].metas.get("robots", "")]
-nav_public = [n for n in public if not I.base_page(n).startswith("articles/")]
+nav_public = [n for n in public if I.base_page(n) in I.NAV_PAGES]
 
 
 def jpeg_size(path: Path) -> tuple[int, int] | None:
@@ -297,12 +297,25 @@ for name, pg in pages.items():
                 err(name, "<img> 必須有非空的 alt（裝飾圖請改用 CSS 背景圖並 aria-hidden）")
             if not (a.get("width") and a.get("height")):
                 err(name, "<img> 必須指定 width 與 height（避免版面位移）")
+            # 數位部檢測 HM1110103E：alt 不超過 75 個中文字（英文 150 字元），詳細描述放圖片下方的 .figure-desc
+            alt_max = 150 if pg.lang == "en" else 75
+            if len(a.get("alt", "")) > alt_max:
+                err(name, f"<img> 的 alt 超過 {alt_max} 字（{a.get('src')}），請縮短，詳細描述改放圖片下方的 <details class=\"figure-desc\">")
         if x in ("iframe", "video", "audio", "embed", "object"):
             err(name, f"<{x}> 尚未有無障礙規範，請先更新 check.py 與無障礙聲明再加入")
         if x == "button" and a.get("type") != "button":
             err(name, '<button> 必須指定 type="button"')
         if x == "meta" and a.get("name") == "viewport":
             pass
+    # 數位部檢測 GN1240401E：連結文字不得直接是網址（說明文字在 .visually-hidden 外，不算另開提示）
+    for lk in pg.links:
+        shown = (lk["text"][: len(lk["text"]) - len(lk["hidden"])] if lk["hidden"] and lk["text"].endswith(lk["hidden"]) else lk["text"]).strip()
+        if re.match(r"(?:https?://|www\.)\S+$", shown):
+            err(name, f"連結文字不得直接用網址，請改成描述連結目的的文字：{shown[:80]}")
+    # 定位點與快速鍵（網站導覽頁有說明）：U 上方、C 中央、Z 下方，由頁首、頁尾片段檔提供
+    keys = sorted(a.get("accesskey", "") for x, a in tags if x == "a" and a.get("accesskey"))
+    if name != "404.html" and keys != ["C", "U", "Z"]:
+        err(name, f"缺少定位點或快速鍵重複：應有 accesskey U、C、Z 各一（目前 {keys}）")
     # id 不重複
     dup = {i for i in pg.ids if pg.ids.count(i) > 1}
     if dup:

@@ -49,6 +49,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/positions.html"/>
   </url>
   <url>
+    <loc>https://asdtw.org/sitemap.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/sitemap.html"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/en/</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/"/>
@@ -97,6 +105,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/positions.html"/>
   </url>
   <url>
+    <loc>https://asdtw.org/en/sitemap.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/sitemap.html"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/ja/</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/"/>
@@ -143,6 +159,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/positions.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/positions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/positions.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/sitemap.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/sitemap.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/sitemap.html"/>
   </url>
   <url>
     <loc>https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias.html</loc>
