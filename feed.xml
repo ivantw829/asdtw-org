@@ -7,6 +7,99 @@
   <updated>2026-12-07T00:00:00+08:00</updated>
   <author><name>福爾摩沙自閉大公社</name><uri>https://asdtw.org/</uri></author>
   <entry>
+    <title>精神病理學與偏見三部曲之一：DSM-5 的去脈絡化與精神病的主體</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/dsm5-decontextualization.html"/>
+    <id>https://asdtw.org/articles/dsm5-decontextualization.html</id>
+    <published>2026-12-07T00:00:00+08:00</published>
+    <updated>2026-12-07T00:00:00+08:00</updated>
+    <author><name>蛋</name></author>
+    <summary type="text">DSM-5 以列點的外顯症狀快速分類精神疾病，卻忽略病人的社會環境、成長背景與內在經驗。本文從 BPD 與 CPTSD 難以區分的困境談起，比較 DSM-5 與精神分析各自的長處與缺陷，並追問主觀經驗在心理學中的位置。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/dsm5-decontextualization.html">&lt;p class="lead"&gt;外顯症狀相同，是否代表病因相同？從 DSM-5 的分類邏輯，看精神病人主體經驗的消失。&lt;/p&gt;
+&lt;nav class="note toc" aria-label="本文目錄"&gt;
+          &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
+          &lt;ol&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization.html#s1"&gt;DSM-5 的設計理念與利益衝突&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization.html#s2"&gt;DSM-5 的去脈絡化問題&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization.html#s3"&gt;精神分析的主體敘事與缺陷&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization.html#s4"&gt;後現代困境：主觀與客觀之間&lt;/a&gt;&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/nav&gt;
+
+        &lt;h2 id="s1"&gt;DSM-5 的設計理念與利益衝突&lt;/h2&gt;
+
+        &lt;p&gt;DSM-5 的中文全稱為《&lt;strong&gt;精神疾病診斷與統計手冊&lt;/strong&gt;》&lt;strong&gt;第五版&lt;/strong&gt;，是目前最權威和普及的精神病理學診斷手冊，由美國精神醫學學會出版的分類學和診斷工具。&lt;/p&gt;
+
+        &lt;p&gt;現代大部分精神科醫師的診斷，若不是按照 DSM-5 的診斷準則進行，就是以《疾病和有關健康問題的國際統計分類》第十一次修訂本（ICD-11）進行。然而，這本極度權威的診斷手冊，實際上受到美國的社會問題影響，也存在不少爭議。此外，從精神病人的主體角度來看，診斷準則經常是過於片面和去脈絡化的（Stolorow，2023）。&lt;/p&gt;
+
+        &lt;p&gt;DSM-5 本意是為了統一精神疾病診斷的方式而訂立的學術權威工具，可謂是精神病理學科的聖經一般的存在。然而，其為了快速分類病人的精神疾病種類，選擇了列點形式描繪病人的外顯症狀，而忽略了病人所身處的社會環境、文化背景、個人成長和內在經歷等等因素。&lt;/p&gt;
+
+        &lt;p&gt;除此之外，更有不少人認為 DSM-5 的診斷標準很可能受到美國社會狀況影響而產生偏頗，例如有研究顯示約 60% 的 DSM-5 編寫員與美國藥廠或保險公司存在利益瓜葛（Davis 等，2024），讓人質疑這本手冊是否可能受到各方利益所影響，是否能夠客觀公正地反映診斷標準。&lt;/p&gt;
+
+        &lt;h2 id="s2"&gt;DSM-5 的去脈絡化問題&lt;/h2&gt;
+
+        &lt;p&gt;在 DSM-5 中，不同病因的病人可能因為外顯特徵相似而被分派到相同的診斷標籤之下，卻未必能夠真實反映病人的主體經驗，甚至病理化部分由社會問題導致的症狀。&lt;/p&gt;
+
+        &lt;p&gt;例如，邊緣型人格障礙（BPD）共有九條診斷條件，當中只要符合五條便達標確診，因此兩個同樣被診斷成 BPD 的病人可以僅僅分享一條共通的診斷條件，便被歸類為擁有同一個疾病。&lt;/p&gt;
+
+        &lt;p&gt;更存疑的是，外顯特徵相同，是否真的代表病因相同？&lt;/p&gt;
+
+        &lt;p&gt;例如，雖然複雜性創傷後壓力症候群（CPTSD）因為在 DSM-5 修訂期間尚未被完整發現和理解而未被編入手冊（ICD-11 則已經編入 CPTSD），但目前開始診斷 BPD 和 CPTSD 的醫生經常都會遇到一種困擾：BPD 和 CPTSD 兩種疾病的病症從外界看起來高度重疊，如何分辨兩者？&lt;/p&gt;
+
+        &lt;p&gt;這是現代心理學，尤其是 DSM-5，只研究可被外界客觀量化的病症的缺點。現代心理學對於創傷有非常嚴謹的定義，患者必須經歷過暴力事件、性侵害事件或重大社會事件（如戰爭等等）才算得上是一個明確的創傷事件：&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;PTSD 診斷的創傷是明顯符合定義的。&lt;/li&gt;
+          &lt;li&gt;CPTSD 那樣漫長的創傷環境（例如長期的排擠或欺凌）則很難被定義為明確創傷。&lt;/li&gt;
+          &lt;li&gt;BPD 那種充滿了主觀感受的、不被原生家庭鏡映情感的創傷，更是在現代心理學定義的創傷下徹底被漠視。&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;&lt;strong&gt;一旦背後創傷的形式與病因被忽略，這些病患便很難被分辨。&lt;/strong&gt;&lt;/p&gt;
+
+        &lt;p&gt;歸根究底，DSM-5 主要的問題在於過度著重從外界可量化的外顯病症上，而忽略了患者的具體病因與產生病因的生活環境，導致病患的主體經驗被消抹，亦容易將不同病因相同病症的患者歸類到一起，只能針對病症進行處理，卻難以真正處理病因。&lt;/p&gt;
+
+        &lt;h2 id="s3"&gt;精神分析的主體敘事與缺陷&lt;/h2&gt;
+
+        &lt;p&gt;精神分析屬於上世紀心理學的鼻祖，但由於難以被科學實證量化的關係，在現代心理學中不再備受重視，反而在臨床應用上保留了一定的重要性。&lt;/p&gt;
+
+        &lt;p&gt;之所以在這裡提起精神分析，是因為在面對主體的主觀經驗敘事理解上，精神分析遠勝於現代心理學。如上文提到 PTSD、CPTSD 和 BPD 之間的創傷差異，就是精神分析研究創傷的成果，而精神分析演化出來的心理動力學模型經常被視為更有效理解和處理人格障礙問題。&lt;/p&gt;
+
+        &lt;p&gt;精神分析具有它的獨特性與優勢：它從主體的角度理解創傷形成的方式，以及各種心理結構構成的病因。不少對於人格障礙的研究，以及創傷類型的研究，都是從精神分析開始的，而像筆者患有的 BPD，至今仍然沒有任何藥物能夠有效治療，只能透過辯證行為治療法學會與內在創傷結構共存。&lt;/p&gt;
+
+        &lt;p&gt;精神分析對待創傷的態度，遠比現代心理學的寬闊和深入，尤其它主張所有具備自我意識的人皆存在創傷，只是創傷的呈現方式與適應程度的差異，造成了不同的疾病。精神分析提出了許多病因的研究，例如對於自戀型人格障礙（NPD）的研究指出他們其實是由極端自卑的心理構成自戀的防衛機制，自戀僅僅是防衛的表徵，而不是病因。這些研究為各種疾病提出了深刻的洞見與理解。&lt;/p&gt;
+
+        &lt;p&gt;然而，精神分析同樣具備自己的缺陷。由於精神分析高度依賴主體的經驗敘事，而主觀性是很難在現代心理學的科學實證量化方法下得到驗證，因此無法成為現代心理學主流學派，被取代幾乎是必然的。&lt;/p&gt;
+
+        &lt;p&gt;在現代醫療系統講求效率與分類客觀明確的原則下，主體經驗被犧牲是難以避免的，而精神分析比起診斷工具，更適合被用來作為臨床心理治療的工具。&lt;/p&gt;
+
+        &lt;h2 id="s4"&gt;後現代困境：主觀與客觀之間&lt;/h2&gt;
+
+        &lt;p&gt;如果說精神分析為了主體經驗而犧牲客觀量化的可能性，而現代心理學為了客觀量化而犧牲了主體經驗的理解，那麼在拆解了這一切的矛盾後，剩下的問題只有：&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;如何讓主觀性與客觀性共存？&lt;/li&gt;
+          &lt;li&gt;我們是否可能在主體經驗與客觀量化之間找到折中點？或是創造超越主觀與客觀的新的標準？&lt;/li&gt;
+          &lt;li&gt;或是我們有一天會完全捨棄標準，單純以注視主體的方式理解彼此？&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;現代發展中，有一門心理科學叫做神經精神分析，旨在結合精神分析與神經腦科學知識，為這些本來主觀得無法被量化的病因，尋求可被客觀量化的生物指標。這或許是我們能夠結合兩者的一條希望之路，不過它的發展和實踐仍然需要時間。&lt;/p&gt;
+
+        &lt;p&gt;稍微退讓的話，我們目前這種按照 DSM-5 作為門診快速分類的工具、精神分析理論作為深入理解患者的心理治療工具的分工，也可以說是一種頗有效的分工方式，只是部分從業者似乎並不具備這種明確的識別能力，而照樣運用 DSM-5 的思維模式，在臨床上對病人進行病症分類，卻不完全理解病人的病因。這一點是仍然有待提高的意識。&lt;/p&gt;
+
+        &lt;p&gt;最近筆者看到了一些關於 DSM-6 的編寫討論，官方消息指 DSM-6 準備從生物學方面處理病因。然而，有人評論認為目前心理學界實際上並不存在明確的生物學病因共識，認為 DSM-6 是受到美國藥廠與保險公司影響，才會透過生物學方面進行分類，實際上學術證據仍然不足（Simons，2026）。至於是否屬陰謀論，就交由各位讀者自行判斷了。&lt;/p&gt;
+
+        &lt;p&gt;但我們活在這個客觀量化、科學實證至上的現代社會中，什麼時候才能承認&lt;strong&gt;主體經驗同樣具備重要性&lt;/strong&gt;，甚至是在心理學這個如此著重心理運作的學科之中不可被忽略的部分？現代心理學選擇了像其他科學領域一樣的科學實證方式建立，是否真的適合心理學這個範疇？這是我們仍然在尋求驗證的問題。&lt;/p&gt;
+&lt;aside class="article-sources" aria-labelledby="sources-title"&gt;
+        &lt;h2 id="sources-title"&gt;參考資料&lt;/h2&gt;
+        &lt;ol&gt;
+          &lt;li&gt;Davis, L. C., Diianni, A. T., Drumheller, S. R., Elansary, N. N., D'Ambrozio, G. N., Herrawi, F., Piper, B. J., &amp;amp; Cosgrove, L. (2024). Undisclosed financial conflicts of interest in DSM-5-TR: Cross sectional analysis. BMJ, 384, e076902. &lt;a href="https://doi.org/10.1136/bmj-2023-076902" target="_blank" rel="noopener"&gt;https://doi.org/10.1136/bmj-2023-076902&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;Simons, P. (2026, March 19). DSM-6 will be structured around biomarkers—despite acknowledgment there aren't any. Mad in America. &lt;a href="https://madinamerica.substack.com/p/dsm-6-will-be-structured-around-biomarkersdespit" target="_blank" rel="noopener"&gt;https://madinamerica.substack.com/p/dsm-6-will-be-structured-around-biomarkersdespit&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;Stolorow, R. D.（2023）。〈情緒困擾、創傷與本真性：現象學脈絡論的觀點〉。《哲學新媒體》。&lt;a href="https://philomedium.com/contributions/82865" target="_blank" rel="noopener"&gt;https://philomedium.com/contributions/82865&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;p class="sources-note"&gt;文章錯誤回報信箱：&lt;a href="mailto:info@asdtw.org"&gt;info@asdtw.org&lt;/a&gt;&lt;/p&gt;
+      &lt;/aside&gt;</content>
+    <category term="議題觀點"/>
+  </entry>
+  <entry>
     <title>中文區神經多樣自我倡議者名錄</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/neurodiverse-advocates-list.html"/>
     <id>https://asdtw.org/articles/neurodiverse-advocates-list.html</id>
