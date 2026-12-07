@@ -514,7 +514,7 @@ def profile_cards(blocks: list) -> str:
         elif not cards:
             die("[[卡片]] 之後必須先有 ### 小標")
         else:
-            if b.startswith("<p>身份與特質：") or b.startswith("<p>Identities"):
+            if b.startswith(("<p>身份與特質：", "<p>Identities", "<p>アイデンティティ")):
                 b = b.replace("<p>", '<p class="profile-traits">', 1)
             elif b.startswith("<ul>"):
                 b = b.replace("<ul>", '<ul class="profile-links">', 1)
