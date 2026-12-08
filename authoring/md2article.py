@@ -9,7 +9,10 @@
   4. 產生分享圖、sitemap、feed.xml、列表與上下篇，最後執行 check.py
 
 用法：
-  python3 authoring/md2article.py 原稿.md [--images 圖片資料夾]
+  python3 authoring/md2article.py 原稿.md [--images 圖片資料夾] [--force]
+
+原稿只用來第一次產生頁面；上架後以 HTML 為準，直接改 HTML。目標頁面已存在時會停止，
+加 --force 才覆蓋（會失去直接在 HTML 做的修改與定製內容）。
 
 原稿格式（範例見 authoring/article-sample.md）：
   ---
@@ -24,7 +27,7 @@
   action: pride-2026          # 選填：actions.html 的行動 id，文章頁會顯示「相關行動」連結
   readingTime: 6              # 選填，沒填就以每分鐘 400 字估算
   updated: 2026-12-01         # 選填：發布後修改過才填
-  draft: true                 # 選填：草稿。不進列表／sitemap／feed，頁面 noindex；拿掉後重跑就是正式發布
+  draft: true                 # 選填：草稿。不進列表／sitemap／feed，頁面 noindex；拿掉後加 --force 重跑就是正式發布
   ---
 
 譯文（英／日文版）：同一份格式另寫一份原稿，frontmatter 加 `lang: en` 或 `lang: ja`，slug 與中文原文相同，
@@ -818,11 +821,20 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     return re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: rep[m.group(1)], t)
 
 
+def guard_overwrite(out: Path, force: bool) -> None:
+    """上架後以 HTML 為準：沒有 --force 不覆蓋既有頁面。必須在寫入任何檔案之前呼叫。"""
+    if out.exists() and not force:
+        die(f"{out.relative_to(ROOT)} 已存在，沒有寫入任何檔案。上架後的文章請直接改 HTML；"
+            "確定要用原稿整頁覆蓋（手改與定製內容會消失）才加 --force")
+
+
 def main() -> None:
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
         print(__doc__)
         return
+    force = "--force" in args
+    args = [a for a in args if a != "--force"]
     images_dir = None
     if "--images" in args:
         k = args.index("--images")
@@ -830,7 +842,7 @@ def main() -> None:
         del args[k:k + 2]
     fm, body = parse_frontmatter(Path(args[0]).expanduser().read_text(encoding="utf-8"))
     if fm.get("lang"):
-        return main_translation(fm, body, images_dir)
+        return main_translation(fm, body, images_dir, force)
     for k in ("title", "slug", "date", "category", "tags", "summary", "lead"):
         if not fm.get(k):
             die(f"frontmatter 缺少 {k}")
@@ -839,6 +851,7 @@ def main() -> None:
     slug = fm["slug"]
     if not L.SLUG_RE.fullmatch(slug):
         die("slug 只能是小寫英文、數字與連字號")
+    guard_overwrite(L.ARTICLES_DIR / f"{slug}.html", force)
     for k in ("date", "updated"):
         if fm.get(k) and not L.DATE_RE.fullmatch(fm[k]):
             die(f"{k} 格式必須是 YYYY-MM-DD")
@@ -875,7 +888,7 @@ def main() -> None:
         if a["slug"] == slug:
             if a.get("translations"):
                 entry["translations"] = a["translations"]  # 重新產生原文時保留譯文登錄
-                print("! 這篇有譯文（" + "、".join(a["translations"]) + "）：原文內容改了的話，譯文也要跟著改並重新產生。")
+                print("! 這篇有譯文（" + "、".join(a["translations"]) + "）：原文內容改了的話，譯文頁也要跟著改。")
             data[k] = entry
             break
     else:
@@ -905,7 +918,7 @@ def rebuild() -> None:
     sys.exit(subprocess.run([py, str(au / "check.py")]).returncode)
 
 
-def main_translation(fm: dict, body: str, images_dir) -> None:
+def main_translation(fm: dict, body: str, images_dir, force: bool) -> None:
     """英／日文譯文：登錄在原文的 translations.<語系>，產生 <語系>/articles/<slug>.html。"""
     global LOC, NEW_WINDOW, NEW_WINDOW_HTML
     loc = fm["lang"]
@@ -923,6 +936,7 @@ def main_translation(fm: dict, body: str, images_dir) -> None:
     src = next((a for a in data if a["slug"] == slug and not L.is_external(a)), None)
     if src is None:
         die(f"data/articles.json 沒有 {slug}：請先上架中文原文，譯文的 slug 要與原文相同")
+    guard_overwrite(L.article_path(slug, loc), force)
     if fm.get("updated"):
         if not L.DATE_RE.fullmatch(fm["updated"]):
             die("updated 格式必須是 YYYY-MM-DD")
