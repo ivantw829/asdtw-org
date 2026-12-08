@@ -63,6 +63,34 @@
     <category term="行動記事"/>
   </entry>
   <entry>
+    <title>社群新增 Facebook 專頁</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/facebook-page-launch.html"/>
+    <id>https://asdtw.org/articles/facebook-page-launch.html</id>
+    <published>2026-12-08T00:00:00+08:00</published>
+    <updated>2026-12-08T00:00:00+08:00</updated>
+    <author><name>福爾摩沙自閉大公社</name></author>
+    <summary type="text">福爾摩沙自閉大公社現已開設 Facebook 專頁，網站頁尾已同步加入連結。除 Discord 社群本體外，也可透過 Facebook、Bluesky、Instagram 與 Threads 追蹤社群動態。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/facebook-page-launch.html">&lt;p class="lead"&gt;福爾摩沙自閉大公社現已開設 Facebook 專頁，方便習慣使用 Facebook 的朋友追蹤社群公告、文章與公開行動資訊。&lt;/p&gt;
+&lt;p&gt;福爾摩沙自閉大公社現已開設 Facebook 專頁，讓更多使用不同社群平台的朋友能夠接觸到本站文章、社群公告與公開行動資訊。網站頁尾的「社群平台與聯絡」區塊已同步更新連結。&lt;/p&gt;
+
+        &lt;p&gt;&lt;a class="link-standalone" href="https://www.facebook.com/profile.php?id=61597077491814" target="_blank" rel="noopener"&gt;前往福爾摩沙自閉大公社 Facebook 專頁&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+
+        &lt;h2 id="s1"&gt;目前的官方社群平台&lt;/h2&gt;
+
+        &lt;p&gt;目前福爾摩沙自閉大公社的官方管道如下：&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="https://discord.gg/NV6Y4vcUNt" target="_blank" rel="noopener"&gt;Discord 社群&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;：社員日常交流與參與活動的主要空間，加入前請先閱讀 &lt;a href="https://asdtw.org/about.html"&gt;關於與加入須知&lt;/a&gt;。&lt;/li&gt;
+          &lt;li&gt;&lt;a href="https://www.facebook.com/profile.php?id=61597077491814" target="_blank" rel="noopener"&gt;Facebook&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="https://bsky.app/profile/asdtw.org" target="_blank" rel="noopener"&gt;Bluesky&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="https://www.instagram.com/asdtw_org/" target="_blank" rel="noopener"&gt;Instagram&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="https://www.threads.com/@asdtw_org" target="_blank" rel="noopener"&gt;Threads&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;社群的核心互動仍在 Discord 內進行，各社群平台則作為對外發布與追蹤的管道。如需聯繫管理團隊或洽談合作，歡迎參閱 &lt;a href="https://asdtw.org/accessibility.html"&gt;無障礙與聯絡&lt;/a&gt; 與 &lt;a href="https://asdtw.org/collaborate.html"&gt;合作、採訪與研究須知&lt;/a&gt;。&lt;/p&gt;</content>
+    <category term="社群公告"/>
+  </entry>
+  <entry>
     <title>站出來！爭取家務移工合理薪資與休假權益</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/migrant-care-workers-rally.html"/>
     <id>https://asdtw.org/articles/migrant-care-workers-rally.html</id>
