@@ -14,7 +14,7 @@ draft: true
 
 ## 段落與強調
 
-一般段落直接寫。重點可以用 **粗體** 標示，會有淡黃色螢光筆效果。站內連結寫成 [加入須知](/about.html)，外部連結寫成 [W3C 無障礙指引](https://www.w3.org/WAI/standards-guidelines/wcag/)，會自動標示另開新視窗。好幾個連結文字相同時（例如參考資料裡的「全文」），在網址後加上引號包住的補充，寫成 [全文](https://www.w3.org/WAI/standards-guidelines/wcag/ "WCAG 2.2 標準")，補充只給螢幕閱讀器讀，用來分辨連結目的。
+一般段落直接寫。重點可以用 **粗體** 標示，會有淡黃色螢光筆效果。站內連結寫成 [加入須知](/about)，外部連結寫成 [W3C 無障礙指引](https://www.w3.org/WAI/standards-guidelines/wcag/)，會自動標示另開新視窗。好幾個連結文字相同時（例如參考資料裡的「全文」），在網址後加上引號包住的補充，寫成 [全文](https://www.w3.org/WAI/standards-guidelines/wcag/ "WCAG 2.2 標準")，補充只給螢幕閱讀器讀，用來分辨連結目的。
 
 ### 小標
 

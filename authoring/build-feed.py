@@ -14,6 +14,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import articles_lib as L  # noqa: E402
+import i18n as I  # noqa: E402
 
 FEED = L.ROOT / "feed.xml"
 TZ = "T00:00:00+08:00"  # 只有日期，沒有時間
@@ -51,7 +52,7 @@ def render() -> str:
     out = ['<?xml version="1.0" encoding="utf-8"?>',
            '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hant-TW">',
            f"  <title>{escape(L.SITE_NAME)}｜文章</title>",
-           f'  <link rel="alternate" type="text/html" href="{b}/articles.html"/>',
+           f'  <link rel="alternate" type="text/html" href="{I.page_url(b, I.DEFAULT_LOCALE, 'articles.html')}"/>',
            f'  <link rel="self" type="application/atom+xml" href="{b}/feed.xml"/>',
            f"  <id>{b}/</id>",
            f"  <updated>{feed_updated}{TZ}</updated>",
