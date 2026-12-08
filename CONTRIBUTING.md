@@ -116,6 +116,7 @@ git push
 - 草稿（`draft: true`）不會出現在列表、sitemap 與訂閱源，但知道網址的人看得到，不要放敏感內容。
 - **譯文（英／日文版）**：原文上架後，另寫一份原稿，frontmatter 加 `lang: en` 或 `lang: ja`，`slug` 與原文相同，只填 `title`、`tags`（逐一翻譯，數量與原文相同）、`summary`、`lead`，選填 `readingTime`、`updated`；日期、分類、作者、行動沿用原文。`## 參考資料` 依語系寫成 `## References`／`## 参考資料`，`[[目錄]]`、`[[提示框：…]]` 照用中文寫法。選舉視覺化區塊裡的政黨、狀態（`{{國民黨}}`、`{{當選}}`、清單的政黨欄與狀態欄）與 `[[縣市圖]]` 的縣市欄也照寫中文代號，頁面上會換成 `authoring/i18n.py` 的 `LOCALES[…]["viz"]` 譯名；標題、姓名、選區等其他欄位寫譯文。同樣用 `md2article.py` 產生 `en/articles/<slug>.html`／`ja/articles/<slug>.html`，登錄在原文的 `translations` 欄位；頁首會註明是譯文並連回原文、以原文為準。英／日文列表、上下篇、語言切換器與 hreflang 都會自動連到譯文。譯文分享圖用 `authoring/og/article-card-i18n.html` 產生（`assets/img/og/<語系>/<slug>.jpg`），與中文分享圖分開，改它不會讓中文分享圖重產。訂閱源只收中文原文。
 - 原文改過後，譯文頁也要跟著改。用 `--force` 重產原文時，`md2article.py` 會保留 `translations` 並提醒。
+- 〈中文區神經多樣自我倡議者名錄〉（`neurodiverse-advocates-list`）的原稿由 `python3 scripts/build_directory.py 回應檔.ods -o neurodiverse-advocates-list.md` 從登錄表的回應檔（.ods、.csv、.xlsx）產生，名單依名稱排序，只列同意公開的登錄者，再交給 `md2article.py`。這篇已上架，平常增修直接改 HTML；只有要整份重建時才用腳本產生原稿並以 `--force` 覆蓋，會蓋掉手改的內容。
 - 刪除文章：刪掉 `articles/<slug>.html`（與譯文頁）和 `data/articles.json` 那一筆，再跑 `python3 authoring/build-og.py --articles`、`build-lists.py`、`build-feed.py`、`build-sitemap.py`。
 
 ## 5. 無障礙規範（嚴格實施，CI 強制）
