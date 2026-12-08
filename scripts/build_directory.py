@@ -458,7 +458,7 @@ def render_markdown(
     intro = (
         f"本名錄收錄同意公開的中文區神經多樣自我倡議者，資料皆由本人填寫。"
         "名單依名稱排序。"
-        "想登錄這份名錄，請看[〈中文區神經多樣自我倡議者名錄開放登錄〉](/articles/neurodiverse-advocates-directory.html)；"
+        "想登錄這份名錄，請看[〈中文區神經多樣自我倡議者名錄開放登錄〉](/articles/neurodiverse-advocates-directory)；"
         "若想修改或移除自己的資料，請寫信至 [info@asdtw.org](mailto:info@asdtw.org)。"
     )
 

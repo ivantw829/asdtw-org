@@ -404,6 +404,10 @@ for name, pg in pages.items():
                 target_name = path.lstrip("/") + "index.html"
             else:
                 target_name = path.lstrip("/")
+                if target_name + ".html" in pages:  # 網址不帶 .html：/about → about.html
+                    target_name += ".html"
+                elif target_name in pages:
+                    err(name, f"站內連結不要寫 .html（請用 {I.url_path(target_name)}）：{href}")
             if not path.startswith("/") and path != "":
                 err(name, f"站內連結請用 / 開頭的絕對路徑：{href}")
             elif target_name not in pages and not (not frag and (ROOT / target_name).is_file()):
@@ -767,7 +771,7 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
             err(name, f"hreflang 應為 {want_alt}（請執行 python3 authoring/build-lists.py）")
     elif pg.alternates:
         err(name, "只有一種語系的文章不應有 hreflang")
-    if loc != AL.DEFAULT_LOCALE and f'href="/{AL.article_rel(slug)}"' not in raw:
+    if loc != AL.DEFAULT_LOCALE and f'href="{AL.article_href(slug)}"' not in raw:
         err(name, "譯文必須連回中文原文")
     try:
         graph = json.loads(pg.ldjson[0]).get("@graph", []) if pg.ldjson else []

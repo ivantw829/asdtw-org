@@ -58,7 +58,7 @@ bash authoring/ship.sh "content(actions): 新增某某行動紀錄"
 ```bash
 git switch main && git pull
 git switch -c content/<名稱>
-# 修改、預覽（python3 -m http.server 8000）
+# 修改、預覽（python3 authoring/serve.py 8000；網址不帶 .html，不能用 python3 -m http.server）
 git add -A && git commit        # hook 會更新 sitemap、跑 check.py、驗證 commit 格式
 git push
 gh pr create --fill && gh pr merge --auto --squash
@@ -105,14 +105,14 @@ git push
 
 1. 照 `authoring/article-sample.md` 的格式寫原稿（想先看版型，可在本機對它跑 md2article，看完刪掉產出的頁面與 JSON 那一筆，不要提交）（frontmatter：`title`、`slug`、`date`、`category`、`tags`、`summary`、`lead`，選填 `author`、`action`、`updated`、`draft`）。分類只有「行動記事、社群公告、議題觀點、技術教學」；副標籤先看 `data/articles.json` 已有哪些，意思相近就沿用。
 2. `python3 authoring/md2article.py 原稿.md --images 圖片資料夾`：產生 `articles/<slug>.html`、登錄 `data/articles.json`、轉 webp、產分享圖（需 Chrome）、更新列表／上下篇／訂閱源／sitemap，最後跑 `check.py`。目標頁面已存在時腳本會停止；只有還沒手改過的頁面（例如草稿轉正式）才加 `--force` 用原稿覆蓋。
-3. 本機預覽 `/articles/<slug>.html` 與 `/articles.html`，確認後 `bash authoring/ship.sh "content(article): 新增〈標題〉"`。
+3. 本機預覽 `/articles/<slug>` 與 `/articles`，確認後 `bash authoring/ship.sh "content(article): 新增〈標題〉"`。
 
 - 作者可用筆名，沒填就是社群名義；未經本人同意不寫社員的真名。
 - 選舉、開票這類數據文章可用視覺化區塊：行內 `{{國民黨}}`（政黨色點）與 `{{當選}}`／`{{未定}}`／`{{未當選}}`（狀態標籤），區塊 `[[數字卡]]`、`[[席次：標題]]`、`[[縣市圖：標題]]`、`[[對決：縣市｜開票進度]]`、`[[候選人]]`，格式寫在 `md2article.py` 開頭。政黨色票是 `style.css` 的 `--party-*`（五組配色都要有，高對比改用框線樣式區分），新政黨要同時登錄 `md2article.py` 的 `PARTIES` 與色票。色塊只是輔助，政黨與狀態一定也要有文字。
 - 需要內嵌頭像框合成器的文章可用 `[[頭像框合成器]]`：`md2article.py` 會產生無 JS 提示框與預設 `hidden` 的合成器區塊（介面文字在 `i18n.py` 的 `avatar_frame`），並在該頁以 defer 載入 `assets/js/avatar-frame.js`，全程在訪客瀏覽器本機 `<canvas>` 合成、不連外也不存資料；訂閱源會自動移除互動表單、保留提示框。
 - 圖片寫成 `![替代文字](檔名 "圖說")`，替代文字不超過 75 個中文字（英文 150 字元）；需要更詳細的描述時，在下一行寫 `[[圖片完整說明：……]]`，會收合在圖片下方。連結一律寫成 `[描述文字](網址)`，不要直接貼網址。
 - 現場照片可以放，但人臉與其他可辨識個人的特徵必須先模糊處理，並附替代文字與圖說；不放社員截圖。說明用的圖重畫成示意圖，圖說標明「示意圖」，圖中資訊在正文也要有文字。
-- 文章列表、上下篇與首頁「最新文章」都由腳本產生（見第 9 節），不要手改。列表頁全部文章由新到舊排列，卡片標示分類；文章頁的分類標籤連到列表頁並預先篩選該分類（`articles.html?category=<代號>`，`check.py` 會驗證）。列表前有分類篩選按鈕（也由 `build-lists.py` 產生，只列有文章的分類），由 `assets/js/article-filter.js` 啟用：沒有 JavaScript 時按鈕不顯示、列出全部文章；篩選結果會告知報讀器，所選分類保留在網址 `?category=<代號>`。新增分類時，要在 `articles_lib.py` 的 `CATEGORY_KEYS` 加英數代號、在 `i18n.py` 的 `categories` 加譯名。`articles.html` 公開（index）時導覽必須有「文章」，反之亦然，`check.py` 會驗證。
+- 文章列表、上下篇與首頁「最新文章」都由腳本產生（見第 9 節），不要手改。列表頁全部文章由新到舊排列，卡片標示分類；文章頁的分類標籤連到列表頁並預先篩選該分類（`/articles?category=<代號>`，`check.py` 會驗證）。列表前有分類篩選按鈕（也由 `build-lists.py` 產生，只列有文章的分類），由 `assets/js/article-filter.js` 啟用：沒有 JavaScript 時按鈕不顯示、列出全部文章；篩選結果會告知報讀器，所選分類保留在網址 `?category=<代號>`。新增分類時，要在 `articles_lib.py` 的 `CATEGORY_KEYS` 加英數代號、在 `i18n.py` 的 `categories` 加譯名。`articles.html` 公開（index）時導覽必須有「文章」，反之亦然，`check.py` 會驗證。
 - 草稿（`draft: true`）不會出現在列表、sitemap 與訂閱源，但知道網址的人看得到，不要放敏感內容。
 - **譯文（英／日文版）**：原文上架後，另寫一份原稿，frontmatter 加 `lang: en` 或 `lang: ja`，`slug` 與原文相同，只填 `title`、`tags`（逐一翻譯，數量與原文相同）、`summary`、`lead`，選填 `readingTime`、`updated`；日期、分類、作者、行動沿用原文。`## 參考資料` 依語系寫成 `## References`／`## 参考資料`，`[[目錄]]`、`[[提示框：…]]` 照用中文寫法。選舉視覺化區塊裡的政黨、狀態（`{{國民黨}}`、`{{當選}}`、清單的政黨欄與狀態欄）與 `[[縣市圖]]` 的縣市欄也照寫中文代號，頁面上會換成 `authoring/i18n.py` 的 `LOCALES[…]["viz"]` 譯名；標題、姓名、選區等其他欄位寫譯文。同樣用 `md2article.py` 產生 `en/articles/<slug>.html`／`ja/articles/<slug>.html`，登錄在原文的 `translations` 欄位；頁首會註明是譯文並連回原文、以原文為準。英／日文列表、上下篇、語言切換器與 hreflang 都會自動連到譯文。譯文分享圖用 `authoring/og/article-card-i18n.html` 產生（`assets/img/og/<語系>/<slug>.jpg`），與中文分享圖分開，改它不會讓中文分享圖重產。訂閱源只收中文原文。
 - 原文改過後，譯文頁也要跟著改。用 `--force` 重產原文時，`md2article.py` 會保留 `translations` 並提醒。
@@ -144,6 +144,7 @@ git push
 ## 6. Meta／SEO 規範（CI 強制）
 
 - 每頁需有 canonical、`robots`（404 為 `noindex`）、50～160 字的 description、OG／Twitter 圖（`twitter:card` 為 `summary_large_image`）與 favicon／apple-touch-icon。
+- 網址不帶 `.html`：站內連結、canonical、og:url、hreflang 一律寫 `/about`、`/articles/<slug>`，首頁寫 `/`、`/en/`（檔案仍是 `.html`，GitHub Pages 會自動對應；`check.py` 會擋下帶 `.html` 的站內連結）。
 - 首頁需有 Organization＋WebSite JSON-LD，內頁需有 BreadcrumbList（最後一項須等於 canonical）。刻意不放 Event（行動沒有街道地址）；JSON-LD 不得出現所屬團體名稱或舊信箱。
 - 改站名、標語或分享圖設計後執行 `python3 authoring/build-og.py`（需 Chrome）並提交 `assets/img/` 的產物；`og.jpg` 必須是 1200×630、小於 300KB。
 - 文章頁的分享圖是 `assets/img/og/<slug>.jpg`（`authoring/og/article-card.html` 產生），標題或分類改了會被判定過期，`check.py` 會提示重產。個別文章需要專屬分享圖時，在 `authoring/og/custom/<slug>.html` 放一份 1200×630 的範本（內容寫死、不帶參數），`build-og.py` 會改用它產生原文的分享圖，改範本同樣會被判定過期；譯文仍用通用範本。

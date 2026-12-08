@@ -398,11 +398,19 @@ def is_localized_public(rel: str) -> bool:
     return base_page(rel) in PUBLIC_PAGES
 
 
+def url_path(rel: str) -> str:
+    """檔案相對路徑 → 網址路徑（不帶 .html）：'index.html' → '/'、'en/index.html' → '/en/'、
+    'en/about.html' → '/en/about'、'articles/foo.html' → '/articles/foo'。
+    GitHub Pages 與 authoring/serve.py 都會把 /about 對應到 about.html。"""
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[:-len("index.html")]
+    return "/" + rel.removesuffix(".html")
+
+
 def page_href(locale: str, page: str) -> str:
-    prefix = LOCALES[locale]["prefix"]
-    if page == "index.html":
-        return f"{prefix}/"
-    return f"{prefix}/{page}"
+    return LOCALES[locale]["prefix"] + url_path(page)
 
 
 def page_url(base: str, locale: str, page: str) -> str:
@@ -410,11 +418,7 @@ def page_url(base: str, locale: str, page: str) -> str:
 
 
 def canonical_url(base: str, rel: str) -> str:
-    if rel == "index.html":
-        return f"{base}/"
-    if rel.endswith("/index.html"):
-        return f"{base}/{rel[:-len('index.html')]}"
-    return f"{base}/{rel}"
+    return f"{base}{url_path(rel)}"
 
 
 def lang_switch_target(rel: str, target_locale: str) -> str:

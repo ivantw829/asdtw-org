@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hant-TW">
   <title>福爾摩沙自閉大公社｜文章</title>
-  <link rel="alternate" type="text/html" href="https://asdtw.org/articles.html"/>
+  <link rel="alternate" type="text/html" href="https://asdtw.org/articles"/>
   <link rel="self" type="application/atom+xml" href="https://asdtw.org/feed.xml"/>
   <id>https://asdtw.org/</id>
   <updated>2026-12-08T00:00:00+08:00</updated>
   <author><name>福爾摩沙自閉大公社</name><uri>https://asdtw.org/</uri></author>
   <entry>
     <title>百工百業挺人權：12 月 12 日巴勒斯坦團結遊行</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/palestine-solidarity-march-2026.html"/>
-    <id>https://asdtw.org/articles/palestine-solidarity-march-2026.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/palestine-solidarity-march-2026"/>
+    <id>https://asdtw.org/articles/palestine-solidarity-march-2026</id>
     <published>2026-12-08T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">12 月 12 日（六）13:30，台灣巴勒斯坦自由連線在華山文創園區大門口舉辦「百工百業挺人權：巴勒斯坦團結遊行」。福爾摩沙自閉大公社將到場聲援，本文整理遊行資訊、主辦單位的呼籲與志工報名方式。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/palestine-solidarity-march-2026.html">&lt;p class="lead"&gt;12 月 12 日下午 1 點半，華山文創園區大門口，我們到場聲援巴勒斯坦團結遊行。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/palestine-solidarity-march-2026">&lt;p class="lead"&gt;12 月 12 日下午 1 點半，華山文創園區大門口，我們到場聲援巴勒斯坦團結遊行。&lt;/p&gt;
 &lt;p&gt;12 月 12 日（六），台灣巴勒斯坦自由連線將舉辦「百工百業挺人權：巴勒斯坦團結遊行」。福爾摩沙自閉大公社會到場聲援，也歡迎關心這項議題的朋友一起參加。&lt;/p&gt;
 
         &lt;h2 id="s1"&gt;活動資訊&lt;/h2&gt;
@@ -64,13 +64,13 @@
   </entry>
   <entry>
     <title>把人當成「風險」：〈移工管理專法〉提案錯在哪裡</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/migrant-worker-management-act.html"/>
-    <id>https://asdtw.org/articles/migrant-worker-management-act.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/migrant-worker-management-act"/>
+    <id>https://asdtw.org/articles/migrant-worker-management-act</id>
     <published>2026-12-08T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
     <author><name>賴奕帆</name></author>
     <summary type="text">公共政策網路參與平臺的〈移工管理專法〉提案，主張扣薪作保證金、排除勞健保、失聯即集中收容。本文查核提案的事實基礎，從左翼與批判社會學分析它對移工、本國勞工與身心障礙家庭的影響，並提出替代方案。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/migrant-worker-management-act.html">&lt;p class="lead"&gt;仲介債務、轉職限制與照顧缺口造成的問題，被改寫成移工個人的過錯，再由最弱勢的一方受罰。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/migrant-worker-management-act">&lt;p class="lead"&gt;仲介債務、轉職限制與照顧缺口造成的問題，被改寫成移工個人的過錯，再由最弱勢的一方受罰。&lt;/p&gt;
 &lt;p&gt;&lt;a class="link-standalone" href="https://youtu.be/ZpKPrOTZ7z8" target="_blank" rel="noopener"&gt;觀看本文影音版：YouTube〈我們歧視移工。〉（約 17 分鐘）&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
         &lt;p&gt;&lt;a class="link-standalone" href="https://www.youtube.com/playlist?list=PLTbcGwJ1jaJE" target="_blank" rel="noopener"&gt;分段短影音：YouTube 播放清單（8 部短影音與完整版）&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
 
@@ -88,16 +88,16 @@
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s1"&gt;一則逾 5,300 人附議的提案&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s2"&gt;一、失聯是誰製造的？&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s3"&gt;二、「責任對等」？權力從來不對等&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s4"&gt;三、「零負擔」神話與福利沙文主義&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s5"&gt;四、限制出境、生物辨識與集中收容：例外狀態的日常化&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s6"&gt;五、「本勞優先」如何把階級矛盾變成族群矛盾&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s7"&gt;六、我們社群為什麼要在乎：照顧鏈與「誰是負擔」&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s8"&gt;七、左翼的替代方案&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s9"&gt;結語&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act.html#s10"&gt;查證與限制說明&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s1"&gt;一則逾 5,300 人附議的提案&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s2"&gt;一、失聯是誰製造的？&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s3"&gt;二、「責任對等」？權力從來不對等&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s4"&gt;三、「零負擔」神話與福利沙文主義&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s5"&gt;四、限制出境、生物辨識與集中收容：例外狀態的日常化&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s6"&gt;五、「本勞優先」如何把階級矛盾變成族群矛盾&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s7"&gt;六、我們社群為什麼要在乎：照顧鏈與「誰是負擔」&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s8"&gt;七、左翼的替代方案&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s9"&gt;結語&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/migrant-worker-management-act#s10"&gt;查證與限制說明&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -207,13 +207,13 @@
   </entry>
   <entry>
     <title>當精神疾病成為攻擊的武器：我們如何看待網路霸凌與人格尊嚴？</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/mental-illness-as-weapon.html"/>
-    <id>https://asdtw.org/articles/mental-illness-as-weapon.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/mental-illness-as-weapon"/>
+    <id>https://asdtw.org/articles/mental-illness-as-weapon</id>
     <published>2026-12-08T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
     <author><name>書書</name></author>
     <summary type="text">在 Threads 分享心理健康狀況後，精神疾病與自殺念頭卻成為他人攻擊的素材。本文從親身經歷出發，討論公開脆弱、批評與傷害的界線，以及心理健康去污名化落實了多少。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/mental-illness-as-weapon.html">&lt;p class="lead"&gt;公開談論心理疾病，是促進理解，還是讓自己更容易被攻擊？一段親身經歷帶來的思考。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/mental-illness-as-weapon">&lt;p class="lead"&gt;公開談論心理疾病，是促進理解，還是讓自己更容易被攻擊？一段親身經歷帶來的思考。&lt;/p&gt;
 &lt;div class="note"&gt;
           &lt;p class="note-title"&gt;內容提醒&lt;/p&gt;
           &lt;p&gt;本文提及自殺念頭、以死亡相關言詞羞辱、網路霸凌，以及與性有關的不實指控。如果閱讀時感到不適，可以先暫停，需要有人陪伴或協助時，請撥打安心專線 1925（24 小時免付費）。&lt;/p&gt;
@@ -278,13 +278,13 @@
   </entry>
   <entry>
     <title>社群新增 Facebook 專頁</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/facebook-page-launch.html"/>
-    <id>https://asdtw.org/articles/facebook-page-launch.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/facebook-page-launch"/>
+    <id>https://asdtw.org/articles/facebook-page-launch</id>
     <published>2026-12-08T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">福爾摩沙自閉大公社現已開設 Facebook 專頁，網站頁尾已同步加入連結。除 Discord 社群本體外，也可透過 Facebook、Bluesky、Instagram 與 Threads 追蹤社群動態。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/facebook-page-launch.html">&lt;p class="lead"&gt;福爾摩沙自閉大公社現已開設 Facebook 專頁，方便習慣使用 Facebook 的朋友追蹤社群公告、文章與公開行動資訊。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/facebook-page-launch">&lt;p class="lead"&gt;福爾摩沙自閉大公社現已開設 Facebook 專頁，方便習慣使用 Facebook 的朋友追蹤社群公告、文章與公開行動資訊。&lt;/p&gt;
 &lt;p&gt;福爾摩沙自閉大公社現已開設 Facebook 專頁，讓更多使用不同社群平台的朋友能夠接觸到本站文章、社群公告與公開行動資訊。網站頁尾的「社群平台與聯絡」區塊已同步更新連結。&lt;/p&gt;
 
         &lt;p&gt;&lt;a class="link-standalone" href="https://www.facebook.com/profile.php?id=61597077491814" target="_blank" rel="noopener"&gt;前往福爾摩沙自閉大公社 Facebook 專頁&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
@@ -294,25 +294,25 @@
         &lt;p&gt;目前福爾摩沙自閉大公社的官方管道如下：&lt;/p&gt;
 
         &lt;ul&gt;
-          &lt;li&gt;&lt;a href="https://discord.gg/NV6Y4vcUNt" target="_blank" rel="noopener"&gt;Discord 社群&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;：社員日常交流與參與活動的主要空間，加入前請先閱讀 &lt;a href="https://asdtw.org/about.html"&gt;關於與加入須知&lt;/a&gt;。&lt;/li&gt;
+          &lt;li&gt;&lt;a href="https://discord.gg/NV6Y4vcUNt" target="_blank" rel="noopener"&gt;Discord 社群&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;：社員日常交流與參與活動的主要空間，加入前請先閱讀 &lt;a href="https://asdtw.org/about"&gt;關於與加入須知&lt;/a&gt;。&lt;/li&gt;
           &lt;li&gt;&lt;a href="https://www.facebook.com/profile.php?id=61597077491814" target="_blank" rel="noopener"&gt;Facebook&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
           &lt;li&gt;&lt;a href="https://bsky.app/profile/asdtw.org" target="_blank" rel="noopener"&gt;Bluesky&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
           &lt;li&gt;&lt;a href="https://www.instagram.com/asdtw_org/" target="_blank" rel="noopener"&gt;Instagram&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
           &lt;li&gt;&lt;a href="https://www.threads.com/@asdtw_org" target="_blank" rel="noopener"&gt;Threads&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
 
-        &lt;p&gt;社群的核心互動仍在 Discord 內進行，各社群平台則作為對外發布與追蹤的管道。如需聯繫管理團隊或洽談合作，歡迎參閱 &lt;a href="https://asdtw.org/accessibility.html"&gt;無障礙與聯絡&lt;/a&gt; 與 &lt;a href="https://asdtw.org/collaborate.html"&gt;合作、採訪與研究須知&lt;/a&gt;。&lt;/p&gt;</content>
+        &lt;p&gt;社群的核心互動仍在 Discord 內進行，各社群平台則作為對外發布與追蹤的管道。如需聯繫管理團隊或洽談合作，歡迎參閱 &lt;a href="https://asdtw.org/accessibility"&gt;無障礙與聯絡&lt;/a&gt; 與 &lt;a href="https://asdtw.org/collaborate"&gt;合作、採訪與研究須知&lt;/a&gt;。&lt;/p&gt;</content>
     <category term="社群公告"/>
   </entry>
   <entry>
     <title>為邱和順而走：12 月 10 日一起走向總統府</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/chiou-ho-shun-walk-2026.html"/>
-    <id>https://asdtw.org/articles/chiou-ho-shun-walk-2026.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/chiou-ho-shun-walk-2026"/>
+    <id>https://asdtw.org/articles/chiou-ho-shun-walk-2026</id>
     <published>2026-12-08T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">民間團體於 12 月 6 日至 10 日舉辦徒步行動「風調和順——為邱和順而走，公義何時順？」，請求總統特赦邱和順。福爾摩沙自閉大公社預計於 12 月 10 日 12:00 從台北土城看守所段加入同行。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/chiou-ho-shun-walk-2026.html">&lt;p class="lead"&gt;12 月 10 日世界人權日中午 12 點，台北土城看守所，我們加入同行。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/chiou-ho-shun-walk-2026">&lt;p class="lead"&gt;12 月 10 日世界人權日中午 12 點，台北土城看守所，我們加入同行。&lt;/p&gt;
 &lt;p&gt;民間團體發起五天徒步行動「風調和順——為邱和順而走，公義何時順？」，自 12 月 6 日起由苗栗竹南出發，12 月 10 日抵達總統府，請求總統特赦邱和順。福爾摩沙自閉大公社預計於 12 月 10 日 12:00，從台北土城看守所段加入同行，也歡迎關心的朋友一起參加。&lt;/p&gt;
 
         &lt;h2 id="s1"&gt;為什麼走&lt;/h2&gt;
@@ -361,13 +361,13 @@
   </entry>
   <entry>
     <title>站出來！爭取家務移工合理薪資與休假權益</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/migrant-care-workers-rally.html"/>
-    <id>https://asdtw.org/articles/migrant-care-workers-rally.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/migrant-care-workers-rally"/>
+    <id>https://asdtw.org/articles/migrant-care-workers-rally</id>
     <published>2026-12-07T00:00:00+08:00</published>
     <updated>2026-12-08T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">12 月 20 日（週日）上午 10 點，台灣照顧勞動產業工會在台北車站東一門外火車頭小廣場集會，爭取家務移工合理薪資與休假權益。福爾摩沙自閉大公社與火花–台灣革命共產黨、臺灣社會主義民主運動聯誼會、東海工學社聯合聲援，邀請大家到場。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/migrant-care-workers-rally.html">&lt;p class="lead"&gt;12 月 20 日上午 10 點，台北車站東一門外火車頭小廣場，一起為照顧勞動者的權益發聲。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/migrant-care-workers-rally">&lt;p class="lead"&gt;12 月 20 日上午 10 點，台北車站東一門外火車頭小廣場，一起為照顧勞動者的權益發聲。&lt;/p&gt;
 &lt;p&gt;親愛的夥伴們：&lt;/p&gt;
 
         &lt;p&gt;家務移工長期支撐著無數家庭與照顧需求，然而他們的勞動權益與休假保障卻屢遭忽視。為了讓移工夥伴的聲音被聽見，我們將於 12 月 20 日挺身而出，共同爭取合理的勞動條件！&lt;/p&gt;
@@ -449,20 +449,20 @@
   </entry>
   <entry>
     <title>精神病理學與偏見三部曲之一：DSM-5 的去脈絡化與精神病的主體</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/dsm5-decontextualization.html"/>
-    <id>https://asdtw.org/articles/dsm5-decontextualization.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/dsm5-decontextualization"/>
+    <id>https://asdtw.org/articles/dsm5-decontextualization</id>
     <published>2026-12-07T00:00:00+08:00</published>
     <updated>2026-12-07T00:00:00+08:00</updated>
     <author><name>蛋</name></author>
     <summary type="text">DSM-5 以列點的外顯症狀快速分類精神疾病，卻忽略病人的社會環境、成長背景與內在經驗。本文從 BPD 與 CPTSD 難以區分的困境談起，比較 DSM-5 與精神分析各自的長處與缺陷，並追問主觀經驗在心理學中的位置。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/dsm5-decontextualization.html">&lt;p class="lead"&gt;外顯症狀相同，是否代表病因相同？從 DSM-5 的分類邏輯，看精神病人主體經驗的消失。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/dsm5-decontextualization">&lt;p class="lead"&gt;外顯症狀相同，是否代表病因相同？從 DSM-5 的分類邏輯，看精神病人主體經驗的消失。&lt;/p&gt;
 &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization.html#s1"&gt;DSM-5 的設計理念與利益衝突&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization.html#s2"&gt;DSM-5 的去脈絡化問題&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization.html#s3"&gt;精神分析的主體敘事與缺陷&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization.html#s4"&gt;後現代困境：主觀與客觀之間&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization#s1"&gt;DSM-5 的設計理念與利益衝突&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization#s2"&gt;DSM-5 的去脈絡化問題&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization#s3"&gt;精神分析的主體敘事與缺陷&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/dsm5-decontextualization#s4"&gt;後現代困境：主觀與客觀之間&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -542,18 +542,18 @@
   </entry>
   <entry>
     <title>中文區神經多樣自我倡議者名錄</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/neurodiverse-advocates-list.html"/>
-    <id>https://asdtw.org/articles/neurodiverse-advocates-list.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/neurodiverse-advocates-list"/>
+    <id>https://asdtw.org/articles/neurodiverse-advocates-list</id>
     <published>2026-12-06T00:00:00+08:00</published>
     <updated>2026-12-07T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">收錄同意公開的中文區神經多樣自我倡議者共 15 位，整理各倡議者的自我簡介、神經多樣性身份或特質與公開社群平台連結，讓大眾認識並促進倡議者彼此交流。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/neurodiverse-advocates-list.html">&lt;p class="lead"&gt;收錄同意公開的中文區神經多樣自我倡議者簡介與社群連結，資料由當事人自行填寫。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/neurodiverse-advocates-list">&lt;p class="lead"&gt;收錄同意公開的中文區神經多樣自我倡議者簡介與社群連結，資料由當事人自行填寫。&lt;/p&gt;
 &lt;div class="note"&gt;
-          &lt;p&gt;&lt;strong&gt;常設頁面已上線：&lt;/strong&gt;這份名錄現已升級為網站的常設頁面「&lt;a href="https://asdtw.org/directory.html"&gt;倡議者名錄與友站&lt;/a&gt;」，支援依自閉症、ADHD、妥瑞症、學習障礙等身份與特質篩選，後續增補也將同步更新於該頁。&lt;/p&gt;
+          &lt;p&gt;&lt;strong&gt;常設頁面已上線：&lt;/strong&gt;這份名錄現已升級為網站的常設頁面「&lt;a href="https://asdtw.org/directory"&gt;倡議者名錄與友站&lt;/a&gt;」，支援依自閉症、ADHD、妥瑞症、學習障礙等身份與特質篩選，後續增補也將同步更新於該頁。&lt;/p&gt;
         &lt;/div&gt;
 
-        &lt;p&gt;本名錄收錄同意公開的中文區神經多樣自我倡議者，資料皆由本人填寫。名單依名稱排序。想登錄這份名錄，請看&lt;a href="https://asdtw.org/articles/neurodiverse-advocates-directory.html"&gt;〈中文區神經多樣自我倡議者名錄開放登錄〉&lt;/a&gt;；若想修改或移除自己的資料，請寫信至 &lt;a href="mailto:info@asdtw.org"&gt;info@asdtw.org&lt;/a&gt;。&lt;/p&gt;
+        &lt;p&gt;本名錄收錄同意公開的中文區神經多樣自我倡議者，資料皆由本人填寫。名單依名稱排序。想登錄這份名錄，請看&lt;a href="https://asdtw.org/articles/neurodiverse-advocates-directory"&gt;〈中文區神經多樣自我倡議者名錄開放登錄〉&lt;/a&gt;；若想修改或移除自己的資料，請寫信至 &lt;a href="mailto:info@asdtw.org"&gt;info@asdtw.org&lt;/a&gt;。&lt;/p&gt;
 
         &lt;h2 id="s1"&gt;自我倡議者&lt;/h2&gt;
 
@@ -720,20 +720,20 @@
   </entry>
   <entry>
     <title>中文區神經多樣自我倡議者名錄開放登錄</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/neurodiverse-advocates-directory.html"/>
-    <id>https://asdtw.org/articles/neurodiverse-advocates-directory.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/neurodiverse-advocates-directory"/>
+    <id>https://asdtw.org/articles/neurodiverse-advocates-directory</id>
     <published>2026-12-06T00:00:00+08:00</published>
     <updated>2026-12-06T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">福爾摩沙自閉大公社開始整理中文區神經多樣自我倡議者名錄，收集倡議者的簡介與社群平台連結。自閉症、ADHD、妥瑞症、學習障礙等神經多樣當事人與盟友都可以填表登錄，是否公開刊登由填寫者決定。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/neurodiverse-advocates-directory.html">&lt;p class="lead"&gt;收集中文區神經多樣倡議者的簡介與社群連結，即日起開放填表登錄。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/neurodiverse-advocates-directory">&lt;p class="lead"&gt;收集中文區神經多樣倡議者的簡介與社群連結，即日起開放填表登錄。&lt;/p&gt;
 &lt;p&gt;福爾摩沙自閉大公社開始整理「中文區神經多樣自我倡議者名錄」，收集各地倡議者的簡介與社群平台連結，即日起開放登錄。&lt;/p&gt;
 
         &lt;h2 id="s1"&gt;為什麼要做這份名錄&lt;/h2&gt;
 
         &lt;p&gt;中文區有許多神經多樣當事人以自己的經驗倡議，關注的議題涵蓋障礙、性別與其他公共議題，但這些聲音分散在不同平台，外界不容易找到，倡議者之間也不容易互相認識。本社群希望透過一份公開的名錄，讓大眾認識這些倡議者，也讓倡議者彼此找得到、接得上線。&lt;/p&gt;
 
-        &lt;p&gt;首批經填寫者同意公開的內容，已整理成〈&lt;a href="https://asdtw.org/articles/neurodiverse-advocates-list.html"&gt;中文區神經多樣自我倡議者名錄&lt;/a&gt;〉刊登在本社群網站，歡迎前往瀏覽。之後收到的登錄也會陸續加入。&lt;/p&gt;
+        &lt;p&gt;首批經填寫者同意公開的內容，已整理成〈&lt;a href="https://asdtw.org/articles/neurodiverse-advocates-list"&gt;中文區神經多樣自我倡議者名錄&lt;/a&gt;〉刊登在本社群網站，歡迎前往瀏覽。之後收到的登錄也會陸續加入。&lt;/p&gt;
 
         &lt;h2 id="s2"&gt;誰可以登錄&lt;/h2&gt;
 
@@ -763,13 +763,13 @@
   </entry>
   <entry>
     <title>第十七屆高雄同志大遊行</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/kh-pride-2026-report.html"/>
-    <id>https://asdtw.org/articles/kh-pride-2026-report.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/kh-pride-2026-report"/>
+    <id>https://asdtw.org/articles/kh-pride-2026-report</id>
     <published>2026-12-05T00:00:00+08:00</published>
     <updated>2026-12-05T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">2026 年 12 月 5 日（六），福爾摩沙自閉大公社隨紫隊參加在高雄鹽埕舉行的第 17 屆高雄同志大遊行，遊行主題為「同齊‧勞力」。這篇行動記事的內文還在撰寫中，先附上四張現場照片。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/kh-pride-2026-report.html">&lt;p class="lead"&gt;內文撰寫中。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/kh-pride-2026-report">&lt;p class="lead"&gt;內文撰寫中。&lt;/p&gt;
 &lt;p&gt;內文撰寫中。&lt;/p&gt;
 
         &lt;h2 id="s1"&gt;現場照片&lt;/h2&gt;
@@ -799,13 +799,13 @@
   </entry>
   <entry>
     <title>火焰中旗幟照亮的權力真相</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/flag-burning-and-power.html"/>
-    <id>https://asdtw.org/articles/flag-burning-and-power.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/flag-burning-and-power"/>
+    <id>https://asdtw.org/articles/flag-burning-and-power</id>
     <published>2026-12-04T00:00:00+08:00</published>
     <updated>2026-12-04T00:00:00+08:00</updated>
     <author><name>山羊</name></author>
     <summary type="text">同樣是燒旗，燒向本國國旗、強權國旗與弱勢族群旗幟，焚燒者與被焚燒的群體之間有著根本不同的權力關係。本文從言論自由的初衷，說明法律為什麼該容許前兩者，卻不能對後者袖手旁觀。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/flag-burning-and-power.html">&lt;p class="lead"&gt;旗幟從來不只是幾塊染色的布料，而是高度濃縮的政治符號。同一把火燒向不同的旗幟，代表的是完全不同的權力關係。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/flag-burning-and-power">&lt;p class="lead"&gt;旗幟從來不只是幾塊染色的布料，而是高度濃縮的政治符號。同一把火燒向不同的旗幟，代表的是完全不同的權力關係。&lt;/p&gt;
 &lt;p&gt;近期隨著國際局勢和各國政治危機，各國人民紛紛站上街頭抗議，或高舉起代表自己立場的旗幟，或將自己所不認可的對立立場旗幟踩踏燃燒，保守派與愛國分子總喜歡擺出一副理中客的姿態說：「為什麼要燒國旗或是對我國友善的他國國旗？那為什麼我們燒彩虹旗或少數族群旗幟時要被指責？」&lt;/p&gt;
 
         &lt;p&gt;這種質問之所以會出現，是因為提問者抽空了現實世界裡最核心的變項——權力關係。旗幟從來不只是幾塊染色的布料，而是高度濃縮的政治符號，代表著一群人對自己立場的堅持。在現代民主憲政的視角下，同一把火燒向不同的旗幟，雖然動作一模一樣，但在許多層面來說，焚燒不同的旗幟所代表的行為人與被行為的群體是有根本上不同的權力關係差異。&lt;/p&gt;
@@ -813,9 +813,9 @@
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/flag-burning-and-power.html#s1"&gt;國民焚燒本國國旗：戳破「統治階級至高性」的威權神話&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/flag-burning-and-power.html#s2"&gt;焚燒強權國旗：個體面對霸權的最後武器&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/flag-burning-and-power.html#s3"&gt;焚燒弱勢旗幟：把「言論自由」當成集體霸凌的遮羞布&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/flag-burning-and-power#s1"&gt;國民焚燒本國國旗：戳破「統治階級至高性」的威權神話&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/flag-burning-and-power#s2"&gt;焚燒強權國旗：個體面對霸權的最後武器&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/flag-burning-and-power#s3"&gt;焚燒弱勢旗幟：把「言論自由」當成集體霸凌的遮羞布&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -866,13 +866,13 @@
   </entry>
   <entry>
     <title>從 11 個疑似病名到確診自閉，談特質被情緒掩蓋的歷程</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/eleven-diagnoses-to-autism.html"/>
-    <id>https://asdtw.org/articles/eleven-diagnoses-to-autism.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/eleven-diagnoses-to-autism"/>
+    <id>https://asdtw.org/articles/eleven-diagnoses-to-autism</id>
     <published>2026-12-04T00:00:00+08:00</published>
     <updated>2026-12-04T00:00:00+08:00</updated>
     <author><name>鯊魚</name></author>
     <summary type="text">作者從國小起被列出多達 11 個疑似病名，診斷在情緒障礙、雙相情緒障礙症與思覺失調症之間反覆變動，直到 18 歲才確診自閉類群障礙症。本文回顧這段歷程與校園排擠經驗，對照研究談自閉特質為何容易被情緒與精神症狀掩蓋。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/eleven-diagnoses-to-autism.html">&lt;p class="lead"&gt;繞了十幾年的路才確診自閉，談診斷反覆、校園排擠，以及自閉特質如何被情緒症狀掩蓋。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/eleven-diagnoses-to-autism">&lt;p class="lead"&gt;繞了十幾年的路才確診自閉，談診斷反覆、校園排擠，以及自閉特質如何被情緒症狀掩蓋。&lt;/p&gt;
 &lt;div class="note"&gt;
           &lt;p class="note-title"&gt;閱讀提醒&lt;/p&gt;
           &lt;p&gt;本文提及情緒困擾、精神診斷歷程與校園排擠經驗，請斟酌自身狀態閱讀。&lt;/p&gt;
@@ -883,11 +883,11 @@
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism.html#s1"&gt;從 11 個疑似病名到正式確診&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism.html#s2"&gt;診斷反覆讓我難以認識自己&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism.html#s3"&gt;自閉特質為何容易被誤認為其他精神疾病&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism.html#s4"&gt;校園的打探與排擠&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism.html#s5"&gt;我對醫療與校園環境的期待&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism#s1"&gt;從 11 個疑似病名到正式確診&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism#s2"&gt;診斷反覆讓我難以認識自己&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism#s3"&gt;自閉特質為何容易被誤認為其他精神疾病&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism#s4"&gt;校園的打探與排擠&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/eleven-diagnoses-to-autism#s5"&gt;我對醫療與校園環境的期待&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -897,7 +897,7 @@
 
         &lt;p&gt;國中時，導師曾注意到我可能有亞斯伯格特質，但心理衡鑑時其他外顯症狀比較明顯，最後我只拿到疑似自閉的診斷書，並以「情緒障礙」作為特殊生身分。&lt;/p&gt;
 
-        &lt;p&gt;之後的求學過程中，我的診斷一路從注意力不足、情緒障礙，變成雙相情緒障礙症、焦慮症，後來確診思覺失調症，並領有永久重大傷病卡。滿 18 歲後，我自己重新接受自閉症的心理衡鑑，才終於正式確診自閉類群障礙症（亞斯伯格）。亞斯伯格這個診斷名稱的演變，可以參考本站的〈&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history.html"&gt;亞斯伯格症與納粹：自閉症診斷簡史&lt;/a&gt;〉。&lt;/p&gt;
+        &lt;p&gt;之後的求學過程中，我的診斷一路從注意力不足、情緒障礙，變成雙相情緒障礙症、焦慮症，後來確診思覺失調症，並領有永久重大傷病卡。滿 18 歲後，我自己重新接受自閉症的心理衡鑑，才終於正式確診自閉類群障礙症（亞斯伯格）。亞斯伯格這個診斷名稱的演變，可以參考本站的〈&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history"&gt;亞斯伯格症與納粹：自閉症診斷簡史&lt;/a&gt;〉。&lt;/p&gt;
 
         &lt;h2 id="s2"&gt;診斷反覆讓我難以認識自己&lt;/h2&gt;
 
@@ -944,20 +944,20 @@
   </entry>
   <entry>
     <title>關於我作為 ASD 人士前伴侶在香港醫療系統收到的二手偏見</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias.html"/>
-    <id>https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias"/>
+    <id>https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias</id>
     <published>2026-12-04T00:00:00+08:00</published>
     <updated>2026-12-04T00:00:00+08:00</updated>
     <author><name>蛋</name></author>
     <summary type="text">作者曾與自閉症譜系障礙（ASD）人士交往，在香港醫療系統就診期間，屢次遭遇臨床心理學家與醫療工作者對 ASD 族群的偏見，包括否定 ASD 人士感受愛情的能力與批評作者擇偶眼光。本文記錄這些「二手偏見」的經歷，並反思醫療體制對非典型親密關係與性小眾的忽視。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias.html">&lt;p class="lead"&gt;我不是 ASD 人士，卻因為愛過一個 ASD 人士，在香港醫療系統裡承受了對這個族群的偏見與否定。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias">&lt;p class="lead"&gt;我不是 ASD 人士，卻因為愛過一個 ASD 人士，在香港醫療系統裡承受了對這個族群的偏見與否定。&lt;/p&gt;
 &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias.html#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias.html#s2"&gt;關於「ASD 人士沒有愛情」&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias.html#s3"&gt;關於「你擇偶眼光有問題」&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias.html#s4"&gt;結語&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias#s2"&gt;關於「ASD 人士沒有愛情」&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias#s3"&gt;關於「你擇偶眼光有問題」&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias#s4"&gt;結語&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -1000,20 +1000,20 @@
   </entry>
   <entry>
     <title>神經多樣驕傲 × 多元性別頭像框</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/pride-avatar-frame.html"/>
-    <id>https://asdtw.org/articles/pride-avatar-frame.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/pride-avatar-frame"/>
+    <id>https://asdtw.org/articles/pride-avatar-frame</id>
     <published>2026-12-03T00:00:00+08:00</published>
     <updated>2026-12-03T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">福爾摩沙自閉大公社推出「神經多樣驕傲 × 多元性別頭像框」，提供「開口彩虹環」與「彩虹環加字帶」兩款設計。可直接在網頁上傳大頭貼、自訂圓框外裁切、縮放位置、去背底色與輸出尺寸，於瀏覽器本機合成下載，圖片不會外傳。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/pride-avatar-frame.html">&lt;p class="lead"&gt;選擇你原本的大頭貼，套上結合神經多樣性無限符號與多元性別色環的社群頭像框，全程在瀏覽器本機合成下載。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/pride-avatar-frame">&lt;p class="lead"&gt;選擇你原本的大頭貼，套上結合神經多樣性無限符號與多元性別色環的社群頭像框，全程在瀏覽器本機合成下載。&lt;/p&gt;
 &lt;p&gt;福爾摩沙自閉大公社是以身心障礙者與性別、性傾向少數為主體的社群。我們設計了「神經多樣驕傲 × 多元性別頭像框」，讓社員與認同本社群理念的朋友，可以直接在這個頁面將自己的大頭貼疊加上頭像框，用於 Discord、Threads、Instagram、Bluesky 等社群平台。&lt;/p&gt;
 
         &lt;h2 id="s1"&gt;線上合成你的頭像&lt;/h2&gt;
 
         &lt;div class="note" data-avatar-frame-fallback&gt;
           &lt;p class="note-title"&gt;需要啟用 JavaScript 才能使用頭像框合成器&lt;/p&gt;
-          &lt;p&gt;本頁的頭像框合成器會在你的瀏覽器本機合成圖片，不會上傳檔案。請在支援 JavaScript 的瀏覽器開啟&lt;a href="https://asdtw.org/articles/pride-avatar-frame.html"&gt;本文網頁&lt;/a&gt;使用。&lt;/p&gt;
+          &lt;p&gt;本頁的頭像框合成器會在你的瀏覽器本機合成圖片，不會上傳檔案。請在支援 JavaScript 的瀏覽器開啟&lt;a href="https://asdtw.org/articles/pride-avatar-frame"&gt;本文網頁&lt;/a&gt;使用。&lt;/p&gt;
         &lt;/div&gt;
 
         &lt;h2 id="s2"&gt;兩款設計與象徵意涵&lt;/h2&gt;
@@ -1062,23 +1062,23 @@
   </entry>
   <entry>
     <title>亞斯伯格症與納粹：自閉症診斷簡史</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/asperger-diagnosis-history.html"/>
-    <id>https://asdtw.org/articles/asperger-diagnosis-history.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/asperger-diagnosis-history"/>
+    <id>https://asdtw.org/articles/asperger-diagnosis-history</id>
     <published>2026-12-03T00:00:00+08:00</published>
     <updated>2026-12-03T00:00:00+08:00</updated>
     <author><name>蛋</name></author>
     <summary type="text">亞斯伯格症在 DSM-5 與 ICD-11 中已經併入自閉症類群障礙。本文回顧 Asperger 與 Kanner 的研究、兩種診斷從互斥到合併的經過，以及德語學者揭露的 Asperger 與納粹安樂死體制的關係，並談這段歷史對神經多樣性的意義。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/asperger-diagnosis-history.html">&lt;p class="lead"&gt;從兩位醫師的研究談起，看亞斯伯格症如何誕生，又如何走入歷史。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/asperger-diagnosis-history">&lt;p class="lead"&gt;從兩位醫師的研究談起，看亞斯伯格症如何誕生，又如何走入歷史。&lt;/p&gt;
 &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history.html#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history.html#s2"&gt;什麼是亞斯伯格症（Asperger Syndrome）？&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history.html#s3"&gt;兩種診斷是如何合併的？&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history.html#s4"&gt;什麼是自閉症譜系？&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history.html#s5"&gt;關於 Asperger 醫生的道德爭議&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history.html#s6"&gt;筆者的感想&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history.html#s7"&gt;一首短詩&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history#s2"&gt;什麼是亞斯伯格症（Asperger Syndrome）？&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history#s3"&gt;兩種診斷是如何合併的？&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history#s4"&gt;什麼是自閉症譜系？&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history#s5"&gt;關於 Asperger 醫生的道德爭議&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history#s6"&gt;筆者的感想&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/asperger-diagnosis-history#s7"&gt;一首短詩&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -1259,13 +1259,13 @@
   </entry>
   <entry>
     <title>如何減少自閉大公社的通知？</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/notification-roles.html"/>
-    <id>https://asdtw.org/articles/notification-roles.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/notification-roles"/>
+    <id>https://asdtw.org/articles/notification-roles</id>
     <published>2026-12-01T00:00:00+08:00</published>
     <updated>2026-12-01T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">福爾摩沙自閉大公社已劃分五類通知身分組：議題、公告、文章、活動與全域通知，預設所有社員都會持有全部五個身分組。若想減少特定通知，請至 Discord 的「頻道與身分組」點選該項目後，再解除點選即可取消。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/notification-roles.html">&lt;p class="lead"&gt;社群已劃分五類通知身分組，預設全數開啟；想取消某項通知，請至「頻道與身分組」先點選、再解除點選。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/notification-roles">&lt;p class="lead"&gt;社群已劃分五類通知身分組，預設全數開啟；想取消某項通知，請至「頻道與身分組」先點選、再解除點選。&lt;/p&gt;
 &lt;p&gt;福爾摩沙自閉大公社已在 Discord 劃分五種新的通知類別，讓社員可以自行決定要接收哪些類型的標記通知。&lt;strong&gt;預設所有社員都會持有全部五個通知身分組。&lt;/strong&gt; 如果覺得通知太多、希望取消其中幾項，請至 Discord 的「頻道與身分組」點選該項目後，再解除點選即可。&lt;/p&gt;
 
         &lt;h2 id="s1"&gt;五類通知身分組&lt;/h2&gt;
@@ -1309,13 +1309,13 @@
   </entry>
   <entry>
     <title>2026 九合一開票整理：縣市長、核電公投與前進陣線候選人結果</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-results.html"/>
-    <id>https://asdtw.org/articles/election-2026-results.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-results"/>
+    <id>https://asdtw.org/articles/election-2026-results</id>
     <published>2026-11-28T00:00:00+08:00</published>
     <updated>2026-12-01T00:00:00+08:00</updated>
     <author><name>賴奕帆</name></author>
     <summary type="text">11 月 29 日凌晨開票全部結束後的整理。縣市長國民黨 11 席、民進黨 10 席、無黨籍 1 席，雲林、花蓮縣長等 5 個選區聲請驗票。議員國民黨 341 席、民進黨 309 席，核電公投通過門檻。另收錄前進陣線候選人、律師蕭告的結果與嘉義市長選後的插曲。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/election-2026-results.html">&lt;p class="lead"&gt;全國投開票所都已開完，22 席縣市長、917 席議員與核電公投都有了結果，雲林、花蓮縣長等 5 個選區進入驗票程序。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/election-2026-results">&lt;p class="lead"&gt;全國投開票所都已開完，22 席縣市長、917 席議員與核電公投都有了結果，雲林、花蓮縣長等 5 個選區進入驗票程序。&lt;/p&gt;
 &lt;div class="note"&gt;
           &lt;p class="note-title"&gt;當選名單以中選會公告為準&lt;/p&gt;
           &lt;p&gt;本文數字是全國投開票所全部開完後中選會計票網站的最終開票結果。中選會尚未公告當選名單，文中的「當選」是依票數判斷，正式結果以中選會公告為準。&lt;/p&gt;
@@ -1334,13 +1334,13 @@
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s1"&gt;縣市長&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s2"&gt;縣市議員各黨席次&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s3"&gt;核電公投&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s4"&gt;前進陣線議員候選人&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s5"&gt;前進陣線鄉鎮市民代表候選人&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s6"&gt;其他值得一提的結果&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results.html#s7"&gt;資料說明&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results#s1"&gt;縣市長&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results#s2"&gt;縣市議員各黨席次&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results#s3"&gt;核電公投&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results#s4"&gt;前進陣線議員候選人&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results#s5"&gt;前進陣線鄉鎮市民代表候選人&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results#s6"&gt;其他值得一提的結果&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-results#s7"&gt;資料說明&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -1447,7 +1447,7 @@
 
         &lt;p&gt;張嘉郡在 11 月 29 日凌晨向雲林地方法院繳納保證金，聲請重新計票。據中央社等媒體報導，法院進行選票清點與查封作業，會同雙方陣營代表在當天晚間 7 點完成全縣 638 個投開票所選票的查封，但發現選舉人名冊及部分選票短少，包括 2 本選舉人名冊與 3 袋用餘票未尋獲。雲林縣選委會表示選票都妥善存放，不排除是工作人員忙中放錯袋子。雲林地院已啟動應變機制，規劃法官、書記官等人力編組，以及驗票場地、警力部署，確認符合法定要件後將依法於 20 日內完成重新計票；未尋獲的物品是否影響驗票，將由合議庭認定。&lt;/p&gt;
 
-        &lt;p&gt;花蓮縣國民黨游淑貞 63,013 票（37.66%），無黨籍張峻 62,656 票（37.45%），相差 357 票，同樣在有效票千分之三（約 502 票）以內。據報導，游淑貞在 28 日當晚自行宣布當選；張峻陣營認為雙方差距不到 500 票，加上無效票超過 2,500 張，已達法定驗票門檻，決定向法院聲請封存票匭、重新計票。兩個縣的最後結果，都要看重新計票的結果與中選會的公告；除了這兩場縣長選戰，全國另有 3 場鄉鎮市長選舉進入驗票程序（見下文&lt;a href="https://asdtw.org/articles/election-2026-results.html#s6"&gt;「其他值得一提的結果」&lt;/a&gt;）。&lt;/p&gt;
+        &lt;p&gt;花蓮縣國民黨游淑貞 63,013 票（37.66%），無黨籍張峻 62,656 票（37.45%），相差 357 票，同樣在有效票千分之三（約 502 票）以內。據報導，游淑貞在 28 日當晚自行宣布當選；張峻陣營認為雙方差距不到 500 票，加上無效票超過 2,500 張，已達法定驗票門檻，決定向法院聲請封存票匭、重新計票。兩個縣的最後結果，都要看重新計票的結果與中選會的公告；除了這兩場縣長選戰，全國另有 3 場鄉鎮市長選舉進入驗票程序（見下文&lt;a href="https://asdtw.org/articles/election-2026-results#s6"&gt;「其他值得一提的結果」&lt;/a&gt;）。&lt;/p&gt;
 
         &lt;h2 id="s2"&gt;縣市議員各黨席次&lt;/h2&gt;
 
@@ -1729,13 +1729,13 @@
   </entry>
   <entry>
     <title>投稿指引：怎麼寫一篇本站文章</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/writing-guide.html"/>
-    <id>https://asdtw.org/articles/writing-guide.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/writing-guide"/>
+    <id>https://asdtw.org/articles/writing-guide</id>
     <published>2026-11-16T00:00:00+08:00</published>
     <updated>2026-12-01T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">想在福爾摩沙自閉大公社網站發表文章嗎？本文說明四個分類、原稿格式與 Markdown 寫法、排版用字、內容守則與無障礙寫作，以及怎麼在 HackMD 寫稿、公開連結，再到 Discord 開工單投稿。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/writing-guide.html">&lt;p class="lead"&gt;在 HackMD 寫好原稿、公開連結，再到 Discord 開工單投稿。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/writing-guide">&lt;p class="lead"&gt;在 HackMD 寫好原稿、公開連結，再到 Discord 開工單投稿。&lt;/p&gt;
 &lt;div class="article-download"&gt;
           &lt;p&gt;要讓 AI 協助檢查你的草稿嗎？下載這份寫作指引的 Markdown 檔，連同草稿一起交給 AI，就能依本站的格式、排版、內容守則與無障礙標準逐項檢驗。&lt;/p&gt;
           &lt;p&gt;&lt;a class="btn" href="https://hackmd.io/@ivantw829/Bk-fXMExQe/download" target="_blank" rel="noopener"&gt;下載寫作指引（Markdown）&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
@@ -1748,15 +1748,15 @@
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s1"&gt;整體流程&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s2"&gt;分類&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s3"&gt;原稿格式&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s4"&gt;內文寫法&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s5"&gt;排版與用字&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s6"&gt;內容守則&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s7"&gt;無障礙寫作&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s8"&gt;投稿流程&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide.html#s9"&gt;交稿前檢查清單&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s1"&gt;整體流程&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s2"&gt;分類&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s3"&gt;原稿格式&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s4"&gt;內文寫法&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s5"&gt;排版與用字&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s6"&gt;內容守則&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s7"&gt;無障礙寫作&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s8"&gt;投稿流程&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/writing-guide#s9"&gt;交稿前檢查清單&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -1786,7 +1786,7 @@
         &lt;/table&gt;
         &lt;/div&gt;
 
-        &lt;p&gt;寫「行動記事」時，如果活動已經列在&lt;a href="https://asdtw.org/actions.html"&gt;行動紀錄&lt;/a&gt;，請告訴站長，文章頁會連到那一筆紀錄。&lt;/p&gt;
+        &lt;p&gt;寫「行動記事」時，如果活動已經列在&lt;a href="https://asdtw.org/actions"&gt;行動紀錄&lt;/a&gt;，請告訴站長，文章頁會連到那一筆紀錄。&lt;/p&gt;
 
         &lt;h2 id="s3"&gt;原稿格式&lt;/h2&gt;
 
@@ -1812,7 +1812,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;項目&lt;/th&gt;&lt;th scope="col"&gt;必填&lt;/th&gt;&lt;th scope="col"&gt;規則&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
             &lt;tr&gt;&lt;td&gt;title&lt;/td&gt;&lt;td&gt;是&lt;/td&gt;&lt;td&gt;文章標題，也會印在分享圖上，建議在 30 字以內&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;tags&lt;/td&gt;&lt;td&gt;是&lt;/td&gt;&lt;td&gt;第一個寫分類（四類之一，字要完全一樣），後面接 1～3 個標籤，用半形逗號分隔。下標籤前先看&lt;a href="https://asdtw.org/articles.html"&gt;現有文章&lt;/a&gt;用過哪些，意思相近就沿用&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;tags&lt;/td&gt;&lt;td&gt;是&lt;/td&gt;&lt;td&gt;第一個寫分類（四類之一，字要完全一樣），後面接 1～3 個標籤，用半形逗號分隔。下標籤前先看&lt;a href="https://asdtw.org/articles"&gt;現有文章&lt;/a&gt;用過哪些，意思相近就沿用&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;td&gt;作者&lt;/td&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;寫成 &lt;code&gt;&amp;gt; 作者：筆名&lt;/code&gt;（獨立一行，下面空一行再接內文），可以用筆名，不寫就以「福爾摩沙自閉大公社」的名義發表&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;td&gt;摘要&lt;/td&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;50～160 字，會用在文章列表、搜尋結果與分享預覽，可以寫在工單訊息裡，沒寫就由站長撰寫&lt;/td&gt;&lt;/tr&gt;
             &lt;tr&gt;&lt;td&gt;導言&lt;/td&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;一句話，30～60 字，顯示在標題下方，可以寫在工單訊息裡，沒寫就由站長撰寫&lt;/td&gt;&lt;/tr&gt;
@@ -1857,7 +1857,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
           &lt;li&gt;一個段落只能是一行，段落中間按 Enter 換行會被拆成兩段，段落之間則要空一行。&lt;/li&gt;
           &lt;li&gt;標題不能跳級，文章標題已經是最大一級，所以內文從 &lt;code&gt;##&lt;/code&gt; 開始，不要用 &lt;code&gt;#&lt;/code&gt;。&lt;/li&gt;
           &lt;li&gt;清單只有一層，需要細項時拆成小標加清單，或改用表格。&lt;/li&gt;
-          &lt;li&gt;連結一律用 https，站內頁面寫成 &lt;code&gt;/about.html&lt;/code&gt; 這種以 &lt;code&gt;/&lt;/code&gt; 開頭的路徑。單獨成行的連結前後不要加其他字或標點，版面會自動加大點擊範圍。&lt;/li&gt;
+          &lt;li&gt;連結一律用 https，站內頁面寫成 &lt;code&gt;/about&lt;/code&gt; 這種以 &lt;code&gt;/&lt;/code&gt; 開頭的路徑。單獨成行的連結前後不要加其他字或標點，版面會自動加大點擊範圍。&lt;/li&gt;
           &lt;li&gt;如果有多個文字相同、連往不同網頁的連結（例如參考資料裡好幾個「全文」），請在網址後空一格加上半形引號補充，寫成 &lt;code&gt;[全文](https://網址 "作者或篇名")&lt;/code&gt;。畫面不會變，但螢幕報讀器會讀出這段補充，讓報讀器使用者分得出差別。&lt;/li&gt;
           &lt;li&gt;示意圖可以直接貼進 HackMD，也可以把原始檔傳到工單，png、jpg 或 webp 都可以，站長會下載轉檔，但不要引用其他網站上的圖片。&lt;/li&gt;
           &lt;li&gt;圖片方括號裡的文字是給螢幕報讀器讀的「替代文字」，要寫成完整的句子，讓看不到圖的人也知道圖在說什麼。如果沒有另外寫圖說，這段字也會直接顯示在圖片下方；想讓圖片下方只顯示簡短圖說、避免報讀器重複讀兩遍時，可以在網址後空一格加上半形引號，寫成 &lt;code&gt;![示意圖：完整描述圖片內容](圖片網址 "示意圖：簡短圖說")&lt;/code&gt;。&lt;/li&gt;
@@ -1888,7 +1888,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
         &lt;ul&gt;
           &lt;li&gt;提到社群時，第一次寫全名「福爾摩沙自閉大公社」，之後可以寫「本社群」。&lt;/li&gt;
           &lt;li&gt;介紹歡迎對象時用「當事人優先」的說法，健全者與異性戀者可以加入，但以當事人的需求為優先，不要寫成「不歡迎」。&lt;/li&gt;
-          &lt;li&gt;提到社群的秩序時，照&lt;a href="https://asdtw.org/about.html#order"&gt;關於頁「社群秩序」&lt;/a&gt;的原文引用，不要改寫成其他規則。&lt;/li&gt;
+          &lt;li&gt;提到社群的秩序時，照&lt;a href="https://asdtw.org/about#order"&gt;關於頁「社群秩序」&lt;/a&gt;的原文引用，不要改寫成其他規則。&lt;/li&gt;
           &lt;li&gt;外文專有名詞第一次出現時，可以在括號裡註明中文譯名或簡單說明。&lt;/li&gt;
         &lt;/ul&gt;
 
@@ -1914,7 +1914,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
           &lt;li&gt;句子太長時拆開，一個段落以三、四句為限。&lt;/li&gt;
           &lt;li&gt;結論先講，在開頭段落說清楚這篇要讓讀者知道什麼、做什麼。&lt;/li&gt;
           &lt;li&gt;用大小標切分段落，報讀器使用者會靠標題跳著讀，所以標題要能單獨看懂，不要只寫「其他」。&lt;/li&gt;
-          &lt;li&gt;連結文字要說明連到哪裡，例如寫「&lt;a href="https://asdtw.org/about.html"&gt;加入須知&lt;/a&gt;」，不要寫「點這裡」「點此」或「更多」。&lt;/li&gt;
+          &lt;li&gt;連結文字要說明連到哪裡，例如寫「&lt;a href="https://asdtw.org/about"&gt;加入須知&lt;/a&gt;」，不要寫「點這裡」「點此」或「更多」。&lt;/li&gt;
           &lt;li&gt;圖片只是補充，圖中的資訊在正文裡要有同樣內容的文字，圖說也要寫成完整的句子。&lt;/li&gt;
           &lt;li&gt;不要只靠顏色、位置或表情符號表達意思，例如不要寫「請參考右邊紅色的字」。&lt;/li&gt;
           &lt;li&gt;內容涉及創傷時，在開頭用提示框說明提到了什麼（例如自傷、暴力），讓讀者自己決定要不要繼續讀。&lt;/li&gt;
@@ -1967,7 +1967,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;p&gt;刊出的文章著作權仍屬於作者，並以 &lt;a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" target="_blank" rel="noopener"&gt;CC BY-NC-ND 4.0 授權&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;公開。別人可以在非商業用途下完整轉載，但要標明作者與原文連結，不得改寫。投稿就表示你同意以這個授權公開，不同意的話請在工單裡說明。&lt;/p&gt;
 
-        &lt;p&gt;還不是社員的話，請先看&lt;a href="https://asdtw.org/about.html"&gt;加入須知&lt;/a&gt;。&lt;/p&gt;
+        &lt;p&gt;還不是社員的話，請先看&lt;a href="https://asdtw.org/about"&gt;加入須知&lt;/a&gt;。&lt;/p&gt;
 
         &lt;h2 id="s9"&gt;交稿前檢查清單&lt;/h2&gt;
 
@@ -1986,13 +1986,13 @@ tags: 議題觀點, 標籤 1, 標籤 2
   </entry>
   <entry>
     <title>我想去看心理醫生：心理困擾求助指南</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/seeking-mental-health-help.html"/>
-    <id>https://asdtw.org/articles/seeking-mental-health-help.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/seeking-mental-health-help"/>
+    <id>https://asdtw.org/articles/seeking-mental-health-help</id>
     <published>2026-11-30T00:00:00+08:00</published>
     <updated>2026-11-30T00:00:00+08:00</updated>
     <author><name>Zyreny</name></author>
     <summary type="text">想看「心理醫生」卻不知道從哪裡開始？本文說明身心科、精神科、兒童心智科與心理諮商、心理治療的差異，介紹醫院、診所、心理諮商所與政府補助等求助管道，以及就診前要準備什麼。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/seeking-mental-health-help.html">&lt;p class="lead"&gt;不確定該從哪裡開始時，可以先到身心科，由醫師評估後再討論下一步。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/seeking-mental-health-help">&lt;p class="lead"&gt;不確定該從哪裡開始時，可以先到身心科，由醫師評估後再討論下一步。&lt;/p&gt;
 &lt;div class="note"&gt;
           &lt;p class="note-title"&gt;內容提醒&lt;/p&gt;
           &lt;p&gt;本文「危急情況」一節提到自殺與自傷，請依自身狀況決定是否繼續閱讀。如果你現在需要協助，可以撥打安心專線 1925（24 小時、免付費）。&lt;/p&gt;
@@ -2001,11 +2001,11 @@ tags: 議題觀點, 標籤 1, 標籤 2
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help.html#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help.html#s2"&gt;相關名詞說明&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help.html#s3"&gt;可以去哪裡求助？&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help.html#s4"&gt;要準備什麼？&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help.html#s5"&gt;總結&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help#s2"&gt;相關名詞說明&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help#s3"&gt;可以去哪裡求助？&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help#s4"&gt;要準備什麼？&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/seeking-mental-health-help#s5"&gt;總結&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -2113,13 +2113,13 @@ tags: 議題觀點, 標籤 1, 標籤 2
   </entry>
   <entry>
     <title>從疑似兒少性剝削事件反思社會安全網</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/reporting-child-sexual-exploitation.html"/>
-    <id>https://asdtw.org/articles/reporting-child-sexual-exploitation.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/reporting-child-sexual-exploitation"/>
+    <id>https://asdtw.org/articles/reporting-child-sexual-exploitation</id>
     <published>2026-11-30T00:00:00+08:00</published>
     <updated>2026-11-30T00:00:00+08:00</updated>
     <author><name>書書</name></author>
     <summary type="text">我與一位社友在網路上發現疑似涉及兒少性剝削的社群，向警方提供線索時卻被指為「釣魚執法」，沒有得到明確的後續處理。本文記錄經過，區分已知資訊與個人推論，並反思犯罪通報、跨機關協作與求助可近性的制度問題。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/reporting-child-sexual-exploitation.html">&lt;p class="lead"&gt;一次報案經歷，讓我看見法律規範與制度運作之間的距離。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/reporting-child-sexual-exploitation">&lt;p class="lead"&gt;一次報案經歷，讓我看見法律規範與制度運作之間的距離。&lt;/p&gt;
 &lt;div class="note"&gt;
           &lt;p class="note-title"&gt;閱讀提醒&lt;/p&gt;
           &lt;p&gt;本文涉及疑似兒少性剝削、性交易、犯罪通報及司法制度等議題，可能引起心理不適。本文不包含露骨性描述、相關社群連結或疑似被害人的個人資訊，請依自身狀況決定是否繼續閱讀。&lt;/p&gt;
@@ -2286,16 +2286,16 @@ tags: 議題觀點, 標籤 1, 標籤 2
   </entry>
   <entry>
     <title>投票日一整天不拉票：選罷法第 56 條第 2 款整理</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html"/>
-    <id>https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning"/>
+    <id>https://asdtw.org/articles/election-2026-voting-day-no-campaigning</id>
     <published>2026-11-27T00:00:00+08:00</published>
     <updated>2026-11-27T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">11 月 28 日九合一投票日從凌晨零點起，任何人都不能替候選人、政黨或罷免案拉票，臉書、IG、Threads、LINE 群組和 Discord 都算。本文整理選罷法第 56 條第 2 款的條文、2023 年修法後的罰則、中選會認定的範圍與實際被罰的案例。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html">&lt;p class="lead"&gt;11 月 28 日從凌晨零點開始，不要在任何平台發幫候選人、政黨或罷免案拉票的內容。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/election-2026-voting-day-no-campaigning">&lt;p class="lead"&gt;11 月 28 日從凌晨零點開始，不要在任何平台發幫候選人、政黨或罷免案拉票的內容。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;11 月 28 日從凌晨零點開始，不要發任何幫候選人、政黨或罷免案拉票的內容，臉書、IG、Threads、Bluesky、LINE 群組和 Discord 都算。&lt;/strong&gt;&lt;/p&gt;
 
-        &lt;p&gt;明天就是九合一投票日，《公職人員選舉罷免法》第 56 條第 2 款規定政黨及任何人不得在投票日從事競選、助選或罷免活動，2023 年修法後，一般人違反可處新臺幣 10 萬元以上 100 萬元以下罰鍰，候選人、政黨和他們的工作人員更高。上一篇&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders.html"&gt;〈九合一投票前後的法律提醒〉&lt;/a&gt;已經簡單提過這條規定，這篇把條文、範圍和實際被罰的案例整理得更完整。&lt;/p&gt;
+        &lt;p&gt;明天就是九合一投票日，《公職人員選舉罷免法》第 56 條第 2 款規定政黨及任何人不得在投票日從事競選、助選或罷免活動，2023 年修法後，一般人違反可處新臺幣 10 萬元以上 100 萬元以下罰鍰，候選人、政黨和他們的工作人員更高。上一篇&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders"&gt;〈九合一投票前後的法律提醒〉&lt;/a&gt;已經簡單提過這條規定，這篇把條文、範圍和實際被罰的案例整理得更完整。&lt;/p&gt;
 
         &lt;div class="note"&gt;
           &lt;p class="note-title"&gt;本文不是法律意見&lt;/p&gt;
@@ -2305,11 +2305,11 @@ tags: 議題觀點, 標籤 1, 標籤 2
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html#s1"&gt;時間軸&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html#s2"&gt;條文和罰則&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html#s3"&gt;什麼算競選或助選&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html#s4"&gt;被罰過的例子&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning.html#s5"&gt;前幾天的貼文要不要刪&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning#s1"&gt;時間軸&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning#s2"&gt;條文和罰則&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning#s3"&gt;什麼算競選或助選&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning#s4"&gt;被罰過的例子&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-voting-day-no-campaigning#s5"&gt;前幾天的貼文要不要刪&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -2373,21 +2373,21 @@ tags: 議題觀點, 標籤 1, 標籤 2
   </entry>
   <entry>
     <title>福爾摩沙自閉大公社確定參與 2026 高雄同志大遊行</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/kh-pride-2026.html"/>
-    <id>https://asdtw.org/articles/kh-pride-2026.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/kh-pride-2026"/>
+    <id>https://asdtw.org/articles/kh-pride-2026</id>
     <published>2026-11-22T00:00:00+08:00</published>
     <updated>2026-11-22T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">第 17 屆高雄同志大遊行將於 2026 年 12 月 5 日（六）在鹽埕舉行，福爾摩沙自閉大公社已確定隨紫隊參與。本文整理遊行資訊、交通與路況、到場社員登記方式，以及出發前的準備。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/kh-pride-2026.html">&lt;p class="lead"&gt;12 月 5 日，我們隨紫隊走上高雄街頭。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/kh-pride-2026">&lt;p class="lead"&gt;12 月 5 日，我們隨紫隊走上高雄街頭。&lt;/p&gt;
 &lt;p&gt;第 17 屆高雄同志大遊行將於 2026 年 12 月 5 日舉辦，經過報名，福爾摩沙自閉大公社將隨紫隊參與，與我們同行的團體有陽光酷兒中心、台灣紅絲帶基金會（紅樓／桃園／風城／諸羅部屋）、彩虹逗陣聯盟、向山社南小隊、臺灣革命共產黨、臺灣社會主義民主運動聯誼會。&lt;/p&gt;
 
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/kh-pride-2026.html#s1"&gt;遊行資訊&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/kh-pride-2026.html#s2"&gt;到場社員登記&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/kh-pride-2026.html#s3"&gt;出發前準備&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/kh-pride-2026#s1"&gt;遊行資訊&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/kh-pride-2026#s2"&gt;到場社員登記&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/kh-pride-2026#s3"&gt;出發前準備&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -2439,22 +2439,22 @@ tags: 議題觀點, 標籤 1, 標籤 2
   </entry>
   <entry>
     <title>賴永承髮式限制訴訟回顧</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/military-hairstyle-lawsuit.html"/>
-    <id>https://asdtw.org/articles/military-hairstyle-lawsuit.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/military-hairstyle-lawsuit"/>
+    <id>https://asdtw.org/articles/military-hairstyle-lawsuit</id>
     <published>2026-11-18T00:00:00+08:00</published>
     <updated>2026-11-18T00:00:00+08:00</updated>
     <author><name>賴奕帆</name></author>
     <summary type="text">賴永承服常備兵役期間七度被要求自費理髮，他主張軍中髮式標準沒有法律授權，男女標準不同也違反平等原則，並提起國家賠償訴訟，兩審都判決敗訴。本文回顧訴訟經過與法院見解，作為後續憲法訴訟的背景。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/military-hairstyle-lawsuit.html">&lt;p class="lead"&gt;國家賠償訴訟敗訴確定，賴永承接下來將針對軍中髮式限制提起憲法訴訟。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/military-hairstyle-lawsuit">&lt;p class="lead"&gt;國家賠償訴訟敗訴確定，賴永承接下來將針對軍中髮式限制提起憲法訴訟。&lt;/p&gt;
 &lt;p&gt;賴永承在 2022 年服常備兵役軍事訓練期間，七度被要求自費在營區理髮，也遇到帶有宗教色彩的心輔課、二手菸、運動褲不足與個資處理不當等問題。結訓後，他以國防部陸軍司令部為被告提起國家賠償訴訟，一審與二審都判決他敗訴，全案已經確定，他接下來將提起憲法訴訟。&lt;/p&gt;
 
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/military-hairstyle-lawsuit.html#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/military-hairstyle-lawsuit.html#s2"&gt;軍中問題&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/military-hairstyle-lawsuit.html#s3"&gt;判決結果&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/military-hairstyle-lawsuit.html#s4"&gt;服役者剃髮經驗與訴訟意願調查&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/military-hairstyle-lawsuit#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/military-hairstyle-lawsuit#s2"&gt;軍中問題&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/military-hairstyle-lawsuit#s3"&gt;判決結果&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/military-hairstyle-lawsuit#s4"&gt;服役者剃髮經驗與訴訟意願調查&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -2564,13 +2564,13 @@ tags: 議題觀點, 標籤 1, 標籤 2
   </entry>
   <entry>
     <title>九合一投票前後的法律提醒：民調封關、投票日不拉票</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-legal-reminders.html"/>
-    <id>https://asdtw.org/articles/election-2026-legal-reminders.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/election-2026-legal-reminders"/>
+    <id>https://asdtw.org/articles/election-2026-legal-reminders</id>
     <published>2026-11-17T00:00:00+08:00</published>
     <updated>2026-11-18T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">2026 年九合一選舉在 11 月 28 日投票。11 月 18 日起不能發布、轉貼或評論選舉民調，投票日當天不能替候選人拉票，在 Discord、LINE、Threads 發文或轉貼都算。本文整理一般人最容易觸法的選罷法規定與罰則。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/election-2026-legal-reminders.html">&lt;p class="lead"&gt;一般人最容易觸法的兩件事：11 月 18 日起別碰民調，11 月 28 日投票日別拉票。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/election-2026-legal-reminders">&lt;p class="lead"&gt;一般人最容易觸法的兩件事：11 月 18 日起別碰民調，11 月 28 日投票日別拉票。&lt;/p&gt;
 &lt;p&gt;2026 年九合一選舉在 11 月 28 日（六）投票，選舉期間的限制主要規定在《公職人員選舉罷免法》（以下簡稱選罷法），罰款動輒 10 萬元起跳，而且在網路上發文、轉貼、留言都算數，在本群聊天也一樣。以下整理一般人最需要注意的規定。&lt;/p&gt;
 
         &lt;div class="note"&gt;
@@ -2581,11 +2581,11 @@ tags: 議題觀點, 標籤 1, 標籤 2
         &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders.html#s1"&gt;時間軸&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders.html#s2"&gt;11 月 18 日起：別碰民調&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders.html#s3"&gt;11 月 28 日投票日：別拉票&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders.html#s4"&gt;在投票所&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders.html#s5"&gt;整個選舉期間&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders#s1"&gt;時間軸&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders#s2"&gt;11 月 18 日起：別碰民調&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders#s3"&gt;11 月 28 日投票日：別拉票&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders#s4"&gt;在投票所&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/election-2026-legal-reminders#s5"&gt;整個選舉期間&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -2642,21 +2642,21 @@ tags: 議題觀點, 標籤 1, 標籤 2
   </entry>
   <entry>
     <title>在外遇到疑似精神疾病患者應對指南</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/mental-health-crisis-in-public.html"/>
-    <id>https://asdtw.org/articles/mental-health-crisis-in-public.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/mental-health-crisis-in-public"/>
+    <id>https://asdtw.org/articles/mental-health-crisis-in-public</id>
     <published>2026-11-15T00:00:00+08:00</published>
     <updated>2026-11-18T00:00:00+08:00</updated>
     <author><name>賴奕帆</name></author>
     <summary type="text">路上遇到行為怪異的人，拍下來上傳只會傷害當事人，對公共安全也沒有幫助。本文說明為什麼不要拍、不要傳，以及對方需要幫忙、帶有敵意或有立即危險時，你可以怎麼站、怎麼說、什麼時候該離開，還有怎麼報案。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/mental-health-crisis-in-public.html">&lt;p class="lead"&gt;不要拍、不要傳。真的遇上了，先顧好自己的安全，再把事情交給 110 和 119。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/mental-health-crisis-in-public">&lt;p class="lead"&gt;不要拍、不要傳。真的遇上了，先顧好自己的安全，再把事情交給 110 和 119。&lt;/p&gt;
 &lt;nav class="note toc" aria-label="本文目錄"&gt;
           &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
           &lt;ol&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public.html#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public.html#s2"&gt;你不應該上傳影片&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public.html#s3"&gt;你需要判斷什麼&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public.html#s4"&gt;如果你遇到了&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public.html#s5"&gt;如何報案&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public#s1"&gt;前言&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public#s2"&gt;你不應該上傳影片&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public#s3"&gt;你需要判斷什麼&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public#s4"&gt;如果你遇到了&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/mental-health-crisis-in-public#s5"&gt;如何報案&lt;/a&gt;&lt;/li&gt;
           &lt;/ol&gt;
         &lt;/nav&gt;
 
@@ -2929,13 +2929,13 @@ tags: 議題觀點, 標籤 1, 標籤 2
   </entry>
   <entry>
     <title>群組 626 人抽獎預告：《自閉者的面具，為何戴上，如何卸下》</title>
-    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/unmasking-autism-giveaway-626.html"/>
-    <id>https://asdtw.org/articles/unmasking-autism-giveaway-626.html</id>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/unmasking-autism-giveaway-626"/>
+    <id>https://asdtw.org/articles/unmasking-autism-giveaway-626</id>
     <published>2026-11-16T00:00:00+08:00</published>
     <updated>2026-11-16T00:00:00+08:00</updated>
     <author><name>福爾摩沙自閉大公社</name></author>
     <summary type="text">福爾摩沙自閉大公社目前有 411 位社員。群組人數達到 626 人時，將在群組內抽出 1 位社員，送出《自閉者的面具，為何戴上，如何卸下》一本，平裝書或電子書由獲獎者自選。</summary>
-    <content type="html" xml:base="https://asdtw.org/articles/unmasking-autism-giveaway-626.html">&lt;p class="lead"&gt;人數達到 626 人時，在群組內抽出 1 位社員送書，最晚 12 月 25 日開抽。邀請大家幫忙宣傳社群。&lt;/p&gt;
+    <content type="html" xml:base="https://asdtw.org/articles/unmasking-autism-giveaway-626">&lt;p class="lead"&gt;人數達到 626 人時，在群組內抽出 1 位社員送書，最晚 12 月 25 日開抽。邀請大家幫忙宣傳社群。&lt;/p&gt;
 &lt;p&gt;福爾摩沙自閉大公社目前有 411 位社員。為了讓更多需要的人找到這裡，我們預告一項抽獎：&lt;strong&gt;群組人數達到 626 人時，將在群組內抽出 1 位社員，送出《自閉者的面具，為何戴上，如何卸下》一本；最晚在 12 月 25 日聖誕節開抽。&lt;/strong&gt;&lt;/p&gt;
 
         &lt;h2 id="s1"&gt;獎品&lt;/h2&gt;
@@ -2974,7 +2974,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;h2 id="s3"&gt;請幫忙宣傳社群&lt;/h2&gt;
 
-        &lt;p&gt;這次抽獎的目的，是請大家幫忙把社群介紹給可能需要的人。我們歡迎各種程度的身心障礙者，以及各種性別與性傾向的朋友，以當事人的需求為優先。加入前請先閱讀 &lt;a href="https://asdtw.org/about.html"&gt;加入須知&lt;/a&gt;。&lt;/p&gt;
+        &lt;p&gt;這次抽獎的目的，是請大家幫忙把社群介紹給可能需要的人。我們歡迎各種程度的身心障礙者，以及各種性別與性傾向的朋友，以當事人的需求為優先。加入前請先閱讀 &lt;a href="https://asdtw.org/about"&gt;加入須知&lt;/a&gt;。&lt;/p&gt;
 
         &lt;p&gt;&lt;a href="https://asdtw.org/" class="link-standalone"&gt;福爾摩沙自閉大公社官方網站&lt;/a&gt;&lt;/p&gt;
 

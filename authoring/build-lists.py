@@ -44,7 +44,7 @@ def author_html(a: dict, locale: str) -> str:
 
 
 def title_link(a: dict, locale: str) -> str:
-    """文章標題連結：站內文章連到 /articles/<slug>.html；跨站文章另開新視窗並附標示。"""
+    """文章標題連結：站內文章連到 /articles/<slug>；跨站文章另開新視窗並附標示。"""
     a, foreign = view(a, locale)
     lang_attr = ' lang="zh-Hant-TW"' if foreign else ""
     if a.get("externalUrl"):
@@ -53,7 +53,7 @@ def title_link(a: dict, locale: str) -> str:
         if locale == "zh":
             return f'<a href="{href}" target="_blank" rel="noopener">{e(a["title"])}{suffix}</a>'
         return f'<a href="{href}" target="_blank" rel="noopener"><span lang="zh-Hant-TW">{e(a["title"])}</span>{suffix}</a>'
-    href = "/" + L.article_rel(a["slug"], "zh" if foreign else locale)
+    href = L.article_href(a["slug"], "zh" if foreign else locale)
     return f'<a href="{href}"{lang_attr}>{e(a["title"])}</a>'
 
 
@@ -160,10 +160,10 @@ def article_nav(a: dict, items: list[dict], locale: str = "zh") -> str:
         older = items[k + 1] if k + 1 < len(items) else None
         if older:
             parts.append(f'<li class="article-nav-prev"><span class="muted">{s["prev"]}</span>'
-                         f'<a href="/{L.article_rel(older["slug"], locale)}">{e(older["title"])}</a></li>')
+                         f'<a href="{L.article_href(older["slug"], locale)}">{e(older["title"])}</a></li>')
         if newer:
             parts.append(f'<li class="article-nav-next"><span class="muted">{s["next"]}</span>'
-                         f'<a href="/{L.article_rel(newer["slug"], locale)}">{e(newer["title"])}</a></li>')
+                         f'<a href="{L.article_href(newer["slug"], locale)}">{e(newer["title"])}</a></li>')
     parts.append(f'<li class="article-nav-all"><a href="{I.page_href(locale, "articles.html")}">{s["all"]}</a></li>')
     return "\n      <ul>\n        " + "\n        ".join(parts) + "\n      </ul>\n    "
 

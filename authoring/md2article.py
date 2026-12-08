@@ -245,7 +245,7 @@ def avatar_frame_block(slug: str) -> str:
     """[[頭像框合成器]]：無 JS 提示框＋預設 hidden 的本機 Canvas 合成器（介面文字取自 i18n.py）。"""
     af = I.LOCALES[LOC]["avatar_frame"]
     e = L.esc
-    href = "/" + L.article_rel(slug, LOC)
+    href = L.article_href(slug, LOC)
     init_label = af["canvas_sample"].format(style=af["style_ring"], crop=af["crop_outer"])
     swatches = [
         ("transparent", af["bg_transparent"], "true"),
@@ -785,7 +785,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
                   f'{e(title)}</a></p>')
     note = ""
     if LOC != "zh":
-        note = f'        <p class="article-translation muted">{S("translation_note").format(href="/" + L.article_rel(a["slug"]))}</p>'
+        note = f'        <p class="article-translation muted">{S("translation_note").format(href=L.article_href(a["slug"]))}</p>'
     draft = ""
     if a.get("draft"):
         draft = f'      <div class="note">\n        <p>{S("draft")}</p>\n      </div>'

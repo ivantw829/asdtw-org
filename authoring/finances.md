@@ -17,7 +17,7 @@
    python3 authoring/check.py         # 驗證格式、月份連續、期初期末一致
    ```
 
-4. 在預覽開 `/finances.html`、`/en/finances.html`、`/ja/finances.html`，展開該月的「收支明細與資產負債」，逐筆對照站長提供的資料。
+4. 在預覽開 `/finances`、`/en/finances`、`/ja/finances`，展開該月的「收支明細與資產負債」，逐筆對照站長提供的資料。
 5. `bash authoring/ship.sh "content(finance): 公開 2026 年 11 月帳目"`（直推 `main`）。
 
 **沒有提供的數字不要自己推算或補齊。** 缺少的資料先問站長；整個月沒有任何收支也要登錄（清單寫 `[]`），讓月份連續。

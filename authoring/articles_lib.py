@@ -110,8 +110,14 @@ def article_path(slug: str, locale: str = DEFAULT_LOCALE) -> Path:
     return ROOT / article_rel(slug, locale)
 
 
+def article_href(slug: str, locale: str = DEFAULT_LOCALE) -> str:
+    """文章頁的站內網址（不帶 .html）：/articles/<slug>、/en/articles/<slug>…"""
+    import i18n as I  # 延後匯入，避免與 i18n 互相匯入
+    return I.url_path(article_rel(slug, locale))
+
+
 def article_url(slug: str, locale: str = DEFAULT_LOCALE) -> str:
-    return f"{base()}/{article_rel(slug, locale)}"
+    return f"{base()}{article_href(slug, locale)}"
 
 
 def og_key(slug: str, locale: str = DEFAULT_LOCALE) -> str:
