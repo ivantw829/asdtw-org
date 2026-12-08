@@ -114,7 +114,7 @@ git push
 
 - 頁面缺少對應語系的 `<html lang>`（`zh-Hant-TW`／`en`／`ja`）、`<main>`、`<nav aria-label>`、跳到主要內容連結；`<h1>` 不是恰好一個；標題跳級。
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
-- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許列表頁載入本機 `article-filter.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
+- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
 - `<img>` 沒有 `alt`，或 `alt` 超過 75 個中文字（英文頁 150 字元，數位部檢測 HM1110103E）：替代文字只寫摘要，詳細描述放在 `</figure>` 後的 `<details class="figure-desc">`（文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`）。
 - `<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」；連結文字直接是網址（數位部檢測 GN1240401E，參考資料請把標題做成連結，原稿寫成 `[描述文字](網址)`，`md2article.py` 遇到裸網址會停止）。
 - 頁面（404 除外）沒有恰好一組定位點快速鍵 `accesskey` U（上方功能區塊，頁首片段檔開頭）、C（中央內容區塊，頁首片段檔結尾）、Z（下方功能區塊，頁尾片段檔開頭）。按法與全站架構寫在三語網站導覽 `sitemap.html`（數位部檢測 GN1240500E），頁尾有連結。
@@ -189,7 +189,7 @@ git push
 
 1. 在根目錄、`en/`、`ja/` 各複製既有頁面，保留 `<head>`（canonical、og:url、四條 `hreflang` 寫完整網址，網域以 `CNAME` 為準）與三組 `<!--shared:…-->` 標記。
 2. 保留切頁轉場需要的 `<link rel="expect" href="#page-end" blocking="render">` 和 `</footer>` 後的 `<span id="page-end" hidden></span>`，少了切頁會閃白。
-3. 在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄（不放進導覽的頁面，例如網站導覽 `sitemap.html`，只登錄在 `PUBLIC_PAGES`）；三語網站導覽頁的「網站架構」清單也要加一項。
+3. 若為主要導覽頁面，在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄；不放進頂部主要導覽的常設公開頁（例如 `faq.html`、`directory.html`、`glossary.html`、`collaborate.html`、`sitemap.html`）只登錄在 `PUBLIC_PAGES`，並放入 `authoring/partials/{zh,en,ja}/footer.html` 分欄頁尾；三語網站導覽頁（`sitemap.html`）的「網站架構」清單也要加一項。
 4. 執行 `python3 authoring/build-shared.py` 和 `python3 authoring/build-sitemap.py`，再跑 `check.py`。
 
 ## 11. 初次設定（只需做一次）

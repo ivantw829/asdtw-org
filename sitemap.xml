@@ -41,12 +41,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles.html"/>
   </url>
   <url>
+    <loc>https://asdtw.org/collaborate.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/collaborate.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/directory.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/directory.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/faq.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/faq.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/glossary.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/glossary.html"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/positions.html</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/positions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/positions.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/positions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/positions.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/resources.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/resources.html"/>
   </url>
   <url>
     <loc>https://asdtw.org/sitemap.html</loc>
@@ -97,12 +137,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles.html"/>
   </url>
   <url>
+    <loc>https://asdtw.org/en/collaborate.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/collaborate.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/directory.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/directory.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/faq.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/faq.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/glossary.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/glossary.html"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/en/positions.html</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/positions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/positions.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/positions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/positions.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/resources.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/resources.html"/>
   </url>
   <url>
     <loc>https://asdtw.org/en/sitemap.html</loc>
@@ -153,12 +233,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles.html"/>
   </url>
   <url>
+    <loc>https://asdtw.org/ja/collaborate.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/collaborate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/collaborate.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/directory.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/directory.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/directory.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/faq.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/faq.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/glossary.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/glossary.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/glossary.html"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/ja/positions.html</loc>
     <lastmod>2026-12-07</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/positions.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/positions.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/positions.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/positions.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/resources.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/resources.html"/>
   </url>
   <url>
     <loc>https://asdtw.org/ja/sitemap.html</loc>
