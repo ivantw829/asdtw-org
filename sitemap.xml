@@ -65,6 +65,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/faq.html"/>
   </url>
   <url>
+    <loc>https://asdtw.org/finances.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/finances.html"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/glossary.html</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/glossary.html"/>
@@ -161,6 +169,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/faq.html"/>
   </url>
   <url>
+    <loc>https://asdtw.org/en/finances.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/finances.html"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/en/glossary.html</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/glossary.html"/>
@@ -255,6 +271,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/faq.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/faq.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/faq.html"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/finances.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/finances.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/finances.html"/>
   </url>
   <url>
     <loc>https://asdtw.org/ja/glossary.html</loc>

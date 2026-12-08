@@ -89,6 +89,16 @@ git push
 4. 三語首頁（`index.html`、`en/index.html`、`ja/index.html`）「最近的行動」固定列最新 3 場，每筆連到對應語系的 `actions.html#<id>`；新的放最上面，最舊的那筆移出首頁。
 5. 先預覽確認，再 `bash authoring/ship.sh "content(actions): 新增〈行動名稱〉紀錄"`
 
+## 4.2 公開每月帳目
+
+帳目公開頁（三語 `finances.html`）每月一張卡片，**只改 `data/finances.json`**，頁面由 `build-lists.py` 產生。完整格式、記帳規則（秘書處墊款、歸還、其他資產）與隱私守則在 [`authoring/finances.md`](authoring/finances.md)，給維護者與 Code Agent 共用。
+
+1. 在 `main` 上 `git pull`，於 `data/finances.json` 最後面新增一個月；`opening` 等於上個月的月底現金與秘書處墊款。
+2. `python3 authoring/build-lists.py`，再 `python3 authoring/check.py`（月份不連續、期初對不上、類別錯誤都會擋下）。
+3. 預覽三語 `finances.html`，展開明細逐筆對照，再 `bash authoring/ship.sh "content(finance): 公開 2026 年 11 月帳目"`。
+
+**不寫個人捐款人姓名、帳號或代墊者姓名；沒有提供的數字不要推算。**
+
 ## 4.1 發表文章
 
 文章頁第一次由 Markdown 原稿產生，**上架後以 HTML 為準**：原稿不進 repo，也不要求保存或同步。改已上架的文章（內容、分類、定製版型）直接改 `articles/<slug>.html` 與譯文頁，各語系一起改；標題、摘要、分類、標籤、閱讀時間、更新日期等欄位同步改 `data/articles.json`，之後執行 `build-og.py`（標題或分類有變時，並更新頁面裡分享圖網址的 `?v=` 版本）、`build-lists.py`、`build-feed.py`、`check.py`。單篇需要互動或特殊樣式時，程式放 `assets/js/`、樣式放 `style.css`（走 PR），不寫行內 `<script>`／`<style>`。
@@ -174,6 +184,7 @@ git push
 |---|---|---|---|
 | 頁首、頁尾、閱讀設定（`<!--shared:…-->`） | `authoring/partials/` | `build-shared.py` | 片段檔有變更時由 pre-commit 執行 |
 | 文章列表、上下篇、首頁最新文章（`<!--lists:…-->` 等） | `data/articles.json` | `build-lists.py` | pre-commit |
+| 帳目公開的月份卡片與目前狀況（`<!--lists:finance…-->`） | `data/finances.json`（格式見 `authoring/finances.md`） | `build-lists.py` | pre-commit |
 | 訂閱源 `feed.xml`（含全文） | `data/articles.json`＋`articles/*.html` | `build-feed.py` | pre-commit |
 | `sitemap.xml` | 各頁的 robots 設定 | `build-sitemap.py` | pre-commit |
 | 社員數「逾 N 位」（`<!--members:…-->`） | Discord 邀請連結 | `build-members.py` | pre-commit（連不上只警告） |
@@ -189,7 +200,7 @@ git push
 
 1. 在根目錄、`en/`、`ja/` 各複製既有頁面，保留 `<head>`（canonical、og:url、四條 `hreflang` 寫完整網址，網域以 `CNAME` 為準）與三組 `<!--shared:…-->` 標記。
 2. 保留切頁轉場需要的 `<link rel="expect" href="#page-end" blocking="render">` 和 `</footer>` 後的 `<span id="page-end" hidden></span>`，少了切頁會閃白。
-3. 若為主要導覽頁面，在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄；不放進頂部主要導覽的常設公開頁（例如 `faq.html`、`directory.html`、`glossary.html`、`collaborate.html`、`sitemap.html`）只登錄在 `PUBLIC_PAGES`，並放入 `authoring/partials/{zh,en,ja}/footer.html` 分欄頁尾；三語網站導覽頁（`sitemap.html`）的「網站架構」清單也要加一項。
+3. 若為主要導覽頁面，在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄；不放進頂部主要導覽的常設公開頁（例如 `faq.html`、`directory.html`、`glossary.html`、`collaborate.html`、`finances.html`、`sitemap.html`）只登錄在 `PUBLIC_PAGES`，並放入 `authoring/partials/{zh,en,ja}/footer.html` 分欄頁尾；三語網站導覽頁（`sitemap.html`）的「網站架構」清單也要加一項。
 4. 執行 `python3 authoring/build-shared.py` 和 `python3 authoring/build-sitemap.py`，再跑 `check.py`。
 
 ## 11. 初次設定（只需做一次）

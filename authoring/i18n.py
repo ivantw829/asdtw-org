@@ -19,6 +19,7 @@ PUBLIC_PAGES = NAV_PAGES + (
     "directory.html",
     "glossary.html",
     "collaborate.html",
+    "finances.html",
     "sitemap.html",
 )
 
@@ -45,6 +46,23 @@ LOCALES = {
             "行動記事": "行動記事",
         },
         "empty_latest": "還沒有文章，敬請期待。",
+        # 帳目公開（finances_lib.py 產生 finances.html 的月份卡片）
+        "finance": {
+            "empty": "還沒有公開的帳目。", "as_of": "截至 {month}底", "caption_of": "（{month}）",
+            "published": "公布於 ", "details": "收支明細與資產負債", "colon": "：", "none": "本月沒有紀錄。",
+            "month_income": "本月收入", "month_spending": "本月花費", "cash": "現金資產",
+            "advance": "負債：秘書處墊款", "other_assets": "其他資產（取得成本）",
+            "income": "收入", "expense": "支出", "repayments": "歸還秘書處墊款", "repay_item": "歸還墊款",
+            "paid_advance": "秘書處墊付", "subtotal": "小計", "acquired": "取得於 {date}",
+            "col_date": "日期", "col_item": "項目", "col_amount": "金額", "col_kind": "類別",
+            "balance_sheet": "月底資產與負債", "bs_assets": "資產", "bs_liabilities": "負債",
+            "opening_line": "月初現金 {cash}；月初秘書處墊款 {advance}。",
+            "categories": {
+                "捐款": "捐款", "活動收入": "活動收入", "義賣與周邊": "義賣與周邊", "補助": "補助", "其他收入": "其他收入",
+                "網站與工具": "網站與工具", "活動與行動": "活動與行動", "旗幟與設備": "旗幟與設備", "物資與印刷": "物資與印刷",
+                "交通與住宿": "交通與住宿", "金流手續費": "金流手續費", "其他支出": "其他支出",
+            },
+        },
         # 文章列表頁的分類篩選（build-lists.py 寫進 data-* 屬性，assets/js/article-filter.js 讀取）
         "filter": {
             "legend": "依分類篩選", "all": "全部", "button": "{c}（{n}）",
@@ -133,6 +151,22 @@ LOCALES = {
             "行動記事": "Action Reports",
         },
         "empty_latest": "No articles yet. Stay tuned.",
+        "finance": {
+            "empty": "No financial reports have been published yet.", "as_of": "As of the end of {month}", "caption_of": " ({month})",
+            "published": "Published ", "details": "Transactions, assets and liabilities", "colon": ": ", "none": "None this month.",
+            "month_income": "Income this month", "month_spending": "Spending this month", "cash": "Cash",
+            "advance": "Liabilities: advances from the secretariat", "other_assets": "Other assets (at cost)",
+            "income": "Income", "expense": "Expenses", "repayments": "Repayments to the secretariat", "repay_item": "Repayment of advances",
+            "paid_advance": "Advanced by the secretariat", "subtotal": "Subtotal", "acquired": "Acquired {date}",
+            "col_date": "Date", "col_item": "Item", "col_amount": "Amount", "col_kind": "Type",
+            "balance_sheet": "Assets and liabilities at month end", "bs_assets": "Asset", "bs_liabilities": "Liability",
+            "opening_line": "Opening cash: {cash}. Opening advances from the secretariat: {advance}.",
+            "categories": {
+                "捐款": "Donations", "活動收入": "Event income", "義賣與周邊": "Merchandise sales", "補助": "Grants", "其他收入": "Other income",
+                "網站與工具": "Website and tools", "活動與行動": "Events and actions", "旗幟與設備": "Flags and equipment", "物資與印刷": "Supplies and printing",
+                "交通與住宿": "Travel and lodging", "金流手續費": "Payment fees", "其他支出": "Other expenses",
+            },
+        },
         "filter": {
             "legend": "Filter by category", "all": "All", "button": "{c} ({n})",
             "status": "Articles shown: {n} ({c}).", "status_all": "Articles shown: {n} (all).",
@@ -232,6 +266,22 @@ LOCALES = {
             "行動記事": "活動レポート",
         },
         "empty_latest": "記事はまだありません。今後の公開をお待ちください。",
+        "finance": {
+            "empty": "公開済みの会計報告はまだありません。", "as_of": "{month}末時点", "caption_of": "（{month}）",
+            "published": "公開日：", "details": "収支明細と資産・負債", "colon": "：", "none": "今月の記録はありません。",
+            "month_income": "今月の収入", "month_spending": "今月の支出", "cash": "現金資産",
+            "advance": "負債：事務局の立替金", "other_assets": "その他の資産（取得価額）",
+            "income": "収入", "expense": "支出", "repayments": "事務局への立替金返済", "repay_item": "立替金の返済",
+            "paid_advance": "事務局立替", "subtotal": "小計", "acquired": "取得日：{date}",
+            "col_date": "日付", "col_item": "項目", "col_amount": "金額", "col_kind": "区分",
+            "balance_sheet": "月末の資産と負債", "bs_assets": "資産", "bs_liabilities": "負債",
+            "opening_line": "月初の現金 {cash}、月初の事務局立替金 {advance}。",
+            "categories": {
+                "捐款": "寄付", "活動收入": "イベント収入", "義賣與周邊": "グッズ販売", "補助": "助成金", "其他收入": "その他の収入",
+                "網站與工具": "ウェブサイト・ツール", "活動與行動": "イベント・行動", "旗幟與設備": "旗・備品", "物資與印刷": "物品・印刷",
+                "交通與住宿": "交通・宿泊", "金流手續費": "決済手数料", "其他支出": "その他の支出",
+            },
+        },
         "filter": {
             "legend": "カテゴリで絞り込む", "all": "すべて", "button": "{c}（{n}）",
             "status": "「{c}」の記事を {n} 件表示しています。", "status_all": "すべての記事 {n} 件を表示しています。",

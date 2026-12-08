@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "authoring"))
 import articles_lib as AL  # noqa: E402
 import i18n as I  # noqa: E402
+import finances_lib as FL  # noqa: E402
 errors: list[str] = []
 
 
@@ -893,6 +894,24 @@ for loc in I.LOCALE_ORDER:
         for k in keys:
             if not re.search(rf"<!--members:{k}-->[^<]+<!--/members:{k}-->", text):
                 err(name, f"缺少或清空了 <!--members:{k}--> 標記（社員數由 authoring/build-members.py 寫入）")
+
+# ---------------------------------------------------------------- 11. 帳目公開（data/finances.json → 三語 finances.html）
+# 格式見 authoring/finances.md；頁面內容是否最新由上方 build-lists.py --check 驗證
+try:
+    _fin = FL.load()
+except json.JSONDecodeError as _ex:
+    err("data/finances.json", f"不是合法的 JSON：{_ex}")
+else:
+    for _msg in FL.validate(_fin):
+        err("data/finances.json", _msg)
+for loc in I.LOCALE_ORDER:
+    prefix = I.LOCALES[loc]["prefix"].lstrip("/")
+    name = f"{prefix}/{FL.PAGE}" if prefix else FL.PAGE
+    p = ROOT / name
+    text = p.read_text(encoding="utf-8") if p.exists() else ""
+    for k in ("finance-summary", "finance"):
+        if f"<!--lists:{k}-->" not in text:
+            err(name, f"缺少 <!--lists:{k}--> 標記（帳目由 authoring/build-lists.py 寫入）")
 
 # ---------------------------------------------------------------- 結果
 if errors:
