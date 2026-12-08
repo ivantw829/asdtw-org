@@ -18,6 +18,7 @@
 | [支持與求助資源](https://asdtw.org/resources.html) | 支援文字協談的危機專線、身心科與諮商就醫指南、CRPD 與法律扶助管道 |
 | [倡議者名錄與友站](https://asdtw.org/directory.html) | 中文區神經多樣自我倡議者與盟友名錄（可依特質篩選）及技術支援專案 |
 | [合作、採訪與研究須知](https://asdtw.org/collaborate.html) | 學術問卷與受訪招募事前審核、媒體採訪隱私原則、文章授權與標誌規範 |
+| [帳目公開](https://asdtw.org/finances.html) | 每月收入、花費與明細，月底的現金資產、其他資產與秘書處墊款 |
 | [無障礙與聯絡](https://asdtw.org/accessibility.html) | 閱讀設定的用法、無障礙措施、聯絡方式與隱私說明 |
 
 想追蹤新文章，可以用 RSS 閱讀器訂閱 <https://asdtw.org/feed.xml>。

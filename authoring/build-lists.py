@@ -6,6 +6,9 @@
   [en/|ja/]index.html     <!--lists:latest--> … <!--/lists:latest-->               最新三篇
   [en/|ja/]articles/*.html <!--articlenav:start--> … <!--articlenav:end-->         上一篇／下一篇（同語系之間；草稿只有「回到文章列表」）
                           <!--alternates:start--> … <!--alternates:end-->         原文與譯文互指的 hreflang（只有一種語系時留空）
+  [en/|ja/]finances.html  <!--lists:finance-summary--> … <!--/lists:finance-summary-->  帳目公開：最新月底的現金、其他資產、負債
+                          <!--lists:finance--> … <!--/lists:finance-->             帳目公開：每月一張卡片，新到舊（資料 data/finances.json，
+                                                                                   格式見 authoring/finances.md，產生邏輯在 finances_lib.py）
 
 草稿（draft）不會出現在任何列表。英／日文頁面：有該語系譯文的文章連到譯文並顯示譯文標題、摘要、標籤；
 沒有譯文的維持原語言並加上 lang="zh-Hant-TW"。
@@ -18,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import articles_lib as L  # noqa: E402
 import i18n as I  # noqa: E402
+import finances_lib as F  # noqa: E402
 
 ROOT = L.ROOT
 e = L.esc
@@ -200,6 +204,18 @@ def render() -> dict[Path, str]:
             t = p.read_text(encoding="utf-8")
             if "<!--lists:latest-->" in t:
                 out[p] = replace(t, "<!--lists:latest-->", "<!--/lists:latest-->", latest(items, locale), rel)
+
+    finances = F.load()
+    if F.validate(finances):
+        raise SystemExit("data/finances.json 格式有誤：\n  " + "\n  ".join(F.validate(finances)))
+    for locale in I.LOCALE_ORDER:
+        prefix = I.LOCALES[locale]["prefix"].lstrip("/")
+        p = (ROOT / prefix if prefix else ROOT) / F.PAGE
+        if p.exists():
+            rel = p.relative_to(ROOT).as_posix()
+            t = replace(p.read_text(encoding="utf-8"), "<!--lists:finance-summary-->", "<!--/lists:finance-summary-->",
+                        F.render_summary(finances, locale), rel)
+            out[p] = replace(t, "<!--lists:finance-->", "<!--/lists:finance-->", F.render_list(finances, locale), rel)
 
     local_items = L.local_published(data)
     for loc in I.LOCALE_ORDER:
