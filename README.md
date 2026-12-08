@@ -8,11 +8,16 @@
 
 | 頁面 | 內容 |
 |---|---|
-| [首頁](https://asdtw.org/) | 社群簡介、最近的行動與最新文章 |
+| [首頁](https://asdtw.org/) | 社群簡介、最近的行動、最新文章與常用入口 |
 | [關於與加入須知](https://asdtw.org/about.html) | 社群立場、歡迎對象、身分組說明、社群秩序與加入方式 |
+| [常見問題](https://asdtw.org/faq.html) | 加入資格、無診斷自我認同、自由潛水、通知設定與投稿合作問答 |
 | [我們的立場](https://asdtw.org/positions.html) | 延伸首頁四點主張，說明社群在具體議題上的立場 |
+| [核心概念與詞彙表](https://asdtw.org/glossary.html) | 健全主義、障礙社會模式、神經多樣性典範、雙重同理問題、AAC 等核心詞彙 |
 | [行動紀錄](https://asdtw.org/actions.html) | 社群參與過的遊行、聚會與技術支援，由新到舊排列 |
 | [文章](https://asdtw.org/articles.html) | 行動記事、社群公告、議題觀點與技術教學 |
+| [支持與求助資源](https://asdtw.org/resources.html) | 支援文字協談的危機專線、身心科與諮商就醫指南、CRPD 與法律扶助管道 |
+| [倡議者名錄與友站](https://asdtw.org/directory.html) | 中文區神經多樣自我倡議者與盟友名錄（可依特質篩選）及技術支援專案 |
+| [合作、採訪與研究須知](https://asdtw.org/collaborate.html) | 學術問卷與受訪招募事前審核、媒體採訪隱私原則、文章授權與標誌規範 |
 | [無障礙與聯絡](https://asdtw.org/accessibility.html) | 閱讀設定的用法、無障礙措施、聯絡方式與隱私說明 |
 
 想追蹤新文章，可以用 RSS 閱讀器訂閱 <https://asdtw.org/feed.xml>。

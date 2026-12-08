@@ -280,11 +280,17 @@ for name, pg in pages.items():
         # 文章列表頁的分類篩選（只在本機操作 DOM，不連外部）
         if name.split("/")[-1] == "articles.html" and s.get("src") == "/assets/js/article-filter.js" and "defer" in s:
             continue
+        # 倡議者名錄頁的特質篩選（只在本機操作 DOM，不連外部）
+        if name.split("/")[-1] == "directory.html" and s.get("src") == "/assets/js/directory-filter.js" and "defer" in s:
+            continue
         if s.get("src") != "/assets/js/prefs.js":
             err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js 與 "
-                      f"/assets/js/avatar-frame.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js）（發現：{s}）")
+                      f"/assets/js/avatar-frame.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js，"
+                      f"名錄頁另可 defer 載入 /assets/js/directory-filter.js）（發現：{s}）")
     if "data-article-filter" in raw and '<script src="/assets/js/article-filter.js" defer></script>' not in raw:
         err(name, '有分類篩選按鈕，但缺少 <script src="/assets/js/article-filter.js" defer></script>（接在 prefs.js 後）')
+    if "data-directory-filter" in raw and '<script src="/assets/js/directory-filter.js" defer></script>' not in raw:
+        err(name, '有名錄特質篩選按鈕，但缺少 <script src="/assets/js/directory-filter.js" defer></script>（接在 prefs.js 後）')
     if "data-avatar-frame" in raw and '<script src="/assets/js/avatar-frame.js" defer></script>' not in raw:
         err(name, '有頭像框合成器，但缺少 <script src="/assets/js/avatar-frame.js" defer></script>')
     if "<script>" in raw:
@@ -855,8 +861,12 @@ for script, what in (("build-shared.py", "共用區塊"), ("build-lists.py", "�
     if r.returncode:
         err(script, (r.stderr.strip() or f"{what}過期") + "")
 
-# 分類篩選與頭像框合成程式不得連外、不得存資料（隱私說明沒有揭露）
-for _rel_js, _what_js in (("assets/js/article-filter.js", "分類篩選程式"), ("assets/js/avatar-frame.js", "頭像框合成程式")):
+# 分類篩選、名錄篩選與頭像框合成程式不得連外、不得存資料（隱私說明沒有揭露）
+for _rel_js, _what_js in (
+    ("assets/js/article-filter.js", "分類篩選程式"),
+    ("assets/js/directory-filter.js", "名錄篩選程式"),
+    ("assets/js/avatar-frame.js", "頭像框合成程式"),
+):
     _fjs = ROOT / _rel_js
     if _fjs.exists() and re.search(r"https?://|fetch\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie", _fjs.read_text(encoding="utf-8")):
         err(_rel_js, f"{_what_js}不得連到外部、發出請求或儲存資料")
