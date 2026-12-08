@@ -14,6 +14,9 @@
     var buttons = Array.prototype.slice.call(box.querySelectorAll("button[data-trait]"));
     var status = box.querySelector("[data-directory-filter-status]");
     var keys = buttons.map(function (b) { return b.getAttribute("data-trait"); });
+    var activeKey = null;
+    var activeVt = null;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function current() {
       var m = /[?&]trait=([a-z0-9-]+)/.exec(window.location.search);
@@ -21,6 +24,7 @@
     }
 
     function apply(key, announce) {
+      activeKey = key;
       var shown = 0;
       cards.forEach(function (li) {
         var list = (li.getAttribute("data-traits") || "").split(/\s+/);
@@ -49,11 +53,30 @@
       }
     }
 
+    function switchTo(key) {
+      if (key === activeKey) return;
+      if (typeof document.startViewTransition === "function" && !(reduceMotion && reduceMotion.matches)) {
+        var root = document.documentElement;
+        root.setAttribute("data-vt", "filter");
+        var vt = document.startViewTransition(function () { apply(key, true); });
+        activeVt = vt;
+        var clean = function () {
+          if (activeVt === vt) {
+            root.removeAttribute("data-vt");
+            activeVt = null;
+          }
+        };
+        vt.finished.then(clean, clean);
+      } else {
+        apply(key, true);
+      }
+    }
+
     box.addEventListener("click", function (e) {
       var btn = e.target.closest("button[data-trait]");
       if (!btn) return;
       var key = btn.getAttribute("data-trait");
-      apply(key, true);
+      switchTo(key);
       var url = window.location.pathname + (key ? "?trait=" + key : "") + window.location.hash;
       try { window.history.replaceState(null, "", url); } catch (err) { /* 忽略 */ }
     });
