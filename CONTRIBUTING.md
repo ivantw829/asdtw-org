@@ -91,10 +91,10 @@ git push
 
 ## 4.1 發表文章
 
-文章頁由 Markdown 原稿產生，不要手寫或手改產生的 HTML（重跑會被覆蓋）。原稿不進 repo，由作者或站長自行保管；改已上架的文章時，要先拿到原稿、改原稿再重跑。只能直接改 HTML 時，要通知站長把同樣的修改同步回原稿。
+文章頁第一次由 Markdown 原稿產生，**上架後以 HTML 為準**：原稿不進 repo，也不要求保存或同步。改已上架的文章（內容、分類、定製版型）直接改 `articles/<slug>.html` 與譯文頁，各語系一起改；標題、摘要、分類、標籤、閱讀時間、更新日期等欄位同步改 `data/articles.json`，之後執行 `build-og.py`（標題或分類有變時，並更新頁面裡分享圖網址的 `?v=` 版本）、`build-lists.py`、`build-feed.py`、`check.py`。單篇需要互動或特殊樣式時，程式放 `assets/js/`、樣式放 `style.css`（走 PR），不寫行內 `<script>`／`<style>`。
 
 1. 照 `authoring/article-sample.md` 的格式寫原稿（想先看版型，可在本機對它跑 md2article，看完刪掉產出的頁面與 JSON 那一筆，不要提交）（frontmatter：`title`、`slug`、`date`、`category`、`tags`、`summary`、`lead`，選填 `author`、`action`、`updated`、`draft`）。分類只有「行動記事、社群公告、議題觀點、技術教學」；副標籤先看 `data/articles.json` 已有哪些，意思相近就沿用。
-2. `python3 authoring/md2article.py 原稿.md --images 圖片資料夾`：產生 `articles/<slug>.html`、登錄 `data/articles.json`、轉 webp、產分享圖（需 Chrome）、更新列表／上下篇／訂閱源／sitemap，最後跑 `check.py`。改稿後重跑同一份原稿即更新。
+2. `python3 authoring/md2article.py 原稿.md --images 圖片資料夾`：產生 `articles/<slug>.html`、登錄 `data/articles.json`、轉 webp、產分享圖（需 Chrome）、更新列表／上下篇／訂閱源／sitemap，最後跑 `check.py`。目標頁面已存在時腳本會停止；只有還沒手改過的頁面（例如草稿轉正式）才加 `--force` 用原稿覆蓋。
 3. 本機預覽 `/articles/<slug>.html` 與 `/articles.html`，確認後 `bash authoring/ship.sh "content(article): 新增〈標題〉"`。
 
 - 作者可用筆名，沒填就是社群名義；未經本人同意不寫社員的真名。
@@ -105,7 +105,7 @@ git push
 - 文章列表、上下篇與首頁「最新文章」都由腳本產生（見第 9 節），不要手改。列表頁全部文章由新到舊排列，卡片標示分類；文章頁的分類標籤連到列表頁並預先篩選該分類（`articles.html?category=<代號>`，`check.py` 會驗證）。列表前有分類篩選按鈕（也由 `build-lists.py` 產生，只列有文章的分類），由 `assets/js/article-filter.js` 啟用：沒有 JavaScript 時按鈕不顯示、列出全部文章；篩選結果會告知報讀器，所選分類保留在網址 `?category=<代號>`。新增分類時，要在 `articles_lib.py` 的 `CATEGORY_KEYS` 加英數代號、在 `i18n.py` 的 `categories` 加譯名。`articles.html` 公開（index）時導覽必須有「文章」，反之亦然，`check.py` 會驗證。
 - 草稿（`draft: true`）不會出現在列表、sitemap 與訂閱源，但知道網址的人看得到，不要放敏感內容。
 - **譯文（英／日文版）**：原文上架後，另寫一份原稿，frontmatter 加 `lang: en` 或 `lang: ja`，`slug` 與原文相同，只填 `title`、`tags`（逐一翻譯，數量與原文相同）、`summary`、`lead`，選填 `readingTime`、`updated`；日期、分類、作者、行動沿用原文。`## 參考資料` 依語系寫成 `## References`／`## 参考資料`，`[[目錄]]`、`[[提示框：…]]` 照用中文寫法。選舉視覺化區塊裡的政黨、狀態（`{{國民黨}}`、`{{當選}}`、清單的政黨欄與狀態欄）與 `[[縣市圖]]` 的縣市欄也照寫中文代號，頁面上會換成 `authoring/i18n.py` 的 `LOCALES[…]["viz"]` 譯名；標題、姓名、選區等其他欄位寫譯文。同樣用 `md2article.py` 產生 `en/articles/<slug>.html`／`ja/articles/<slug>.html`，登錄在原文的 `translations` 欄位；頁首會註明是譯文並連回原文、以原文為準。英／日文列表、上下篇、語言切換器與 hreflang 都會自動連到譯文。譯文分享圖用 `authoring/og/article-card-i18n.html` 產生（`assets/img/og/<語系>/<slug>.jpg`），與中文分享圖分開，改它不會讓中文分享圖重產。訂閱源只收中文原文。
-- 原文改稿後，譯文要跟著改並重新產生；`md2article.py` 重產原文時會保留 `translations` 並提醒。
+- 原文改過後，譯文頁也要跟著改。用 `--force` 重產原文時，`md2article.py` 會保留 `translations` 並提醒。
 - 刪除文章：刪掉 `articles/<slug>.html`（與譯文頁）和 `data/articles.json` 那一筆，再跑 `python3 authoring/build-og.py --articles`、`build-lists.py`、`build-feed.py`、`build-sitemap.py`。
 
 ## 5. 無障礙規範（嚴格實施，CI 強制）
