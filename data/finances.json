@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "month": "2026-10",
+    "published": "2026-12-08",
+    "opening": { "cash": 0, "advance": 0 },
+    "income": [],
+    "expense": [
+      { "date": "2026-10-18", "item": "巴勒斯坦旗（一面）", "item_en": "Palestinian flag (1)", "item_ja": "パレスチナ国旗（1枚）",
+        "category": "旗幟與設備", "amount": 114, "advanced": true,
+        "note": "淘寶購入", "note_en": "Purchased on Taobao", "note_ja": "淘宝で購入" }
+    ],
+    "repayments": [],
+    "assets": [
+      { "item": "巴勒斯坦旗（一面）", "item_en": "Palestinian flag (1)", "item_ja": "パレスチナ国旗（1枚）", "value": 114, "acquired": "2026-10-18" }
+    ]
+  },
+  {
+    "month": "2026-11",
+    "published": "2026-12-08",
+    "opening": { "cash": 0, "advance": 114 },
+    "income": [],
+    "expense": [
+      { "date": "2026-11-03", "item": "旗桿（一支）", "item_en": "Flagpole (1)", "item_ja": "旗竿（1本）",
+        "category": "旗幟與設備", "amount": 33, "advanced": true,
+        "note": "淘寶購入", "note_en": "Purchased on Taobao", "note_ja": "淘宝で購入" },
+      { "date": "2026-11-11", "item": "asdtw.org 網域註冊費", "item_en": "asdtw.org domain registration", "item_ja": "asdtw.org ドメイン登録料",
+        "category": "網站與工具", "amount": 236, "advanced": true,
+        "note": "Spaceship 註冊，2027 年 11 月 11 日續約", "note_en": "Registered with Spaceship; renews November 11, 2027", "note_ja": "Spaceshipで登録、2027年11月11日に更新" },
+      { "date": "2026-11-12", "item": "旗幟訂製（三面）", "item_en": "Custom flags (3)", "item_ja": "旗の特注（3枚）",
+        "category": "旗幟與設備", "amount": 186, "advanced": true,
+        "note": "淘寶購入", "note_en": "Purchased on Taobao", "note_ja": "淘宝で購入" },
+      { "date": "2026-11-12", "item": "旗桿（一支）", "item_en": "Flagpole (1)", "item_ja": "旗竿（1本）",
+        "category": "旗幟與設備", "amount": 31, "advanced": true,
+        "note": "淘寶購入", "note_en": "Purchased on Taobao", "note_ja": "淘宝で購入" },
+      { "date": "2026-11-14", "item": "旗桿（兩支）", "item_en": "Flagpoles (2)", "item_ja": "旗竿（2本）",
+        "category": "旗幟與設備", "amount": 61, "advanced": true,
+        "note": "淘寶購入", "note_en": "Purchased on Taobao", "note_ja": "淘宝で購入" }
+    ],
+    "repayments": [],
+    "assets": [
+      { "item": "網域 asdtw.org", "item_en": "Domain name asdtw.org", "item_ja": "ドメイン asdtw.org", "value": 236, "acquired": "2026-11-11",
+        "note": "2027 年 11 月 11 日續約", "note_en": "Renews November 11, 2027", "note_ja": "2027年11月11日に更新" },
+      { "item": "巴勒斯坦旗（一面）", "item_en": "Palestinian flag (1)", "item_ja": "パレスチナ国旗（1枚）", "value": 114, "acquired": "2026-10-18" },
+      { "item": "訂製旗幟（三面）", "item_en": "Custom flags (3)", "item_ja": "特注の旗（3枚）", "value": 186, "acquired": "2026-11-12" },
+      { "item": "旗桿（四支）", "item_en": "Flagpoles (4)", "item_ja": "旗竿（4本）", "value": 125, "acquired": "2026-11-03",
+        "note": "分三批購入：11 月 3 日 1 支、11 月 12 日 1 支、11 月 14 日 2 支",
+        "note_en": "Bought in three batches: 1 on Nov 3, 1 on Nov 12, 2 on Nov 14",
+        "note_ja": "3回に分けて購入：11月3日に1本、11月12日に1本、11月14日に2本" }
+    ],
+    "note": "10 月與 11 月社群沒有收入，支出全部由秘書處墊付，尚未歸還。",
+    "note_en": "The community had no income in October and November. All expenses were advanced by the secretariat and have not yet been repaid.",
+    "note_ja": "10月と11月はコミュニティの収入がなく、支出はすべて事務局が立て替えており、まだ返済していません。"
+  }
+]
