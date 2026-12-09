@@ -21,6 +21,7 @@ python3 authoring/serve.py 8000    # 本機預覽：照 GitHub Pages 把 /about 
 python3 authoring/check.py         # 唯一的「測試」：結構、無障礙、連結、色票對比、sitemap。CI 與 pre-commit 都會跑；本身不能只跑單一節，錯誤會一次全列出（產物是否最新可單獨用 build-shared／build-lists／build-feed 的 --check 確認）
 python3 authoring/build-sitemap.py # 重建 sitemap.xml（含文章、排除 noindex；pre-commit 會自動做並 stage）
 python3 authoring/md2article.py 原稿.md [--images 資料夾]  # 第一次產生文章頁（已存在時停止，--force 覆蓋）：Markdown → 文章頁，並登錄 JSON、轉 webp、產分享圖、更新列表／feed／sitemap、跑 check（格式見 authoring/article-sample.md）
+python3 scripts/build_directory.py 回應檔.ods -o neurodiverse-advocates-list.md  # 倡議者名錄登錄表的回應檔（.ods／.csv／.xlsx）→ 名錄文章原稿，再交給 md2article.py；名錄已上架，只在整份重建時用（--force 會蓋掉手改）
 python3 authoring/build-shared.py  # 把閱讀設定、頁首、頁尾從 authoring/partials/ 寫進每一頁（改片段檔時 pre-commit 自動）；--check 只檢查
 python3 authoring/build-lists.py   # 把文章列表、上下篇（與上線後首頁「最新文章」）靜態寫進 HTML（pre-commit 自動）
 python3 authoring/build-feed.py    # 重建 Atom 訂閱源 feed.xml（含全文，取自 articles/*.html；pre-commit 自動）
