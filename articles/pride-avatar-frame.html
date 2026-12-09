@@ -165,10 +165,10 @@
   <div class="wrap">
     <article class="article" data-slug="pride-avatar-frame">
       <div class="article-head">
-        <p class="article-tags"><span class="visually-hidden">分類：</span><a class="tag" href="/articles?category=announcements">社群公告</a><span class="visually-hidden">；標籤：</span><span class="tag tag-sub">神經多樣性</span><span class="tag tag-sub">多元性別</span><span class="tag tag-sub">社群宣傳</span></p>
+        <p class="article-tags"><span class="visually-hidden">分類：</span><a class="tag" href="/articles?category=announcements">社群公告</a><span class="visually-hidden">；標籤：</span><span class="tag tag-sub">神經多樣性</span><span class="visually-hidden">，</span><span class="tag tag-sub">多元性別</span><span class="visually-hidden">，</span><span class="tag tag-sub">社群宣傳</span></p>
         <h1>神經多樣驕傲 × 多元性別頭像框</h1>
         <p class="lead">選擇你原本的大頭貼，套上結合神經多樣性無限符號與多元性別色環的社群頭像框，全程在瀏覽器本機合成下載。</p>
-        <p class="article-meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time><span aria-hidden="true"> · </span>作者：福爾摩沙自閉大公社<span aria-hidden="true"> · </span>閱讀約 4 分鐘</p>
+        <p class="article-meta"><time datetime="2026-12-03">2026 年 12 月 3 日</time><span aria-hidden="true"> · </span><span class="visually-hidden">，</span>作者：福爾摩沙自閉大公社<span aria-hidden="true"> · </span><span class="visually-hidden">，</span>閱讀約 4 分鐘</p>
       </div>
       <div class="prose">
 
@@ -196,9 +196,9 @@
               <canvas class="avatar-canvas" width="1024" height="1024" role="img" aria-label="頭像框合成預覽：開口環，裁切外圈（透明四角）（示意預覽，尚未選擇圖片）" data-avatar-canvas></canvas>
             </div>
             <div class="avatar-upload-row">
-              <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" data-avatar-input>
+              <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" aria-describedby="avatar-filename" data-avatar-input>
               <label class="btn btn-primary avatar-upload-btn" for="avatar-file">選擇大頭貼圖片</label>
-              <p class="avatar-filename muted" data-avatar-filename>尚未選擇圖片（目前顯示示意預覽）</p>
+              <p class="avatar-filename muted" id="avatar-filename" data-avatar-filename>尚未選擇圖片（目前顯示示意預覽）</p>
             </div>
           </div>
           <div class="avatar-controls">
@@ -246,23 +246,23 @@
               <div class="avatar-slider-row">
                 <div class="avatar-slider-head">
                   <label for="avatar-zoom">縮放比例</label>
-                  <output for="avatar-zoom" data-avatar-zoom-out>100%</output>
+                  <output for="avatar-zoom" aria-live="off" data-avatar-zoom-out>100%</output>
                 </div>
-                <input class="avatar-range" type="range" id="avatar-zoom" min="50" max="300" step="1" value="100" data-avatar-zoom>
+                <input class="avatar-range" type="range" id="avatar-zoom" min="50" max="300" step="1" value="100" aria-valuetext="100%" data-avatar-zoom>
               </div>
               <div class="avatar-slider-row">
                 <div class="avatar-slider-head">
                   <label for="avatar-pan-x">水平位置</label>
-                  <output for="avatar-pan-x" data-avatar-x-out>0%</output>
+                  <output for="avatar-pan-x" aria-live="off" data-avatar-x-out>0%</output>
                 </div>
-                <input class="avatar-range" type="range" id="avatar-pan-x" min="-100" max="100" step="1" value="0" data-avatar-x>
+                <input class="avatar-range" type="range" id="avatar-pan-x" min="-100" max="100" step="1" value="0" aria-valuetext="0%" data-avatar-x>
               </div>
               <div class="avatar-slider-row">
                 <div class="avatar-slider-head">
                   <label for="avatar-pan-y">垂直位置</label>
-                  <output for="avatar-pan-y" data-avatar-y-out>0%</output>
+                  <output for="avatar-pan-y" aria-live="off" data-avatar-y-out>0%</output>
                 </div>
-                <input class="avatar-range" type="range" id="avatar-pan-y" min="-100" max="100" step="1" value="0" data-avatar-y>
+                <input class="avatar-range" type="range" id="avatar-pan-y" min="-100" max="100" step="1" value="0" aria-valuetext="0%" data-avatar-y>
               </div>
               <div class="avatar-reset-row">
                 <button type="button" data-avatar-reset>重設縮放與位置</button>
@@ -295,7 +295,7 @@
         </ul>
 
         <figure class="figure">
-          <img src="/assets/img/articles/pride-avatar-frame/frame-preview.webp" alt="示意圖：「開口彩虹環」與「彩虹環加字帶」兩款頭像框在淺色與深色背景下的四格對照。" loading="lazy" width="1024" height="1024">
+          <img src="/assets/img/articles/pride-avatar-frame/frame-preview.webp" alt="示意圖：「開口彩虹環」與「彩虹環加字帶」兩款頭像框在淺色與深色背景下的四格對照。" loading="lazy" decoding="async" width="1024" height="1024">
           <figcaption>示意圖：上排為「開口彩虹環」、下排為「彩虹環加字帶」，分別在淺色與深色背景下的套用效果。</figcaption>
         </figure>
         <details class="figure-desc">
@@ -337,7 +337,8 @@
     <!--articlenav:end--></nav>
     <section class="comments" aria-labelledby="comments-title" data-comments data-term="pride-avatar-frame">
       <h2 id="comments-title">留言</h2>
-      <p class="muted">留言需以 GitHub 帳號登入，請先閱讀<a href="/accessibility#privacy">隱私說明</a>。</p>
+      <p class="muted">留言需以 GitHub 帳號登入，請先閱讀<a href="/accessibility#privacy">隱私說明</a>。留言區沒有出現時，也可以到 <a href="https://github.com/ivantw829/asdtw-org/discussions" target="_blank" rel="noopener">GitHub Discussions<span class="visually-hidden">（另開新視窗）</span></a> 閱讀與留言。</p>
+      <p class="comments-status" role="status" data-comments-status data-error="留言區沒有載入成功，可能是網路問題，或瀏覽器的內容封鎖功能擋下了 giscus。"></p>
       <div class="comments-mount" data-comments-mount></div>
     </section>
   </div>
