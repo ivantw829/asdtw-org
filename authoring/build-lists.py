@@ -92,14 +92,14 @@ def card(a: dict, locale: str = "zh") -> str:
     ]
     if a.get("externalSite"):
         meta_parts.append(e(a["externalSite"]))
-    info = '<span aria-hidden="true"> · </span>'.join(f"<span>{x}</span>" for x in meta_parts)
+    info = I.fmt_sep_html(locale).join(f"<span>{x}</span>" for x in meta_parts)
     lang_attr = ' lang="zh-Hant-TW"' if foreign else ""
     tags = ""
     if a.get("tags"):
         tags_label = I.LOCALES[locale]["tags_label"]
         tags = (
             f'\n          <p class="article-card-tags"><span class="visually-hidden">{tags_label}</span>'
-            + "".join(f'<span class="tag tag-sub"{lang_attr}>{e(t)}</span>' for t in a["tags"])
+            + I.sr_sep_html(locale).join(f'<span class="tag tag-sub"{lang_attr}>{e(t)}</span>' for t in a["tags"])
             + "</p>"
         )
     return (

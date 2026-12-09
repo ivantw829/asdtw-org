@@ -359,6 +359,9 @@ button[aria-pressed="true"] {
   border-color: var(--accent);
   font-weight: 700;
 }
+/* 已選取狀態不能只靠黃色填色（淺色配色下 --accent 對紙張底只有 1.55:1）：加琥珀褐外框與內框，對底色與填色都 ≥ 3:1（WCAG 1.4.11）。
+   深色與高對比的 --accent-ink 與 --accent 同色，外觀不變；.btn-primary 是行動按鈕、不是狀態，不加 */
+button[aria-pressed="true"] { border-color: var(--accent-ink); box-shadow: inset 0 0 0 0.0625rem var(--accent-ink); }
 .btn-primary:hover,
 button[aria-pressed="true"]:hover { background: var(--accent); filter: brightness(1.05); }
 .btn-primary { font-size: 1.125rem; padding: 0.625rem 1.5rem; }
@@ -403,6 +406,7 @@ button[aria-pressed="true"]:hover { background: var(--accent); filter: brightnes
 .prefs-group { border: 0; margin: 0; padding: 0; min-width: 0; }
 .prefs legend { padding: 0; font-weight: 700; }
 .prefs-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.prefs-note { flex-basis: 100%; margin: 0; font-size: 0.95rem; color: var(--muted); }  /* 設定存不進瀏覽器時，prefs.js 才會加上這一句 */
 
 .lang-switch { margin-left: auto; }
 .lang-switch ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
@@ -512,6 +516,7 @@ button[aria-pressed="true"]:hover { background: var(--accent); filter: brightnes
   color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
+  box-shadow: inset 0 0 0 0.125rem var(--accent-ink);  /* 目前頁的形狀要看得出來，理由同 button[aria-pressed="true"] */
 }
 :root[data-theme="high"] .nav-list a { color: var(--text); text-decoration: underline; }
 :root[data-theme="high"] .nav-list a[aria-current="page"] { color: var(--on-accent); text-decoration: none; outline: 0.125rem solid var(--text); outline-offset: -0.125rem; }
@@ -909,9 +914,8 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   font-size: 15cqw;
   line-height: 1;
   letter-spacing: 0.02em;
-  user-select: none;
   color: transparent;
-  -webkit-text-stroke: 0.125rem #fff6ec;
+  -webkit-text-stroke: 0.125rem #ffffff;  /* 對珊瑚紅 #e8695a 為 3.18:1；原本的象牙白 #fff6ec 只有 2.98:1 */
   text-shadow: 0.04em 0.04em 0 var(--accent);
 }
 :root[data-theme="dark"] .err-banner,
@@ -985,8 +989,9 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .finance-table tfoot th, .finance-table tfoot td { border-top: 0.0625rem solid var(--line); border-bottom: 0; background: var(--surface-2); font-weight: 700; }
 .finance-sub { display: block; font-size: 0.875rem; line-height: 1.5; }
 .finance-empty { margin-top: 1rem !important; }
+/* minmax(0, 1fr)：單寫 1fr 的最小寬度是內容寬，展開明細後不換行的表格會把卡片撐出版心（WCAG 1.4.10） */
 :root[data-text="3"] .finance-cards,
-:root[data-text="4"] .finance-cards { grid-template-columns: 1fr; }
+:root[data-text="4"] .finance-cards { grid-template-columns: minmax(0, 1fr); }
 :root[data-text="3"] .finance-totals,
 :root[data-text="4"] .finance-totals { grid-template-columns: 1fr; }
 .article-filter legend { padding: 0; font-weight: 700; }
@@ -1203,11 +1208,14 @@ button:disabled:hover {
   line-height: 1.6;
 }
 .prose pre code { padding: 0; background: none; }
-.table-wrap { margin-top: 1.25rem; overflow-x: auto; border: 0.0625rem solid var(--line); border-radius: 0.75rem; }
+/* position: relative：表格裡的 .visually-hidden 是絕對定位，容器不定位的話會跑出捲動範圍、把整頁撐出水平捲軸（WCAG 1.4.10） */
+.table-wrap { position: relative; margin-top: 1.25rem; overflow-x: auto; border: 0.0625rem solid var(--line); border-radius: 0.75rem; }
 .table-wrap table { width: 100%; border-collapse: collapse; }
 .table-wrap th, .table-wrap td { padding: 0.5rem 0.875rem; text-align: left; vertical-align: top; border-bottom: 0.0625rem solid var(--line); }
 .table-wrap th { background: var(--surface-2); white-space: nowrap; }
-.table-wrap tr:last-child td { border-bottom: 0; }
+/* 文章表格的列標題（th scope="row"）：語意上是標題，外觀與一般儲存格相同，長句可以換行；帳目表格維持原樣 */
+.table-wrap:not(.finance-table) tbody th { background: none; white-space: normal; font-weight: 400; }
+.table-wrap tr:last-child td, .table-wrap:not(.finance-table) tbody tr:last-child th { border-bottom: 0; }
 
 .article-sources { margin-top: 3rem; font-size: 0.95rem; }
 .article-sources h2 { font-size: 1.3rem; margin-top: 0; }
@@ -1224,6 +1232,8 @@ button:disabled:hover {
 .comments { max-width: 40rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 0.0625rem solid var(--line); }
 .comments h2 { font-size: 1.3rem; margin-top: 0; }
 .comments .muted { font-size: 0.95rem; }
+.comments-status { margin: 1rem 0 0; font-size: 0.95rem; }
+.comments-status:empty { margin: 0; }  /* 平時是空的即時訊息區，不佔空間；保持在版面中，報讀器才會念出之後寫入的文字 */
 .comments-mount { margin-top: 1.5rem; }
 .comments-mount:empty { display: none; }
 
@@ -1280,7 +1290,7 @@ button:disabled:hover {
   margin: 1.5rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
   gap: 0.75rem;
 }
 .stat-cards > li {
@@ -1397,7 +1407,7 @@ button:disabled:hover {
   margin: 1.25rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 0.75rem;
 }
 .cand-cards > li {
@@ -1592,6 +1602,14 @@ button:disabled:hover {
   .btn-primary, button[aria-pressed="true"] { border: 0.1875rem solid ButtonText; }
   a[target="_blank"]::after, .btn[download]::before { forced-color-adjust: none; background-color: LinkText; }
   .btn-primary[target="_blank"]::after, .avatar-download-btn:not(:disabled)::before { forced-color-adjust: none; background-color: ButtonText; }
+  /* box-shadow 在強制色彩模式不顯示，政黨色也會被換成系統色：色點、圖例、席次格、縣市格與色票改用實體邊框，
+     國民黨／民進黨／無黨籍／未舉行以線型區分（與高對比配色相同）；:where() 讓下面的線型規則蓋得過去 */
+  :where(.party-dot, .seat-key, .seat-waffle > span, .tile, .avatar-swatch) { border: 0.0625rem solid CanvasText; }
+  .fill-kmt { border: 0.1875rem solid CanvasText; }
+  .fill-dpp { border: 0.1875rem double CanvasText; }
+  .fill-ind { border: 0.1875rem dotted CanvasText; }
+  .fill-none { border: 0.1875rem dashed CanvasText; }
+  .avatar-swatch { forced-color-adjust: none; }  /* 色票本身就是要給人看的顏色，保留原色 */
 }
 
 /* ---------- 只給輔助科技讀的文字 ---------- */
@@ -1611,7 +1629,13 @@ button:disabled:hover {
 
 /* ---------- 列印 ---------- */
 @media print {
-  :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000; --accent: #fff; --accent-soft: #fff; }
+  /* 列印一律白底黑字。選擇器要寫到與深色、高對比的 token 規則同樣的權重（:root[data-theme]、:root:not([data-theme])），
+     否則選了深色或高對比的人會印出淺色字；瀏覽器預設不印背景，所以反白的名字標籤（--ink／--paper）也要反過來 */
+  :root, :root[data-theme], :root:not([data-theme]) {
+    --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000;
+    --accent: #fff; --accent-soft: #fff; --on-accent: #000; --ink: #fff; --paper: #000; --focus: #000; --teal: #000; --shadow: none;
+    color-scheme: light;
+  }
   .prefs, .skip-link, .accesskey, .hero-art, .brand-lockup, .badge-pride, .page-jumps, [data-directory-filter], .article-download, .avatar-maker, .article-nav, .comments { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
   a[target="_blank"]::after { display: inline; width: auto; height: auto; margin: 0; background: none; -webkit-mask: none; mask: none; }

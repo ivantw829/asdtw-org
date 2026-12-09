@@ -46,6 +46,8 @@
     [[卡片]] … [[卡片結束]]   # 之間每個 ### 小標＋其下段落與清單成為一張卡片（名錄用）；「身份與特質：」開頭的段落會標成特質列
     [[頭像框合成器]]          # 內嵌本機頭像框圖片合成器（自動在該頁載入 /assets/js/avatar-frame.js）
     [[金句：一句話]]
+    [[表格：標題]]            # 寫在表格的上一行，指定表格標題（<caption>）；沒寫時用最近的標題，同篇不得重複。
+                              # 第一欄每格都有內容且不重複時自動當列標題；要改寫成 [[表格：標題｜列標題：無]] 或 ｜列標題：3
     [[目錄]]                  # 在第一個大標前產生目錄
     `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加另開新視窗的圖示與螢幕閱讀器文字）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊；清單之後的一般文字（例如「本文由…協助撰寫。」）會接在清單下方
@@ -287,9 +289,9 @@ def avatar_frame_block(slug: str) -> str:
         f'aria-label="{e(init_label)}" data-avatar-canvas></canvas>\n'
         f'    </div>\n'
         f'    <div class="avatar-upload-row">\n'
-        f'      <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" data-avatar-input>\n'
+        f'      <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" aria-describedby="avatar-filename" data-avatar-input>\n'
         f'      <label class="btn btn-primary avatar-upload-btn" for="avatar-file">{e(af["upload_btn"])}</label>\n'
-        f'      <p class="avatar-filename muted" data-avatar-filename>{e(af["no_file"])}</p>\n'
+        f'      <p class="avatar-filename muted" id="avatar-filename" data-avatar-filename>{e(af["no_file"])}</p>\n'
         f'    </div>\n'
         f'  </div>\n'
         f'  <div class="avatar-controls">\n'
@@ -325,23 +327,23 @@ def avatar_frame_block(slug: str) -> str:
         f'      <div class="avatar-slider-row">\n'
         f'        <div class="avatar-slider-head">\n'
         f'          <label for="avatar-zoom">{e(af["zoom_label"])}</label>\n'
-        f'          <output for="avatar-zoom" data-avatar-zoom-out>100%</output>\n'
+        f'          <output for="avatar-zoom" aria-live="off" data-avatar-zoom-out>100%</output>\n'
         f'        </div>\n'
-        f'        <input class="avatar-range" type="range" id="avatar-zoom" min="50" max="300" step="1" value="100" data-avatar-zoom>\n'
+        f'        <input class="avatar-range" type="range" id="avatar-zoom" min="50" max="300" step="1" value="100" aria-valuetext="100%" data-avatar-zoom>\n'
         f'      </div>\n'
         f'      <div class="avatar-slider-row">\n'
         f'        <div class="avatar-slider-head">\n'
         f'          <label for="avatar-pan-x">{e(af["pan_x_label"])}</label>\n'
-        f'          <output for="avatar-pan-x" data-avatar-x-out>0%</output>\n'
+        f'          <output for="avatar-pan-x" aria-live="off" data-avatar-x-out>0%</output>\n'
         f'        </div>\n'
-        f'        <input class="avatar-range" type="range" id="avatar-pan-x" min="-100" max="100" step="1" value="0" data-avatar-x>\n'
+        f'        <input class="avatar-range" type="range" id="avatar-pan-x" min="-100" max="100" step="1" value="0" aria-valuetext="0%" data-avatar-x>\n'
         f'      </div>\n'
         f'      <div class="avatar-slider-row">\n'
         f'        <div class="avatar-slider-head">\n'
         f'          <label for="avatar-pan-y">{e(af["pan_y_label"])}</label>\n'
-        f'          <output for="avatar-pan-y" data-avatar-y-out>0%</output>\n'
+        f'          <output for="avatar-pan-y" aria-live="off" data-avatar-y-out>0%</output>\n'
         f'        </div>\n'
-        f'        <input class="avatar-range" type="range" id="avatar-pan-y" min="-100" max="100" step="1" value="0" data-avatar-y>\n'
+        f'        <input class="avatar-range" type="range" id="avatar-pan-y" min="-100" max="100" step="1" value="0" aria-valuetext="0%" data-avatar-y>\n'
         f'      </div>\n'
         f'      <div class="avatar-reset-row">\n'
         f'        <button type="button" data-avatar-reset>{e(af["reset_btn"])}</button>\n'
@@ -538,13 +540,22 @@ def convert(body: str, slug: str, dims):
     sources = None
     want_toc = False
     tables = 0
-    last_head, head_tables = "", {}  # 表格的區域名稱用最近的標題，報讀器才知道是哪張表
+    last_head = ""  # 表格的標題預設用最近的標題，報讀器才知道是哪張表
+    table_titles: set[str] = set()
+    pending_table = None  # [[表格：標題｜列標題：…]] 指定的（標題, 列標題欄），給下一張表格用
     card_start = None  # [[卡片]] 開始時 out 的長度
     seen_h3 = -1  # 最近一個 ### 所屬的 ## 序號，用來擋 ## 之後直接 ####
     i = 0
     while i < len(lines):
         s = lines[i].strip()
         if not s:
+            i += 1
+            continue
+        if pending_table and not s.startswith("|"):
+            die("[[表格：…]] 的下一行必須是表格")
+        m = re.match(r"\[\[表格：(.+?)(?:｜列標題：(無|\d+))?\]\]$", s)
+        if m:
+            pending_table = (m.group(1).strip(), m.group(2))
             i += 1
             continue
         if s.startswith("```"):
@@ -590,14 +601,20 @@ def convert(body: str, slug: str, dims):
                     f"詳細描述寫在下一行的 [[圖片完整說明：……]]")
             w, h = dims[fname]
             a, c = html.escape(alt), html.escape(cap or alt)
+            # 開頭的主圖（前面不超過三個段落、也沒有別的圖）多半一開頁就看得到，不延後載入；其餘的捲到附近才載入
+            lead = len([o for o in out if o != "@@TOC@@"]) <= 3 and not any(o.startswith('<figure class="figure">') for o in out)
+            lazy = "" if lead else 'loading="lazy" '
             out.append(f'<figure class="figure">\n  <img src="/assets/img/articles/{slug}/{fname}" alt="{a}" '
-                       f'loading="lazy" width="{w}" height="{h}">\n  <figcaption>{c}</figcaption>\n</figure>')
+                       f'{lazy}decoding="async" width="{w}" height="{h}">\n'
+                       f'  <figcaption>{c}</figcaption>\n</figure>')
             i += 1
             # 緊接的 [[圖片完整說明：…]]：收合在圖片下方，給需要詳細描述的讀者
             if i < len(lines):
                 d = re.match(r"\[\[圖片完整說明：(.+)\]\]$", lines[i].strip())
                 if d:
-                    out.append(f'<details class="figure-desc">\n  <summary>{S("figure_desc")}</summary>\n'
+                    # 同一篇有兩個以上時，結尾會把 @@FIGN@@ 換成只給報讀器讀的「第 N 張圖」，名稱才不會重複
+                    fig_n = sum(o.startswith('<figure class="figure">') for o in out)
+                    out.append(f'<details class="figure-desc">\n  <summary>{S("figure_desc")}@@FIGN:{fig_n}@@</summary>\n'
                                f'  <p>{inline(d.group(1).strip())}</p>\n</details>')
                     i += 1
             continue
@@ -701,14 +718,34 @@ def convert(body: str, slug: str, dims):
             cells = lambda r: [c.strip() for c in r.strip("|").split("|")]  # noqa: E731
             head, rest = cells(rows[0]), [cells(r) for r in rows[2:]]
             tables += 1
-            head_tables[last_head] = head_tables.get(last_head, 0) + 1
-            n = head_tables[last_head]
-            colon = ": " if LOC == "en" else "："
-            label = (f"{S('table')}{' ' + str(n) if n > 1 else ''}{colon}{last_head}" if last_head else f"{S('table')} {tables}")
-            out.append(f'<div class="table-wrap" role="region" aria-label="{html.escape(label)}{S("scroll")}" tabindex="0">\n'
-                       "<table>\n  <thead><tr>" + "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
+            # 表格標題（<caption>，也是捲動區域的名稱）：[[表格：標題]] 指定，沒寫就用最近的標題；同篇不得重複
+            title, row_opt = pending_table or (last_head, None)
+            pending_table = None
+            if not title:
+                die("表格前面沒有標題：請在表格的上一行寫 [[表格：這張表的標題]]，報讀器才知道是哪張表")
+            if title in table_titles:
+                die(f"同一篇有兩張表格都叫「{title}」：請在後面那張的上一行寫 [[表格：不同的標題]]")
+            table_titles.add(title)
+            # 列標題（<th scope="row">）：[[表格：標題｜列標題：無]] 或 ｜列標題：3 指定；
+            # 沒寫時，第一欄每格都有內容且互不重複才當列標題
+            if row_opt == "無":
+                row_col = None
+            elif row_opt:
+                row_col = int(row_opt) - 1
+                if not 0 <= row_col < len(head):
+                    die(f"表格「{title}」只有 {len(head)} 欄，列標題不能指定第 {row_opt} 欄")
+            else:
+                firsts = [r[0] for r in rest]
+                row_col = 0 if len(head) >= 2 and all(firsts) and len(set(firsts)) == len(firsts) else None
+            print(f"  表格「{title}」：" + (f"第 {row_col + 1} 欄（{head[row_col]}）是列標題" if row_col is not None
+                                        else "沒有列標題") + "；不對的話用 [[表格：標題｜列標題：無 或 欄號]] 指定")
+            cell = lambda j, c: (f'<th scope="row">{inline(c)}</th>' if j == row_col  # noqa: E731
+                                 else f"<td>{inline(c)}</td>")
+            out.append(f'<div class="table-wrap" role="region" aria-labelledby="tbl-{tables}" tabindex="0">\n'
+                       f'<table>\n  <caption id="tbl-{tables}"><span class="visually-hidden">{html.escape(title)}</span></caption>\n'
+                       "  <thead><tr>" + "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
                        + "</tr></thead>\n  <tbody>\n"
-                       + "\n".join("    <tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rest)
+                       + "\n".join("    <tr>" + "".join(cell(j, c) for j, c in enumerate(r)) + "</tr>" for r in rest)
                        + "\n  </tbody>\n</table>\n</div>")
             continue
         if re.match(r"(- |\d+\. )", s):
@@ -725,13 +762,19 @@ def convert(body: str, slug: str, dims):
             para = para.replace("<a ", '<a class="link-standalone" ', 1)
         out.append(f"<p>{para}</p>")
         i += 1
+    if pending_table:
+        die("[[表格：…]] 的下一行必須是表格")
 
     toc = ""
     if want_toc and h2s:
         toc = (f'<nav class="note toc" aria-label="{S("toc")}">\n  <p class="note-title">{S("toc")}</p>\n  <ol>\n'
                + "\n".join(f'    <li><a href="#s{n + 1}">{inline(t)}</a></li>' for n, t in enumerate(h2s))
                + "\n  </ol>\n</nav>")
-    return "\n\n".join(out).replace("@@TOC@@", toc), sources
+    body_html = "\n\n".join(out).replace("@@TOC@@", toc)
+    many = len(re.findall(r"@@FIGN:\d+@@", body_html)) > 1
+    body_html = re.sub(r"@@FIGN:(\d+)@@", lambda m: (
+        f'<span class="visually-hidden">{S("figure_desc_n").format(n=m.group(1))}</span>' if many else ""), body_html)
+    return body_html, sources
 
 
 # ---------------------------------------------------------------- 組頁
@@ -761,7 +804,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     t = TEMPLATE.read_text(encoding="utf-8")
     t = re.sub(r"<!--\n.*?-->\n", "", t, count=1, flags=re.S)  # 移除範本說明
     shared = L.shared_blocks(L.article_rel(a["slug"], LOC))
-    sep = '<span aria-hidden="true"> · </span>'
+    sep = I.fmt_sep_html(LOC)
     meta = (f'<time datetime="{a["date"]}">{I.fmt_date(a["date"], LOC)}</time>{sep}'
             f'{S("by")}{e(L.author_name(a, LOC))}{sep}{I.fmt_reading_time(a["readingTime"], LOC)}')
     if a.get("updated"):
@@ -777,7 +820,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
             # 連到列表頁並預先篩選此分類（assets/js/article-filter.js；沒有 JS 時列出全部）
             f'<a class="tag" href="{I.page_href(LOC, "articles.html")}?category={L.CATEGORY_KEYS[cat]}">{e(cat_name)}</a>'
             f'<span class="visually-hidden">{S("tags")}</span>'
-            + "".join(f'<span class="tag tag-sub">{e(x)}</span>' for x in a["tags"]))
+            + I.sr_sep_html(LOC).join(f'<span class="tag tag-sub">{e(x)}</span>' for x in a["tags"]))
     action = ""
     if a.get("action"):
         title = L.action_title(a["action"], LOC)
@@ -814,7 +857,8 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
         "TAGS": tags, "LEAD": e(lead), "META": meta, "ACTION": action, "TRANSLATION_NOTE": note, "DRAFT_NOTE": draft,
         "BODY": body, "SOURCES": src,
         "COMMENTS_TITLE": e(S("comments")),
-        "COMMENTS_NOTE": S("comments_note").format(privacy=I.page_href(LOC, "accessibility.html") + "#privacy"),
+        "COMMENTS_NOTE": I.comments_note_html(LOC),
+        "COMMENTS_ERROR": html.escape(S("comments_error"), quote=True),
     }
     # 獨占一行的選填區塊：沒有內容就連同整行刪除
     t = re.sub(r"^\{\{([A-Z_]+)\}\}\n", lambda m: rep[m.group(1)] + "\n" if rep[m.group(1)] else "", t, flags=re.M)
