@@ -323,6 +323,12 @@ for name, pg in pages.items():
     keys = sorted(a.get("accesskey", "") for x, a in tags if x == "a" and a.get("accesskey"))
     if name != "404.html" and keys != ["C", "U", "Z"]:
         err(name, f"缺少定位點或快速鍵重複：應有 accesskey U、C、Z 各一（目前 {keys}）")
+    # 表格的捲動容器：窄螢幕或放大字級時會左右捲動，必須能用鍵盤聚焦，並有區域名稱（WCAG 2.1.1、4.1.2）
+    for wrap in re.findall(r'<div class="table-wrap[^>]*>', raw):
+        labelled = re.search(r'aria-labelledby="([^"]+)"', wrap)
+        named = re.search(r'aria-label="[^"]+"', wrap) or (labelled and labelled.group(1) in pg.ids)
+        if 'role="region"' not in wrap or 'tabindex="0"' not in wrap or not named:
+            err(name, f'表格捲動容器要有 role="region"、tabindex="0" 與名稱（aria-label 或指向存在 id 的 aria-labelledby）：{wrap[:90]}')
     # id 不重複
     dup = {i for i in pg.ids if pg.ids.count(i) > 1}
     if dup:
@@ -563,8 +569,13 @@ for needle, why in (("@view-transition { navigation: auto; }", "切頁轉場"), 
 for m in re.finditer(r"font-size:\s*([^;]+);", css):
     if "px" in m.group(1):
         err("style.css", f"font-size 不得使用 px（會無法隨使用者設定縮放）：{m.group(0)}")
-if re.search(r"user-select:\s*none|outline:\s*(none|0)\b(?![^}]*:focus)", css) and "main:focus { outline: none; }" not in css:
-    err("style.css", "不得移除焦點框或禁止選取文字")
+# 逐條規則檢查：只有 main:focus（tabindex="-1" 的程式聚焦目標，不是可操作元件）可以移除焦點框
+for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_nc):
+    sel = " ".join(sel.split())
+    if re.search(r"outline(-style)?:\s*(none|0)\s*(;|!|$)", body.strip()) and sel != "main:focus":
+        err("style.css", f"不得移除焦點框（WCAG 2.4.7）：{sel}")
+    if re.search(r"user-select:\s*none", body):
+        err("style.css", f"不得禁止選取文字：{sel}")
 
 # ---------------------------------------------------------------- 5. 分享圖與圖示檔案
 og = ROOT / "assets/img/og.jpg"
