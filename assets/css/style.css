@@ -359,6 +359,9 @@ button[aria-pressed="true"] {
   border-color: var(--accent);
   font-weight: 700;
 }
+/* 已選取狀態不能只靠黃色填色（淺色配色下 --accent 對紙張底只有 1.55:1）：加琥珀褐外框與內框，對底色與填色都 ≥ 3:1（WCAG 1.4.11）。
+   深色與高對比的 --accent-ink 與 --accent 同色，外觀不變；.btn-primary 是行動按鈕、不是狀態，不加 */
+button[aria-pressed="true"] { border-color: var(--accent-ink); box-shadow: inset 0 0 0 0.0625rem var(--accent-ink); }
 .btn-primary:hover,
 button[aria-pressed="true"]:hover { background: var(--accent); filter: brightness(1.05); }
 .btn-primary { font-size: 1.125rem; padding: 0.625rem 1.5rem; }
@@ -513,6 +516,7 @@ button[aria-pressed="true"]:hover { background: var(--accent); filter: brightnes
   color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
+  box-shadow: inset 0 0 0 0.125rem var(--accent-ink);  /* 目前頁的形狀要看得出來，理由同 button[aria-pressed="true"] */
 }
 :root[data-theme="high"] .nav-list a { color: var(--text); text-decoration: underline; }
 :root[data-theme="high"] .nav-list a[aria-current="page"] { color: var(--on-accent); text-decoration: none; outline: 0.125rem solid var(--text); outline-offset: -0.125rem; }
