@@ -1613,7 +1613,13 @@ button:disabled:hover {
 
 /* ---------- 列印 ---------- */
 @media print {
-  :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000; --accent: #fff; --accent-soft: #fff; }
+  /* 列印一律白底黑字。選擇器要寫到與深色、高對比的 token 規則同樣的權重（:root[data-theme]、:root:not([data-theme])），
+     否則選了深色或高對比的人會印出淺色字；瀏覽器預設不印背景，所以反白的名字標籤（--ink／--paper）也要反過來 */
+  :root, :root[data-theme], :root:not([data-theme]) {
+    --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --muted: #000; --accent-ink: #000; --line: #000; --border: #000;
+    --accent: #fff; --accent-soft: #fff; --on-accent: #000; --ink: #fff; --paper: #000; --focus: #000; --teal: #000; --shadow: none;
+    color-scheme: light;
+  }
   .prefs, .skip-link, .accesskey, .hero-art, .brand-lockup, .badge-pride, .page-jumps, [data-directory-filter], .article-download, .avatar-maker, .article-nav, .comments { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
   a[target="_blank"]::after { display: inline; width: auto; height: auto; margin: 0; background: none; -webkit-mask: none; mask: none; }
