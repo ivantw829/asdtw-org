@@ -78,8 +78,8 @@ LOCALES = {
             "draft": "這是草稿，尚未公開：不會出現在文章列表、網站地圖與訂閱源，也不會被搜尋引擎收錄。",
             "translation_note": "",
             "comments": "留言", "figure_desc": "圖片完整說明",
-            "comments_note": '留言需以 GitHub 帳號登入，請先閱讀<a href="{privacy}">隱私說明</a>。'
-                             '留言區沒有出現時，也可以到 <a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a> 閱讀與留言。',
+            "comments_note": '留言需以 GitHub 帳號登入，請先閱讀<a href="{privacy}">隱私說明</a>。',
+            "comments_fallback": '留言區沒有出現時，也可以到 <a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a> 閱讀與留言。',
             "comments_error": "留言區沒有載入成功，可能是網路問題，或瀏覽器的內容封鎖功能擋下了 giscus。",
         },
         # 選舉視覺化區塊（md2article.py）的介面文字；政黨、狀態、縣市在原稿一律寫中文代號，這裡是顯示用的譯名（中文沒寫即原樣）
@@ -183,9 +183,9 @@ LOCALES = {
             "draft": "This is an unpublished draft: it is not listed, not in the sitemap or feed, and not indexed by search engines.",
             "translation_note": 'This is a translation of an article originally written in Traditional Chinese. If the two differ, the <a href="{href}" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a> (Chinese original) prevails.',
             "comments": "Comments", "figure_desc": "Full image description",
-            "comments_note": 'Commenting requires a GitHub account. Please read the <a href="{privacy}">privacy notice</a> first. '
-                             'If the comment section does not appear, you can also read and post comments on '
-                             '<a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a>.',
+            "comments_note": 'Commenting requires a GitHub account. Please read the <a href="{privacy}">privacy notice</a> first.',
+            "comments_fallback": ' If the comment section does not appear, you can also read and post comments on '
+                                 '<a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a>.',
             "comments_error": "The comment section could not be loaded. This may be a network problem, or a content blocker in your browser may be blocking giscus.",
         },
         "viz": {
@@ -301,8 +301,8 @@ LOCALES = {
             "draft": "これは未公開の下書きです。記事一覧、サイトマップ、フィードには載らず、検索エンジンにも登録されません。",
             "translation_note": 'この記事は繁体字中国語の原文を翻訳したものです。内容に相違がある場合は<a href="{href}" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a>（原文）が優先されます。',
             "comments": "コメント", "figure_desc": "画像の詳しい説明",
-            "comments_note": 'コメントには GitHub アカウントが必要です。先に<a href="{privacy}">プライバシーについて</a>をご確認ください。'
-                             'コメント欄が表示されない場合は、<a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a> でもコメントの閲覧・投稿ができます。',
+            "comments_note": 'コメントには GitHub アカウントが必要です。先に<a href="{privacy}">プライバシーについて</a>をご確認ください。',
+            "comments_fallback": 'コメント欄が表示されない場合は、<a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a> でもコメントの閲覧・投稿ができます。',
             "comments_error": "コメント欄を読み込めませんでした。ネットワークの問題か、ブラウザーのコンテンツブロック機能が giscus を遮断している可能性があります。",
         },
         "viz": {
@@ -496,9 +496,9 @@ DISCUSSIONS_URL = "https://github.com/ivantw829/asdtw-org/discussions"
 
 def comments_note_html(locale: str = DEFAULT_LOCALE) -> str:
     """文章頁留言區標題下的提醒（連到隱私說明）與後備連結；md2article.py 與 check.py 共用。"""
-    return LOCALES[locale]["article"]["comments_note"].format(
-        privacy=page_href(locale, "accessibility.html") + "#privacy",
-        discussions=DISCUSSIONS_URL, ext=fmt_external_html(locale))
+    a = LOCALES[locale]["article"]
+    return (a["comments_note"].format(privacy=page_href(locale, "accessibility.html") + "#privacy")
+            + a["comments_fallback"].format(discussions=DISCUSSIONS_URL, ext=fmt_external_html(locale)))
 
 
 def fmt_external_html(locale: str = DEFAULT_LOCALE) -> str:
