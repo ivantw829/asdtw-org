@@ -323,6 +323,12 @@ for name, pg in pages.items():
     keys = sorted(a.get("accesskey", "") for x, a in tags if x == "a" and a.get("accesskey"))
     if name != "404.html" and keys != ["C", "U", "Z"]:
         err(name, f"缺少定位點或快速鍵重複：應有 accesskey U、C、Z 各一（目前 {keys}）")
+    # 表格的捲動容器：窄螢幕或放大字級時會左右捲動，必須能用鍵盤聚焦，並有區域名稱（WCAG 2.1.1、4.1.2）
+    for wrap in re.findall(r'<div class="table-wrap[^>]*>', raw):
+        labelled = re.search(r'aria-labelledby="([^"]+)"', wrap)
+        named = re.search(r'aria-label="[^"]+"', wrap) or (labelled and labelled.group(1) in pg.ids)
+        if 'role="region"' not in wrap or 'tabindex="0"' not in wrap or not named:
+            err(name, f'表格捲動容器要有 role="region"、tabindex="0" 與名稱（aria-label 或指向存在 id 的 aria-labelledby）：{wrap[:90]}')
     # id 不重複
     dup = {i for i in pg.ids if pg.ids.count(i) > 1}
     if dup:
@@ -533,6 +539,19 @@ for label, t in sets.items():
 
 # 高對比的元件規則：按鈕版（:root[data-theme="high"] X）每一條都要有系統版（prefers-contrast: more 內的 :root:not([data-theme]) X）
 css_nc = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+# 已選取狀態（按下的按鈕、導覽目前頁）：黃色填色或琥珀褐外框，至少一個對底色 ≥ 3:1（WCAG 1.4.11），外框規則不得拿掉
+for label, t in sets.items():
+    if not NEED <= set(t):
+        continue
+    for bg in ("bg", "surface", "surface-2"):
+        r = max(ratio(t["accent"], t[bg]), ratio(t["accent-ink"], t[bg]))
+        if r < 3:
+            err("style.css", f"{label}：已選取狀態的 --accent 與 --accent-ink 對 --{bg} 都未達 3:1（最高 {r:.2f}:1）")
+for sel in ('button[aria-pressed="true"]', '.nav-list a[aria-current="page"]'):
+    if not any("var(--accent-ink)" in body for s_, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_nc)
+               if " ".join(s_.split()) == sel):
+        err("style.css", f"已選取狀態要有 --accent-ink 的外框或內框，不能只靠填色：{sel}")
 hc_button = set(re.findall(r':root\[data-theme="high"\] ([^,{]+?)\s*[,{]', css_nc))
 hc_system = set()
 for m in re.finditer(r"@media \(prefers-contrast: more\)\s*\{(.*?)\n\}", css_nc, re.S):
@@ -550,8 +569,13 @@ for needle, why in (("@view-transition { navigation: auto; }", "切頁轉場"), 
 for m in re.finditer(r"font-size:\s*([^;]+);", css):
     if "px" in m.group(1):
         err("style.css", f"font-size 不得使用 px（會無法隨使用者設定縮放）：{m.group(0)}")
-if re.search(r"user-select:\s*none|outline:\s*(none|0)\b(?![^}]*:focus)", css) and "main:focus { outline: none; }" not in css:
-    err("style.css", "不得移除焦點框或禁止選取文字")
+# 逐條規則檢查：只有 main:focus（tabindex="-1" 的程式聚焦目標，不是可操作元件）可以移除焦點框
+for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_nc):
+    sel = " ".join(sel.split())
+    if re.search(r"outline(-style)?:\s*(none|0)\s*(;|!|$)", body.strip()) and sel != "main:focus":
+        err("style.css", f"不得移除焦點框（WCAG 2.4.7）：{sel}")
+    if re.search(r"user-select:\s*none", body):
+        err("style.css", f"不得禁止選取文字：{sel}")
 
 # ---------------------------------------------------------------- 5. 分享圖與圖示檔案
 og = ROOT / "assets/img/og.jpg"
