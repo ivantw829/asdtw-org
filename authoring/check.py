@@ -310,6 +310,13 @@ for name, pg in pages.items():
                 err(name, f"<img> 的 alt 超過 {alt_max} 字（{a.get('src')}），請縮短，詳細描述改放圖片下方的 <details class=\"figure-desc\">")
         if x in ("iframe", "video", "audio", "embed", "object"):
             err(name, f"<{x}> 尚未有無障礙規範，請先更新 check.py 與無障礙聲明再加入")
+    # 資料表格：要有標題（<caption>，可用 visually-hidden）與欄標題（WCAG 1.3.1）
+    for tbl in re.findall(r"<table\b.*?</table>", raw, re.S):
+        cap = re.search(r"<caption[^>]*>(.*?)</caption>", tbl, re.S)
+        if not cap or not re.sub(r"<[^>]+>", "", cap.group(1)).strip():
+            err(name, "<table> 要有非空的 <caption>（文章原稿在表格上一行寫 [[表格：標題]]，或讓表格緊接在標題之下）")
+        if '<th scope="col"' not in tbl:
+            err(name, '<table> 要有欄標題 <th scope="col">')
         if x == "button" and a.get("type") != "button":
             err(name, '<button> 必須指定 type="button"')
         if x == "meta" and a.get("name") == "viewport":

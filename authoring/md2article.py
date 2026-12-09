@@ -46,6 +46,8 @@
     [[卡片]] … [[卡片結束]]   # 之間每個 ### 小標＋其下段落與清單成為一張卡片（名錄用）；「身份與特質：」開頭的段落會標成特質列
     [[頭像框合成器]]          # 內嵌本機頭像框圖片合成器（自動在該頁載入 /assets/js/avatar-frame.js）
     [[金句：一句話]]
+    [[表格：標題]]            # 寫在表格的上一行，指定表格標題（<caption>）；沒寫時用最近的標題，同篇不得重複。
+                              # 第一欄每格都有內容且不重複時自動當列標題；要改寫成 [[表格：標題｜列標題：無]] 或 ｜列標題：3
     [[目錄]]                  # 在第一個大標前產生目錄
     `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加另開新視窗的圖示與螢幕閱讀器文字）
     最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊；清單之後的一般文字（例如「本文由…協助撰寫。」）會接在清單下方
@@ -538,13 +540,22 @@ def convert(body: str, slug: str, dims):
     sources = None
     want_toc = False
     tables = 0
-    last_head, head_tables = "", {}  # 表格的區域名稱用最近的標題，報讀器才知道是哪張表
+    last_head = ""  # 表格的標題預設用最近的標題，報讀器才知道是哪張表
+    table_titles: set[str] = set()
+    pending_table = None  # [[表格：標題｜列標題：…]] 指定的（標題, 列標題欄），給下一張表格用
     card_start = None  # [[卡片]] 開始時 out 的長度
     seen_h3 = -1  # 最近一個 ### 所屬的 ## 序號，用來擋 ## 之後直接 ####
     i = 0
     while i < len(lines):
         s = lines[i].strip()
         if not s:
+            i += 1
+            continue
+        if pending_table and not s.startswith("|"):
+            die("[[表格：…]] 的下一行必須是表格")
+        m = re.match(r"\[\[表格：(.+?)(?:｜列標題：(無|\d+))?\]\]$", s)
+        if m:
+            pending_table = (m.group(1).strip(), m.group(2))
             i += 1
             continue
         if s.startswith("```"):
@@ -701,14 +712,34 @@ def convert(body: str, slug: str, dims):
             cells = lambda r: [c.strip() for c in r.strip("|").split("|")]  # noqa: E731
             head, rest = cells(rows[0]), [cells(r) for r in rows[2:]]
             tables += 1
-            head_tables[last_head] = head_tables.get(last_head, 0) + 1
-            n = head_tables[last_head]
-            colon = ": " if LOC == "en" else "："
-            label = (f"{S('table')}{' ' + str(n) if n > 1 else ''}{colon}{last_head}" if last_head else f"{S('table')} {tables}")
-            out.append(f'<div class="table-wrap" role="region" aria-label="{html.escape(label)}{S("scroll")}" tabindex="0">\n'
-                       "<table>\n  <thead><tr>" + "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
+            # 表格標題（<caption>，也是捲動區域的名稱）：[[表格：標題]] 指定，沒寫就用最近的標題；同篇不得重複
+            title, row_opt = pending_table or (last_head, None)
+            pending_table = None
+            if not title:
+                die("表格前面沒有標題：請在表格的上一行寫 [[表格：這張表的標題]]，報讀器才知道是哪張表")
+            if title in table_titles:
+                die(f"同一篇有兩張表格都叫「{title}」：請在後面那張的上一行寫 [[表格：不同的標題]]")
+            table_titles.add(title)
+            # 列標題（<th scope="row">）：[[表格：標題｜列標題：無]] 或 ｜列標題：3 指定；
+            # 沒寫時，第一欄每格都有內容且互不重複才當列標題
+            if row_opt == "無":
+                row_col = None
+            elif row_opt:
+                row_col = int(row_opt) - 1
+                if not 0 <= row_col < len(head):
+                    die(f"表格「{title}」只有 {len(head)} 欄，列標題不能指定第 {row_opt} 欄")
+            else:
+                firsts = [r[0] for r in rest]
+                row_col = 0 if len(head) >= 2 and all(firsts) and len(set(firsts)) == len(firsts) else None
+            print(f"  表格「{title}」：" + (f"第 {row_col + 1} 欄（{head[row_col]}）是列標題" if row_col is not None
+                                        else "沒有列標題") + "；不對的話用 [[表格：標題｜列標題：無 或 欄號]] 指定")
+            cell = lambda j, c: (f'<th scope="row">{inline(c)}</th>' if j == row_col  # noqa: E731
+                                 else f"<td>{inline(c)}</td>")
+            out.append(f'<div class="table-wrap" role="region" aria-labelledby="tbl-{tables}" tabindex="0">\n'
+                       f'<table>\n  <caption id="tbl-{tables}"><span class="visually-hidden">{html.escape(title)}</span></caption>\n'
+                       "  <thead><tr>" + "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
                        + "</tr></thead>\n  <tbody>\n"
-                       + "\n".join("    <tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rest)
+                       + "\n".join("    <tr>" + "".join(cell(j, c) for j, c in enumerate(r)) + "</tr>" for r in rest)
                        + "\n  </tbody>\n</table>\n</div>")
             continue
         if re.match(r"(- |\d+\. )", s):
@@ -725,6 +756,8 @@ def convert(body: str, slug: str, dims):
             para = para.replace("<a ", '<a class="link-standalone" ', 1)
         out.append(f"<p>{para}</p>")
         i += 1
+    if pending_table:
+        die("[[表格：…]] 的下一行必須是表格")
 
     toc = ""
     if want_toc and h2s:

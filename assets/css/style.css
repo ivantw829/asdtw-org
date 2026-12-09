@@ -1217,7 +1217,9 @@ button:disabled:hover {
 .table-wrap table { width: 100%; border-collapse: collapse; }
 .table-wrap th, .table-wrap td { padding: 0.5rem 0.875rem; text-align: left; vertical-align: top; border-bottom: 0.0625rem solid var(--line); }
 .table-wrap th { background: var(--surface-2); white-space: nowrap; }
-.table-wrap tr:last-child td { border-bottom: 0; }
+/* 文章表格的列標題（th scope="row"）：語意上是標題，外觀與一般儲存格相同，長句可以換行；帳目表格維持原樣 */
+.table-wrap:not(.finance-table) tbody th { background: none; white-space: normal; font-weight: 400; }
+.table-wrap tr:last-child td, .table-wrap:not(.finance-table) tbody tr:last-child th { border-bottom: 0; }
 
 .article-sources { margin-top: 3rem; font-size: 0.95rem; }
 .article-sources h2 { font-size: 1.3rem; margin-top: 0; }
