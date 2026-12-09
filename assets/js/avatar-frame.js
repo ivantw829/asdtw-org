@@ -81,13 +81,19 @@
       return btn ? (btn.getAttribute("data-label") || btn.textContent.trim()) : "";
     }
 
+    // 滑桿旁的數字（<output>）預設是即時訊息區，拖動時報讀器會把數值念兩次；HTML 已關掉它的即時播報（aria-live="off"），
+    // 改由滑桿自己的 aria-valuetext 帶出同樣的文字（含百分比與正負號）
+    function showValue(input, out, text) {
+      out.textContent = text;
+      input.setAttribute("aria-valuetext", text);
+    }
     function syncSliders() {
       zoomInput.value = String(state.zoom);
       panXInput.value = String(state.panX);
       panYInput.value = String(state.panY);
-      zoomOut.textContent = String(state.zoom) + "%";
-      panXOut.textContent = fmtSigned(state.panX);
-      panYOut.textContent = fmtSigned(state.panY);
+      showValue(zoomInput, zoomOut, String(state.zoom) + "%");
+      showValue(panXInput, panXOut, fmtSigned(state.panX));
+      showValue(panYInput, panYOut, fmtSigned(state.panY));
     }
 
     function syncButtons() {
@@ -225,6 +231,7 @@
         if (downloadHint) downloadHint.hidden = true;
         var loadedText = msg("file-chosen").replace("{name}", file.name);
         fileNameEl.textContent = loadedText;
+        fileInput.removeAttribute("aria-invalid");
         render();
         announce(loadedText);
       };
@@ -232,6 +239,7 @@
         URL.revokeObjectURL(url);
         var errText = msg("file-error");
         fileNameEl.textContent = errText;
+        fileInput.setAttribute("aria-invalid", "true");  // 錯誤訊息在 aria-describedby 指向的段落裡
         announce(errText);
       };
       img.src = url;
@@ -292,17 +300,17 @@
 
     zoomInput.addEventListener("input", function () {
       state.zoom = clamp(Number(zoomInput.value) || 100, 50, 300);
-      zoomOut.textContent = String(state.zoom) + "%";
+      showValue(zoomInput, zoomOut, String(state.zoom) + "%");
       render();
     });
     panXInput.addEventListener("input", function () {
       state.panX = clamp(Number(panXInput.value) || 0, -100, 100);
-      panXOut.textContent = fmtSigned(state.panX);
+      showValue(panXInput, panXOut, fmtSigned(state.panX));
       render();
     });
     panYInput.addEventListener("input", function () {
       state.panY = clamp(Number(panYInput.value) || 0, -100, 100);
-      panYOut.textContent = fmtSigned(state.panY);
+      showValue(panYInput, panYOut, fmtSigned(state.panY));
       render();
     });
 

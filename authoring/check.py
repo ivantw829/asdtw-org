@@ -292,6 +292,10 @@ for name, pg in pages.items():
         err(name, '有分類篩選按鈕，但缺少 <script src="/assets/js/article-filter.js" defer></script>（接在 prefs.js 後）')
     if "data-directory-filter" in raw and '<script src="/assets/js/directory-filter.js" defer></script>' not in raw:
         err(name, '有名錄特質篩選按鈕，但缺少 <script src="/assets/js/directory-filter.js" defer></script>（接在 prefs.js 後）')
+    if "data-avatar-frame" in raw and (raw.count('<output for="avatar-') != raw.count('aria-live="off" data-avatar-')
+                                       or 'aria-describedby="avatar-filename"' not in raw or 'id="avatar-filename"' not in raw):
+        err(name, '頭像框合成器：<output> 要加 aria-live="off"（數值由滑桿的 aria-valuetext 播報，避免念兩次），'
+                  '檔案欄位要以 aria-describedby="avatar-filename" 連到檔名與錯誤訊息')
     if "data-avatar-frame" in raw and '<script src="/assets/js/avatar-frame.js" defer></script>' not in raw:
         err(name, '有頭像框合成器，但缺少 <script src="/assets/js/avatar-frame.js" defer></script>')
     if "<script>" in raw:
