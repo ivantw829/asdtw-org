@@ -986,8 +986,9 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .finance-table tfoot th, .finance-table tfoot td { border-top: 0.0625rem solid var(--line); border-bottom: 0; background: var(--surface-2); font-weight: 700; }
 .finance-sub { display: block; font-size: 0.875rem; line-height: 1.5; }
 .finance-empty { margin-top: 1rem !important; }
+/* minmax(0, 1fr)：單寫 1fr 的最小寬度是內容寬，展開明細後不換行的表格會把卡片撐出版心（WCAG 1.4.10） */
 :root[data-text="3"] .finance-cards,
-:root[data-text="4"] .finance-cards { grid-template-columns: 1fr; }
+:root[data-text="4"] .finance-cards { grid-template-columns: minmax(0, 1fr); }
 :root[data-text="3"] .finance-totals,
 :root[data-text="4"] .finance-totals { grid-template-columns: 1fr; }
 .article-filter legend { padding: 0; font-weight: 700; }
@@ -1207,7 +1208,8 @@ button:disabled:hover {
   line-height: 1.6;
 }
 .prose pre code { padding: 0; background: none; }
-.table-wrap { margin-top: 1.25rem; overflow-x: auto; border: 0.0625rem solid var(--line); border-radius: 0.75rem; }
+/* position: relative：表格裡的 .visually-hidden 是絕對定位，容器不定位的話會跑出捲動範圍、把整頁撐出水平捲軸（WCAG 1.4.10） */
+.table-wrap { position: relative; margin-top: 1.25rem; overflow-x: auto; border: 0.0625rem solid var(--line); border-radius: 0.75rem; }
 .table-wrap table { width: 100%; border-collapse: collapse; }
 .table-wrap th, .table-wrap td { padding: 0.5rem 0.875rem; text-align: left; vertical-align: top; border-bottom: 0.0625rem solid var(--line); }
 .table-wrap th { background: var(--surface-2); white-space: nowrap; }
