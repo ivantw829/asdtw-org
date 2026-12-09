@@ -547,6 +547,16 @@ for needle, why in (("@view-transition { navigation: auto; }", "切頁轉場"), 
     if needle not in css:
         err("style.css", f"缺少{why}規則：{needle}")
 
+# 顏色一律走頂端的色票 token（對比才驗證得到）。直接寫死顏色只允許在不承載資訊的裝飾與「本身就是顏色」的色票：
+# 頭像框色票（.swatch-*）、彩虹徽章與 404 橫幅（aria-hidden 裝飾，用品牌素材的原色）、頁首標誌的光圈動畫
+HARD_OK = re.compile(r"\.swatch-|\.badge-pride|\.err-banner|\.err-code")
+for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+    sel = " ".join(sel.split())
+    hard = [d.strip() for d in body.split(";")
+            if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(rgb|hsl)a?\(", d) and not d.strip().startswith("--")]
+    if hard and not HARD_OK.search(sel) and sel not in ("from", "to"):
+        err("style.css", f"顏色請用色票 token（var(--…)），不要寫死：{sel} {{ {hard[0][:60]} }}")
+
 for m in re.finditer(r"font-size:\s*([^;]+);", css):
     if "px" in m.group(1):
         err("style.css", f"font-size 不得使用 px（會無法隨使用者設定縮放）：{m.group(0)}")
@@ -566,6 +576,20 @@ else:
 for f in ("assets/img/favicon.svg", "assets/img/apple-touch-icon.png", "assets/img/icon-192.png", "favicon.ico"):
     if not (ROOT / f).exists():
         err(f, "不存在（網站圖示來自品牌識別交件，請從交件包的 04_網站圖示 複製）")
+
+# 文章圖片：只收 webp／svg，單檔 ≤300KB（md2article.py 轉檔時會壓，直接放進來的檔案在這裡把關），寬度 ≤2000
+for f in sorted((ROOT / "assets/img/articles").rglob("*")):
+    if not f.is_file() or f.name.startswith("."):
+        continue
+    rel_img = f.relative_to(ROOT).as_posix()
+    if f.suffix.lower() not in (".webp", ".svg"):
+        err(rel_img, "文章圖片請轉成 webp（示意圖可用 svg）")
+    elif f.stat().st_size > 300 * 1024:
+        err(rel_img, f"文章圖片 {f.stat().st_size // 1024}KB，超過 300KB，請縮小或提高壓縮（手機載入負擔）")
+for name, pg in pages.items():
+    for x, a in pg.tags:
+        if x == "img" and a.get("width", "").isdigit() and int(a["width"]) > 2000:
+            err(name, f"<img> 寬度 {a['width']} 超過 2000 像素，請縮小原圖：{a.get('src')}")
 
 # ---------------------------------------------------------------- 6. 首頁主視覺 SVG
 HERO_PALETTES = {

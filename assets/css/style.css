@@ -912,7 +912,7 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   letter-spacing: 0.02em;
   user-select: none;
   color: transparent;
-  -webkit-text-stroke: 0.125rem #fff6ec;
+  -webkit-text-stroke: 0.125rem #ffffff;  /* 對珊瑚紅 #e8695a 為 3.18:1；原本的象牙白 #fff6ec 只有 2.98:1 */
   text-shadow: 0.04em 0.04em 0 var(--accent);
 }
 :root[data-theme="dark"] .err-banner,
