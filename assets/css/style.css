@@ -1236,6 +1236,8 @@ button:disabled:hover {
 .comments { max-width: 40rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 0.0625rem solid var(--line); }
 .comments h2 { font-size: 1.3rem; margin-top: 0; }
 .comments .muted { font-size: 0.95rem; }
+.comments-status { margin: 1rem 0 0; font-size: 0.95rem; }
+.comments-status:empty { margin: 0; }  /* 平時是空的即時訊息區，不佔空間；保持在版面中，報讀器才會念出之後寫入的文字 */
 .comments-mount { margin-top: 1.5rem; }
 .comments-mount:empty { display: none; }
 

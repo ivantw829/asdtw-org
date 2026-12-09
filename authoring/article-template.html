@@ -6,7 +6,7 @@
   - 上一篇／下一篇在 articlenav:start／end 標記之間、hreflang 在 alternates:start／end 標記之間，都由 build-lists.py 靜態寫入（不依賴 JS）。
   - 同一份範本產生中文原文與英／日文譯文（en/articles/、ja/articles/），介面文字來自 authoring/i18n.py 的 LOCALES[…]["article"]。
   - 不得加入 style=、<style>、行內 <script>、外部資源；圖片一律 <figure class="figure"> 並附 <figcaption>。
-  - 唯一例外是留言區：comments.js 把 giscus 載入 [data-comments-mount]，data-term 是 slug（原文與譯文共用一串留言）；使用 [[頭像框合成器]] 的文章另以 defer 載入本機合成程式 avatar-frame.js（不連外部、不存資料）。
+  - 唯一例外是留言區：comments.js 在讀者接近留言區時才把 giscus 載入 [data-comments-mount]（載入失敗的訊息寫進 [data-comments-status]），data-term 是 slug（原文與譯文共用一串留言）；使用 [[頭像框合成器]] 的文章另以 defer 載入本機合成程式 avatar-frame.js（不連外部、不存資料）。
 -->
 <html lang="{{HTML_LANG}}">
 <head>
@@ -77,6 +77,7 @@
     <section class="comments" aria-labelledby="comments-title" data-comments data-term="{{SLUG}}">
       <h2 id="comments-title">{{COMMENTS_TITLE}}</h2>
       <p class="muted">{{COMMENTS_NOTE}}</p>
+      <p class="comments-status" role="status" data-comments-status data-error="{{COMMENTS_ERROR}}"></p>
       <div class="comments-mount" data-comments-mount></div>
     </section>
   </div>

@@ -853,7 +853,8 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
         "TAGS": tags, "LEAD": e(lead), "META": meta, "ACTION": action, "TRANSLATION_NOTE": note, "DRAFT_NOTE": draft,
         "BODY": body, "SOURCES": src,
         "COMMENTS_TITLE": e(S("comments")),
-        "COMMENTS_NOTE": S("comments_note").format(privacy=I.page_href(LOC, "accessibility.html") + "#privacy"),
+        "COMMENTS_NOTE": I.comments_note_html(LOC),
+        "COMMENTS_ERROR": html.escape(S("comments_error"), quote=True),
     }
     # 獨占一行的選填區塊：沒有內容就連同整行刪除
     t = re.sub(r"^\{\{([A-Z_]+)\}\}\n", lambda m: rep[m.group(1)] + "\n" if rep[m.group(1)] else "", t, flags=re.M)

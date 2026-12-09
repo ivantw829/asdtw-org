@@ -816,6 +816,11 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
         err(name, '缺少留言程式 <script src="/assets/js/comments.js" defer></script>（接在 prefs.js 後）')
     if f'data-comments data-term="{slug}"' not in raw or "data-comments-mount" not in raw:
         err(name, f'缺少留言區 <section class="comments" … data-comments data-term="{slug}">（含 data-comments-mount）')
+    # 留言區的提醒、後備連結（giscus 載入不了時仍可到 GitHub Discussions）與載入失敗訊息：文字來自 i18n.py
+    _cerr = html.escape(I.LOCALES[loc]["article"]["comments_error"], quote=True)
+    if (f'<p class="muted">{I.comments_note_html(loc)}</p>' not in raw
+            or f'<p class="comments-status" role="status" data-comments-status data-error="{_cerr}"></p>' not in raw):
+        err(name, "留言區的提醒與載入失敗訊息與 authoring/article-template.html、i18n.py 不一致（comments_note、comments_error）")
     if "<!--alternates:start-->" not in raw:
         err(name, "缺少 hreflang 的 alternates 標記（<!--alternates:start--><!--alternates:end-->，接在 canonical 後）")
     locs = [c for c in I.LOCALE_ORDER if c == AL.DEFAULT_LOCALE or c in AL.translations(orig)]
@@ -936,6 +941,9 @@ _cjs = ROOT / "assets" / "js" / "comments.js"
 if not _cjs.exists():
     err("assets/js/comments.js", "找不到留言程式")
 else:
+    # 隱私說明寫的是「捲動到留言區附近才連線」：不得改回開啟文章頁就載入
+    if "IntersectionObserver" not in _cjs.read_text(encoding="utf-8"):
+        err("assets/js/comments.js", "留言必須延後到讀者接近留言區才載入（IntersectionObserver）；要改這個行為，先改三語隱私說明與 README")
     _hosts = set(re.findall(r"https?://([^/\"'\s]+)", _cjs.read_text(encoding="utf-8")))
     if _hosts - {"giscus.app"}:
         err("assets/js/comments.js", f"留言程式只能連到 giscus.app（發現：{sorted(_hosts - {'giscus.app'})}）；新增第三方前要先改隱私說明")
