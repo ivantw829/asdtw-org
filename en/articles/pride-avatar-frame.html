@@ -197,9 +197,9 @@
               <canvas class="avatar-canvas" width="1024" height="1024" role="img" aria-label="Avatar preview: Open ring, Crop outside outer ring (sample preview, no image selected)" data-avatar-canvas></canvas>
             </div>
             <div class="avatar-upload-row">
-              <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" data-avatar-input>
+              <input class="avatar-file-input visually-hidden" type="file" id="avatar-file" accept="image/*" aria-describedby="avatar-filename" data-avatar-input>
               <label class="btn btn-primary avatar-upload-btn" for="avatar-file">Choose avatar image</label>
-              <p class="avatar-filename muted" data-avatar-filename>No image chosen (showing sample preview)</p>
+              <p class="avatar-filename muted" id="avatar-filename" data-avatar-filename>No image chosen (showing sample preview)</p>
             </div>
           </div>
           <div class="avatar-controls">
@@ -247,23 +247,23 @@
               <div class="avatar-slider-row">
                 <div class="avatar-slider-head">
                   <label for="avatar-zoom">Zoom</label>
-                  <output for="avatar-zoom" data-avatar-zoom-out>100%</output>
+                  <output for="avatar-zoom" aria-live="off" data-avatar-zoom-out>100%</output>
                 </div>
-                <input class="avatar-range" type="range" id="avatar-zoom" min="50" max="300" step="1" value="100" data-avatar-zoom>
+                <input class="avatar-range" type="range" id="avatar-zoom" min="50" max="300" step="1" value="100" aria-valuetext="100%" data-avatar-zoom>
               </div>
               <div class="avatar-slider-row">
                 <div class="avatar-slider-head">
                   <label for="avatar-pan-x">Horizontal position</label>
-                  <output for="avatar-pan-x" data-avatar-x-out>0%</output>
+                  <output for="avatar-pan-x" aria-live="off" data-avatar-x-out>0%</output>
                 </div>
-                <input class="avatar-range" type="range" id="avatar-pan-x" min="-100" max="100" step="1" value="0" data-avatar-x>
+                <input class="avatar-range" type="range" id="avatar-pan-x" min="-100" max="100" step="1" value="0" aria-valuetext="0%" data-avatar-x>
               </div>
               <div class="avatar-slider-row">
                 <div class="avatar-slider-head">
                   <label for="avatar-pan-y">Vertical position</label>
-                  <output for="avatar-pan-y" data-avatar-y-out>0%</output>
+                  <output for="avatar-pan-y" aria-live="off" data-avatar-y-out>0%</output>
                 </div>
-                <input class="avatar-range" type="range" id="avatar-pan-y" min="-100" max="100" step="1" value="0" data-avatar-y>
+                <input class="avatar-range" type="range" id="avatar-pan-y" min="-100" max="100" step="1" value="0" aria-valuetext="0%" data-avatar-y>
               </div>
               <div class="avatar-reset-row">
                 <button type="button" data-avatar-reset>Reset zoom &amp; position</button>
