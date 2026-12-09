@@ -110,6 +110,60 @@
     <category term="行動記事"/>
   </entry>
   <entry>
+    <title>官網取得無障礙 AA 標章</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/accessibility-mark-aa"/>
+    <id>https://asdtw.org/articles/accessibility-mark-aa</id>
+    <published>2026-12-09T00:00:00+08:00</published>
+    <updated>2026-12-09T00:00:00+08:00</updated>
+    <author><name>福爾摩沙自閉大公社</name></author>
+    <summary type="text">asdtw.org 通過數位發展部無障礙網頁檢測，取得 AA 等級無障礙網站標章，標章放在每一頁的頁尾。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/accessibility-mark-aa">&lt;p class="lead"&gt;11 月 30 日登錄申請，12 月 9 日檢測符合。&lt;/p&gt;
+&lt;p&gt;福爾摩沙自閉大公社的官網 asdtw.org 通過數位發展部的無障礙網頁檢測，取得 AA 等級的無障礙網站標章。我們在 11 月 30 日登錄申請，12 月 9 日收到通知，檢測結果為符合。標章已經放在每一頁的頁尾，點下去會連到數位部的檢測紀錄。&lt;/p&gt;
+
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;無障礙標章資訊&lt;/span&gt;&lt;/caption&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;項目&lt;/th&gt;&lt;th scope="col"&gt;內容&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;標章等級&lt;/th&gt;&lt;td&gt;AA&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;標章代碼&lt;/th&gt;&lt;td&gt;20261130212447&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;登錄日期&lt;/th&gt;&lt;td&gt;2026 年 11 月 30 日&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;檢測日期&lt;/th&gt;&lt;td&gt;2026 年 12 月 9 日&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;檢測紀錄&lt;/th&gt;&lt;td&gt;&lt;a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20261130212447" target="_blank" rel="noopener"&gt;數位發展部無障礙標章檢測紀錄&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;h2 id="s1"&gt;為什麼在意這件事&lt;/h2&gt;
+
+        &lt;p&gt;大公社以障礙者為主體，網站是很多人認識我們的第一站。用螢幕閱讀器的人讀不到加入須知，只用鍵盤的人點不到 Discord 連結，門就算開著，也走不進來。我們的立場頁是這樣寫的：&lt;/p&gt;
+
+        &lt;blockquote&gt;
+          &lt;p&gt;無障礙與合理調整（reasonable accommodation）是障礙者應有的權利，不是社會給予的恩惠或特別照顧。&lt;/p&gt;
+          &lt;cite&gt;— &lt;a href="https://asdtw.org/positions"&gt;我們的立場&lt;/a&gt;&lt;/cite&gt;
+        &lt;/blockquote&gt;
+
+        &lt;p&gt;自己的網站做不到，這句話就說不出口。&lt;/p&gt;
+
+        &lt;h2 id="s2"&gt;網站目前做到的事&lt;/h2&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;字級可以調四段，配色有淺色、深色與高對比，也可以跟著裝置的系統設定走。&lt;/li&gt;
+          &lt;li&gt;所有功能都能只用鍵盤操作，也有快速鍵直接跳到頁首、內容與頁尾，按法寫在&lt;a href="https://asdtw.org/sitemap"&gt;網站導覽&lt;/a&gt;。&lt;/li&gt;
+          &lt;li&gt;每次更新網站，都會自動檢查替代文字的長度、連結文字是否直接寫網址、文字與背景的對比是否達到 7:1，沒過就會被擋下來。&lt;/li&gt;
+          &lt;li&gt;沒有自動播放的影音，動畫在系統開啟「減少動態」時全部關閉。&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;完整的說明在&lt;a href="https://asdtw.org/accessibility"&gt;無障礙與聯絡&lt;/a&gt;。&lt;/p&gt;
+
+        &lt;h2 id="s3"&gt;標章之後&lt;/h2&gt;
+
+        &lt;p&gt;數位部的檢測工具 Freego 是自動檢測，有些項目要靠人來判斷，它抓不到。文章頁的留言區是 giscus 提供的內嵌畫面，它的無障礙程度也不是我們能決定的。網站之後還會一直加文章，每次更新，我們都會再用檢測工具和人工自己檢查一次。&lt;/p&gt;
+
+        &lt;p&gt;如果你在網站上遇到讀不到、點不到或看不清楚的地方，請寫信到 &lt;a href="mailto:info@asdtw.org"&gt;info@asdtw.org&lt;/a&gt;，告訴我們是哪一頁，以及你用的裝置、瀏覽器與輔助科技。&lt;/p&gt;</content>
+    <category term="社群公告"/>
+  </entry>
+  <entry>
     <title>站出來！爭取家務移工合理薪資與休假權益</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/migrant-care-workers-rally"/>
     <id>https://asdtw.org/articles/migrant-care-workers-rally</id>
