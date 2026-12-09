@@ -32,6 +32,16 @@ jobs:
         with:
           token: ${{ secrets.PUBLISH_TOKEN }}
           fetch-depth: 0 # build-sitemap.py 以 git log 計算 lastmod，淺層 clone 會算錯
+      # 只在手動執行時：用 PUBLISH_TOKEN 對 main 做一次 push --dry-run，向 GitHub 驗證寫入權限（不會推送任何東西）。
+      # 換新 token 後按一次 Run workflow 就能確認；排程執行不跑，因為只有推送時才真的需要寫入權限。
+      - name: 驗證 PUBLISH_TOKEN 寫入權限（手動執行時）
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if ! git push --dry-run origin HEAD:main; then
+            echo "::error::PUBLISH_TOKEN 無法寫入這個 repo：請確認 token 未過期、有授權到這個 repo，且 Contents 權限為 Read and write"
+            exit 1
+          fi
+          echo "PUBLISH_TOKEN 可以寫入 ${GITHUB_REPOSITORY}。"
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
