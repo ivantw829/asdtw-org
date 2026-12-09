@@ -1516,6 +1516,10 @@ button:disabled:hover {
   border-top: 0.0625rem solid var(--line);
   font-size: 0.9375rem;
 }
+/* 數位部無障礙標章：圖檔尺寸依標章核發辦法固定為 88×31（HTML 的 width／height），不要用 CSS 改尺寸 */
+.site-footer .a11y-badge { margin: 1.25rem 0 0; }
+.a11y-badge a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.a11y-badge img { display: block; }
 @media (max-width: 54rem) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
