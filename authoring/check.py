@@ -891,6 +891,13 @@ for slug, a in by_slug.items():
             err(where, f"{k} 格式必須是 YYYY-MM-DD")
     if a.get("updated") and a["updated"] < a["date"]:
         err(where, "updated 不能早於 date")
+    if a.get("publishAt") is not None:
+        if not AL.PUBLISH_AT_RE.fullmatch(str(a["publishAt"])):
+            err(where, "publishAt 格式必須是 YYYY-MM-DDTHH:MM（臺灣時間）")
+        elif a["publishAt"][:10] != a["date"]:
+            err(where, "publishAt 的日期必須與 date 相同")
+        if not a.get("draft"):
+            err(where, "有 publishAt 的文章必須是 draft: true（公開時由 publish-scheduled.py 一起移除）")
     if a.get("category") not in AL.CATEGORIES:
         err(where, f"category 必須是：{'、'.join(AL.CATEGORIES)}")
     if not 1 <= len(a.get("tags", [])) <= 3:
@@ -901,7 +908,7 @@ for slug, a in by_slug.items():
         err(where, f"action「{a['action']}」不是 actions.html 的錨點")
     if a.get("externalUrl") and not str(a["externalUrl"]).startswith("https://"):
         err(where, "externalUrl 必須以 https:// 開頭")
-    extra = set(a) - {"slug", "title", "date", "category", "tags", "summary", "readingTime", "author", "updated", "draft", "action", "externalUrl", "externalSite", "translations"}
+    extra = set(a) - {"slug", "title", "date", "category", "tags", "summary", "readingTime", "author", "updated", "draft", "publishAt", "action", "externalUrl", "externalSite", "translations"}
     if extra:
         err(where, f"未知欄位：{sorted(extra)}")
     if AL.is_external(a):
