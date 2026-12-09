@@ -1598,6 +1598,14 @@ button:disabled:hover {
   .btn-primary, button[aria-pressed="true"] { border: 0.1875rem solid ButtonText; }
   a[target="_blank"]::after, .btn[download]::before { forced-color-adjust: none; background-color: LinkText; }
   .btn-primary[target="_blank"]::after, .avatar-download-btn:not(:disabled)::before { forced-color-adjust: none; background-color: ButtonText; }
+  /* box-shadow 在強制色彩模式不顯示，政黨色也會被換成系統色：色點、圖例、席次格、縣市格與色票改用實體邊框，
+     國民黨／民進黨／無黨籍／未舉行以線型區分（與高對比配色相同）；:where() 讓下面的線型規則蓋得過去 */
+  :where(.party-dot, .seat-key, .seat-waffle > span, .tile, .avatar-swatch) { border: 0.0625rem solid CanvasText; }
+  .fill-kmt { border: 0.1875rem solid CanvasText; }
+  .fill-dpp { border: 0.1875rem double CanvasText; }
+  .fill-ind { border: 0.1875rem dotted CanvasText; }
+  .fill-none { border: 0.1875rem dashed CanvasText; }
+  .avatar-swatch { forced-color-adjust: none; }  /* 色票本身就是要給人看的顏色，保留原色 */
 }
 
 /* ---------- 只給輔助科技讀的文字 ---------- */
