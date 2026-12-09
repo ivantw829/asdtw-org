@@ -140,6 +140,8 @@ git push
 
 點擊範圍至少 44px 見方（WCAG 2.5.5）：句子中的內文連結不受此限；手寫頁面中獨立成段的連結要加 `class="link-standalone"`，文章由 `md2article.py` 自動處理。這項目前沒有自動檢查。
 
+CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器實測代表頁面 × 七種狀態（淺色、深色、高對比、系統深色、系統高對比、320px 寬的字級「大」與「最大」），並斷言 320px 寬不出現水平捲軸、頁面不連到 giscus 以外的外部主機。檢測工具只裝在 CI 的暫存目錄，不進 repo、不上線；目前是試行，結果不擋合併。本機要跑時：`npm install --no-save --prefix /tmp/a11y playwright-core@<版本> @axe-core/playwright@<版本>`（版本見 `.github/workflows/ci.yml`），起 `python3 authoring/serve.py 8000` 後執行 `NODE_PATH=/tmp/a11y/node_modules node .github/a11y/scan.cjs`。新增頁面類型或互動元件時，把代表頁面加進 `scan.cjs` 的 `PAGES`。
+
 自動檢查無法取代人工測試。涉及互動的變更，請在 PR 勾選：鍵盤走完整頁、字級最大與高對比下不破版；有條件時用 VoiceOver 或 NVDA 讀過。
 
 ## 6. Meta／SEO 規範（CI 強制）
