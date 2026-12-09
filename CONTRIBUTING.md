@@ -111,6 +111,7 @@ git push
 - 選舉、開票這類數據文章可用視覺化區塊：行內 `{{國民黨}}`（政黨色點）與 `{{當選}}`／`{{未定}}`／`{{未當選}}`（狀態標籤），區塊 `[[數字卡]]`、`[[席次：標題]]`、`[[縣市圖：標題]]`、`[[對決：縣市｜開票進度]]`、`[[候選人]]`，格式寫在 `md2article.py` 開頭。政黨色票是 `style.css` 的 `--party-*`（五組配色都要有，高對比改用框線樣式區分），新政黨要同時登錄 `md2article.py` 的 `PARTIES` 與色票。色塊只是輔助，政黨與狀態一定也要有文字。
 - 需要內嵌頭像框合成器的文章可用 `[[頭像框合成器]]`：`md2article.py` 會產生無 JS 提示框與預設 `hidden` 的合成器區塊（介面文字在 `i18n.py` 的 `avatar_frame`），並在該頁以 defer 載入 `assets/js/avatar-frame.js`，全程在訪客瀏覽器本機 `<canvas>` 合成、不連外也不存資料；訂閱源會自動移除互動表單、保留提示框。
 - 圖片寫成 `![替代文字](檔名 "圖說")`，替代文字不超過 75 個中文字（英文 150 字元）；需要更詳細的描述時，在下一行寫 `[[圖片完整說明：……]]`，會收合在圖片下方。連結一律寫成 `[描述文字](網址)`，不要直接貼網址。
+- 表格要有標題（`<caption>`，只給報讀器讀，同時是捲動區域的名稱）：預設用表格上方最近的標題；表格上方沒有標題，或同一篇有兩張表格會同名時，在表格的上一行寫 `[[表格：標題]]`，否則 `md2article.py` 會停止。第一欄每格都有內容且互不重複時，自動成為列標題（`<th scope="row">`）；判斷不對時寫 `[[表格：標題｜列標題：無]]` 或 `｜列標題：3`（第幾欄）。腳本會印出每張表格的判定。
 - 現場照片可以放，但人臉與其他可辨識個人的特徵必須先模糊處理，並附替代文字與圖說；不放社員截圖。說明用的圖重畫成示意圖，圖說標明「示意圖」，圖中資訊在正文也要有文字。
 - 文章列表、上下篇與首頁「最新文章」都由腳本產生（見第 9 節），不要手改。列表頁全部文章由新到舊排列，卡片標示分類；文章頁的分類標籤連到列表頁並預先篩選該分類（`/articles?category=<代號>`，`check.py` 會驗證）。列表前有分類篩選按鈕（也由 `build-lists.py` 產生，只列有文章的分類），由 `assets/js/article-filter.js` 啟用：沒有 JavaScript 時按鈕不顯示、列出全部文章；篩選結果會告知報讀器，所選分類保留在網址 `?category=<代號>`。新增分類時，要在 `articles_lib.py` 的 `CATEGORY_KEYS` 加英數代號、在 `i18n.py` 的 `categories` 加譯名。`articles.html` 公開（index）時導覽必須有「文章」，反之亦然，`check.py` 會驗證。
 - 草稿（`draft: true`）不會出現在列表、sitemap 與訂閱源，但知道網址的人看得到，不要放敏感內容。
@@ -127,8 +128,11 @@ git push
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
 - `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
 - `<img>` 沒有 `alt`，或 `alt` 超過 75 個中文字（英文頁 150 字元，數位部檢測 HM1110103E）：替代文字只寫摘要，詳細描述放在 `</figure>` 後的 `<details class="figure-desc">`（文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`）。
+- `<table>` 沒有非空的 `<caption>` 或欄標題 `<th scope="col">`（文章原稿在表格上一行寫 `[[表格：標題]]`）。
 - `<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」；連結文字直接是網址（數位部檢測 GN1240401E，參考資料請把標題做成連結，原稿寫成 `[描述文字](網址)`，`md2article.py` 遇到裸網址會停止）。
 - 頁面（404 除外）沒有恰好一組定位點快速鍵 `accesskey` U（上方功能區塊，頁首片段檔開頭）、C（中央內容區塊，頁首片段檔結尾）、Z（下方功能區塊，頁尾片段檔開頭）。按法與全站架構寫在三語網站導覽 `sitemap.html`（數位部檢測 GN1240500E），頁尾有連結。
+- `<title>` 與其他頁面重複；`aria-labelledby`／`aria-describedby`／`aria-controls`／`<label for>` 指向不存在的 id；表單控制項沒有 `<label>`；標籤沒有正確巢狀或關閉、屬性重複（WCAG 4.1.1）。
+- 同一頁有文字相同、目的不同的連結，或有兩個以上同名的 `<summary>`：在裡面加 `<span class="visually-hidden">補充</span>` 讓名稱不同（文章原稿的連結寫成 `[文字](網址 "補充")`；同篇有多個「圖片完整說明」時 `md2article.py` 會自動補上「第 N 張圖」）。
 - 另開新視窗的連結沒有 `rel="noopener"`，或連結結尾沒有放在 `<span class="visually-hidden">` 裡的該語系另開提示（「（另開新視窗）」／`(opens in a new tab)`／「（新しいタブで開きます）」）。畫面上這段文字由 CSS 換成另開新視窗的圖示，螢幕閱讀器仍會讀出來；Markdown 原稿與 `build-lists.py` 會自動加，手寫 HTML 要自己加。
 - 頁首／頁尾／閱讀設定（含頂部右側語言切換器）與 `authoring/partials/{zh,en,ja}/` 不一致（只改片段檔，再執行 `python3 authoring/build-shared.py`）；各語系公開頁導覽沒有恰好一個 `aria-current="page"`，或語言切換器沒有恰好一個 `aria-current="true"`。
 - 中文或日文頁面的純英文標籤（如 `<p class="eyebrow">ABOUT</p>`）沒有標 `lang="en"`。其他內文中的外語片段也要標 `lang`（專有名詞、人名與網址除外），這部分靠人工注意。
@@ -139,6 +143,8 @@ git push
 文章原稿中文字相同、目的不同的連結（例如參考資料裡好幾個「全文」「PubMed」），寫成 `[全文](網址 "Fazel 等（2009）")`：引號裡的補充只給螢幕閱讀器讀（WCAG 2.4.9），畫面不變。
 
 點擊範圍至少 44px 見方（WCAG 2.5.5）：句子中的內文連結不受此限；手寫頁面中獨立成段的連結要加 `class="link-standalone"`，文章由 `md2article.py` 自動處理。這項目前沒有自動檢查。
+
+CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器實測代表頁面 × 七種狀態（淺色、深色、高對比、系統深色、系統高對比、320px 寬的字級「大」與「最大」），並斷言 320px 寬不出現水平捲軸、頁面不連到 giscus 以外的外部主機。檢測工具只裝在 CI 的暫存目錄，不進 repo、不上線；目前是試行，結果不擋合併。本機要跑時：`npm install --no-save --prefix /tmp/a11y playwright-core@<版本> @axe-core/playwright@<版本>`（版本見 `.github/workflows/ci.yml`），起 `python3 authoring/serve.py 8000` 後執行 `NODE_PATH=/tmp/a11y/node_modules node .github/a11y/scan.cjs`。新增頁面類型或互動元件時，把代表頁面加進 `scan.cjs` 的 `PAGES`。
 
 自動檢查無法取代人工測試。涉及互動的變更，請在 PR 勾選：鍵盤走完整頁、字級最大與高對比下不破版；有條件時用 VoiceOver 或 NVDA 讀過。
 

@@ -24,6 +24,26 @@ jobs:
       - name: 網站品質檢查
         run: python3 authoring/check.py
 
+  # 瀏覽器實測：axe-core 掃代表頁面 × 配色與字級，另外斷言 320px 寬不出現水平捲軸、頁面不連到 giscus 以外的外部主機。
+  # 檢測工具只裝在 runner 的暫存目錄，不進 repo，也不會上線到網站；版本釘在這裡，升版時一起改並在本機跑一次。
+  a11y:
+    runs-on: ubuntu-latest
+    continue-on-error: true  # 試行期：先觀察結果，不擋合併；穩定後拿掉這一行，並把 a11y 加進 setup-github.sh 的必要檢查
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 安裝檢測工具（暫存目錄）
+        run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/a11y" playwright-core@1.65.2 @axe-core/playwright@4.14.1
+      - name: 無障礙瀏覽器實測
+        env:
+          NODE_PATH: ${{ runner.temp }}/a11y/node_modules
+        run: |
+          python3 authoring/serve.py 8000 >/dev/null 2>&1 &  # 存取紀錄不印出來，掃描結果才看得到
+          sleep 2
+          node .github/a11y/scan.cjs http://localhost:8000
+
   # 採 squash merge，PR 標題就是最後進入 main 的 commit 訊息，必須符合約定式 commit
   pr-title:
     if: github.event_name == 'pull_request'

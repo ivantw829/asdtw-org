@@ -209,14 +209,15 @@
 
         <p>每篇文章只能選一個分類，分類固定為下表四類，不能自創，不確定該放哪一類時就問站長。</p>
 
-        <div class="table-wrap" role="region" aria-label="表格：分類（可左右捲動）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0">
         <table>
+          <caption id="tbl-1"><span class="visually-hidden">分類</span></caption>
           <thead><tr><th scope="col">分類</th><th scope="col">適合寫什麼</th></tr></thead>
           <tbody>
-            <tr><td>行動記事</td><td>社群參與過的活動（遊行、線下聚會、技術支援等）的紀錄與心得</td></tr>
-            <tr><td>社群公告</td><td>招募、抽獎、規劃中的活動、社群異動</td></tr>
-            <tr><td>議題觀點</td><td>身心障礙、自閉、性別等議題的論述與應對指南</td></tr>
-            <tr><td>技術教學</td><td>軟體、輔具、Discord 等操作教學</td></tr>
+            <tr><th scope="row">行動記事</th><td>社群參與過的活動（遊行、線下聚會、技術支援等）的紀錄與心得</td></tr>
+            <tr><th scope="row">社群公告</th><td>招募、抽獎、規劃中的活動、社群異動</td></tr>
+            <tr><th scope="row">議題觀點</th><td>身心障礙、自閉、性別等議題的論述與應對指南</td></tr>
+            <tr><th scope="row">技術教學</th><td>軟體、輔具、Discord 等操作教學</td></tr>
           </tbody>
         </table>
         </div>
@@ -242,15 +243,16 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
 內文……</code></pre>
 
-        <div class="table-wrap" role="region" aria-label="表格：原稿格式（可左右捲動）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-2" tabindex="0">
         <table>
+          <caption id="tbl-2"><span class="visually-hidden">原稿格式</span></caption>
           <thead><tr><th scope="col">項目</th><th scope="col">必填</th><th scope="col">規則</th></tr></thead>
           <tbody>
-            <tr><td>title</td><td>是</td><td>文章標題，也會印在分享圖上，建議在 30 字以內</td></tr>
-            <tr><td>tags</td><td>是</td><td>第一個寫分類（四類之一，字要完全一樣），後面接 1～3 個標籤，用半形逗號分隔。下標籤前先看<a href="/articles">現有文章</a>用過哪些，意思相近就沿用</td></tr>
-            <tr><td>作者</td><td>否</td><td>寫成 <code>&gt; 作者：筆名</code>（獨立一行，下面空一行再接內文），可以用筆名，不寫就以「福爾摩沙自閉大公社」的名義發表</td></tr>
-            <tr><td>摘要</td><td>否</td><td>50～160 字，會用在文章列表、搜尋結果與分享預覽，可以寫在工單訊息裡，沒寫就由站長撰寫</td></tr>
-            <tr><td>導言</td><td>否</td><td>一句話，30～60 字，顯示在標題下方，可以寫在工單訊息裡，沒寫就由站長撰寫</td></tr>
+            <tr><th scope="row">title</th><td>是</td><td>文章標題，也會印在分享圖上，建議在 30 字以內</td></tr>
+            <tr><th scope="row">tags</th><td>是</td><td>第一個寫分類（四類之一，字要完全一樣），後面接 1～3 個標籤，用半形逗號分隔。下標籤前先看<a href="/articles">現有文章</a>用過哪些，意思相近就沿用</td></tr>
+            <tr><th scope="row">作者</th><td>否</td><td>寫成 <code>&gt; 作者：筆名</code>（獨立一行，下面空一行再接內文），可以用筆名，不寫就以「福爾摩沙自閉大公社」的名義發表</td></tr>
+            <tr><th scope="row">摘要</th><td>否</td><td>50～160 字，會用在文章列表、搜尋結果與分享預覽，可以寫在工單訊息裡，沒寫就由站長撰寫</td></tr>
+            <tr><th scope="row">導言</th><td>否</td><td>一句話，30～60 字，顯示在標題下方，可以寫在工單訊息裡，沒寫就由站長撰寫</td></tr>
           </tbody>
         </table>
         </div>
@@ -261,27 +263,28 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         <p>網站只支援下表列出的寫法，表外的語法（例如斜體、多層清單、HTML）不會正確顯示。</p>
 
-        <div class="table-wrap" role="region" aria-label="表格：內文寫法（可左右捲動）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-3" tabindex="0">
         <table>
+          <caption id="tbl-3"><span class="visually-hidden">內文寫法</span></caption>
           <thead><tr><th scope="col">要做什麼</th><th scope="col">寫法</th></tr></thead>
           <tbody>
-            <tr><td>大標</td><td><code>## 標題</code></td></tr>
-            <tr><td>小標</td><td><code>### 標題</code>（前面必須先有大標）</td></tr>
-            <tr><td>小小標</td><td><code>#### 標題</code>（前面必須先有小標）</td></tr>
-            <tr><td>粗體重點</td><td><code>**重點**</code></td></tr>
-            <tr><td>行內程式碼</td><td><code>`指令或語法`</code>（前後各加一個反引號，適合標示指令、設定名稱或語法）</td></tr>
-            <tr><td>多行程式碼</td><td>上下各單獨一行 <code>```</code>，中間放多行程式碼或設定內容</td></tr>
-            <tr><td>無序清單</td><td>每項開頭 <code>- </code></td></tr>
-            <tr><td>有序清單</td><td>每項開頭 <code>1. </code>、<code>2. </code></td></tr>
-            <tr><td>連結</td><td><code>[文字](https://網址)</code>，外部連結會自動標示另開新視窗，不用自己加</td></tr>
-            <tr><td>引言</td><td>每行開頭 <code>&gt; </code>；想標出處時，最後一行寫 <code>&gt; — 出處</code>（破折號用 <code>—</code>）</td></tr>
-            <tr><td>表格</td><td>每列開頭與結尾放半形直線 <code>|</code>，欄位之間也用直線隔開，第二列每欄寫 <code>---</code></td></tr>
-            <tr><td>提示框</td><td><code>[[提示框：標題]]</code>，下一行起是內容，到空行為止</td></tr>
-            <tr><td>金句</td><td><code>[[金句：一句話]]</code></td></tr>
-            <tr><td>目錄</td><td>在第一個大標前放 <code>[[目錄]]</code>，會自動列出所有大標</td></tr>
-            <tr><td>分隔線</td><td>單獨一行 <code>---</code></td></tr>
-            <tr><td>示意圖</td><td>在 HackMD 直接貼上圖片，再把方括號裡的文字改成圖片說明，不能空白</td></tr>
-            <tr><td>參考資料</td><td>在文章最後寫 <code>## 參考資料</code>，下面用 <code>1. </code>、<code>2. </code> 編號清單</td></tr>
+            <tr><th scope="row">大標</th><td><code>## 標題</code></td></tr>
+            <tr><th scope="row">小標</th><td><code>### 標題</code>（前面必須先有大標）</td></tr>
+            <tr><th scope="row">小小標</th><td><code>#### 標題</code>（前面必須先有小標）</td></tr>
+            <tr><th scope="row">粗體重點</th><td><code>**重點**</code></td></tr>
+            <tr><th scope="row">行內程式碼</th><td><code>`指令或語法`</code>（前後各加一個反引號，適合標示指令、設定名稱或語法）</td></tr>
+            <tr><th scope="row">多行程式碼</th><td>上下各單獨一行 <code>```</code>，中間放多行程式碼或設定內容</td></tr>
+            <tr><th scope="row">無序清單</th><td>每項開頭 <code>- </code></td></tr>
+            <tr><th scope="row">有序清單</th><td>每項開頭 <code>1. </code>、<code>2. </code></td></tr>
+            <tr><th scope="row">連結</th><td><code>[文字](https://網址)</code>，外部連結會自動標示另開新視窗，不用自己加</td></tr>
+            <tr><th scope="row">引言</th><td>每行開頭 <code>&gt; </code>；想標出處時，最後一行寫 <code>&gt; — 出處</code>（破折號用 <code>—</code>）</td></tr>
+            <tr><th scope="row">表格</th><td>每列開頭與結尾放半形直線 <code>|</code>，欄位之間也用直線隔開，第二列每欄寫 <code>---</code></td></tr>
+            <tr><th scope="row">提示框</th><td><code>[[提示框：標題]]</code>，下一行起是內容，到空行為止</td></tr>
+            <tr><th scope="row">金句</th><td><code>[[金句：一句話]]</code></td></tr>
+            <tr><th scope="row">目錄</th><td>在第一個大標前放 <code>[[目錄]]</code>，會自動列出所有大標</td></tr>
+            <tr><th scope="row">分隔線</th><td>單獨一行 <code>---</code></td></tr>
+            <tr><th scope="row">示意圖</th><td>在 HackMD 直接貼上圖片，再把方括號裡的文字改成圖片說明，不能空白</td></tr>
+            <tr><th scope="row">參考資料</th><td>在文章最後寫 <code>## 參考資料</code>，下面用 <code>1. </code>、<code>2. </code> 編號清單</td></tr>
           </tbody>
         </table>
         </div>
@@ -304,16 +307,17 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         <p>全站一律使用繁體中文與台灣用語，語氣認真、正式。</p>
 
-        <div class="table-wrap" role="region" aria-label="表格：排版與用字（可左右捲動）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-4" tabindex="0">
         <table>
+          <caption id="tbl-4"><span class="visually-hidden">排版與用字</span></caption>
           <thead><tr><th scope="col">規則</th><th scope="col">正確</th><th scope="col">錯誤</th></tr></thead>
           <tbody>
-            <tr><td>標點用全形</td><td>今天，我們出發。</td><td>今天,我們出發.</td></tr>
-            <tr><td>引號用「」，引號內再引用用『』</td><td>她說「我聽到『加油』了」</td><td>她說“我聽到‘加油’了”</td></tr>
-            <tr><td>中文與英文、數字之間加半形空格</td><td>第 17 屆高雄同志大遊行在 Discord 公告</td><td>第17屆高雄同志大遊行在Discord公告</td></tr>
-            <tr><td>全形標點前後不加空格</td><td>使用 Discord。</td><td>使用 Discord 。</td></tr>
-            <tr><td>日期寫法</td><td>2026 年 12 月 5 日（六）</td><td>2026/12/5</td></tr>
-            <tr><td>書名、片名用《》，篇名用〈〉</td><td>《自閉者的面具》</td><td>自閉者的面具</td></tr>
+            <tr><th scope="row">標點用全形</th><td>今天，我們出發。</td><td>今天,我們出發.</td></tr>
+            <tr><th scope="row">引號用「」，引號內再引用用『』</th><td>她說「我聽到『加油』了」</td><td>她說“我聽到‘加油’了”</td></tr>
+            <tr><th scope="row">中文與英文、數字之間加半形空格</th><td>第 17 屆高雄同志大遊行在 Discord 公告</td><td>第17屆高雄同志大遊行在Discord公告</td></tr>
+            <tr><th scope="row">全形標點前後不加空格</th><td>使用 Discord。</td><td>使用 Discord 。</td></tr>
+            <tr><th scope="row">日期寫法</th><td>2026 年 12 月 5 日（六）</td><td>2026/12/5</td></tr>
+            <tr><th scope="row">書名、片名用《》，篇名用〈〉</th><td>《自閉者的面具》</td><td>自閉者的面具</td></tr>
           </tbody>
         </table>
         </div>
@@ -376,7 +380,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
           <figcaption>示意圖：在 HackMD 寫好原稿後，點右上「分享」將「可閱讀」設為「所有人」並複製連結。</figcaption>
         </figure>
         <details class="figure-desc">
-          <summary>圖片完整說明</summary>
+          <summary>圖片完整說明<span class="visually-hidden">（第 1 張圖）</span></summary>
           <p>示意圖：在 HackMD 寫稿並公開連結的三個步驟。步驟一、新增筆記並照格式寫好原稿；步驟二、點右上角的「分享」按鈕；步驟三、把「可閱讀」選為「所有人」，再按「複製共享連結」，右側提示貼出前先用無痕視窗開一次確認看得到。</p>
         </details>
 
@@ -394,7 +398,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
           <figcaption>示意圖：在 Discord「#回報工單」開啟工單，於私人討論串貼上標題、分類與 HackMD 連結。</figcaption>
         </figure>
         <details class="figure-desc">
-          <summary>圖片完整說明</summary>
+          <summary>圖片完整說明<span class="visually-hidden">（第 2 張圖）</span></summary>
           <p>示意圖：把連結發到 Discord 工單投稿的三個步驟。步驟一、在頻道列表進入「#回報工單」頻道；步驟二、點擊 OuO BOT 客服中心的「開啟工單」按鈕；步驟三、在私人討論串貼上標題、分類與 HackMD 連結，右側提示一篇文章開一張工單，需要修改時直接改同一份原稿。</p>
         </details>
 

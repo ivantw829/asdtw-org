@@ -310,6 +310,13 @@ for name, pg in pages.items():
                 err(name, f"<img> 的 alt 超過 {alt_max} 字（{a.get('src')}），請縮短，詳細描述改放圖片下方的 <details class=\"figure-desc\">")
         if x in ("iframe", "video", "audio", "embed", "object"):
             err(name, f"<{x}> 尚未有無障礙規範，請先更新 check.py 與無障礙聲明再加入")
+    # 資料表格：要有標題（<caption>，可用 visually-hidden）與欄標題（WCAG 1.3.1）
+    for tbl in re.findall(r"<table\b.*?</table>", raw, re.S):
+        cap = re.search(r"<caption[^>]*>(.*?)</caption>", tbl, re.S)
+        if not cap or not re.sub(r"<[^>]+>", "", cap.group(1)).strip():
+            err(name, "<table> 要有非空的 <caption>（文章原稿在表格上一行寫 [[表格：標題]]，或讓表格緊接在標題之下）")
+        if '<th scope="col"' not in tbl:
+            err(name, '<table> 要有欄標題 <th scope="col">')
         if x == "button" and a.get("type") != "button":
             err(name, '<button> 必須指定 type="button"')
         if x == "meta" and a.get("name") == "viewport":
@@ -323,6 +330,12 @@ for name, pg in pages.items():
     keys = sorted(a.get("accesskey", "") for x, a in tags if x == "a" and a.get("accesskey"))
     if name != "404.html" and keys != ["C", "U", "Z"]:
         err(name, f"缺少定位點或快速鍵重複：應有 accesskey U、C、Z 各一（目前 {keys}）")
+    # 表格的捲動容器：窄螢幕或放大字級時會左右捲動，必須能用鍵盤聚焦，並有區域名稱（WCAG 2.1.1、4.1.2）
+    for wrap in re.findall(r'<div class="table-wrap[^>]*>', raw):
+        labelled = re.search(r'aria-labelledby="([^"]+)"', wrap)
+        named = re.search(r'aria-label="[^"]+"', wrap) or (labelled and labelled.group(1) in pg.ids)
+        if 'role="region"' not in wrap or 'tabindex="0"' not in wrap or not named:
+            err(name, f'表格捲動容器要有 role="region"、tabindex="0" 與名稱（aria-label 或指向存在 id 的 aria-labelledby）：{wrap[:90]}')
     # id 不重複
     dup = {i for i in pg.ids if pg.ids.count(i) > 1}
     if dup:
@@ -533,6 +546,19 @@ for label, t in sets.items():
 
 # 高對比的元件規則：按鈕版（:root[data-theme="high"] X）每一條都要有系統版（prefers-contrast: more 內的 :root:not([data-theme]) X）
 css_nc = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+# 已選取狀態（按下的按鈕、導覽目前頁）：黃色填色或琥珀褐外框，至少一個對底色 ≥ 3:1（WCAG 1.4.11），外框規則不得拿掉
+for label, t in sets.items():
+    if not NEED <= set(t):
+        continue
+    for bg in ("bg", "surface", "surface-2"):
+        r = max(ratio(t["accent"], t[bg]), ratio(t["accent-ink"], t[bg]))
+        if r < 3:
+            err("style.css", f"{label}：已選取狀態的 --accent 與 --accent-ink 對 --{bg} 都未達 3:1（最高 {r:.2f}:1）")
+for sel in ('button[aria-pressed="true"]', '.nav-list a[aria-current="page"]'):
+    if not any("var(--accent-ink)" in body for s_, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_nc)
+               if " ".join(s_.split()) == sel):
+        err("style.css", f"已選取狀態要有 --accent-ink 的外框或內框，不能只靠填色：{sel}")
 hc_button = set(re.findall(r':root\[data-theme="high"\] ([^,{]+?)\s*[,{]', css_nc))
 hc_system = set()
 for m in re.finditer(r"@media \(prefers-contrast: more\)\s*\{(.*?)\n\}", css_nc, re.S):
@@ -547,11 +573,26 @@ for needle, why in (("@view-transition { navigation: auto; }", "切頁轉場"), 
     if needle not in css:
         err("style.css", f"缺少{why}規則：{needle}")
 
+# 顏色一律走頂端的色票 token（對比才驗證得到）。直接寫死顏色只允許在不承載資訊的裝飾與「本身就是顏色」的色票：
+# 頭像框色票（.swatch-*）、彩虹徽章與 404 橫幅（aria-hidden 裝飾，用品牌素材的原色）、頁首標誌的光圈動畫
+HARD_OK = re.compile(r"\.swatch-|\.badge-pride|\.err-banner|\.err-code")
+for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+    sel = " ".join(sel.split())
+    hard = [d.strip() for d in body.split(";")
+            if re.search(r"#[0-9a-fA-F]{3,8}\b|\b(rgb|hsl)a?\(", d) and not d.strip().startswith("--")]
+    if hard and not HARD_OK.search(sel) and sel not in ("from", "to"):
+        err("style.css", f"顏色請用色票 token（var(--…)），不要寫死：{sel} {{ {hard[0][:60]} }}")
+
 for m in re.finditer(r"font-size:\s*([^;]+);", css):
     if "px" in m.group(1):
         err("style.css", f"font-size 不得使用 px（會無法隨使用者設定縮放）：{m.group(0)}")
-if re.search(r"user-select:\s*none|outline:\s*(none|0)\b(?![^}]*:focus)", css) and "main:focus { outline: none; }" not in css:
-    err("style.css", "不得移除焦點框或禁止選取文字")
+# 逐條規則檢查：只有 main:focus（tabindex="-1" 的程式聚焦目標，不是可操作元件）可以移除焦點框
+for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_nc):
+    sel = " ".join(sel.split())
+    if re.search(r"outline(-style)?:\s*(none|0)\s*(;|!|$)", body.strip()) and sel != "main:focus":
+        err("style.css", f"不得移除焦點框（WCAG 2.4.7）：{sel}")
+    if re.search(r"user-select:\s*none", body):
+        err("style.css", f"不得禁止選取文字：{sel}")
 
 # ---------------------------------------------------------------- 5. 分享圖與圖示檔案
 og = ROOT / "assets/img/og.jpg"
@@ -566,6 +607,20 @@ else:
 for f in ("assets/img/favicon.svg", "assets/img/apple-touch-icon.png", "assets/img/icon-192.png", "favicon.ico"):
     if not (ROOT / f).exists():
         err(f, "不存在（網站圖示來自品牌識別交件，請從交件包的 04_網站圖示 複製）")
+
+# 文章圖片：只收 webp／svg，單檔 ≤300KB（md2article.py 轉檔時會壓，直接放進來的檔案在這裡把關），寬度 ≤2000
+for f in sorted((ROOT / "assets/img/articles").rglob("*")):
+    if not f.is_file() or f.name.startswith("."):
+        continue
+    rel_img = f.relative_to(ROOT).as_posix()
+    if f.suffix.lower() not in (".webp", ".svg"):
+        err(rel_img, "文章圖片請轉成 webp（示意圖可用 svg）")
+    elif f.stat().st_size > 300 * 1024:
+        err(rel_img, f"文章圖片 {f.stat().st_size // 1024}KB，超過 300KB，請縮小或提高壓縮（手機載入負擔）")
+for name, pg in pages.items():
+    for x, a in pg.tags:
+        if x == "img" and a.get("width", "").isdigit() and int(a["width"]) > 2000:
+            err(name, f"<img> 寬度 {a['width']} 超過 2000 像素，請縮小原圖：{a.get('src')}")
 
 # ---------------------------------------------------------------- 6. 首頁主視覺 SVG
 HERO_PALETTES = {
@@ -924,6 +979,130 @@ for loc in I.LOCALE_ORDER:
     for k in ("finance-summary", "finance"):
         if f"<!--lists:{k}-->" not in text:
             err(name, f"缺少 <!--lists:{k}--> 標記（帳目由 authoring/build-lists.py 寫入）")
+
+# ---------------------------------------------------------------- 12. 無障礙：名稱、參照與標籤結構
+# 這一節用自己的解析器，補第 1 節沒有涵蓋、但可以靜態檢查的 WCAG 2.1 AA 項目。
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+IDREF_ATTRS = ("aria-labelledby", "aria-describedby", "aria-controls")
+
+
+class A11y(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack: list[str] = []
+        self.problems: list[str] = []
+        self.ids: set[str] = set()
+        self.refs: list[tuple[str, str]] = []      # (屬性, 目標 id)
+        self.inputs: list[dict] = []
+        self.label_for: set[str] = set()
+        self.links: list[tuple[str, str]] = []     # (可存取名稱, href)
+        self.summaries: list[str] = []
+        self._a: dict | None = None
+        self._summary: str | None = None
+        self._svg = 0
+
+    def handle_starttag(self, tag, attrs):
+        names = [k for k, _ in attrs]
+        for k in {k for k in names if names.count(k) > 1}:
+            self.problems.append(f"<{tag}> 的屬性 {k} 重複")
+        a = dict(attrs)
+        if tag == "svg":
+            self._svg += 1
+        if tag not in VOID:
+            self.stack.append(tag)
+        if a.get("id"):
+            self.ids.add(a["id"])
+        for k in IDREF_ATTRS:
+            self.refs += [(k, t) for t in a.get(k, "").split()]
+        if tag == "label" and a.get("for"):
+            self.refs.append(("label for", a["for"]))
+            self.label_for.add(a["for"])
+        if tag in ("input", "select", "textarea") and a.get("type") != "hidden":
+            a["_in_label"] = "label" in self.stack
+            self.inputs.append(a)
+        if tag == "a":
+            self._a = {"href": a.get("href", ""), "text": a.get("aria-label", ""), "labelled": bool(a.get("aria-label"))}
+        if tag == "summary":
+            self._summary = ""
+
+    def handle_startendtag(self, tag, attrs):  # <path … />：SVG 的自我結束標籤
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack or self.stack[-1] != tag:
+            where = f"（目前開著的是 <{self.stack[-1]}>）" if self.stack else ""
+            self.problems.append(f"</{tag}> 沒有對應的開始標籤，或中間有標籤沒關{where}")
+            if tag in self.stack:  # 回到對應的層級，避免後面連環報錯
+                del self.stack[len(self.stack) - 1 - self.stack[::-1].index(tag):]
+        else:
+            self.stack.pop()
+        if tag == "svg":
+            self._svg -= 1
+        if tag == "a" and self._a is not None:
+            self.links.append((" ".join(self._a["text"].split()), self._a["href"]))
+            self._a = None
+        if tag == "summary" and self._summary is not None:
+            self.summaries.append(" ".join(self._summary.split()))
+            self._summary = None
+
+    def handle_data(self, data):
+        if self._a is not None and not self._a["labelled"]:
+            self._a["text"] += data
+        if self._summary is not None:
+            self._summary += data
+
+
+def _dest(name: str, href: str) -> str:
+    """把連結目的正規化，讓 #x、/about#x、https://網域/about#x 比得出是不是同一個地方。"""
+    href = href.replace(f"https://{domain}", "")
+    if href.startswith("#"):
+        loc = I.locale_of(name)
+        base = I.base_page(name)
+        self_path = AL.article_href(base[len("articles/"):-len(".html")], loc) if base.startswith("articles/") \
+            else I.page_href(loc, base)
+        href = (self_path if name != "404.html" else "/404") + href
+    return href.rstrip("/") or "/"
+
+
+_titles: dict[str, list[str]] = {}
+for name in pages:
+    _titles.setdefault(pages[name].title.strip(), []).append(name)
+    pa = A11y()
+    pa.feed((ROOT / name).read_text(encoding="utf-8"))
+    for msg in pa.problems[:5]:
+        err(name, f"HTML 結構錯誤（WCAG 4.1.1）：{msg}")
+    if pa.stack and not pa.problems:
+        err(name, f"HTML 結構錯誤（WCAG 4.1.1）：有標籤沒有關閉 {pa.stack[-3:]}")
+    for attr, target in pa.refs:
+        if target not in pa.ids:
+            err(name, f'{attr}="{target}" 指向的 id 不存在（報讀器會讀不到名稱或說明）')
+    for a in pa.inputs:
+        named = (a.get("aria-label") or a.get("aria-labelledby") or a.get("title") or a["_in_label"]
+                 or a.get("id") in pa.label_for)
+        if not named:
+            err(name, f'表單控制項沒有名稱：請加 <label for="…">（{a.get("id") or a.get("name") or a.get("type")}）')
+    # 同一頁文字相同的連結必須到同一個地方；不同目的要讓名稱不同（WCAG 2.4.4），
+    # 可在連結裡加 <span class="visually-hidden">補充</span>，文章原稿寫成 [文字](網址 "補充")
+    seen: dict[str, str] = {}
+    for text, href in pa.links:
+        if not text or not href:
+            continue
+        d = _dest(name, href)
+        if seen.setdefault(text, d) not in (d, ""):
+            err(name, f"連結文字相同但目的不同：「{text[:40]}」連到 {seen[text]} 與 {d}，"
+                      '請讓文字不同（可加 <span class="visually-hidden">補充</span>）')
+            seen[text] = ""  # 同一組只報一次
+    # 同一頁的 <summary> 名稱不得重複：報讀器列出按鈕時分不出是哪一個（WCAG 2.4.6）
+    for text in sorted({t for t in pa.summaries if pa.summaries.count(t) > 1}):
+        err(name, f"有 {pa.summaries.count(text)} 個 <summary> 都叫「{text[:40]}」，"
+                  '請加 <span class="visually-hidden">補充</span> 讓名稱不同')
+for title, names in _titles.items():
+    if len(names) > 1:
+        err(names[0], f"<title> 與其他頁面重複（WCAG 2.4.2）：{names[1:]}")
 
 # ---------------------------------------------------------------- 結果
 if errors:
