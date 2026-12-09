@@ -256,15 +256,16 @@ def _desc(x: dict, locale: str, extra: list[str] | None = None) -> str:
 
 
 def _table(title: str, month: str, head: tuple[str, str, str], rows: list[str], foot: tuple[str, str] | None,
-           locale: str) -> str:
+           locale: str, tid: str) -> str:
+    """tid：表格標題的 id。捲動容器以它命名（role="region"），並可用鍵盤聚焦後左右捲動（WCAG 2.1.1）。"""
     s = I.LOCALES[locale]["finance"]
     caption = f'{title}<span class="visually-hidden">{e(s["caption_of"].format(month=month))}</span>'
     foot_html = (f'\n                <tfoot><tr><th scope="row" colspan="2">{foot[0]}</th>'
                  f'<td class="num">{foot[1]}</td></tr></tfoot>') if foot else ""
     return (
-        f'\n            <div class="table-wrap finance-table">'
+        f'\n            <div class="table-wrap finance-table" role="region" aria-labelledby="{tid}" tabindex="0">'
         f'\n              <table>'
-        f'\n                <caption>{caption}</caption>'
+        f'\n                <caption id="{tid}">{caption}</caption>'
         f'\n                <thead><tr><th scope="col">{head[0]}</th><th scope="col">{head[1]}</th>'
         f'<th scope="col" class="num">{head[2]}</th></tr></thead>'
         f'\n                <tbody>{"".join(rows)}'
@@ -299,7 +300,7 @@ def _flow_table(kind: str, m: dict, month: str, locale: str) -> str:
         rows.append(_row(_date(x["date"], locale), _desc(x, locale, extra),
                          fmt_money(x["amount"], locale)))
     return _table(title, month, (s["col_date"], s["col_item"], s["col_amount"]), rows,
-                  (s["subtotal"], fmt_money(total(entries), locale)), locale)
+                  (s["subtotal"], fmt_money(total(entries), locale)), locale, f'fin-{m["month"]}-{kind}')
 
 
 def _balance_table(m: dict, month: str, locale: str) -> str:
@@ -310,7 +311,8 @@ def _balance_table(m: dict, month: str, locale: str) -> str:
         extra = [e(s["acquired"].format(date=I.fmt_date(x["acquired"], locale)))] if x.get("acquired") else []
         rows.append(_row(s["bs_assets"], _desc(x, locale, extra), fmt_money(x["value"], locale), th=True))
     rows.append(_row(s["bs_liabilities"], e(s["advance"]), fmt_money(advance_closing(m), locale), th=True))
-    return _table(s["balance_sheet"], month, (s["col_kind"], s["col_item"], s["col_amount"]), rows, None, locale)
+    return _table(s["balance_sheet"], month, (s["col_kind"], s["col_item"], s["col_amount"]), rows, None, locale,
+                  f'fin-{m["month"]}-balance')
 
 
 def card(m: dict, locale: str) -> str:
