@@ -910,7 +910,6 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   font-size: 15cqw;
   line-height: 1;
   letter-spacing: 0.02em;
-  user-select: none;
   color: transparent;
   -webkit-text-stroke: 0.125rem #fff6ec;
   text-shadow: 0.04em 0.04em 0 var(--accent);

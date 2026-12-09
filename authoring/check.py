@@ -556,8 +556,13 @@ for needle, why in (("@view-transition { navigation: auto; }", "切頁轉場"), 
 for m in re.finditer(r"font-size:\s*([^;]+);", css):
     if "px" in m.group(1):
         err("style.css", f"font-size 不得使用 px（會無法隨使用者設定縮放）：{m.group(0)}")
-if re.search(r"user-select:\s*none|outline:\s*(none|0)\b(?![^}]*:focus)", css) and "main:focus { outline: none; }" not in css:
-    err("style.css", "不得移除焦點框或禁止選取文字")
+# 逐條規則檢查：只有 main:focus（tabindex="-1" 的程式聚焦目標，不是可操作元件）可以移除焦點框
+for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_nc):
+    sel = " ".join(sel.split())
+    if re.search(r"outline(-style)?:\s*(none|0)\s*(;|!|$)", body.strip()) and sel != "main:focus":
+        err("style.css", f"不得移除焦點框（WCAG 2.4.7）：{sel}")
+    if re.search(r"user-select:\s*none", body):
+        err("style.css", f"不得禁止選取文字：{sel}")
 
 # ---------------------------------------------------------------- 5. 分享圖與圖示檔案
 og = ROOT / "assets/img/og.jpg"
