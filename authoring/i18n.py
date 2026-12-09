@@ -69,6 +69,7 @@ LOCALES = {
             "status": "目前顯示「{c}」分類，共 {n} 篇。", "status_all": "目前顯示全部文章，共 {n} 篇。",
         },
         "tags_label": "標籤：",
+        "sr_sep": "，",  # 只給報讀器讀的分隔：資訊列的「·」是裝飾（aria-hidden），標籤之間沒有標點
         "skip_link": "跳到主要內容",
         "article": {
             "label": "文章", "toc": "本文目錄", "sources": "參考資料", "by": "作者：", "updated": "更新於 ",
@@ -172,6 +173,7 @@ LOCALES = {
             "status": "Articles shown: {n} ({c}).", "status_all": "Articles shown: {n} (all).",
         },
         "tags_label": "Tags: ",
+        "sr_sep": ", ",
         "skip_link": "Skip to main content",
         "article": {
             "label": "Article", "toc": "Contents", "sources": "References", "by": "By ", "updated": "Updated ",
@@ -287,6 +289,7 @@ LOCALES = {
             "status": "「{c}」の記事を {n} 件表示しています。", "status_all": "すべての記事 {n} 件を表示しています。",
         },
         "tags_label": "タグ：",
+        "sr_sep": "、",
         "skip_link": "メインコンテンツへ移動",
         "article": {
             "label": "記事", "toc": "目次", "sources": "参考資料", "by": "著者：", "updated": "更新：",
@@ -489,6 +492,16 @@ def fmt_external_html(locale: str = DEFAULT_LOCALE) -> str:
     suffix = fmt_external_suffix(locale)
     lead = " " if suffix.startswith(" ") else ""
     return f'{lead}<span class="visually-hidden">{suffix.strip()}</span>'
+
+
+def sr_sep_html(locale: str = DEFAULT_LOCALE) -> str:
+    """只給報讀器讀的分隔標點（並排的標籤之間）。沒有它，報讀器會把相鄰的項目連成一個詞念。"""
+    return f'<span class="visually-hidden">{LOCALES[locale]["sr_sep"]}</span>'
+
+
+def fmt_sep_html(locale: str = DEFAULT_LOCALE) -> str:
+    """資訊列（日期 · 作者 · 閱讀時間）的分隔：畫面上是裝飾用的「·」，報讀器讀到的是標點。"""
+    return '<span aria-hidden="true"> · </span>' + sr_sep_html(locale)
 
 
 def fmt_member_count(n: int, locale: str = DEFAULT_LOCALE) -> str:

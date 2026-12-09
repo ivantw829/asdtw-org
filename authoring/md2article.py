@@ -761,7 +761,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     t = TEMPLATE.read_text(encoding="utf-8")
     t = re.sub(r"<!--\n.*?-->\n", "", t, count=1, flags=re.S)  # 移除範本說明
     shared = L.shared_blocks(L.article_rel(a["slug"], LOC))
-    sep = '<span aria-hidden="true"> · </span>'
+    sep = I.fmt_sep_html(LOC)
     meta = (f'<time datetime="{a["date"]}">{I.fmt_date(a["date"], LOC)}</time>{sep}'
             f'{S("by")}{e(L.author_name(a, LOC))}{sep}{I.fmt_reading_time(a["readingTime"], LOC)}')
     if a.get("updated"):
@@ -777,7 +777,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
             # 連到列表頁並預先篩選此分類（assets/js/article-filter.js；沒有 JS 時列出全部）
             f'<a class="tag" href="{I.page_href(LOC, "articles.html")}?category={L.CATEGORY_KEYS[cat]}">{e(cat_name)}</a>'
             f'<span class="visually-hidden">{S("tags")}</span>'
-            + "".join(f'<span class="tag tag-sub">{e(x)}</span>' for x in a["tags"]))
+            + I.sr_sep_html(LOC).join(f'<span class="tag tag-sub">{e(x)}</span>' for x in a["tags"]))
     action = ""
     if a.get("action"):
         title = L.action_title(a["action"], LOC)
