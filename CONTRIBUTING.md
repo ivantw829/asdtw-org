@@ -127,6 +127,8 @@ git push
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
 - `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
 - `<img>` 沒有 `alt`，或 `alt` 超過 75 個中文字（英文頁 150 字元，數位部檢測 HM1110103E）：替代文字只寫摘要，詳細描述放在 `</figure>` 後的 `<details class="figure-desc">`（文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`）。
+- `<title>` 與其他頁面重複；`aria-labelledby`／`aria-describedby`／`aria-controls`／`<label for>` 指向不存在的 id；表單控制項沒有 `<label>`；標籤沒有正確巢狀或關閉、屬性重複（WCAG 4.1.1）。
+- 同一頁有文字相同、目的不同的連結，或有兩個以上同名的 `<summary>`：在裡面加 `<span class="visually-hidden">補充</span>` 讓名稱不同（文章原稿的連結寫成 `[文字](網址 "補充")`；同篇有多個「圖片完整說明」時 `md2article.py` 會自動補上「第 N 張圖」）。
 - `<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」；連結文字直接是網址（數位部檢測 GN1240401E，參考資料請把標題做成連結，原稿寫成 `[描述文字](網址)`，`md2article.py` 遇到裸網址會停止）。
 - 頁面（404 除外）沒有恰好一組定位點快速鍵 `accesskey` U（上方功能區塊，頁首片段檔開頭）、C（中央內容區塊，頁首片段檔結尾）、Z（下方功能區塊，頁尾片段檔開頭）。按法與全站架構寫在三語網站導覽 `sitemap.html`（數位部檢測 GN1240500E），頁尾有連結。
 - 另開新視窗的連結沒有 `rel="noopener"`，或連結結尾沒有放在 `<span class="visually-hidden">` 裡的該語系另開提示（「（另開新視窗）」／`(opens in a new tab)`／「（新しいタブで開きます）」）。畫面上這段文字由 CSS 換成另開新視窗的圖示，螢幕閱讀器仍會讀出來；Markdown 原稿與 `build-lists.py` 會自動加，手寫 HTML 要自己加。

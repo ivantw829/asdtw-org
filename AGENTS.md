@@ -74,6 +74,7 @@ python3 authoring/build-og.py      # 重產分享圖 og.jpg＋過期的文章分
   - 替代文字不超過 75 個中文字（英文頁 150 字元，HM1110103E）：`alt` 只寫摘要，詳細描述放在圖片 `</figure>` 後的 `<details class="figure-desc">`（summary 為「圖片完整說明」／Full image description／画像の詳しい説明）；文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`，`md2article.py` 遇到過長的替代文字會停止。
   - 連結文字不得直接用網址（GN1240401E）：參考資料把標題做成連結（例如〈<a>標題</a>〉），文章原稿寫成 `[描述文字](網址)`；`md2article.py` 遇到裸網址或以網址當連結文字會停止。
   - 定位點與快速鍵（GN1240500E）：頁首片段檔開頭是 `accesskey="U"`（上方功能區塊）、結尾是 `accesskey="C"`（中央內容區塊），頁尾片段檔開頭是 `accesskey="Z"`（下方功能區塊），平時隱藏、聚焦時顯示「:::」；按法與全站架構寫在三語 `sitemap.html`（網站導覽，頁尾有連結）的最上方。每頁（404 除外）必須恰好有 U、C、Z 各一。
+- `check.py` 第 12 節另外驗證：`<title>` 全站唯一、`aria-labelledby` 等參照的 id 存在、表單控制項有標籤、標籤巢狀正確，以及同一頁不得有同名不同目的的連結或同名的 `<summary>`（手寫頁面在裡面加 `visually-hidden` 補充；同篇有多個「圖片完整說明」時 `md2article.py` 自動補「第 N 張圖」，字串在 `i18n.py` 的 `figure_desc_n`）。
 - 文章原稿中文字相同、目的不同的連結（如參考資料的「全文」「PubMed」）寫成 `[全文](網址 "Fazel 等（2009）")`：`md2article.py` 把引號裡的補充放進 `visually-hidden`，只給螢幕閱讀器讀（WCAG 2.4.9）。
 
 ## 工作流程（完整版見 CONTRIBUTING.md）
