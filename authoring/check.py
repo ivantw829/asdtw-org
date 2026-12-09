@@ -539,6 +539,19 @@ for label, t in sets.items():
 
 # 高對比的元件規則：按鈕版（:root[data-theme="high"] X）每一條都要有系統版（prefers-contrast: more 內的 :root:not([data-theme]) X）
 css_nc = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+# 已選取狀態（按下的按鈕、導覽目前頁）：黃色填色或琥珀褐外框，至少一個對底色 ≥ 3:1（WCAG 1.4.11），外框規則不得拿掉
+for label, t in sets.items():
+    if not NEED <= set(t):
+        continue
+    for bg in ("bg", "surface", "surface-2"):
+        r = max(ratio(t["accent"], t[bg]), ratio(t["accent-ink"], t[bg]))
+        if r < 3:
+            err("style.css", f"{label}：已選取狀態的 --accent 與 --accent-ink 對 --{bg} 都未達 3:1（最高 {r:.2f}:1）")
+for sel in ('button[aria-pressed="true"]', '.nav-list a[aria-current="page"]'):
+    if not any("var(--accent-ink)" in body for s_, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css_nc)
+               if " ".join(s_.split()) == sel):
+        err("style.css", f"已選取狀態要有 --accent-ink 的外框或內框，不能只靠填色：{sel}")
 hc_button = set(re.findall(r':root\[data-theme="high"\] ([^,{]+?)\s*[,{]', css_nc))
 hc_system = set()
 for m in re.finditer(r"@media \(prefers-contrast: more\)\s*\{(.*?)\n\}", css_nc, re.S):
