@@ -375,7 +375,6 @@ button[aria-pressed="true"]:hover { background: var(--accent); filter: brightnes
   gap: 0.25rem 1rem;
 }
 .prefs-details { flex: 1 1 auto; }
-.prefs-details[hidden] { display: none; }
 .prefs summary {
   position: relative;
   display: inline-flex;
@@ -961,7 +960,6 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 :root[data-text="4"] .article-cards { grid-template-columns: 1fr; }
 /* 分類篩選（build-lists.py 產生，預設 hidden，有 JS 才顯示）：按鈕沿用全站 button 與 aria-pressed 樣式 */
 .article-filter { border: 0; margin: 0; padding: 0; min-width: 0; }
-.article-filter[hidden], .article-cards > li[hidden] { display: none; }
 
 /* 帳目公開（finances.html）：每月一張卡片，內容由 build-lists.py 依 data/finances.json 產生 */
 .finance-asof { margin: 0; }
@@ -1015,9 +1013,6 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 :root[data-theme="high"] .article-download { border: 0.125rem solid var(--text); }
 
 /* ---------- 頭像框合成器（md2article 的 [[頭像框合成器]]，由 assets/js/avatar-frame.js 啟用） ---------- */
-.avatar-maker[hidden],
-[data-avatar-frame-fallback][hidden],
-.avatar-download-hint[hidden] { display: none; }
 
 .avatar-maker {
   margin-top: 1.5rem;
@@ -1262,7 +1257,6 @@ button:disabled:hover {
 .fill-kmt { background: var(--party-kmt); }
 .fill-dpp { background: var(--party-dpp); }
 .fill-ind { background: var(--party-ind); }
-.seat-waffle > span, .seat-key, .tile { box-shadow: inset 0 0 0 0.0625rem var(--border); }
 .fill-none { box-shadow: none; }
 .fill-none { background: var(--surface-2); color: var(--text); border: 0.125rem dashed var(--border); }
 
@@ -1601,6 +1595,10 @@ button:disabled:hover {
 }
 
 /* ---------- 只給輔助科技讀的文字 ---------- */
+/* hidden 屬性一律隱藏：元件自己設了 display（flex、grid）會蓋掉瀏覽器內建的 [hidden] 規則，
+   所以集中在這裡用 !important 保證，不必每個元件各寫一條 */
+[hidden] { display: none !important; }
+
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -1620,9 +1618,6 @@ button:disabled:hover {
 }
 
 /* 名錄卡片（[[卡片]] 與 directory.html）：每位倡議者一張卡，連結列不用清單符號 */
-[data-directory-filter][hidden],
-.profile-card[hidden],
-.directory-section[hidden] { display: none; }
 .profile-cards {
   list-style: none;
   padding: 0;
