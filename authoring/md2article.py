@@ -601,8 +601,12 @@ def convert(body: str, slug: str, dims):
                     f"詳細描述寫在下一行的 [[圖片完整說明：……]]")
             w, h = dims[fname]
             a, c = html.escape(alt), html.escape(cap or alt)
+            # 開頭的主圖（前面不超過三個段落、也沒有別的圖）多半一開頁就看得到，不延後載入；其餘的捲到附近才載入
+            lead = len([o for o in out if o != "@@TOC@@"]) <= 3 and not any(o.startswith('<figure class="figure">') for o in out)
+            lazy = "" if lead else 'loading="lazy" '
             out.append(f'<figure class="figure">\n  <img src="/assets/img/articles/{slug}/{fname}" alt="{a}" '
-                       f'loading="lazy" width="{w}" height="{h}">\n  <figcaption>{c}</figcaption>\n</figure>')
+                       f'{lazy}decoding="async" width="{w}" height="{h}">\n'
+                       f'  <figcaption>{c}</figcaption>\n</figure>')
             i += 1
             # 緊接的 [[圖片完整說明：…]]：收合在圖片下方，給需要詳細描述的讀者
             if i < len(lines):
