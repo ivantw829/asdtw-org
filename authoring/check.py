@@ -70,6 +70,8 @@ class Page(HTMLParser):
             self._cur_a = {"attrs": a, "text": "", "hidden": ""}
             if self.first_focusable is None:
                 self.first_focusable = a
+        if tag == "img" and self._cur_a is not None:  # 連結裡的圖片以 alt 作為連結文字（如頁尾的無障礙標章）
+            self._cur_a["text"] += a.get("alt", "")
         if tag == "span" and self._cur_a is not None and "visually-hidden" in a.get("class", "").split():
             self._in_vh = True
         if tag == "button" and self.first_focusable is None:
@@ -365,8 +367,16 @@ for name, pg in pages.items():
         err(name, "description、og:description、twitter:description 必須逐字一致")
     seo_checks(name, pg)
     # 圖表（席次圖等）也用 <figure>，所以逐一比對：有 <img> 的 figure 都要有 figcaption，且 <img> 都在 figure 內
+    # 數位部無障礙標章：依標章張貼規定，每頁 <head> 要有這條 meta
+    if pg.metas.get("Accessible_website") != "本網站通過AA檢測等級無障礙網頁檢測":
+        err(name, '缺少 <meta name="Accessible_website" content="本網站通過AA檢測等級無障礙網頁檢測">（無障礙標章張貼規定）')
+    # 例外：頁尾的數位部無障礙標章（<p class="a11y-badge">），尺寸依標章核發辦法固定 88×31
+    badges = re.findall(r'<p class="a11y-badge">.*?</p>', raw, re.S)
+    for b in badges:
+        if 'width="88" height="31"' not in b:
+            err(name, '無障礙標章的 <img> 必須是 width="88" height="31"（標章核發辦法的規格，勿更動）')
     figs = re.findall(r"<figure\b.*?</figure>", raw, re.S)
-    if (sum(f.count("<img") for f in figs) != raw.count("<img")
+    if (sum(f.count("<img") for f in figs) != raw.count("<img") - sum(b.count("<img") for b in badges)
             or any("<img" in f and "<figcaption" not in f for f in figs)):
         err(name, "每張 <img> 都要放在 <figure> 並附 <figcaption>")
     # 切頁轉場：需要 rel=expect 與 #page-end，否則切換瞬間會閃空白
