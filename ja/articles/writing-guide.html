@@ -205,14 +205,15 @@
 
         <p>記事には分類を1つだけ選びます。分類は固定で、新しく作ることはできません。どの分類にするか迷う場合は運営者に確認してください。</p>
 
-        <div class="table-wrap" role="region" aria-label="表：分類（横にスクロールできます）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0">
         <table>
+          <caption id="tbl-1"><span class="visually-hidden">分類</span></caption>
           <thead><tr><th scope="col">分類</th><th scope="col">適した内容</th></tr></thead>
           <tbody>
-            <tr><td>行動記事</td><td>社群が参加したデモ、対面集会、技術支援などの活動記録と感想</td></tr>
-            <tr><td>社群公告</td><td>募集、抽選、企画中の活動、社群の変更事項</td></tr>
-            <tr><td>議題観点</td><td>障害、自閉、ジェンダーなどの議論や対応ガイド</td></tr>
-            <tr><td>技術教學</td><td>ソフトウェア、補助具、Discordなどの操作ガイド</td></tr>
+            <tr><th scope="row">行動記事</th><td>社群が参加したデモ、対面集会、技術支援などの活動記録と感想</td></tr>
+            <tr><th scope="row">社群公告</th><td>募集、抽選、企画中の活動、社群の変更事項</td></tr>
+            <tr><th scope="row">議題観点</th><td>障害、自閉、ジェンダーなどの議論や対応ガイド</td></tr>
+            <tr><th scope="row">技術教學</th><td>ソフトウェア、補助具、Discordなどの操作ガイド</td></tr>
           </tbody>
         </table>
         </div>
@@ -238,15 +239,16 @@ tags: 議題観点, タグ1, タグ2
 
 本文……</code></pre>
 
-        <div class="table-wrap" role="region" aria-label="表：原稿形式（横にスクロールできます）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-2" tabindex="0">
         <table>
+          <caption id="tbl-2"><span class="visually-hidden">原稿形式</span></caption>
           <thead><tr><th scope="col">項目</th><th scope="col">必須</th><th scope="col">規則</th></tr></thead>
           <tbody>
-            <tr><td><code>title</code></td><td>はい</td><td>記事タイトル。シェア画像にも表示されます。原文は30字以内を目安にします。</td></tr>
-            <tr><td><code>tags</code></td><td>はい</td><td>最初に分類の4名称のいずれかを完全に一致させて記述し、続けて1～3個のタグを半角コンマで区切ります。<a href="/ja/articles">既存記事</a>を確認し、似た意味のタグを再利用してください。</td></tr>
-            <tr><td>著者</td><td>任意</td><td><code>&gt; 著者：ペンネーム</code> を独立した行に書き、次は空行にします。ペンネーム可です。未記載の場合は福爾摩沙自閉大公社名義で公開します。</td></tr>
-            <tr><td>概要</td><td>任意</td><td>記事一覧、検索結果、シェアプレビュー用の50～160字。工単に記載できます。未記載の場合は運営者が作成します。</td></tr>
-            <tr><td>リード文</td><td>任意</td><td>タイトル下に表示する30～60字程度の1文。工単に記載できます。未記載の場合は運営者が作成します。</td></tr>
+            <tr><th scope="row"><code>title</code></th><td>はい</td><td>記事タイトル。シェア画像にも表示されます。原文は30字以内を目安にします。</td></tr>
+            <tr><th scope="row"><code>tags</code></th><td>はい</td><td>最初に分類の4名称のいずれかを完全に一致させて記述し、続けて1～3個のタグを半角コンマで区切ります。<a href="/ja/articles">既存記事</a>を確認し、似た意味のタグを再利用してください。</td></tr>
+            <tr><th scope="row">著者</th><td>任意</td><td><code>&gt; 著者：ペンネーム</code> を独立した行に書き、次は空行にします。ペンネーム可です。未記載の場合は福爾摩沙自閉大公社名義で公開します。</td></tr>
+            <tr><th scope="row">概要</th><td>任意</td><td>記事一覧、検索結果、シェアプレビュー用の50～160字。工単に記載できます。未記載の場合は運営者が作成します。</td></tr>
+            <tr><th scope="row">リード文</th><td>任意</td><td>タイトル下に表示する30～60字程度の1文。工単に記載できます。未記載の場合は運営者が作成します。</td></tr>
           </tbody>
         </table>
         </div>
@@ -257,27 +259,28 @@ tags: 議題観点, タグ1, タグ2
 
         <p>このサイトは下表に示した書式だけに対応します。斜体、多層リスト、HTMLなどの表外の構文は正しく表示されません。</p>
 
-        <div class="table-wrap" role="region" aria-label="表：本文の書き方（横にスクロールできます）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-3" tabindex="0">
         <table>
+          <caption id="tbl-3"><span class="visually-hidden">本文の書き方</span></caption>
           <thead><tr><th scope="col">目的</th><th scope="col">書き方</th></tr></thead>
           <tbody>
-            <tr><td>大見出し</td><td><code>## 見出し</code></td></tr>
-            <tr><td>小見出し</td><td><code>### 見出し</code>（大見出しの後に置く）</td></tr>
-            <tr><td>小小見出し</td><td><code>#### 見出し</code>（小見出しの後に置く）</td></tr>
-            <tr><td>太字強調</td><td><code>**強調**</code></td></tr>
-            <tr><td>行内コード</td><td>`<code> </code>コマンドまたは構文<code> </code>`</td></tr>
-            <tr><td>複数行コード</td><td>上下を単独行の <code> </code>`<code> </code> で囲み、中にコードや設定を記述</td></tr>
-            <tr><td>箇条書き</td><td>各項目の先頭に <code>- </code></td></tr>
-            <tr><td>番号付きリスト</td><td>各項目を <code>1. </code>、<code>2. </code> で始める</td></tr>
-            <tr><td>リンク</td><td><code>[文字](https://example.com)</code></td></tr>
-            <tr><td>引用</td><td>各行を <code>&gt; </code> で始める。出典がある場合は最終行に <code>&gt; — 出典</code></td></tr>
-            <tr><td>表</td><td>各行の先頭と末尾を半角 `</td><td><code> にし、列の間も </code></td><td><code> で区切る。区切り行の各セルは </code>---`</td></tr>
-            <tr><td>注意ボックス</td><td><code>[[提示框：見出し]]</code> の次の行から空行まで内容を記述</td></tr>
-            <tr><td>金句</td><td><code>[[金句：印象的な一文]]</code></td></tr>
-            <tr><td>目次</td><td>最初の大見出し前に <code>[[目錄]]</code></td></tr>
-            <tr><td>区切り線</td><td>単独行の <code>---</code></td></tr>
-            <tr><td>図解</td><td>HackMDに画像を貼り、角括弧内の文字を画像説明に置き換える</td></tr>
-            <tr><td>参考資料</td><td>文末に <code>## 参考資料</code> を置き、<code>1. </code>、<code>2. </code> の番号リスト</td></tr>
+            <tr><th scope="row">大見出し</th><td><code>## 見出し</code></td></tr>
+            <tr><th scope="row">小見出し</th><td><code>### 見出し</code>（大見出しの後に置く）</td></tr>
+            <tr><th scope="row">小小見出し</th><td><code>#### 見出し</code>（小見出しの後に置く）</td></tr>
+            <tr><th scope="row">太字強調</th><td><code>**強調**</code></td></tr>
+            <tr><th scope="row">行内コード</th><td>`<code> </code>コマンドまたは構文<code> </code>`</td></tr>
+            <tr><th scope="row">複数行コード</th><td>上下を単独行の <code> </code>`<code> </code> で囲み、中にコードや設定を記述</td></tr>
+            <tr><th scope="row">箇条書き</th><td>各項目の先頭に <code>- </code></td></tr>
+            <tr><th scope="row">番号付きリスト</th><td>各項目を <code>1. </code>、<code>2. </code> で始める</td></tr>
+            <tr><th scope="row">リンク</th><td><code>[文字](https://example.com)</code></td></tr>
+            <tr><th scope="row">引用</th><td>各行を <code>&gt; </code> で始める。出典がある場合は最終行に <code>&gt; — 出典</code></td></tr>
+            <tr><th scope="row">表</th><td>各行の先頭と末尾を半角 <code>|</code> にし、列の間も <code>|</code> で区切る。区切り行の各セルは <code>---</code></td></tr>
+            <tr><th scope="row">注意ボックス</th><td><code>[[提示框：見出し]]</code> の次の行から空行まで内容を記述</td></tr>
+            <tr><th scope="row">金句</th><td><code>[[金句：印象的な一文]]</code></td></tr>
+            <tr><th scope="row">目次</th><td>最初の大見出し前に <code>[[目錄]]</code></td></tr>
+            <tr><th scope="row">区切り線</th><td>単独行の <code>---</code></td></tr>
+            <tr><th scope="row">図解</th><td>HackMDに画像を貼り、角括弧内の文字を画像説明に置き換える</td></tr>
+            <tr><th scope="row">参考資料</th><td>文末に <code>## 参考資料</code> を置き、<code>1. </code>、<code>2. </code> の番号リスト</td></tr>
           </tbody>
         </table>
         </div>
@@ -301,16 +304,17 @@ tags: 議題観点, タグ1, タグ2
 
         <p>全ページで繁体字中国語と台湾の用語を使い、文体は真剣で正式にします。英語・日本語の訳文も、それぞれ専門的で読みやすい表記にします。</p>
 
-        <div class="table-wrap" role="region" aria-label="表：表記と用語（横にスクロールできます）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-4" tabindex="0">
         <table>
+          <caption id="tbl-4"><span class="visually-hidden">表記と用語</span></caption>
           <thead><tr><th scope="col">規則</th><th scope="col">正しい例</th><th scope="col">誤った例</th></tr></thead>
           <tbody>
-            <tr><td>全角句読点</td><td>今天，我們出發。</td><td>今天,我們出發.</td></tr>
-            <tr><td>引用符</td><td>她說「我聽到『加油』了」</td><td>她說“我聽到‘加油’了”</td></tr>
-            <tr><td>中国語と英数字の間のスペース</td><td>第 17 屆高雄同志大遊行在 Discord 公告</td><td>第17屆高雄同志大遊行在Discord公告</td></tr>
-            <tr><td>全角句読点の前後に余分なスペースを置かない</td><td>使用 Discord。</td><td>使用 Discord 。</td></tr>
-            <tr><td>日付</td><td>2026 年 12 月 5 日（六）</td><td>2026/12/5</td></tr>
-            <tr><td>書籍・映画名</td><td>《自閉者的面具》</td><td>自閉者的面具</td></tr>
+            <tr><th scope="row">全角句読点</th><td>今天，我們出發。</td><td>今天,我們出發.</td></tr>
+            <tr><th scope="row">引用符</th><td>她說「我聽到『加油』了」</td><td>她說“我聽到‘加油’了”</td></tr>
+            <tr><th scope="row">中国語と英数字の間のスペース</th><td>第 17 屆高雄同志大遊行在 Discord 公告</td><td>第17屆高雄同志大遊行在Discord公告</td></tr>
+            <tr><th scope="row">全角句読点の前後に余分なスペースを置かない</th><td>使用 Discord。</td><td>使用 Discord 。</td></tr>
+            <tr><th scope="row">日付</th><td>2026 年 12 月 5 日（六）</td><td>2026/12/5</td></tr>
+            <tr><th scope="row">書籍・映画名</th><td>《自閉者的面具》</td><td>自閉者的面具</td></tr>
           </tbody>
         </table>
         </div>

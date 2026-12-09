@@ -37,6 +37,8 @@ LOCALES = {
         "name": "繁體中文",
         "site_name": "福爾摩沙自閉大公社",
         "lang_nav_label": "語言切換",
+        # 文章沒有這個語系的版本時，語言切換連結會到該語系的文章列表：連結裡補這句只給報讀器讀的說明（以該語系書寫）
+        "lang_switch_fallback": "（文章列表；這篇文章沒有中文版）",
         "external_marker": "另開新視窗",
         "og_image_alt": "珊瑚紅底，米白色的站名「福爾摩沙自閉大公社」與英文名 Formosa Autistic Commune，右側是半透明的無限符號標誌",
         "categories": {
@@ -142,6 +144,8 @@ LOCALES = {
         "name": "English",
         "site_name": "Formosa Autistic Commune",
         "lang_nav_label": "Language",
+        # 文章沒有這個語系的版本時，語言切換連結會到該語系的文章列表：連結裡補這句只給報讀器讀的說明（以該語系書寫）
+        "lang_switch_fallback": " (article list; this article is not available in English)",
         "external_marker": "opens in a new tab",
         "og_image_alt": "Coral-red background with off-white title '福爾摩沙自閉大公社' and 'Formosa Autistic Commune', and a translucent infinity symbol mark on the right",
         "categories": {
@@ -257,6 +261,8 @@ LOCALES = {
         "name": "日本語",
         "site_name": "フォルモサ自閉大公社",
         "lang_nav_label": "言語切り替え",
+        # 文章沒有這個語系的版本時，語言切換連結會到該語系的文章列表：連結裡補這句只給報讀器讀的說明（以該語系書寫）
+        "lang_switch_fallback": "（記事一覧。この記事の日本語版はありません）",
         "external_marker": "新しいタブで開きます",
         "og_image_alt": "コーラルレッドの背景に、オフホワイトのサイト名「福爾摩沙自閉大公社」と英語名 Formosa Autistic Commune、右側に半透明の無限記号マーク",
         "categories": {
@@ -435,6 +441,12 @@ def lang_switch_target(rel: str, target_locale: str) -> str:
     return page_href(target_locale, base_page(rel))
 
 
+def lang_switch_is_fallback(rel: str, target_locale: str) -> bool:
+    """文章頁切到沒有這篇文章的語系時，連結其實是到該語系的文章列表。"""
+    bp = base_page(rel)
+    return bp.startswith("articles/") and target_locale not in article_locales(bp[len("articles/"):-len(".html")])
+
+
 def render_lang_switch(rel: str) -> str:
     """產生頂部工具列右側的語言切換 <nav>（無 JS 可用）。"""
     cur = locale_of(rel)
@@ -446,8 +458,11 @@ def render_lang_switch(rel: str) -> str:
         # 目前語言的連結不標 lang：與 <html lang> 相同的宣告會被 Freego 判為不合規（HM2310200C）
         lang = "" if code == cur else f' lang="{info["html_lang"]}"'
         attr = ' aria-current="true"' if code == cur else ""
+        # 連結文字要說明真正的目的地（WCAG 2.4.4）：這篇沒有該語系版本時，補上「到文章列表」的說明
+        note = (f'<span class="visually-hidden">{info["lang_switch_fallback"]}</span>'
+                if lang_switch_is_fallback(rel, code) else "")
         items.append(
-            f'        <li><a href="{href}"{lang} hreflang="{info["html_lang"]}"{attr}>{info["name"]}</a></li>'
+            f'        <li><a href="{href}"{lang} hreflang="{info["html_lang"]}"{attr}>{info["name"]}{note}</a></li>'
         )
     return (
         f'    <nav class="lang-switch" aria-label="{label}">\n'
