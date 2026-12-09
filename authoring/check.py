@@ -948,6 +948,130 @@ for loc in I.LOCALE_ORDER:
         if f"<!--lists:{k}-->" not in text:
             err(name, f"缺少 <!--lists:{k}--> 標記（帳目由 authoring/build-lists.py 寫入）")
 
+# ---------------------------------------------------------------- 12. 無障礙：名稱、參照與標籤結構
+# 這一節用自己的解析器，補第 1 節沒有涵蓋、但可以靜態檢查的 WCAG 2.1 AA 項目。
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+IDREF_ATTRS = ("aria-labelledby", "aria-describedby", "aria-controls")
+
+
+class A11y(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack: list[str] = []
+        self.problems: list[str] = []
+        self.ids: set[str] = set()
+        self.refs: list[tuple[str, str]] = []      # (屬性, 目標 id)
+        self.inputs: list[dict] = []
+        self.label_for: set[str] = set()
+        self.links: list[tuple[str, str]] = []     # (可存取名稱, href)
+        self.summaries: list[str] = []
+        self._a: dict | None = None
+        self._summary: str | None = None
+        self._svg = 0
+
+    def handle_starttag(self, tag, attrs):
+        names = [k for k, _ in attrs]
+        for k in {k for k in names if names.count(k) > 1}:
+            self.problems.append(f"<{tag}> 的屬性 {k} 重複")
+        a = dict(attrs)
+        if tag == "svg":
+            self._svg += 1
+        if tag not in VOID:
+            self.stack.append(tag)
+        if a.get("id"):
+            self.ids.add(a["id"])
+        for k in IDREF_ATTRS:
+            self.refs += [(k, t) for t in a.get(k, "").split()]
+        if tag == "label" and a.get("for"):
+            self.refs.append(("label for", a["for"]))
+            self.label_for.add(a["for"])
+        if tag in ("input", "select", "textarea") and a.get("type") != "hidden":
+            a["_in_label"] = "label" in self.stack
+            self.inputs.append(a)
+        if tag == "a":
+            self._a = {"href": a.get("href", ""), "text": a.get("aria-label", ""), "labelled": bool(a.get("aria-label"))}
+        if tag == "summary":
+            self._summary = ""
+
+    def handle_startendtag(self, tag, attrs):  # <path … />：SVG 的自我結束標籤
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if tag in VOID:
+            return
+        if not self.stack or self.stack[-1] != tag:
+            where = f"（目前開著的是 <{self.stack[-1]}>）" if self.stack else ""
+            self.problems.append(f"</{tag}> 沒有對應的開始標籤，或中間有標籤沒關{where}")
+            if tag in self.stack:  # 回到對應的層級，避免後面連環報錯
+                del self.stack[len(self.stack) - 1 - self.stack[::-1].index(tag):]
+        else:
+            self.stack.pop()
+        if tag == "svg":
+            self._svg -= 1
+        if tag == "a" and self._a is not None:
+            self.links.append((" ".join(self._a["text"].split()), self._a["href"]))
+            self._a = None
+        if tag == "summary" and self._summary is not None:
+            self.summaries.append(" ".join(self._summary.split()))
+            self._summary = None
+
+    def handle_data(self, data):
+        if self._a is not None and not self._a["labelled"]:
+            self._a["text"] += data
+        if self._summary is not None:
+            self._summary += data
+
+
+def _dest(name: str, href: str) -> str:
+    """把連結目的正規化，讓 #x、/about#x、https://網域/about#x 比得出是不是同一個地方。"""
+    href = href.replace(f"https://{domain}", "")
+    if href.startswith("#"):
+        loc = I.locale_of(name)
+        base = I.base_page(name)
+        self_path = AL.article_href(base[len("articles/"):-len(".html")], loc) if base.startswith("articles/") \
+            else I.page_href(loc, base)
+        href = (self_path if name != "404.html" else "/404") + href
+    return href.rstrip("/") or "/"
+
+
+_titles: dict[str, list[str]] = {}
+for name in pages:
+    _titles.setdefault(pages[name].title.strip(), []).append(name)
+    pa = A11y()
+    pa.feed((ROOT / name).read_text(encoding="utf-8"))
+    for msg in pa.problems[:5]:
+        err(name, f"HTML 結構錯誤（WCAG 4.1.1）：{msg}")
+    if pa.stack and not pa.problems:
+        err(name, f"HTML 結構錯誤（WCAG 4.1.1）：有標籤沒有關閉 {pa.stack[-3:]}")
+    for attr, target in pa.refs:
+        if target not in pa.ids:
+            err(name, f'{attr}="{target}" 指向的 id 不存在（報讀器會讀不到名稱或說明）')
+    for a in pa.inputs:
+        named = (a.get("aria-label") or a.get("aria-labelledby") or a.get("title") or a["_in_label"]
+                 or a.get("id") in pa.label_for)
+        if not named:
+            err(name, f'表單控制項沒有名稱：請加 <label for="…">（{a.get("id") or a.get("name") or a.get("type")}）')
+    # 同一頁文字相同的連結必須到同一個地方；不同目的要讓名稱不同（WCAG 2.4.4），
+    # 可在連結裡加 <span class="visually-hidden">補充</span>，文章原稿寫成 [文字](網址 "補充")
+    seen: dict[str, str] = {}
+    for text, href in pa.links:
+        if not text or not href:
+            continue
+        d = _dest(name, href)
+        if seen.setdefault(text, d) not in (d, ""):
+            err(name, f"連結文字相同但目的不同：「{text[:40]}」連到 {seen[text]} 與 {d}，"
+                      '請讓文字不同（可加 <span class="visually-hidden">補充</span>）')
+            seen[text] = ""  # 同一組只報一次
+    # 同一頁的 <summary> 名稱不得重複：報讀器列出按鈕時分不出是哪一個（WCAG 2.4.6）
+    for text in sorted({t for t in pa.summaries if pa.summaries.count(t) > 1}):
+        err(name, f"有 {pa.summaries.count(text)} 個 <summary> 都叫「{text[:40]}」，"
+                  '請加 <span class="visually-hidden">補充</span> 讓名稱不同')
+for title, names in _titles.items():
+    if len(names) > 1:
+        err(names[0], f"<title> 與其他頁面重複（WCAG 2.4.2）：{names[1:]}")
+
 # ---------------------------------------------------------------- 結果
 if errors:
     print(f"✗ 發現 {len(errors)} 個問題：", file=sys.stderr)

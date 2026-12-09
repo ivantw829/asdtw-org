@@ -608,7 +608,9 @@ def convert(body: str, slug: str, dims):
             if i < len(lines):
                 d = re.match(r"\[\[圖片完整說明：(.+)\]\]$", lines[i].strip())
                 if d:
-                    out.append(f'<details class="figure-desc">\n  <summary>{S("figure_desc")}</summary>\n'
+                    # 同一篇有兩個以上時，結尾會把 @@FIGN@@ 換成只給報讀器讀的「第 N 張圖」，名稱才不會重複
+                    fig_n = sum(o.startswith('<figure class="figure">') for o in out)
+                    out.append(f'<details class="figure-desc">\n  <summary>{S("figure_desc")}@@FIGN:{fig_n}@@</summary>\n'
                                f'  <p>{inline(d.group(1).strip())}</p>\n</details>')
                     i += 1
             continue
@@ -764,7 +766,11 @@ def convert(body: str, slug: str, dims):
         toc = (f'<nav class="note toc" aria-label="{S("toc")}">\n  <p class="note-title">{S("toc")}</p>\n  <ol>\n'
                + "\n".join(f'    <li><a href="#s{n + 1}">{inline(t)}</a></li>' for n, t in enumerate(h2s))
                + "\n  </ol>\n</nav>")
-    return "\n\n".join(out).replace("@@TOC@@", toc), sources
+    body_html = "\n\n".join(out).replace("@@TOC@@", toc)
+    many = len(re.findall(r"@@FIGN:\d+@@", body_html)) > 1
+    body_html = re.sub(r"@@FIGN:(\d+)@@", lambda m: (
+        f'<span class="visually-hidden">{S("figure_desc_n").format(n=m.group(1))}</span>' if many else ""), body_html)
+    return body_html, sources
 
 
 # ---------------------------------------------------------------- 組頁
