@@ -193,13 +193,14 @@
 
         <h2 id="s1">タイムライン</h2>
 
-        <div class="table-wrap" role="region" aria-label="表：タイムライン（横にスクロールできます）" tabindex="0">
+        <div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0">
         <table>
+          <caption id="tbl-1"><span class="visually-hidden">タイムライン</span></caption>
           <thead><tr><th scope="col">時期</th><th scope="col">してはいけないこと</th></tr></thead>
           <tbody>
-            <tr><td>11月18日から投票終了まで</td><td>世論調査の発表、報道、論評、引用（前回の記事を参照）</td></tr>
-            <tr><td>11月27日午後10時から</td><td>選挙運動は終了し、LED看板と選挙用の電飾看板は消灯しなければなりません</td></tr>
-            <tr><td>11月28日午前0時から終日</td><td>あらゆる選挙運動、応援、リコールの宣伝（ネットやグループを含む）</td></tr>
+            <tr><th scope="row">11月18日から投票終了まで</th><td>世論調査の発表、報道、論評、引用（前回の記事を参照）</td></tr>
+            <tr><th scope="row">11月27日午後10時から</th><td>選挙運動は終了し、LED看板と選挙用の電飾看板は消灯しなければなりません</td></tr>
+            <tr><th scope="row">11月28日午前0時から終日</th><td>あらゆる選挙運動、応援、リコールの宣伝（ネットやグループを含む）</td></tr>
           </tbody>
         </table>
         </div>
@@ -259,7 +260,8 @@
     <!--articlenav:end--></nav>
     <section class="comments" aria-labelledby="comments-title" data-comments data-term="election-2026-voting-day-no-campaigning">
       <h2 id="comments-title">コメント</h2>
-      <p class="muted">コメントには GitHub アカウントが必要です。先に<a href="/ja/accessibility#privacy">プライバシーについて</a>をご確認ください。</p>
+      <p class="muted">コメントには GitHub アカウントが必要です。先に<a href="/ja/accessibility#privacy">プライバシーについて</a>をご確認ください。コメント欄が表示されない場合は、<a href="https://github.com/ivantw829/asdtw-org/discussions" target="_blank" rel="noopener">GitHub Discussions<span class="visually-hidden">（新しいタブで開きます）</span></a> でもコメントの閲覧・投稿ができます。</p>
+      <p class="comments-status" role="status" data-comments-status data-error="コメント欄を読み込めませんでした。ネットワークの問題か、ブラウザーのコンテンツブロック機能が giscus を遮断している可能性があります。"></p>
       <div class="comments-mount" data-comments-mount></div>
     </section>
   </div>
