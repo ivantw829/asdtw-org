@@ -4,6 +4,7 @@ import hashlib
 import html
 import json
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,21 @@ CATEGORIES = ("社群公告", "議題觀點", "技術教學", "行動記事")
 CATEGORY_KEYS = {"社群公告": "announcements", "議題觀點": "perspectives", "技術教學": "tutorials", "行動記事": "action-reports"}
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# 排程公開時間（臺灣時間，到分鐘）：有這欄的文章必須同時是 draft，由 publish-scheduled.py 在時間到後公開
+PUBLISH_AT_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
+TW = timezone(timedelta(hours=8))
+
+
+def publish_at(a: dict):
+    """文章的排程公開時間（含臺灣時區的 datetime），沒有排程時回傳 None。"""
+    v = a.get("publishAt")
+    return datetime.strptime(v, "%Y-%m-%dT%H:%M").replace(tzinfo=TW) if v else None
+
+
+def is_due(a: dict, now: datetime) -> bool:
+    """排程中的草稿是否已到公開時間（只給 publish-scheduled.py 用；列表與訂閱源不讀現在時間，產物才可重現）。"""
+    t = publish_at(a)
+    return bool(a.get("draft") and t and t <= now)
 
 
 def domain() -> str:

@@ -28,6 +28,8 @@
   readingTime: 6              # 選填，沒填就以每分鐘 400 字估算
   updated: 2026-12-01         # 選填：發布後修改過才填
   draft: true                 # 選填：草稿。不進列表／sitemap／feed，頁面 noindex；拿掉後加 --force 重跑就是正式發布
+  publishAt: 2026-11-20T09:00 # 選填：排程公開（臺灣時間，日期須與 date 相同）。視同草稿上線，時間到由
+                              #   GitHub Actions 執行 authoring/publish-scheduled.py 自動公開（約延遲 5～30 分鐘）
   ---
 
 譯文（英／日文版）：同一份格式另寫一份原稿，frontmatter 加 `lang: en` 或 `lang: ja`，slug 與中文原文相同，
@@ -901,6 +903,13 @@ def main() -> None:
             die(f"{k} 格式必須是 YYYY-MM-DD")
     if fm.get("updated") and fm["updated"] < fm["date"]:
         die("updated 不能早於 date")
+    if fm.get("publishAt"):
+        if not L.PUBLISH_AT_RE.fullmatch(fm["publishAt"]):
+            die("publishAt 格式必須是 YYYY-MM-DDTHH:MM（臺灣時間，例如 2026-12-20T09:00）")
+        if fm["publishAt"][:10] != fm["date"]:
+            die("publishAt 的日期必須與 date 相同（公開後的發布日期就是 date）")
+        if fm.get("draft", "true").lower() != "true":
+            die("排程文章公開前一律是草稿，不要寫 draft: false")
     if fm.get("action") and not L.action_title(fm["action"]):
         die(f"actions.html 沒有 id 為「{fm['action']}」的行動")
     tags = [x.strip() for x in re.sub(r"^\[|\]$", "", fm["tags"]).split(",") if x.strip()]
@@ -923,8 +932,10 @@ def main() -> None:
     for k in ("author", "action", "updated"):
         if fm.get(k):
             entry[k] = fm[k]
-    if fm.get("draft", "").lower() == "true":
+    if fm.get("draft", "").lower() == "true" or fm.get("publishAt"):
         entry["draft"] = True
+    if fm.get("publishAt"):
+        entry["publishAt"] = fm["publishAt"]
 
     data = L.load_articles()
     tag_warnings(tags, [a for a in data if a["slug"] != slug])
@@ -945,6 +956,8 @@ def main() -> None:
     out.parent.mkdir(exist_ok=True)
     out.write_text(build(entry, fm["lead"], body_html, sources), encoding="utf-8")
     print(f"{'更新' if existed else '建立'} {out.relative_to(ROOT)}（閱讀約 {rt} 分鐘）")
+    if entry.get("publishAt"):
+        print(f"! 排程：{entry['publishAt']}（臺灣時間）前是草稿，之後由 GitHub Actions 自動公開（約延遲 5～30 分鐘）。")
     if entry.get("draft"):
         print("! 草稿：不會出現在列表、sitemap 與 feed，但知道網址的人仍看得到頁面，不要放敏感內容。")
 
@@ -972,9 +985,9 @@ def main_translation(fm: dict, body: str, images_dir, force: bool) -> None:
     for k in ("title", "slug", "tags", "summary", "lead"):
         if not fm.get(k):
             die(f"frontmatter 缺少 {k}")
-    for k in ("date", "category", "author", "action", "draft"):
+    for k in ("date", "category", "author", "action", "draft", "publishAt"):
         if fm.get(k):
-            die(f"譯文不寫 {k}：日期、分類、作者、行動與草稿狀態沿用中文原文")
+            die(f"譯文不寫 {k}：日期、分類、作者、行動、草稿與排程狀態沿用中文原文")
     slug = fm["slug"]
     data = L.load_articles()
     src = next((a for a in data if a["slug"] == slug and not L.is_external(a)), None)
