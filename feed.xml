@@ -130,7 +130,7 @@
         &lt;/figure&gt;
 
         &lt;details class="figure-desc"&gt;
-          &lt;summary&gt;圖片完整說明&lt;/summary&gt;
+          &lt;summary&gt;圖片完整說明&lt;span class="visually-hidden"&gt;（第 1 張圖）&lt;/span&gt;&lt;/summary&gt;
           &lt;p&gt;奶白底的橫式宣傳圖，左上角並列福爾摩沙自閉大公社、火花–台灣革命共產黨、臺灣社會主義民主運動聯誼會與東海工學社四個標誌，旁邊寫「聯合聲援　家務移工勞動權益」。左半部的珊瑚紅色塊寫著「站出來！」，下方大字標題「爭取家務移工合理薪資與休假權益」，副標「家務移工撐起無數家庭的照顧需求，勞動權益與休假保障卻屢遭忽視。」右半部列出日期時間 12.20（日）上午 10:00，集合地點為台北車站東一門外火車頭小廣場。主辦：台灣照顧勞動產業工會（SBIPT）；協辦：台灣移工聯盟（MENT）；聲援：福爾摩沙自閉大公社、火花–台灣革命共產黨、臺灣社會主義民主運動聯誼會、東海工學社（持續更新）。底部寫「歡迎攜帶團體旗幟、標語或連署到場」。&lt;/p&gt;
         &lt;/details&gt;
 
@@ -140,7 +140,7 @@
         &lt;/figure&gt;
 
         &lt;details class="figure-desc"&gt;
-          &lt;summary&gt;圖片完整說明&lt;/summary&gt;
+          &lt;summary&gt;圖片完整說明&lt;span class="visually-hidden"&gt;（第 2 張圖）&lt;/span&gt;&lt;/summary&gt;
           &lt;p&gt;奶白底的橫式宣傳圖，左上角寫著「家務移工勞動權益集會」，旁邊框線膠囊標示「2026.12.20」。左半部的珊瑚紅色塊寫著「站出來！」，下方大字標題「爭取家務移工合理薪資與休假權益」，副標「家務移工撐起無數家庭的照顧需求，勞動權益與休假保障卻屢遭忽視。」右半部列出日期時間 12.20（日）上午 10:00，集合地點為台北車站東一門外火車頭小廣場。主辦：台灣照顧勞動產業工會（SBIPT）；協辦：台灣移工聯盟（MENT）；聲援：福爾摩沙自閉大公社、火花–台灣革命共產黨、臺灣社會主義民主運動聯誼會、東海工學社、暗灣 Ànwān、抵抗者聯合（持續更新）。底部寫「歡迎攜帶團體旗幟、標語或連署到場」。&lt;/p&gt;
         &lt;/details&gt;
 
@@ -158,16 +158,17 @@
 
         &lt;h2 id="s2"&gt;活動資訊&lt;/h2&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：活動資訊（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;活動資訊&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;項目&lt;/th&gt;&lt;th scope="col"&gt;內容&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;日期時間&lt;/td&gt;&lt;td&gt;2026 年 12 月 20 日（週日）上午 10:00&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;集合地點&lt;/td&gt;&lt;td&gt;台北車站東一門外火車頭小廣場，認明 SBIPT 旗幟即可找到&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;現場形式&lt;/td&gt;&lt;td&gt;歡迎自備中文聲援板、鍋碗瓢盆，或攜帶團體旗幟、標語、連署到場&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;主辦單位&lt;/td&gt;&lt;td&gt;台灣照顧勞動產業工會（SBIPT）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;協辦團體&lt;/td&gt;&lt;td&gt;台灣移工聯盟（MENT）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;聲援單位&lt;/td&gt;&lt;td&gt;福爾摩沙自閉大公社、火花–台灣革命共產黨、臺灣社會主義民主運動聯誼會、東海工學社、暗灣 Ànwān、抵抗者聯合（持續更新）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;日期時間&lt;/th&gt;&lt;td&gt;2026 年 12 月 20 日（週日）上午 10:00&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;集合地點&lt;/th&gt;&lt;td&gt;台北車站東一門外火車頭小廣場，認明 SBIPT 旗幟即可找到&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;現場形式&lt;/th&gt;&lt;td&gt;歡迎自備中文聲援板、鍋碗瓢盆，或攜帶團體旗幟、標語、連署到場&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;主辦單位&lt;/th&gt;&lt;td&gt;台灣照顧勞動產業工會（SBIPT）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;協辦團體&lt;/th&gt;&lt;td&gt;台灣移工聯盟（MENT）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;聲援單位&lt;/th&gt;&lt;td&gt;福爾摩沙自閉大公社、火花–台灣革命共產黨、臺灣社會主義民主運動聯誼會、東海工學社、暗灣 Ànwān、抵抗者聯合（持續更新）&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -198,7 +199,7 @@
         &lt;/figure&gt;
 
         &lt;details class="figure-desc"&gt;
-          &lt;summary&gt;圖片完整說明&lt;/summary&gt;
+          &lt;summary&gt;圖片完整說明&lt;span class="visually-hidden"&gt;（第 3 張圖）&lt;/span&gt;&lt;/summary&gt;
           &lt;p&gt;圖卡標題為「12/20 北車集會，三個常見疑問」。&lt;/p&gt;
           &lt;p&gt;Q1：大廳不能辦政治活動？集會不在大廳裡。地點是車站外的東一門外火車頭小廣場，屬於戶外空間。&lt;/p&gt;
           &lt;p&gt;Q2：這場集會不合法？室外集會原則上要向轄區分局申請，實務上，小型集會常是事先溝通好即可。這場活動約半個月前就開始和中正一分局接洽。（集會遊行法第 8、25、28 條。說明僅供參考，以法條原文與主管機關解釋為準。）&lt;/p&gt;
@@ -220,13 +221,14 @@
 
         &lt;h2 id="s1"&gt;活動資訊&lt;/h2&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：活動資訊（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;活動資訊&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;項目&lt;/th&gt;&lt;th scope="col"&gt;內容&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;日期時間&lt;/td&gt;&lt;td&gt;2026 年 12 月 12 日（週六）13:30&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;地點&lt;/td&gt;&lt;td&gt;華山文創園區大門口（八德路一段）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;主辦單位&lt;/td&gt;&lt;td&gt;台灣巴勒斯坦自由連線&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;日期時間&lt;/th&gt;&lt;td&gt;2026 年 12 月 12 日（週六）13:30&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;地點&lt;/th&gt;&lt;td&gt;華山文創園區大門口（八德路一段）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;主辦單位&lt;/th&gt;&lt;td&gt;台灣巴勒斯坦自由連線&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1205,7 +1207,7 @@
           &lt;figcaption&gt;示意圖：自閉症譜系的特徵以光譜呈現，兩個人在各面向的樣貌各不相同（本站重畫）&lt;/figcaption&gt;
         &lt;/figure&gt;
         &lt;details class="figure-desc"&gt;
-          &lt;summary&gt;圖片完整說明&lt;/summary&gt;
+          &lt;summary&gt;圖片完整說明&lt;span class="visually-hidden"&gt;（第 1 張圖）&lt;/span&gt;&lt;/summary&gt;
           &lt;p&gt;兩個並排的圓形輪盤，各分成社交互動、非語言溝通、口語表達、固定作息、重複行為、專注興趣、感官敏感、動作協調八個扇形，扇形越長代表該特徵越明顯。左邊的甲在社交互動與重複行為最明顯，非語言溝通與動作協調較不明顯；右邊的乙在非語言溝通與專注興趣最明顯，固定作息與感官敏感較不明顯。&lt;/p&gt;
         &lt;/details&gt;
 
@@ -1246,7 +1248,7 @@
           &lt;figcaption&gt;Asperger 於 1940 年填寫的人事調查表（Czech, 2018, Fig. 1）&lt;/figcaption&gt;
         &lt;/figure&gt;
         &lt;details class="figure-desc"&gt;
-          &lt;summary&gt;圖片完整說明&lt;/summary&gt;
+          &lt;summary&gt;圖片完整說明&lt;span class="visually-hidden"&gt;（第 2 張圖）&lt;/span&gt;&lt;/summary&gt;
           &lt;p&gt;一份 1940 年的德文人事調查表，左上填有 Asperger 的姓名、出生日期與維也納住址，表中逐項列出納粹黨及其附屬組織的參加情形，包括計畫參與希特勒青年團的工作、加入國家社會主義人民福利會、以候補身分申請加入納粹醫師聯盟等，右下有 Asperger 的簽名。&lt;/p&gt;
         &lt;/details&gt;
 
@@ -1449,32 +1451,33 @@
           &lt;/ul&gt;
         &lt;/figure&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：縣市長（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;縣市長&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;縣市&lt;/th&gt;&lt;th scope="col"&gt;得票最高者&lt;/th&gt;&lt;th scope="col"&gt;政黨&lt;/th&gt;&lt;th scope="col"&gt;得票（得票率）&lt;/th&gt;&lt;th scope="col"&gt;領先次高票&lt;/th&gt;&lt;th scope="col"&gt;開票所&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;蔣萬安&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;781,312（53.72%）&lt;/td&gt;&lt;td&gt;116,726&lt;/td&gt;&lt;td&gt;1790/1790&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;李四川&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;1,120,555（51.21%）&lt;/td&gt;&lt;td&gt;64,925&lt;/td&gt;&lt;td&gt;2728/2728&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;基隆市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;謝國樑&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;99,915（51.26%）&lt;/td&gt;&lt;td&gt;7,125&lt;/td&gt;&lt;td&gt;288/288&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;桃園市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;張善政&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;647,498（55.68%）&lt;/td&gt;&lt;td&gt;132,045&lt;/td&gt;&lt;td&gt;1479/1479&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新竹市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;高虹安&lt;/td&gt;&lt;td&gt;無黨籍&lt;/td&gt;&lt;td&gt;129,159（57.44%）&lt;/td&gt;&lt;td&gt;39,898&lt;/td&gt;&lt;td&gt;359/359&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;鄭朝方&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;174,384（57.35%）&lt;/td&gt;&lt;td&gt;51,599&lt;/td&gt;&lt;td&gt;492/492&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;苗栗縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;鍾東錦&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;176,917（62.21%）&lt;/td&gt;&lt;td&gt;69,456&lt;/td&gt;&lt;td&gt;508/508&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;何欣純&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;776,310（50.68%）&lt;/td&gt;&lt;td&gt;35,079&lt;/td&gt;&lt;td&gt;1980/1980&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;彰化縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;陳素月&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;300,929（46.24%）&lt;/td&gt;&lt;td&gt;35,443&lt;/td&gt;&lt;td&gt;1087/1087&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;雲林縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;劉建國&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;178,357（49.21%）&lt;/td&gt;&lt;td&gt;173&lt;/td&gt;&lt;td&gt;638/638&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;南投縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;許淑華&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;169,905（62.50%）&lt;/td&gt;&lt;td&gt;67,947&lt;/td&gt;&lt;td&gt;496/496&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;王美惠&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;69,815（53.28%）&lt;/td&gt;&lt;td&gt;14,451&lt;/td&gt;&lt;td&gt;221/221&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;嘉義縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;蔡易餘&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;149,040（55.87%）&lt;/td&gt;&lt;td&gt;31,297&lt;/td&gt;&lt;td&gt;540/540&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺南市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;陳亭妃&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;521,419（52.49%）&lt;/td&gt;&lt;td&gt;77,321&lt;/td&gt;&lt;td&gt;1563/1563&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;賴瑞隆&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;774,882（52.90%）&lt;/td&gt;&lt;td&gt;104,154&lt;/td&gt;&lt;td&gt;2089/2089&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;屏東縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;周春米&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;271,019（61.46%）&lt;/td&gt;&lt;td&gt;101,066&lt;/td&gt;&lt;td&gt;740/740&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;宜蘭縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;林國漳&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;131,828（53.74%）&lt;/td&gt;&lt;td&gt;23,093&lt;/td&gt;&lt;td&gt;436/436&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺東縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;吳秀華&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;68,845（61.35%）&lt;/td&gt;&lt;td&gt;28,013&lt;/td&gt;&lt;td&gt;236/236&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;花蓮縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;游淑貞&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;63,013（37.66%）&lt;/td&gt;&lt;td&gt;357&lt;/td&gt;&lt;td&gt;344/344&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;澎湖縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;陳振中&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;21,832（42.24%）&lt;/td&gt;&lt;td&gt;5,634&lt;/td&gt;&lt;td&gt;121/121&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;金門縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;陳玉珍&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;28,750（63.50%）&lt;/td&gt;&lt;td&gt;15,497&lt;/td&gt;&lt;td&gt;101/101&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;連江縣&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;王忠銘&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;4,494（58.33%）&lt;/td&gt;&lt;td&gt;1,283&lt;/td&gt;&lt;td&gt;12/12&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;臺北市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;蔣萬安&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;781,312（53.72%）&lt;/td&gt;&lt;td&gt;116,726&lt;/td&gt;&lt;td&gt;1790/1790&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;新北市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;李四川&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;1,120,555（51.21%）&lt;/td&gt;&lt;td&gt;64,925&lt;/td&gt;&lt;td&gt;2728/2728&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;基隆市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;謝國樑&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;99,915（51.26%）&lt;/td&gt;&lt;td&gt;7,125&lt;/td&gt;&lt;td&gt;288/288&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;桃園市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;張善政&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;647,498（55.68%）&lt;/td&gt;&lt;td&gt;132,045&lt;/td&gt;&lt;td&gt;1479/1479&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;新竹市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;高虹安&lt;/td&gt;&lt;td&gt;無黨籍&lt;/td&gt;&lt;td&gt;129,159（57.44%）&lt;/td&gt;&lt;td&gt;39,898&lt;/td&gt;&lt;td&gt;359/359&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;新竹縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;鄭朝方&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;174,384（57.35%）&lt;/td&gt;&lt;td&gt;51,599&lt;/td&gt;&lt;td&gt;492/492&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;苗栗縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;鍾東錦&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;176,917（62.21%）&lt;/td&gt;&lt;td&gt;69,456&lt;/td&gt;&lt;td&gt;508/508&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;臺中市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;何欣純&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;776,310（50.68%）&lt;/td&gt;&lt;td&gt;35,079&lt;/td&gt;&lt;td&gt;1980/1980&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;彰化縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;陳素月&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;300,929（46.24%）&lt;/td&gt;&lt;td&gt;35,443&lt;/td&gt;&lt;td&gt;1087/1087&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;雲林縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;劉建國&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;178,357（49.21%）&lt;/td&gt;&lt;td&gt;173&lt;/td&gt;&lt;td&gt;638/638&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;南投縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;許淑華&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;169,905（62.50%）&lt;/td&gt;&lt;td&gt;67,947&lt;/td&gt;&lt;td&gt;496/496&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;嘉義市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;王美惠&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;69,815（53.28%）&lt;/td&gt;&lt;td&gt;14,451&lt;/td&gt;&lt;td&gt;221/221&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;嘉義縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;蔡易餘&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;149,040（55.87%）&lt;/td&gt;&lt;td&gt;31,297&lt;/td&gt;&lt;td&gt;540/540&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;臺南市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;陳亭妃&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;521,419（52.49%）&lt;/td&gt;&lt;td&gt;77,321&lt;/td&gt;&lt;td&gt;1563/1563&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;高雄市&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;賴瑞隆&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;774,882（52.90%）&lt;/td&gt;&lt;td&gt;104,154&lt;/td&gt;&lt;td&gt;2089/2089&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;屏東縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;周春米&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;271,019（61.46%）&lt;/td&gt;&lt;td&gt;101,066&lt;/td&gt;&lt;td&gt;740/740&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;宜蘭縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;林國漳&lt;/td&gt;&lt;td&gt;民進黨&lt;/td&gt;&lt;td&gt;131,828（53.74%）&lt;/td&gt;&lt;td&gt;23,093&lt;/td&gt;&lt;td&gt;436/436&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;臺東縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;吳秀華&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;68,845（61.35%）&lt;/td&gt;&lt;td&gt;28,013&lt;/td&gt;&lt;td&gt;236/236&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;花蓮縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;游淑貞&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;63,013（37.66%）&lt;/td&gt;&lt;td&gt;357&lt;/td&gt;&lt;td&gt;344/344&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;澎湖縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;陳振中&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;21,832（42.24%）&lt;/td&gt;&lt;td&gt;5,634&lt;/td&gt;&lt;td&gt;121/121&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;金門縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;陳玉珍&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;28,750（63.50%）&lt;/td&gt;&lt;td&gt;15,497&lt;/td&gt;&lt;td&gt;101/101&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;連江縣&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;王忠銘&lt;/td&gt;&lt;td&gt;國民黨&lt;/td&gt;&lt;td&gt;4,494（58.33%）&lt;/td&gt;&lt;td&gt;1,283&lt;/td&gt;&lt;td&gt;12/12&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1511,21 +1514,22 @@
 
         &lt;p&gt;22 個縣市共要選出 917 席議員，依各選區的票數與婦女保障名額推算，國民黨 341 席、民進黨 309 席、無黨籍 221 席、台灣民眾黨 34 席，其餘 12 席分屬時代力量、親民黨、勞動黨、新黨、社會民主黨與台聯黨。中選會網站沒有各黨席次的總表，這是本文在 221 個選區（含原住民選區）全部開完後逐一加總的結果。&lt;/p&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：縣市議員各黨席次（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-2" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-2"&gt;&lt;span class="visually-hidden"&gt;縣市議員各黨席次&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;政黨&lt;/th&gt;&lt;th scope="col"&gt;席次&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;國民黨&lt;/td&gt;&lt;td&gt;341&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;民進黨&lt;/td&gt;&lt;td&gt;309&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;無黨籍&lt;/td&gt;&lt;td&gt;221&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;台灣民眾黨&lt;/td&gt;&lt;td&gt;34&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;時代力量&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;親民黨&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;勞動黨&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新黨&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;社會民主黨&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;台聯黨&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;合計&lt;/td&gt;&lt;td&gt;917&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;國民黨&lt;/th&gt;&lt;td&gt;341&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;民進黨&lt;/th&gt;&lt;td&gt;309&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;無黨籍&lt;/th&gt;&lt;td&gt;221&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;台灣民眾黨&lt;/th&gt;&lt;td&gt;34&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;時代力量&lt;/th&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;親民黨&lt;/th&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;勞動黨&lt;/th&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;新黨&lt;/th&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;社會民主黨&lt;/th&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;台聯黨&lt;/th&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;合計&lt;/th&gt;&lt;td&gt;917&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1586,32 +1590,33 @@
           &lt;/ul&gt;
         &lt;/figure&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：核電公投（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-3" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-3"&gt;&lt;span class="visually-hidden"&gt;核電公投&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;縣市&lt;/th&gt;&lt;th scope="col"&gt;同意票&lt;/th&gt;&lt;th scope="col"&gt;不同意票&lt;/th&gt;&lt;th scope="col"&gt;開票所&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;連江縣&lt;/td&gt;&lt;td&gt;5,935&lt;/td&gt;&lt;td&gt;1,182&lt;/td&gt;&lt;td&gt;12/12&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;金門縣&lt;/td&gt;&lt;td&gt;34,716&lt;/td&gt;&lt;td&gt;8,483&lt;/td&gt;&lt;td&gt;101/101&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;苗栗縣&lt;/td&gt;&lt;td&gt;192,079&lt;/td&gt;&lt;td&gt;79,664&lt;/td&gt;&lt;td&gt;508/508&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;花蓮縣&lt;/td&gt;&lt;td&gt;111,140&lt;/td&gt;&lt;td&gt;47,647&lt;/td&gt;&lt;td&gt;344/344&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;204,145&lt;/td&gt;&lt;td&gt;89,910&lt;/td&gt;&lt;td&gt;492/492&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺東縣&lt;/td&gt;&lt;td&gt;71,460&lt;/td&gt;&lt;td&gt;33,549&lt;/td&gt;&lt;td&gt;236/236&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;南投縣&lt;/td&gt;&lt;td&gt;170,906&lt;/td&gt;&lt;td&gt;83,976&lt;/td&gt;&lt;td&gt;496/496&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新竹市&lt;/td&gt;&lt;td&gt;143,456&lt;/td&gt;&lt;td&gt;75,899&lt;/td&gt;&lt;td&gt;359/359&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;彰化縣&lt;/td&gt;&lt;td&gt;398,118&lt;/td&gt;&lt;td&gt;212,645&lt;/td&gt;&lt;td&gt;1087/1087&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;基隆市&lt;/td&gt;&lt;td&gt;119,890&lt;/td&gt;&lt;td&gt;64,639&lt;/td&gt;&lt;td&gt;288/288&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;桃園市&lt;/td&gt;&lt;td&gt;729,291&lt;/td&gt;&lt;td&gt;401,606&lt;/td&gt;&lt;td&gt;1479/1479&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;澎湖縣&lt;/td&gt;&lt;td&gt;27,805&lt;/td&gt;&lt;td&gt;16,091&lt;/td&gt;&lt;td&gt;121/121&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;926,319&lt;/td&gt;&lt;td&gt;549,138&lt;/td&gt;&lt;td&gt;1980/1980&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;雲林縣&lt;/td&gt;&lt;td&gt;202,954&lt;/td&gt;&lt;td&gt;125,596&lt;/td&gt;&lt;td&gt;638/638&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;869,730&lt;/td&gt;&lt;td&gt;540,097&lt;/td&gt;&lt;td&gt;1790/1790&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;1,296,610&lt;/td&gt;&lt;td&gt;816,546&lt;/td&gt;&lt;td&gt;2728/2728&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;嘉義縣&lt;/td&gt;&lt;td&gt;144,081&lt;/td&gt;&lt;td&gt;91,700&lt;/td&gt;&lt;td&gt;540/540&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;74,970&lt;/td&gt;&lt;td&gt;50,162&lt;/td&gt;&lt;td&gt;221/221&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;屏東縣&lt;/td&gt;&lt;td&gt;243,082&lt;/td&gt;&lt;td&gt;165,848&lt;/td&gt;&lt;td&gt;740/740&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺南市&lt;/td&gt;&lt;td&gt;539,682&lt;/td&gt;&lt;td&gt;401,658&lt;/td&gt;&lt;td&gt;1563/1563&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;798,719&lt;/td&gt;&lt;td&gt;600,710&lt;/td&gt;&lt;td&gt;2089/2089&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;宜蘭縣&lt;/td&gt;&lt;td&gt;129,589&lt;/td&gt;&lt;td&gt;101,022&lt;/td&gt;&lt;td&gt;436/436&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;連江縣&lt;/th&gt;&lt;td&gt;5,935&lt;/td&gt;&lt;td&gt;1,182&lt;/td&gt;&lt;td&gt;12/12&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;金門縣&lt;/th&gt;&lt;td&gt;34,716&lt;/td&gt;&lt;td&gt;8,483&lt;/td&gt;&lt;td&gt;101/101&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;苗栗縣&lt;/th&gt;&lt;td&gt;192,079&lt;/td&gt;&lt;td&gt;79,664&lt;/td&gt;&lt;td&gt;508/508&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;花蓮縣&lt;/th&gt;&lt;td&gt;111,140&lt;/td&gt;&lt;td&gt;47,647&lt;/td&gt;&lt;td&gt;344/344&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;新竹縣&lt;/th&gt;&lt;td&gt;204,145&lt;/td&gt;&lt;td&gt;89,910&lt;/td&gt;&lt;td&gt;492/492&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;臺東縣&lt;/th&gt;&lt;td&gt;71,460&lt;/td&gt;&lt;td&gt;33,549&lt;/td&gt;&lt;td&gt;236/236&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;南投縣&lt;/th&gt;&lt;td&gt;170,906&lt;/td&gt;&lt;td&gt;83,976&lt;/td&gt;&lt;td&gt;496/496&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;新竹市&lt;/th&gt;&lt;td&gt;143,456&lt;/td&gt;&lt;td&gt;75,899&lt;/td&gt;&lt;td&gt;359/359&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;彰化縣&lt;/th&gt;&lt;td&gt;398,118&lt;/td&gt;&lt;td&gt;212,645&lt;/td&gt;&lt;td&gt;1087/1087&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;基隆市&lt;/th&gt;&lt;td&gt;119,890&lt;/td&gt;&lt;td&gt;64,639&lt;/td&gt;&lt;td&gt;288/288&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;桃園市&lt;/th&gt;&lt;td&gt;729,291&lt;/td&gt;&lt;td&gt;401,606&lt;/td&gt;&lt;td&gt;1479/1479&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;澎湖縣&lt;/th&gt;&lt;td&gt;27,805&lt;/td&gt;&lt;td&gt;16,091&lt;/td&gt;&lt;td&gt;121/121&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;臺中市&lt;/th&gt;&lt;td&gt;926,319&lt;/td&gt;&lt;td&gt;549,138&lt;/td&gt;&lt;td&gt;1980/1980&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;雲林縣&lt;/th&gt;&lt;td&gt;202,954&lt;/td&gt;&lt;td&gt;125,596&lt;/td&gt;&lt;td&gt;638/638&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;臺北市&lt;/th&gt;&lt;td&gt;869,730&lt;/td&gt;&lt;td&gt;540,097&lt;/td&gt;&lt;td&gt;1790/1790&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;新北市&lt;/th&gt;&lt;td&gt;1,296,610&lt;/td&gt;&lt;td&gt;816,546&lt;/td&gt;&lt;td&gt;2728/2728&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;嘉義縣&lt;/th&gt;&lt;td&gt;144,081&lt;/td&gt;&lt;td&gt;91,700&lt;/td&gt;&lt;td&gt;540/540&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;嘉義市&lt;/th&gt;&lt;td&gt;74,970&lt;/td&gt;&lt;td&gt;50,162&lt;/td&gt;&lt;td&gt;221/221&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;屏東縣&lt;/th&gt;&lt;td&gt;243,082&lt;/td&gt;&lt;td&gt;165,848&lt;/td&gt;&lt;td&gt;740/740&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;臺南市&lt;/th&gt;&lt;td&gt;539,682&lt;/td&gt;&lt;td&gt;401,658&lt;/td&gt;&lt;td&gt;1563/1563&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;高雄市&lt;/th&gt;&lt;td&gt;798,719&lt;/td&gt;&lt;td&gt;600,710&lt;/td&gt;&lt;td&gt;2089/2089&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;宜蘭縣&lt;/th&gt;&lt;td&gt;129,589&lt;/td&gt;&lt;td&gt;101,022&lt;/td&gt;&lt;td&gt;436/436&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1657,34 +1662,35 @@
 
         &lt;p&gt;其餘 24 位議員候選人沒有當選。雲林縣第 1 選區的廖昶淳排第 12 名，因為婦女保障名額的關係，實際上要超過第 9 名才能當選，最後差 935 票。&lt;/p&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：未當選（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-4" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-4"&gt;&lt;span class="visually-hidden"&gt;前進陣線議員候選人：未當選&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;縣市&lt;/th&gt;&lt;th scope="col"&gt;選區&lt;/th&gt;&lt;th scope="col"&gt;候選人&lt;/th&gt;&lt;th scope="col"&gt;政黨&lt;/th&gt;&lt;th scope="col"&gt;得票（得票率）&lt;/th&gt;&lt;th scope="col"&gt;名次／應選&lt;/th&gt;&lt;th scope="col"&gt;開票所&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 11 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-tf" aria-hidden="true"&gt;&lt;/span&gt;郭書成&lt;/td&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;13,317（9.93%）&lt;/td&gt;&lt;td&gt;5／4&lt;/td&gt;&lt;td&gt;170/170&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;第 13 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;鄒明諺&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;9,955（6.79%）&lt;/td&gt;&lt;td&gt;8／6&lt;/td&gt;&lt;td&gt;171/171&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 2 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;吳欣岱&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;9,373（4.18%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;248/248&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;陳宛毓&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;9,012（2.92%）&lt;/td&gt;&lt;td&gt;13／9&lt;/td&gt;&lt;td&gt;366/366&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 6 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;陳峙穎&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;8,078（2.63%）&lt;/td&gt;&lt;td&gt;15／13&lt;/td&gt;&lt;td&gt;371/371&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺南市&lt;/td&gt;&lt;td&gt;第 7 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;吳依潔&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;6,178（5.12%）&lt;/td&gt;&lt;td&gt;8／7&lt;/td&gt;&lt;td&gt;161/161&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;李惠暄&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;5,310（2.75%）&lt;/td&gt;&lt;td&gt;11／8&lt;/td&gt;&lt;td&gt;250/250&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;桃園市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;沈佩玲&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;4,557（1.97%）&lt;/td&gt;&lt;td&gt;17／12&lt;/td&gt;&lt;td&gt;273/273&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;雲林縣&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;廖昶淳&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;4,360（5.18%）&lt;/td&gt;&lt;td&gt;12／10&lt;/td&gt;&lt;td&gt;128/128&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;第 10 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;于仙玲&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;3,861（2.20%）&lt;/td&gt;&lt;td&gt;9／7&lt;/td&gt;&lt;td&gt;239/239&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-gpt" aria-hidden="true"&gt;&lt;/span&gt;甘崇緯&lt;/td&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;3,265（1.49%）&lt;/td&gt;&lt;td&gt;9／7&lt;/td&gt;&lt;td&gt;285/285&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;第 8 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;蔡佩珊&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;2,829（1.74%）&lt;/td&gt;&lt;td&gt;10／7&lt;/td&gt;&lt;td&gt;219/219&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;苗栗縣&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;吳翌立&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;2,600（3.78%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;123/123&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;謝閔弘&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;2,409（0.82%）&lt;/td&gt;&lt;td&gt;17／12&lt;/td&gt;&lt;td&gt;364/364&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;第 9 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-tf" aria-hidden="true"&gt;&lt;/span&gt;林裙靜&lt;/td&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;1,516（3.26%）&lt;/td&gt;&lt;td&gt;9／5&lt;/td&gt;&lt;td&gt;88/88&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-tf" aria-hidden="true"&gt;&lt;/span&gt;薛兆基&lt;/td&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;1,485（0.75%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;266/266&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;第 2 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;林詩涵&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,359（1.88%）&lt;/td&gt;&lt;td&gt;16／13&lt;/td&gt;&lt;td&gt;121/121&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;宜蘭縣&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;劉仲書&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,291（2.69%）&lt;/td&gt;&lt;td&gt;11／7&lt;/td&gt;&lt;td&gt;82/82&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;陳玥妗&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,117（1.91%）&lt;/td&gt;&lt;td&gt;14／10&lt;/td&gt;&lt;td&gt;100/100&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;花蓮縣&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;孟繁嘉&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;919（1.80%）&lt;/td&gt;&lt;td&gt;12／10&lt;/td&gt;&lt;td&gt;143/143&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 5 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-gpt" aria-hidden="true"&gt;&lt;/span&gt;王振庭&lt;/td&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;857（0.47%）&lt;/td&gt;&lt;td&gt;13／8&lt;/td&gt;&lt;td&gt;254/254&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 9 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-gpt" aria-hidden="true"&gt;&lt;/span&gt;張佑輔&lt;/td&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;476（0.25%）&lt;/td&gt;&lt;td&gt;9／5&lt;/td&gt;&lt;td&gt;268/268&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;鄧樂強&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;368（0.16%）&lt;/td&gt;&lt;td&gt;12／9&lt;/td&gt;&lt;td&gt;303/303&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;基隆市&lt;/td&gt;&lt;td&gt;第 5 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;吳程澤&lt;/td&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;254（0.60%）&lt;/td&gt;&lt;td&gt;12／7&lt;/td&gt;&lt;td&gt;54/54&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 11 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-tf" aria-hidden="true"&gt;&lt;/span&gt;郭書成&lt;/th&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;13,317（9.93%）&lt;/td&gt;&lt;td&gt;5／4&lt;/td&gt;&lt;td&gt;170/170&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;第 13 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;鄒明諺&lt;/th&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;9,955（6.79%）&lt;/td&gt;&lt;td&gt;8／6&lt;/td&gt;&lt;td&gt;171/171&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 2 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;吳欣岱&lt;/th&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;9,373（4.18%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;248/248&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;陳宛毓&lt;/th&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;9,012（2.92%）&lt;/td&gt;&lt;td&gt;13／9&lt;/td&gt;&lt;td&gt;366/366&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 6 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;陳峙穎&lt;/th&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;8,078（2.63%）&lt;/td&gt;&lt;td&gt;15／13&lt;/td&gt;&lt;td&gt;371/371&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺南市&lt;/td&gt;&lt;td&gt;第 7 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;吳依潔&lt;/th&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;6,178（5.12%）&lt;/td&gt;&lt;td&gt;8／7&lt;/td&gt;&lt;td&gt;161/161&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;李惠暄&lt;/th&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;5,310（2.75%）&lt;/td&gt;&lt;td&gt;11／8&lt;/td&gt;&lt;td&gt;250/250&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;桃園市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;沈佩玲&lt;/th&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;4,557（1.97%）&lt;/td&gt;&lt;td&gt;17／12&lt;/td&gt;&lt;td&gt;273/273&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;雲林縣&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;廖昶淳&lt;/th&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;4,360（5.18%）&lt;/td&gt;&lt;td&gt;12／10&lt;/td&gt;&lt;td&gt;128/128&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;第 10 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;于仙玲&lt;/th&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;3,861（2.20%）&lt;/td&gt;&lt;td&gt;9／7&lt;/td&gt;&lt;td&gt;239/239&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-gpt" aria-hidden="true"&gt;&lt;/span&gt;甘崇緯&lt;/th&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;3,265（1.49%）&lt;/td&gt;&lt;td&gt;9／7&lt;/td&gt;&lt;td&gt;285/285&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺中市&lt;/td&gt;&lt;td&gt;第 8 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;蔡佩珊&lt;/th&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;2,829（1.74%）&lt;/td&gt;&lt;td&gt;10／7&lt;/td&gt;&lt;td&gt;219/219&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;苗栗縣&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;吳翌立&lt;/th&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;2,600（3.78%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;123/123&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;謝閔弘&lt;/th&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;2,409（0.82%）&lt;/td&gt;&lt;td&gt;17／12&lt;/td&gt;&lt;td&gt;364/364&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;第 9 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-tf" aria-hidden="true"&gt;&lt;/span&gt;林裙靜&lt;/th&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;1,516（3.26%）&lt;/td&gt;&lt;td&gt;9／5&lt;/td&gt;&lt;td&gt;88/88&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;高雄市&lt;/td&gt;&lt;td&gt;第 4 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-tf" aria-hidden="true"&gt;&lt;/span&gt;薛兆基&lt;/th&gt;&lt;td&gt;台灣前進&lt;/td&gt;&lt;td&gt;1,485（0.75%）&lt;/td&gt;&lt;td&gt;11／9&lt;/td&gt;&lt;td&gt;266/266&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;第 2 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;林詩涵&lt;/th&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,359（1.88%）&lt;/td&gt;&lt;td&gt;16／13&lt;/td&gt;&lt;td&gt;121/121&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;宜蘭縣&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;劉仲書&lt;/th&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,291（2.69%）&lt;/td&gt;&lt;td&gt;11／7&lt;/td&gt;&lt;td&gt;82/82&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;嘉義市&lt;/td&gt;&lt;td&gt;第 1 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;陳玥妗&lt;/th&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,117（1.91%）&lt;/td&gt;&lt;td&gt;14／10&lt;/td&gt;&lt;td&gt;100/100&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;花蓮縣&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;孟繁嘉&lt;/th&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;919（1.80%）&lt;/td&gt;&lt;td&gt;12／10&lt;/td&gt;&lt;td&gt;143/143&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 5 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-gpt" aria-hidden="true"&gt;&lt;/span&gt;王振庭&lt;/th&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;857（0.47%）&lt;/td&gt;&lt;td&gt;13／8&lt;/td&gt;&lt;td&gt;254/254&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新北市&lt;/td&gt;&lt;td&gt;第 9 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-gpt" aria-hidden="true"&gt;&lt;/span&gt;張佑輔&lt;/th&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;476（0.25%）&lt;/td&gt;&lt;td&gt;9／5&lt;/td&gt;&lt;td&gt;268/268&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;臺北市&lt;/td&gt;&lt;td&gt;第 3 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;鄧樂強&lt;/th&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;368（0.16%）&lt;/td&gt;&lt;td&gt;12／9&lt;/td&gt;&lt;td&gt;303/303&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;基隆市&lt;/td&gt;&lt;td&gt;第 5 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-tsp" aria-hidden="true"&gt;&lt;/span&gt;吳程澤&lt;/th&gt;&lt;td&gt;台灣基進&lt;/td&gt;&lt;td&gt;254（0.60%）&lt;/td&gt;&lt;td&gt;12／7&lt;/td&gt;&lt;td&gt;54/54&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1713,14 +1719,15 @@
 
         &lt;h3&gt;未當選&lt;/h3&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格 2：未當選（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-5" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-5"&gt;&lt;span class="visually-hidden"&gt;前進陣線鄉鎮市民代表候選人：未當選&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;縣市&lt;/th&gt;&lt;th scope="col"&gt;選區&lt;/th&gt;&lt;th scope="col"&gt;候選人&lt;/th&gt;&lt;th scope="col"&gt;政黨&lt;/th&gt;&lt;th scope="col"&gt;得票（得票率）&lt;/th&gt;&lt;th scope="col"&gt;名次／應選&lt;/th&gt;&lt;th scope="col"&gt;開票所&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;竹北市第 2 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;許育綸&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,742（4.82%）&lt;/td&gt;&lt;td&gt;10／7&lt;/td&gt;&lt;td&gt;51/51&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;竹北市第 1 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;洪瑞瑾&lt;/td&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,578（3.48%）&lt;/td&gt;&lt;td&gt;12／10&lt;/td&gt;&lt;td&gt;62/62&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;新埔鎮第 4 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;林旭良&lt;/td&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,016（27.50%）&lt;/td&gt;&lt;td&gt;3／2&lt;/td&gt;&lt;td&gt;7/7&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;屏東縣&lt;/td&gt;&lt;td&gt;屏東市第 4 選區&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-gpt" aria-hidden="true"&gt;&lt;/span&gt;游子昂&lt;/td&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;459（1.21%）&lt;/td&gt;&lt;td&gt;15／9&lt;/td&gt;&lt;td&gt;56/56&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;竹北市第 2 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;許育綸&lt;/th&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,742（4.82%）&lt;/td&gt;&lt;td&gt;10／7&lt;/td&gt;&lt;td&gt;51/51&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;竹北市第 1 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-obs" aria-hidden="true"&gt;&lt;/span&gt;洪瑞瑾&lt;/th&gt;&lt;td&gt;小歐盟&lt;/td&gt;&lt;td&gt;1,578（3.48%）&lt;/td&gt;&lt;td&gt;12／10&lt;/td&gt;&lt;td&gt;62/62&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;新竹縣&lt;/td&gt;&lt;td&gt;新埔鎮第 4 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-npp" aria-hidden="true"&gt;&lt;/span&gt;林旭良&lt;/th&gt;&lt;td&gt;時代力量&lt;/td&gt;&lt;td&gt;1,016（27.50%）&lt;/td&gt;&lt;td&gt;3／2&lt;/td&gt;&lt;td&gt;7/7&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;屏東縣&lt;/td&gt;&lt;td&gt;屏東市第 4 選區&lt;/td&gt;&lt;th scope="row"&gt;&lt;span class="party-dot party-gpt" aria-hidden="true"&gt;&lt;/span&gt;游子昂&lt;/th&gt;&lt;td&gt;台灣綠黨&lt;/td&gt;&lt;td&gt;459（1.21%）&lt;/td&gt;&lt;td&gt;15／9&lt;/td&gt;&lt;td&gt;56/56&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1733,15 +1740,16 @@
 
         &lt;p&gt;這次九合一選舉部分選區因得票差距極小，陸續聲請重新計票，全國目前共有 5 個選區進入驗票程序，除了上文的雲林縣長、花蓮縣長選舉外，還包括雲林縣斗六市長、新竹縣新埔鎮長與宜蘭縣大同鄉長 3 場鄉鎮市長選舉。&lt;/p&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：全國共 5 個選區進入驗票程序，大同鄉長僅差 2 票（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-6" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-6"&gt;&lt;span class="visually-hidden"&gt;全國共 5 個選區進入驗票程序，大同鄉長僅差 2 票&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;選區&lt;/th&gt;&lt;th scope="col"&gt;得票最高者&lt;/th&gt;&lt;th scope="col"&gt;次高票（聲請驗票）&lt;/th&gt;&lt;th scope="col"&gt;票差&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;雲林縣長&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;劉建國（民進黨，178,357 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;張嘉郡（國民黨，178,184 票）&lt;/td&gt;&lt;td&gt;173 票&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;花蓮縣長&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;游淑貞（國民黨，63,013 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;張峻（無黨籍，62,656 票）&lt;/td&gt;&lt;td&gt;357 票&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;雲林縣斗六市長&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;黃尤美（國民黨，21,979 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;尹令瑛（民進黨，21,952 票）&lt;/td&gt;&lt;td&gt;27 票&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;新竹縣新埔鎮長&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;陳英樓（國民黨，9,600 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;楊興和（無黨籍，9,581 票）&lt;/td&gt;&lt;td&gt;19 票&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;宜蘭縣大同鄉長&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;賴正蘭（無黨籍，1,936 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;胡文聰（國民黨，1,934 票）&lt;/td&gt;&lt;td&gt;2 票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;雲林縣長&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;劉建國（民進黨，178,357 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;張嘉郡（國民黨，178,184 票）&lt;/td&gt;&lt;td&gt;173 票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;花蓮縣長&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;游淑貞（國民黨，63,013 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;張峻（無黨籍，62,656 票）&lt;/td&gt;&lt;td&gt;357 票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;雲林縣斗六市長&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;黃尤美（國民黨，21,979 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-dpp" aria-hidden="true"&gt;&lt;/span&gt;尹令瑛（民進黨，21,952 票）&lt;/td&gt;&lt;td&gt;27 票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;新竹縣新埔鎮長&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;陳英樓（國民黨，9,600 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;楊興和（無黨籍，9,581 票）&lt;/td&gt;&lt;td&gt;19 票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;宜蘭縣大同鄉長&lt;/th&gt;&lt;td&gt;&lt;span class="party-dot party-ind" aria-hidden="true"&gt;&lt;/span&gt;賴正蘭（無黨籍，1,936 票）&lt;/td&gt;&lt;td&gt;&lt;span class="party-dot party-kmt" aria-hidden="true"&gt;&lt;/span&gt;胡文聰（國民黨，1,934 票）&lt;/td&gt;&lt;td&gt;2 票&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1832,14 +1840,15 @@
 
         &lt;p&gt;每篇文章只能選一個分類，分類固定為下表四類，不能自創，不確定該放哪一類時就問站長。&lt;/p&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：分類（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;分類&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;分類&lt;/th&gt;&lt;th scope="col"&gt;適合寫什麼&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;行動記事&lt;/td&gt;&lt;td&gt;社群參與過的活動（遊行、線下聚會、技術支援等）的紀錄與心得&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;社群公告&lt;/td&gt;&lt;td&gt;招募、抽獎、規劃中的活動、社群異動&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;議題觀點&lt;/td&gt;&lt;td&gt;身心障礙、自閉、性別等議題的論述與應對指南&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;技術教學&lt;/td&gt;&lt;td&gt;軟體、輔具、Discord 等操作教學&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;行動記事&lt;/th&gt;&lt;td&gt;社群參與過的活動（遊行、線下聚會、技術支援等）的紀錄與心得&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;社群公告&lt;/th&gt;&lt;td&gt;招募、抽獎、規劃中的活動、社群異動&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;議題觀點&lt;/th&gt;&lt;td&gt;身心障礙、自閉、性別等議題的論述與應對指南&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;技術教學&lt;/th&gt;&lt;td&gt;軟體、輔具、Discord 等操作教學&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1865,15 +1874,16 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
 內文……&lt;/code&gt;&lt;/pre&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：原稿格式（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-2" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-2"&gt;&lt;span class="visually-hidden"&gt;原稿格式&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;項目&lt;/th&gt;&lt;th scope="col"&gt;必填&lt;/th&gt;&lt;th scope="col"&gt;規則&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;title&lt;/td&gt;&lt;td&gt;是&lt;/td&gt;&lt;td&gt;文章標題，也會印在分享圖上，建議在 30 字以內&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;tags&lt;/td&gt;&lt;td&gt;是&lt;/td&gt;&lt;td&gt;第一個寫分類（四類之一，字要完全一樣），後面接 1～3 個標籤，用半形逗號分隔。下標籤前先看&lt;a href="https://asdtw.org/articles"&gt;現有文章&lt;/a&gt;用過哪些，意思相近就沿用&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;作者&lt;/td&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;寫成 &lt;code&gt;&amp;gt; 作者：筆名&lt;/code&gt;（獨立一行，下面空一行再接內文），可以用筆名，不寫就以「福爾摩沙自閉大公社」的名義發表&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;摘要&lt;/td&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;50～160 字，會用在文章列表、搜尋結果與分享預覽，可以寫在工單訊息裡，沒寫就由站長撰寫&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;導言&lt;/td&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;一句話，30～60 字，顯示在標題下方，可以寫在工單訊息裡，沒寫就由站長撰寫&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;title&lt;/th&gt;&lt;td&gt;是&lt;/td&gt;&lt;td&gt;文章標題，也會印在分享圖上，建議在 30 字以內&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;tags&lt;/th&gt;&lt;td&gt;是&lt;/td&gt;&lt;td&gt;第一個寫分類（四類之一，字要完全一樣），後面接 1～3 個標籤，用半形逗號分隔。下標籤前先看&lt;a href="https://asdtw.org/articles"&gt;現有文章&lt;/a&gt;用過哪些，意思相近就沿用&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;作者&lt;/th&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;寫成 &lt;code&gt;&amp;gt; 作者：筆名&lt;/code&gt;（獨立一行，下面空一行再接內文），可以用筆名，不寫就以「福爾摩沙自閉大公社」的名義發表&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;摘要&lt;/th&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;50～160 字，會用在文章列表、搜尋結果與分享預覽，可以寫在工單訊息裡，沒寫就由站長撰寫&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;導言&lt;/th&gt;&lt;td&gt;否&lt;/td&gt;&lt;td&gt;一句話，30～60 字，顯示在標題下方，可以寫在工單訊息裡，沒寫就由站長撰寫&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1884,27 +1894,28 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;p&gt;網站只支援下表列出的寫法，表外的語法（例如斜體、多層清單、HTML）不會正確顯示。&lt;/p&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：內文寫法（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-3" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-3"&gt;&lt;span class="visually-hidden"&gt;內文寫法&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;要做什麼&lt;/th&gt;&lt;th scope="col"&gt;寫法&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;大標&lt;/td&gt;&lt;td&gt;&lt;code&gt;## 標題&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;小標&lt;/td&gt;&lt;td&gt;&lt;code&gt;### 標題&lt;/code&gt;（前面必須先有大標）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;小小標&lt;/td&gt;&lt;td&gt;&lt;code&gt;#### 標題&lt;/code&gt;（前面必須先有小標）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;粗體重點&lt;/td&gt;&lt;td&gt;&lt;code&gt;**重點**&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;行內程式碼&lt;/td&gt;&lt;td&gt;&lt;code&gt;`指令或語法`&lt;/code&gt;（前後各加一個反引號，適合標示指令、設定名稱或語法）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;多行程式碼&lt;/td&gt;&lt;td&gt;上下各單獨一行 &lt;code&gt;```&lt;/code&gt;，中間放多行程式碼或設定內容&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;無序清單&lt;/td&gt;&lt;td&gt;每項開頭 &lt;code&gt;- &lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;有序清單&lt;/td&gt;&lt;td&gt;每項開頭 &lt;code&gt;1. &lt;/code&gt;、&lt;code&gt;2. &lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;連結&lt;/td&gt;&lt;td&gt;&lt;code&gt;[文字](https://網址)&lt;/code&gt;，外部連結會自動標示另開新視窗，不用自己加&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;引言&lt;/td&gt;&lt;td&gt;每行開頭 &lt;code&gt;&amp;gt; &lt;/code&gt;；想標出處時，最後一行寫 &lt;code&gt;&amp;gt; — 出處&lt;/code&gt;（破折號用 &lt;code&gt;—&lt;/code&gt;）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;表格&lt;/td&gt;&lt;td&gt;每列開頭與結尾放半形直線 &lt;code&gt;|&lt;/code&gt;，欄位之間也用直線隔開，第二列每欄寫 &lt;code&gt;---&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;提示框&lt;/td&gt;&lt;td&gt;&lt;code&gt;[[提示框：標題]]&lt;/code&gt;，下一行起是內容，到空行為止&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;金句&lt;/td&gt;&lt;td&gt;&lt;code&gt;[[金句：一句話]]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;目錄&lt;/td&gt;&lt;td&gt;在第一個大標前放 &lt;code&gt;[[目錄]]&lt;/code&gt;，會自動列出所有大標&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;分隔線&lt;/td&gt;&lt;td&gt;單獨一行 &lt;code&gt;---&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;示意圖&lt;/td&gt;&lt;td&gt;在 HackMD 直接貼上圖片，再把方括號裡的文字改成圖片說明，不能空白&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;參考資料&lt;/td&gt;&lt;td&gt;在文章最後寫 &lt;code&gt;## 參考資料&lt;/code&gt;，下面用 &lt;code&gt;1. &lt;/code&gt;、&lt;code&gt;2. &lt;/code&gt; 編號清單&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;大標&lt;/th&gt;&lt;td&gt;&lt;code&gt;## 標題&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;小標&lt;/th&gt;&lt;td&gt;&lt;code&gt;### 標題&lt;/code&gt;（前面必須先有大標）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;小小標&lt;/th&gt;&lt;td&gt;&lt;code&gt;#### 標題&lt;/code&gt;（前面必須先有小標）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;粗體重點&lt;/th&gt;&lt;td&gt;&lt;code&gt;**重點**&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;行內程式碼&lt;/th&gt;&lt;td&gt;&lt;code&gt;`指令或語法`&lt;/code&gt;（前後各加一個反引號，適合標示指令、設定名稱或語法）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;多行程式碼&lt;/th&gt;&lt;td&gt;上下各單獨一行 &lt;code&gt;```&lt;/code&gt;，中間放多行程式碼或設定內容&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;無序清單&lt;/th&gt;&lt;td&gt;每項開頭 &lt;code&gt;- &lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;有序清單&lt;/th&gt;&lt;td&gt;每項開頭 &lt;code&gt;1. &lt;/code&gt;、&lt;code&gt;2. &lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;連結&lt;/th&gt;&lt;td&gt;&lt;code&gt;[文字](https://網址)&lt;/code&gt;，外部連結會自動標示另開新視窗，不用自己加&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;引言&lt;/th&gt;&lt;td&gt;每行開頭 &lt;code&gt;&amp;gt; &lt;/code&gt;；想標出處時，最後一行寫 &lt;code&gt;&amp;gt; — 出處&lt;/code&gt;（破折號用 &lt;code&gt;—&lt;/code&gt;）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;表格&lt;/th&gt;&lt;td&gt;每列開頭與結尾放半形直線 &lt;code&gt;|&lt;/code&gt;，欄位之間也用直線隔開，第二列每欄寫 &lt;code&gt;---&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;提示框&lt;/th&gt;&lt;td&gt;&lt;code&gt;[[提示框：標題]]&lt;/code&gt;，下一行起是內容，到空行為止&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;金句&lt;/th&gt;&lt;td&gt;&lt;code&gt;[[金句：一句話]]&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;目錄&lt;/th&gt;&lt;td&gt;在第一個大標前放 &lt;code&gt;[[目錄]]&lt;/code&gt;，會自動列出所有大標&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;分隔線&lt;/th&gt;&lt;td&gt;單獨一行 &lt;code&gt;---&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;示意圖&lt;/th&gt;&lt;td&gt;在 HackMD 直接貼上圖片，再把方括號裡的文字改成圖片說明，不能空白&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;參考資料&lt;/th&gt;&lt;td&gt;在文章最後寫 &lt;code&gt;## 參考資料&lt;/code&gt;，下面用 &lt;code&gt;1. &lt;/code&gt;、&lt;code&gt;2. &lt;/code&gt; 編號清單&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1927,16 +1938,17 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;p&gt;全站一律使用繁體中文與台灣用語，語氣認真、正式。&lt;/p&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：排版與用字（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-4" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-4"&gt;&lt;span class="visually-hidden"&gt;排版與用字&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;規則&lt;/th&gt;&lt;th scope="col"&gt;正確&lt;/th&gt;&lt;th scope="col"&gt;錯誤&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;標點用全形&lt;/td&gt;&lt;td&gt;今天，我們出發。&lt;/td&gt;&lt;td&gt;今天,我們出發.&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;引號用「」，引號內再引用用『』&lt;/td&gt;&lt;td&gt;她說「我聽到『加油』了」&lt;/td&gt;&lt;td&gt;她說“我聽到‘加油’了”&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;中文與英文、數字之間加半形空格&lt;/td&gt;&lt;td&gt;第 17 屆高雄同志大遊行在 Discord 公告&lt;/td&gt;&lt;td&gt;第17屆高雄同志大遊行在Discord公告&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;全形標點前後不加空格&lt;/td&gt;&lt;td&gt;使用 Discord。&lt;/td&gt;&lt;td&gt;使用 Discord 。&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;日期寫法&lt;/td&gt;&lt;td&gt;2026 年 12 月 5 日（六）&lt;/td&gt;&lt;td&gt;2026/12/5&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;書名、片名用《》，篇名用〈〉&lt;/td&gt;&lt;td&gt;《自閉者的面具》&lt;/td&gt;&lt;td&gt;自閉者的面具&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;標點用全形&lt;/th&gt;&lt;td&gt;今天，我們出發。&lt;/td&gt;&lt;td&gt;今天,我們出發.&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;引號用「」，引號內再引用用『』&lt;/th&gt;&lt;td&gt;她說「我聽到『加油』了」&lt;/td&gt;&lt;td&gt;她說“我聽到‘加油’了”&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;中文與英文、數字之間加半形空格&lt;/th&gt;&lt;td&gt;第 17 屆高雄同志大遊行在 Discord 公告&lt;/td&gt;&lt;td&gt;第17屆高雄同志大遊行在Discord公告&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;全形標點前後不加空格&lt;/th&gt;&lt;td&gt;使用 Discord。&lt;/td&gt;&lt;td&gt;使用 Discord 。&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;日期寫法&lt;/th&gt;&lt;td&gt;2026 年 12 月 5 日（六）&lt;/td&gt;&lt;td&gt;2026/12/5&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;書名、片名用《》，篇名用〈〉&lt;/th&gt;&lt;td&gt;《自閉者的面具》&lt;/td&gt;&lt;td&gt;自閉者的面具&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -1999,7 +2011,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
           &lt;figcaption&gt;示意圖：在 HackMD 寫好原稿後，點右上「分享」將「可閱讀」設為「所有人」並複製連結。&lt;/figcaption&gt;
         &lt;/figure&gt;
         &lt;details class="figure-desc"&gt;
-          &lt;summary&gt;圖片完整說明&lt;/summary&gt;
+          &lt;summary&gt;圖片完整說明&lt;span class="visually-hidden"&gt;（第 1 張圖）&lt;/span&gt;&lt;/summary&gt;
           &lt;p&gt;示意圖：在 HackMD 寫稿並公開連結的三個步驟。步驟一、新增筆記並照格式寫好原稿；步驟二、點右上角的「分享」按鈕；步驟三、把「可閱讀」選為「所有人」，再按「複製共享連結」，右側提示貼出前先用無痕視窗開一次確認看得到。&lt;/p&gt;
         &lt;/details&gt;
 
@@ -2017,7 +2029,7 @@ tags: 議題觀點, 標籤 1, 標籤 2
           &lt;figcaption&gt;示意圖：在 Discord「#回報工單」開啟工單，於私人討論串貼上標題、分類與 HackMD 連結。&lt;/figcaption&gt;
         &lt;/figure&gt;
         &lt;details class="figure-desc"&gt;
-          &lt;summary&gt;圖片完整說明&lt;/summary&gt;
+          &lt;summary&gt;圖片完整說明&lt;span class="visually-hidden"&gt;（第 2 張圖）&lt;/span&gt;&lt;/summary&gt;
           &lt;p&gt;示意圖：把連結發到 Discord 工單投稿的三個步驟。步驟一、在頻道列表進入「#回報工單」頻道；步驟二、點擊 OuO BOT 客服中心的「開啟工單」按鈕；步驟三、在私人討論串貼上標題、分類與 HackMD 連結，右側提示一篇文章開一張工單，需要修改時直接改同一份原稿。&lt;/p&gt;
         &lt;/details&gt;
 
@@ -2373,13 +2385,14 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;h2 id="s1"&gt;時間軸&lt;/h2&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：時間軸（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;時間軸&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;時間&lt;/th&gt;&lt;th scope="col"&gt;不能做的事&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;11 月 18 日起至投票結束&lt;/td&gt;&lt;td&gt;發布、報導、評論或引述民調（見上一篇）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;11 月 27 日晚上 10 點起&lt;/td&gt;&lt;td&gt;競選活動結束，LED 看板和競選燈箱要關掉&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;11 月 28 日凌晨零點起，整天&lt;/td&gt;&lt;td&gt;任何競選、助選或罷免宣傳，包括網路和群組&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;11 月 18 日起至投票結束&lt;/th&gt;&lt;td&gt;發布、報導、評論或引述民調（見上一篇）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;11 月 27 日晚上 10 點起&lt;/th&gt;&lt;td&gt;競選活動結束，LED 看板和競選燈箱要關掉&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;11 月 28 日凌晨零點起，整天&lt;/th&gt;&lt;td&gt;任何競選、助選或罷免宣傳，包括網路和群組&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -2451,16 +2464,17 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;h2 id="s1"&gt;遊行資訊&lt;/h2&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：遊行資訊（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;遊行資訊&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;項目&lt;/th&gt;&lt;th scope="col"&gt;內容&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;日期&lt;/td&gt;&lt;td&gt;2026 年 12 月 5 日（六）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;時間&lt;/td&gt;&lt;td&gt;下午，詳細時間主辦方尚未公布&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;集合地點&lt;/td&gt;&lt;td&gt;高雄市鹽埕區大勇路與河西路口&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;社群集合處&lt;/td&gt;&lt;td&gt;依現場情形而定，請準時到大勇路與河西路口的團體集合處&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;隊伍分色&lt;/td&gt;&lt;td&gt;紫隊&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;路線&lt;/td&gt;&lt;td&gt;大勇路（起點）→ 府北路 → 七賢二路（過七賢橋）→ 成功一路 → 五福三路（過五福橋）→ 回到大勇路（終點）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;日期&lt;/th&gt;&lt;td&gt;2026 年 12 月 5 日（六）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;時間&lt;/th&gt;&lt;td&gt;下午，詳細時間主辦方尚未公布&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;集合地點&lt;/th&gt;&lt;td&gt;高雄市鹽埕區大勇路與河西路口&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;社群集合處&lt;/th&gt;&lt;td&gt;依現場情形而定，請準時到大勇路與河西路口的團體集合處&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;隊伍分色&lt;/th&gt;&lt;td&gt;紫隊&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;路線&lt;/th&gt;&lt;td&gt;大勇路（起點）→ 府北路 → 七賢二路（過七賢橋）→ 成功一路 → 五福三路（過五福橋）→ 回到大勇路（終點）&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -2649,13 +2663,14 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;h2 id="s1"&gt;時間軸&lt;/h2&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：時間軸（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;時間軸&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;時間&lt;/th&gt;&lt;th scope="col"&gt;不能做的事&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;11 月 18 日 0 時起，到 11 月 28 日 16 時投票結束&lt;/td&gt;&lt;td&gt;發布、轉貼、評論或引述任何選舉民調&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;每天 7 時前、22 時後&lt;/td&gt;&lt;td&gt;公開從事競選活動&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;11 月 28 日投票日全天（0 時起）&lt;/td&gt;&lt;td&gt;任何競選、助選活動，包括拉票&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;11 月 18 日 0 時起，到 11 月 28 日 16 時投票結束&lt;/th&gt;&lt;td&gt;發布、轉貼、評論或引述任何選舉民調&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;每天 7 時前、22 時後&lt;/th&gt;&lt;td&gt;公開從事競選活動&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;11 月 28 日投票日全天（0 時起）&lt;/th&gt;&lt;td&gt;任何競選、助選活動，包括拉票&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -2765,8 +2780,9 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;p&gt;上傳公審可能同時碰到好幾部法律，我整理成一張表：&lt;/p&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：5. 警告，行為違法！（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;5. 警告，行為違法！&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;法律&lt;/th&gt;&lt;th scope="col"&gt;條文&lt;/th&gt;&lt;th scope="col"&gt;內容&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
             &lt;tr&gt;&lt;td&gt;精神衛生法&lt;/td&gt;&lt;td&gt;第 37 條&lt;/td&gt;&lt;td&gt;病人的人格權及合法權益應予尊重及保障，不得歧視&lt;/td&gt;&lt;/tr&gt;
@@ -2911,15 +2927,16 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;h3&gt;打哪一支電話&lt;/h3&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：打哪一支電話（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-2" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-2"&gt;&lt;span class="visually-hidden"&gt;打哪一支電話&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;情況&lt;/th&gt;&lt;th scope="col"&gt;撥打&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;有暴力、威脅、持物，或有人可能傷人、自傷&lt;/td&gt;&lt;td&gt;110&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;有人受傷、身體急症、意識不清、需要送醫&lt;/td&gt;&lt;td&gt;119&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;擔心某人的情緒或自殺風險，但沒有立即危險&lt;/td&gt;&lt;td&gt;1925 安心專線（24 小時免付費）&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;人在捷運、車站&lt;/td&gt;&lt;td&gt;車廂對講機、站務人員&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;想了解怎麼協助家人朋友就醫&lt;/td&gt;&lt;td&gt;各縣市社區心理衛生中心、衛生局&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;有暴力、威脅、持物，或有人可能傷人、自傷&lt;/th&gt;&lt;td&gt;110&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;有人受傷、身體急症、意識不清、需要送醫&lt;/th&gt;&lt;td&gt;119&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;擔心某人的情緒或自殺風險，但沒有立即危險&lt;/th&gt;&lt;td&gt;1925 安心專線（24 小時免付費）&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;人在捷運、車站&lt;/th&gt;&lt;td&gt;車廂對講機、站務人員&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;想了解怎麼協助家人朋友就醫&lt;/th&gt;&lt;td&gt;各縣市社區心理衛生中心、衛生局&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -2952,14 +2969,15 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;h3&gt;其他資源&lt;/h3&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格：其他資源（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-3" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-3"&gt;&lt;span class="visually-hidden"&gt;其他資源&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;資源&lt;/th&gt;&lt;th scope="col"&gt;號碼或說明&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;生命線&lt;/td&gt;&lt;td&gt;1995&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;張老師專線&lt;/td&gt;&lt;td&gt;1980&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;保護專線（家暴、兒少、老人保護）&lt;/td&gt;&lt;td&gt;113&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;中華民國康復之友聯盟、各縣市康復之友協會&lt;/td&gt;&lt;td&gt;家屬支持、社區資源&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;生命線&lt;/th&gt;&lt;td&gt;1995&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;張老師專線&lt;/th&gt;&lt;td&gt;1980&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;保護專線（家暴、兒少、老人保護）&lt;/th&gt;&lt;td&gt;113&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;中華民國康復之友聯盟、各縣市康復之友協會&lt;/th&gt;&lt;td&gt;家屬支持、社區資源&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
@@ -3010,15 +3028,16 @@ tags: 議題觀點, 標籤 1, 標籤 2
 
         &lt;h2 id="s2"&gt;抽獎方式&lt;/h2&gt;
 
-        &lt;div class="table-wrap" role="region" aria-label="表格 1（可左右捲動）" tabindex="0"&gt;
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
         &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;抽獎方式&lt;/span&gt;&lt;/caption&gt;
           &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;項目&lt;/th&gt;&lt;th scope="col"&gt;說明&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
           &lt;tbody&gt;
-            &lt;tr&gt;&lt;td&gt;開抽條件&lt;/td&gt;&lt;td&gt;群組人數達到 626 人&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;保底開抽日&lt;/td&gt;&lt;td&gt;2026 年 12 月 25 日（五），屆時不論人數都會開抽&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;抽獎地點&lt;/td&gt;&lt;td&gt;在 Discord 群組內進行&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;名額&lt;/td&gt;&lt;td&gt;1 位&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;td&gt;參加資格&lt;/td&gt;&lt;td&gt;限臺灣地區的社員&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;開抽條件&lt;/th&gt;&lt;td&gt;群組人數達到 626 人&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;保底開抽日&lt;/th&gt;&lt;td&gt;2026 年 12 月 25 日（五），屆時不論人數都會開抽&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;抽獎地點&lt;/th&gt;&lt;td&gt;在 Discord 群組內進行&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;名額&lt;/th&gt;&lt;td&gt;1 位&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;參加資格&lt;/th&gt;&lt;td&gt;限臺灣地區的社員&lt;/td&gt;&lt;/tr&gt;
           &lt;/tbody&gt;
         &lt;/table&gt;
         &lt;/div&gt;
