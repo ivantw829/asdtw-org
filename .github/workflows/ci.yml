@@ -40,7 +40,7 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/a11y/node_modules
         run: |
-          python3 authoring/serve.py 8000 &
+          python3 authoring/serve.py 8000 >/dev/null 2>&1 &  # 存取紀錄不印出來，掃描結果才看得到
           sleep 2
           node .github/a11y/scan.cjs http://localhost:8000
 
