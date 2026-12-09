@@ -19,6 +19,7 @@
 ```bash
 python3 authoring/serve.py 8000    # 本機預覽：照 GitHub Pages 把 /about 對應到 about.html、找不到的網址回網站的 404.html（不能用 python3 -m http.server，站內連結不帶 .html 會 404；也不能開 file://）
 python3 authoring/check.py         # 唯一的「測試」：結構、無障礙、連結、色票對比、sitemap。CI 與 pre-commit 都會跑；本身不能只跑單一節，錯誤會一次全列出（產物是否最新可單獨用 build-shared／build-lists／build-feed 的 --check 確認）
+node .github/a11y/scan.cjs         # CI 的 a11y 工作：axe-core 瀏覽器實測（代表頁面 × 配色與字級、320px 重排、不得連到 giscus 以外的主機）；試行期不擋合併，本機執行方式見 CONTRIBUTING.md 第 5 節
 python3 authoring/build-sitemap.py # 重建 sitemap.xml（含文章、排除 noindex；pre-commit 會自動做並 stage）
 python3 authoring/md2article.py 原稿.md [--images 資料夾]  # 第一次產生文章頁（已存在時停止，--force 覆蓋）：Markdown → 文章頁，並登錄 JSON、轉 webp、產分享圖、更新列表／feed／sitemap、跑 check（格式見 authoring/article-sample.md）
 python3 scripts/build_directory.py 回應檔.ods -o neurodiverse-advocates-list.md  # 倡議者名錄登錄表的回應檔（.ods／.csv／.xlsx）→ 名錄文章原稿，再交給 md2article.py；名錄已上架，只在整份重建時用（--force 會蓋掉手改）
