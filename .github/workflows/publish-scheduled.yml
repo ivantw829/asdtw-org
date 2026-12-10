@@ -6,7 +6,9 @@ name: 排程公開文章
 # main 有分支保護，GITHUB_TOKEN 推不上去，它推的 commit 也不會觸發 CI 與 Pages 部署，所以改用 PAT。
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # 避開整點與 0／15／30／45 分：GitHub 在這些時間負載最高，排程最容易被延遲或丟棄。
+    # 改 cron 後 GitHub 會重新登錄排程；若 Actions 頁面長時間沒有「schedule」事件的執行，可再改一次分鐘數推上去。
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
