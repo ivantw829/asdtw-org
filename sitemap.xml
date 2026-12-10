@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/actions</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/actions"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/actions"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/actions"/>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/articles</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles"/>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/actions</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/actions"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/actions"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/actions"/>
@@ -234,7 +234,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/actions</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/actions"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/actions"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/actions"/>
@@ -535,6 +535,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/notification-roles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/notification-roles"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/notification-roles"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/articles/palestine-solidarity-march-2026-route</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://asdtw.org/articles/pride-avatar-frame</loc>
