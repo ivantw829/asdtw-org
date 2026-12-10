@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""公開到期的排程文章（只用標準函式庫，GitHub Actions 的 publish-scheduled.yml 每 15 分鐘執行）。
+"""公開到期的排程文章（只用標準函式庫，由 GitHub Actions 的 publish-scheduled.yml 執行，見該檔開頭的觸發說明）。
 
 排程文章是 data/articles.json 裡同時有 `draft: true` 與 `publishAt: "YYYY-MM-DDTHH:MM"`（臺灣時間）的文章。
 頁面先以草稿上線（noindex、不進列表／sitemap／feed）；publishAt 到了之後，本程式：

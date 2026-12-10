@@ -1,13 +1,16 @@
 name: 排程公開文章
 
 # data/articles.json 裡有 publishAt（臺灣時間）的草稿，時間到後由 authoring/publish-scheduled.py 改成公開，
-# 重建列表、feed、sitemap 並推上 main。GitHub 的排程常延遲 5～30 分鐘。
+# 重建列表、feed、sitemap 並推上 main。
+# 注意：本 repo 的 schedule 事件從未觸發過（2026-12-09 起；改 cron、停用再啟用都無效），
+# 實際上由站長 Mac 上的 launchd 定時器每 15 分鐘檢查，有到期文章才以 workflow_dispatch 執行本 workflow，
+# 所以 Mac 關機或睡眠時不會公開。急著公開時到 Actions →「排程公開文章」→ Run workflow 手動執行。
 # 需要 repo secret PUBLISH_TOKEN：站長的 fine-grained PAT（只授權本 repo，Contents: Read and write）。
 # main 有分支保護，GITHUB_TOKEN 推不上去，它推的 commit 也不會觸發 CI 與 Pages 部署，所以改用 PAT。
 on:
   schedule:
+    # 保留以防 GitHub 日後恢復觸發（與本機定時器重複執行無害：concurrency 保護，且沒有到期文章時不改檔案）。
     # 避開整點與 0／15／30／45 分：GitHub 在這些時間負載最高，排程最容易被延遲或丟棄。
-    # 改 cron 後 GitHub 會重新登錄排程；若 Actions 頁面長時間沒有「schedule」事件的執行，可再改一次分鐘數推上去。
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
