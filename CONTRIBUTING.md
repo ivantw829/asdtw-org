@@ -85,6 +85,7 @@ git push
 
 1. 在 `main` 上 `git pull`（日常內容不必開分支）
 2. 在 `actions.html`、`en/actions.html`、`ja/actions.html` 的時間軸 `<ol class="timeline">` **最上方**（新到舊）複製一個 `<li>`，三語使用相同 `id`（如 `tywd-2026`），改標籤（線下聚會、技術支援等）、標題、`<time datetime>` 與說明。**地點等沒有提供的資訊不要寫，也不要自己推測。**
+   - 頁面上的月曆由 `assets/js/actions-calendar.js` 讀每筆的 `<time datetime>` 自動產生（有起訖兩個 `<time>` 時中間每一天都算），不必另外維護；沒有 JavaScript 時不顯示月曆，時間軸照常列出。
 3. 標題上方的「共 N 場」（`N Actions`／`全 N 件`）要同步 +1。
 4. 三語首頁（`index.html`、`en/index.html`、`ja/index.html`）「最近的行動」固定列最新 3 場，每筆連到對應語系的 `actions.html#<id>`；新的放最上面，最舊的那筆移出首頁。
 5. 先預覽確認，再 `bash authoring/ship.sh "content(actions): 新增〈行動名稱〉紀錄"`
@@ -130,7 +131,7 @@ git push
 
 - 頁面缺少對應語系的 `<html lang>`（`zh-Hant-TW`／`en`／`ja`）、`<main>`、`<nav aria-label>`、跳到主要內容連結；`<h1>` 不是恰好一個；標題跳級。
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
-- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
+- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
 - `<img>` 沒有 `alt`，或 `alt` 超過 75 個中文字（英文頁 150 字元，數位部檢測 HM1110103E）：替代文字只寫摘要，詳細描述放在 `</figure>` 後的 `<details class="figure-desc">`（文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`）。
 - `<table>` 沒有非空的 `<caption>` 或欄標題 `<th scope="col">`（文章原稿在表格上一行寫 `[[表格：標題]]`）。
 - `<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」；連結文字直接是網址（數位部檢測 GN1240401E，參考資料請把標題做成連結，原稿寫成 `[描述文字](網址)`，`md2article.py` 遇到裸網址會停止）。

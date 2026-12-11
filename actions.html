@@ -36,6 +36,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script src="/assets/js/prefs.js"></script>
+<script src="/assets/js/actions-calendar.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,8 +129,12 @@
       </div>
       <div class="badge-pride" aria-hidden="true"></div>
     </div>
+    <div class="actions-layout">
+    <aside class="actions-side" aria-label="行動月曆" data-actions-calendar hidden data-prev="上個月" data-next="下個月" data-back="回到本月" data-legend="有行動的日子" data-weekdays="日,一,二,三,四,五,六" data-month-title="{y} 年 {m} 月" data-date-full="{y} 年 {m} 月 {d} 日" data-sep="、" data-day="{date}，{n} 場行動：{titles}" data-today="今天：{label}" data-heading="{date}的行動" data-status="目前顯示 {date}的行動，共 {n} 場。" data-status-all="目前顯示全部行動，共 {n} 場。" data-month-status="月曆顯示 {date}。"></aside>
     <div class="prose">
     <h2 id="list">共 9 場</h2>
+    <p class="actions-clear"><button type="button" data-actions-clear hidden>顯示全部</button></p>
+    <p class="visually-hidden" role="status" aria-live="polite" data-actions-status></p>
     <ol class="timeline">
       <li id="migrant-care-rally-2026">
         <p><span class="tag">第四次線下聚會</span></p>
@@ -250,6 +255,7 @@
         </dl>
       </li>
     </ol>
+    </div>
     </div>
   </div>
 </main>
