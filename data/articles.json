@@ -533,7 +533,29 @@
     ],
     "summary": "公共政策網路參與平臺的〈移工管理專法〉提案，主張扣薪作保證金、排除勞健保、失聯即集中收容。本文查核提案的事實基礎，從左翼與批判社會學分析它對移工、本國勞工與身心障礙家庭的影響，並提出替代方案。",
     "readingTime": 16,
-    "author": "賴奕帆"
+    "author": "賴奕帆",
+    "translations": {
+      "en": {
+        "title": "Treating People as a \"Risk\": What's Wrong with the Proposed Migrant Worker Management Act",
+        "summary": "A petition would dock migrant workers' pay as a bond, strip their insurance, and detain the missing. We check its facts and propose alternatives.",
+        "tags": [
+          "Migrant workers",
+          "Labor rights",
+          "Human rights"
+        ],
+        "readingTime": 20
+      },
+      "ja": {
+        "title": "人を「リスク」として扱う：〈移工管理專法〉提案の何が間違っているのか",
+        "summary": "公共政策オンライン参加プラットフォームの〈移工管理專法〉提案は、賃金からの保証金天引き、労働保険と健康保険からの排除、失踪者の集中収容を求めています。本記事は提案の事実的根拠を検証し、左派と批判的社会学の視点から移住労働者、台湾の労働者、障害者のいる家庭への影響を分析し、代替案を示します。",
+        "tags": [
+          "移住労働者",
+          "労働者の権利",
+          "人権"
+        ],
+        "readingTime": 21
+      }
+    }
   },
   {
     "slug": "accessibility-mark-aa",
