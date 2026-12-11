@@ -11,6 +11,7 @@ NAV_PAGES = (
     "actions.html",
     "articles.html",
     "resources.html",
+    "sponsor.html",
     "accessibility.html",
 )
 # 三語對應的公開頁：導覽頁面＋從頁尾與內頁連結的常設公開頁（常見問題、名錄與友站、詞彙表、合作須知、防詐騙聲明、帳目公開、網站導覽）

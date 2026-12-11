@@ -1492,7 +1492,7 @@ button:disabled:hover {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.75rem 1.5rem;
 }
 .footer-heading {
@@ -1520,6 +1520,9 @@ button:disabled:hover {
 .site-footer .a11y-badge { margin: 1.25rem 0 0; }
 .a11y-badge a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .a11y-badge img { display: block; }
+@media (max-width: 66rem) {
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 54rem) {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
