@@ -601,6 +601,28 @@
     ],
     "summary": "身心障礙者現在或未來都需要移工的照顧與幫助，所以我們力挺外籍移工。本文從移工背負的仲介債務與無法自由轉換雇主的制度說起，說明移工為何會「逃跑」，以及雇主與移工互相對立時，真正得利的是仲介。",
     "readingTime": 2,
-    "author": "賴奕帆"
+    "author": "賴奕帆",
+    "translations": {
+      "en": {
+        "title": "Why Do Migrant Workers \"Run Away\"? The Real Bloodsuckers Are the Brokers",
+        "summary": "Disabled people rely on migrant workers' care. Why do migrant workers \"run away,\" and why do the brokers profit when employers and workers clash?",
+        "tags": [
+          "Migrant workers",
+          "Labor rights",
+          "Disability"
+        ],
+        "readingTime": 2
+      },
+      "ja": {
+        "title": "移住労働者はなぜ「逃げる」のか　本当に搾取しているのは仲介業者だ",
+        "summary": "障害者は今も、そしてこれからも移住労働者の介護と支援を必要としています。だから私たちは移住労働者を支持します。本記事では、移住労働者が抱える仲介業者への借金と、雇用主を自由に変えられない制度から、移住労働者がなぜ「逃げる」のかを説明し、雇用主と移住労働者が対立するとき本当に得をしているのは仲介業者だと訴えます。",
+        "tags": [
+          "移住労働者",
+          "労働者の権利",
+          "障害"
+        ],
+        "readingTime": 2
+      }
+    }
   }
 ]
