@@ -15,7 +15,7 @@ const PREFS_KEY = "asdtw-prefs"; // 與 assets/js/prefs.js 的 KEY 相同
 // 十三個公開頁（中文）、404、三篇代表文章（圖表與表格、頭像框合成器表單、一般文章），以及英、日文各數頁
 const PAGES = [
   "/", "/about", "/positions", "/actions", "/articles", "/resources", "/accessibility",
-  "/faq", "/directory", "/glossary", "/collaborate", "/finances", "/sitemap", "/no-such-page",
+  "/faq", "/directory", "/glossary", "/collaborate", "/anti-fraud", "/finances", "/sitemap", "/no-such-page",
   "/articles/election-2026-results", "/articles/pride-avatar-frame", "/articles/kh-pride-2026",
   "/en/", "/ja/", "/en/articles/election-2026-results", "/ja/finances",
 ];
