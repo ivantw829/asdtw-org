@@ -19,6 +19,7 @@
 | [倡議者名錄與友站](https://asdtw.org/directory) | 中文區神經多樣自我倡議者與盟友名錄（可依特質篩選）及技術支援專案 |
 | [合作、採訪與研究須知](https://asdtw.org/collaborate) | 學術問卷與受訪招募事前審核、媒體採訪隱私原則、文章授權與標誌規範 |
 | [防詐騙聲明](https://asdtw.org/anti-fraud) | 官方網址與帳號、付款要求的查證方式、Discord 盜帳號手法與遇到可疑情況的處理步驟 |
+| [贊助我們](https://asdtw.org/sponsor) | 目前的贊助方式、款項的公開與確認官方募款管道 |
 | [帳目公開](https://asdtw.org/finances) | 每月收入、花費與明細，月底的現金資產、其他資產與秘書處墊款 |
 | [無障礙與聯絡](https://asdtw.org/accessibility) | 閱讀設定的用法、無障礙措施、聯絡方式與隱私說明 |
 
