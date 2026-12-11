@@ -212,7 +212,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 
 1. 在根目錄、`en/`、`ja/` 各複製既有頁面，保留 `<head>`（canonical、og:url、四條 `hreflang` 寫完整網址，網域以 `CNAME` 為準）與三組 `<!--shared:…-->` 標記。
 2. 保留切頁轉場需要的 `<link rel="expect" href="#page-end" blocking="render">` 和 `</footer>` 後的 `<span id="page-end" hidden></span>`，少了切頁會閃白。
-3. 若為主要導覽頁面，在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄；不放進頂部主要導覽的常設公開頁（例如 `faq.html`、`directory.html`、`glossary.html`、`collaborate.html`、`finances.html`、`sitemap.html`）只登錄在 `PUBLIC_PAGES`，並放入 `authoring/partials/{zh,en,ja}/footer.html` 分欄頁尾；三語網站導覽頁（`sitemap.html`）的「網站架構」清單也要加一項。
+3. 若為主要導覽頁面，在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄；不放進頂部主要導覽的常設公開頁（例如 `faq.html`、`directory.html`、`glossary.html`、`collaborate.html`、`anti-fraud.html`、`finances.html`、`sitemap.html`）只登錄在 `PUBLIC_PAGES`，並放入 `authoring/partials/{zh,en,ja}/footer.html` 分欄頁尾；三語網站導覽頁（`sitemap.html`）的「網站架構」清單也要加一項。
 4. 執行 `python3 authoring/build-shared.py` 和 `python3 authoring/build-sitemap.py`，再跑 `check.py`。
 
 ## 11. 初次設定（只需做一次）
