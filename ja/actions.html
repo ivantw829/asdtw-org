@@ -36,6 +36,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script src="/assets/js/prefs.js"></script>
+<script src="/assets/js/actions-calendar.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,8 +129,12 @@
       </div>
       <div class="badge-pride" aria-hidden="true"></div>
     </div>
+    <div class="actions-layout">
+    <aside class="actions-side" aria-label="行動カレンダー" data-actions-calendar hidden data-prev="前の月" data-next="次の月" data-back="今月に戻る" data-legend="行動のある日" data-weekdays="日,月,火,水,木,金,土" data-month-title="{y}年{m}月" data-date-full="{y}年{m}月{d}日" data-sep="、" data-day="{date}、行動{n}件：{titles}" data-today="今日：{label}" data-heading="{date}の行動" data-status="{date}の行動を表示しています。全{n}件。" data-status-all="すべての行動を表示しています。全{n}件。" data-month-status="カレンダーは{date}を表示しています。"></aside>
     <div class="prose">
     <h2 id="list">全9件</h2>
+    <p class="actions-clear"><button type="button" data-actions-clear hidden>すべて表示</button></p>
+    <p class="visually-hidden" role="status" aria-live="polite" data-actions-status></p>
     <ol class="timeline">
       <li id="migrant-care-rally-2026">
         <p><span class="tag">第4回オフライン交流会</span></p>
@@ -250,6 +255,7 @@
         </dl>
       </li>
     </ol>
+    </div>
     </div>
   </div>
 </main>

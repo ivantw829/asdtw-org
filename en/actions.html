@@ -36,6 +36,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script src="/assets/js/prefs.js"></script>
+<script src="/assets/js/actions-calendar.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,8 +129,12 @@
       </div>
       <div class="badge-pride" aria-hidden="true"></div>
     </div>
+    <div class="actions-layout">
+    <aside class="actions-side" aria-label="Calendar of actions" data-actions-calendar hidden data-prev="Previous month" data-next="Next month" data-back="Back to this month" data-legend="Days with actions" data-months="January,February,March,April,May,June,July,August,September,October,November,December" data-weekdays="Sun,Mon,Tue,Wed,Thu,Fri,Sat" data-month-title="{M} {y}" data-date-full="{M} {d}, {y}" data-sep="; " data-day="{date}. Actions ({n}): {titles}" data-today="Today: {label}" data-heading="Actions on {date}" data-status="Showing actions on {date}. Total: {n}." data-status-all="Showing all actions. Total: {n}." data-month-status="Calendar showing {date}."></aside>
     <div class="prose">
     <h2 id="list">9 Actions</h2>
+    <p class="actions-clear"><button type="button" data-actions-clear hidden>Show all</button></p>
+    <p class="visually-hidden" role="status" aria-live="polite" data-actions-status></p>
     <ol class="timeline">
       <li id="migrant-care-rally-2026">
         <p><span class="tag">4th Offline Meetup</span></p>
@@ -250,6 +255,7 @@
         </dl>
       </li>
     </ol>
+    </div>
     </div>
   </div>
 </main>

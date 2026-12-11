@@ -286,14 +286,20 @@ for name, pg in pages.items():
         # 倡議者名錄頁的特質篩選（只在本機操作 DOM，不連外部）
         if name.split("/")[-1] == "directory.html" and s.get("src") == "/assets/js/directory-filter.js" and "defer" in s:
             continue
+        # 行動紀錄頁的月曆（只在本機讀時間軸的 <time datetime>，不連外部）
+        if name.split("/")[-1] == "actions.html" and s.get("src") == "/assets/js/actions-calendar.js" and "defer" in s:
+            continue
         if s.get("src") != "/assets/js/prefs.js":
             err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js 與 "
                       f"/assets/js/avatar-frame.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js，"
-                      f"名錄頁另可 defer 載入 /assets/js/directory-filter.js）（發現：{s}）")
+                      f"名錄頁另可 defer 載入 /assets/js/directory-filter.js，"
+                      f"行動紀錄頁另可 defer 載入 /assets/js/actions-calendar.js）（發現：{s}）")
     if "data-article-filter" in raw and '<script src="/assets/js/article-filter.js" defer></script>' not in raw:
         err(name, '有分類篩選按鈕，但缺少 <script src="/assets/js/article-filter.js" defer></script>（接在 prefs.js 後）')
     if "data-directory-filter" in raw and '<script src="/assets/js/directory-filter.js" defer></script>' not in raw:
         err(name, '有名錄特質篩選按鈕，但缺少 <script src="/assets/js/directory-filter.js" defer></script>（接在 prefs.js 後）')
+    if "data-actions-calendar" in raw and '<script src="/assets/js/actions-calendar.js" defer></script>' not in raw:
+        err(name, '有行動月曆，但缺少 <script src="/assets/js/actions-calendar.js" defer></script>（接在 prefs.js 後）')
     if "data-avatar-frame" in raw and (raw.count('<output for="avatar-') != raw.count('aria-live="off" data-avatar-')
                                        or 'aria-describedby="avatar-filename"' not in raw or 'id="avatar-filename"' not in raw):
         err(name, '頭像框合成器：<output> 要加 aria-live="off"（數值由滑桿的 aria-valuetext 播報，避免念兩次），'
@@ -947,10 +953,11 @@ for script, what in (("build-shared.py", "共用區塊"), ("build-lists.py", "�
     if r.returncode:
         err(script, (r.stderr.strip() or f"{what}過期") + "")
 
-# 分類篩選、名錄篩選與頭像框合成程式不得連外、不得存資料（隱私說明沒有揭露）
+# 分類篩選、名錄篩選、行動月曆與頭像框合成程式不得連外、不得存資料（隱私說明沒有揭露）
 for _rel_js, _what_js in (
     ("assets/js/article-filter.js", "分類篩選程式"),
     ("assets/js/directory-filter.js", "名錄篩選程式"),
+    ("assets/js/actions-calendar.js", "行動月曆程式"),
     ("assets/js/avatar-frame.js", "頭像框合成程式"),
 ):
     _fjs = ROOT / _rel_js
