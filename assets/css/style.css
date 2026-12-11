@@ -850,10 +850,27 @@ button.cal-day.is-today[aria-pressed="true"]::after { border-color: var(--on-acc
   .cal-card { padding: 0.5rem; }
   .cal-weekdays, .cal-grid { gap: 0.125rem; }
 }
+/* 窄螢幕：月曆滿版（抵銷 .wrap 兩側各 1rem 的留白）、格距歸零，七欄每格才有 44px 寬（320px ÷ 7 ≈ 45.7px，WCAG 2.5.5）。
+   字級放大時 rem 跟著變大、留白吃掉更多寬度，所以「特大」「最大」到 34rem 寬以下都滿版 */
+@media (max-width: 25rem) {
+  .actions-side { margin-inline: -1rem; max-width: none; }
+  .cal-card { padding-inline: 0; border-inline-width: 0; border-radius: 0; }
+  .cal-head, .cal-foot { padding-inline: 1rem; }
+  .cal-weekdays, .cal-grid { gap: 0; }
+}
+@media (max-width: 34rem) {
+  :root[data-text="3"] .actions-side { margin-inline: -1rem; max-width: none; }
+  :root[data-text="3"] .cal-card { padding-inline: 0; border-inline-width: 0; border-radius: 0; }
+  :root[data-text="3"] .cal-head, :root[data-text="3"] .cal-foot { padding-inline: 1rem; }
+  :root[data-text="3"] .cal-weekdays, :root[data-text="3"] .cal-grid { gap: 0; }
+  :root[data-text="4"] .actions-side { margin-inline: -1rem; max-width: none; }
+  :root[data-text="4"] .cal-card { padding-inline: 0; border-inline-width: 0; border-radius: 0; }
+  :root[data-text="4"] .cal-head, :root[data-text="4"] .cal-foot { padding-inline: 1rem; }
+  :root[data-text="4"] .cal-weekdays, :root[data-text="4"] .cal-grid { gap: 0; }
+}
 @container cal (max-width: 15rem) {
   .cal-head { flex-wrap: wrap; }
   .cal-title { order: -1; flex-basis: 100%; }
-  .cal-weekdays, .cal-grid { gap: 0.0625rem; }
   .cal-nav { flex: 1 1 0; min-width: 0; }
   .cal-day.is-today::after { inset: 0; border-width: 0.0625rem; border-radius: inherit; }
 }
