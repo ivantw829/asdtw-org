@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/articles</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles"/>
@@ -631,6 +631,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/notification-roles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/notification-roles"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/notification-roles"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/articles/palestine-solidarity-march-2026-report</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://asdtw.org/articles/palestine-solidarity-march-2026-route</loc>
