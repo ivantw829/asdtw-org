@@ -1020,6 +1020,10 @@ button.cal-day.is-today[aria-pressed="true"]::after { border-color: var(--on-acc
 .figure-desc { margin-top: 0.5rem; font-size: 0.95rem; }
 .figure-desc summary { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.2em; }
 .figure-desc p { margin-top: 0.25rem; }
+/* 並排的圖卡（例如輪播圖卡）：欄寬至少 15rem，文章欄寬下兩欄，窄螢幕或字級放大時自動變一欄；
+   每格放一組 figure＋圖片完整說明，展開說明只撐高該列，不影響其他格的對齊 */
+.figure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 1.25rem; align-items: start; margin-top: 1.5rem; }
+.figure-grid .figure { margin-top: 0; }
 
 /* ---------- 文章（列表與文章頁；由 authoring/md2article.py、build-lists.py 產生） ---------- */
 .article-list p { margin-top: 0.375rem; }
