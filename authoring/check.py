@@ -646,7 +646,8 @@ for code, info in I.LOCALES.items():
     home = info["prefix"] + "/"
     want = {"id": home, "start_url": home, "scope": "/", "display": "standalone",
             "name": info["site_name"], "lang": info["html_lang"],
-            "theme_color": _theme and _theme.group(1), "background_color": _theme and _theme.group(1)}
+            "theme_color": _theme and _theme.group(1),
+            "background_color": "#3a3a3c"}  # 啟動畫面：與主畫面圖示（app-icon-*.png）的炭灰底一致
     for key, val in want.items():
         if mf.get(key) != val:
             err(rel_m, f"{key} 應為 {val!r}（目前 {mf.get(key)!r}）")

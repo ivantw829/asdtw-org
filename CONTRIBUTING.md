@@ -187,7 +187,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 - 品牌素材在 `assets/img/brand/` 與 `assets/img/frames/`：`lockup-dark.svg`／`lockup-light.svg` 用於頁尾（淺色配色用 dark，深色與高對比用 light）。彩虹版 `lockup-rainbow.svg`（淺色用）與 `lockup-rainbow-clear.svg`（深色、高對比用）**只能放在 `.badge-pride` 內**，目前僅用於行動紀錄頁。404 的品牌橫幅 `.err-banner` 用 `banner-coral.svg`（淺色）、`banner-dark.svg`（深色與高對比），滑鼠滑過時淡入 `banner-rainbow.svg`。`frames/ring.svg`／`frames/band.svg` 為兩款頭像框 SVG，供頭像框合成器繪製。
 - 裝飾性元素一律 `aria-hidden="true"`；**頁首站名維持真文字**，不要改成圖片。
 - 網站圖示（`assets/img/favicon.svg`、`apple-touch-icon.png`、`icon-192.png`、根目錄 `favicon.ico`）來自品牌識別交件，不由腳本產生。`favicon.ico` 必須含 16／32／48 三種尺寸；換圖示時這些檔案一起換。
-- 網站可以安裝到手機主畫面（PWA）：三語各有一份 `manifest.webmanifest`（根目錄、`en/`、`ja/`），每頁 `<head>` 以 `<link rel="manifest">` 指向該語系的那份。主畫面圖示用炭灰底的彩虹馬卡龍版（`assets/img/app-icon-*.png`，其中 maskable 版外圍多留邊，Android 裁成圓形時才不擠），只用在 manifest，不取代分頁圖示。改站名、`theme-color` 或主畫面圖示時要一起改。網站上不宣傳可以安裝。網站刻意不加 service worker，不在訪客裝置上快取內容，所以網頁更新後，安裝的使用者也會立刻看到新版；要加離線快取，得先改三語的隱私說明。`check.py` 會驗證。
+- 網站可以安裝到手機主畫面（PWA）：三語各有一份 `manifest.webmanifest`（根目錄、`en/`、`ja/`），每頁 `<head>` 以 `<link rel="manifest">` 指向該語系的那份。主畫面圖示用炭灰底的彩虹馬卡龍版（`assets/img/app-icon-*.png`，其中 maskable 版外圍多留邊，Android 裁成圓形時才不擠），只用在 manifest，不取代分頁圖示；啟動畫面底色（`background_color`）也用同一個炭灰 `#3a3a3c`。改站名、`theme-color` 或主畫面圖示時要一起改。網站上不宣傳可以安裝。網站刻意不加 service worker，不在訪客裝置上快取內容，所以網頁更新後，安裝的使用者也會立刻看到新版；要加離線快取，得先改三語的隱私說明。`check.py` 會驗證。
 - 品牌原始檔（含設計規格書）在 repo 之外，色票與使用規範以規格書為準；需要時向站長索取。
 
 ## 9. 哪些內容是自動產生的
