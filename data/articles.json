@@ -121,7 +121,27 @@
     ],
     "summary": "第 17 屆高雄同志大遊行將於 2026 年 12 月 5 日（六）在鹽埕舉行，福爾摩沙自閉大公社已確定隨紫隊參與。本文整理遊行資訊、交通與路況、到場社員登記方式，以及出發前的準備。",
     "readingTime": 2,
-    "action": "kh-pride-2026"
+    "action": "kh-pride-2026",
+    "translations": {
+      "en": {
+        "title": "Formosa Autistic Commune Confirmed for Kaohsiung Pride 2026",
+        "summary": "Formosa Autistic Commune will march with the Purple Team at the 17th Kaohsiung Pride on December 5, 2026. Details, transport and how to prepare.",
+        "tags": [
+          "Pride march",
+          "Actions"
+        ],
+        "readingTime": 2
+      },
+      "ja": {
+        "title": "フォルモサ自閉大公社、2026年高雄プライドへの参加が決定",
+        "summary": "第17回高雄プライドが2026年12月5日（土）に塩埕で開かれ、フォルモサ自閉大公社は紫チームとして参加することが決まりました。パレードの情報、交通と道の状況、参加する社員の登録方法、出発前の準備をまとめます。",
+        "tags": [
+          "プライドパレード",
+          "行動"
+        ],
+        "readingTime": 2
+      }
+    }
   },
   {
     "slug": "autism-youth-identity-essay",
@@ -581,7 +601,29 @@
     ],
     "summary": "民間團體於 12 月 6 日至 10 日舉辦徒步行動「風調和順——為邱和順而走，公義何時順？」，請求總統特赦邱和順。12 月 10 日 12:00 於台北看守所接見室集合、12:30 出發，16:00 於台北賓館前召開記者會後步行至總統府遞交陳情。",
     "readingTime": 2,
-    "action": "chiou-ho-shun-walk-2026"
+    "action": "chiou-ho-shun-walk-2026",
+    "translations": {
+      "en": {
+        "title": "Walking for Chiou Ho-shun: Walk with Us to the Presidential Office on December 10",
+        "summary": "A walk from December 6 to 10 asked the President to pardon Chiou Ho-shun. On December 10, walkers met at 12:00 in Tucheng and held a press conference at 16:00.",
+        "tags": [
+          "Actions",
+          "Chiou Ho-shun",
+          "Human rights"
+        ],
+        "readingTime": 4
+      },
+      "ja": {
+        "title": "邱和順のために歩く：12月10日、一緒に総統府へ",
+        "summary": "民間団体が12月6日から10日まで、総統に邱和順の特赦を求める徒歩行動「風調和順――為邱和順而走，公義何時順？」を行いました。12月10日は12時に台北看守所面会室に集合して12時30分に出発し、16時に台北賓館前で記者会見を開いた後、総統府まで歩いて陳情書を提出しました。",
+        "tags": [
+          "行動",
+          "邱和順",
+          "人権"
+        ],
+        "readingTime": 4
+      }
+    }
   },
   {
     "slug": "chiou-ho-shun-walk-2026-report",
@@ -596,7 +638,29 @@
     "summary": "2026 年 12 月 10 日世界人權日，福爾摩沙自閉大公社加入邱和順救援大隊「風調和順」徒步行動的最後一天，從土城看守所出發，行經二二八和平公園，走到總統府前，參與請求總統特赦邱和順的記者會。以五張照片記錄當天的行程。",
     "readingTime": 2,
     "author": "賴奕帆",
-    "action": "chiou-ho-shun-walk-2026"
+    "action": "chiou-ho-shun-walk-2026",
+    "translations": {
+      "en": {
+        "title": "Walking for Chiou Ho-shun: From the Tucheng Detention Center to the Presidential Office",
+        "summary": "On Human Rights Day 2026, we walked the last day of the walk for Chiou Ho-shun, from the Tucheng detention center to the Presidential Office, in five photos.",
+        "tags": [
+          "Actions",
+          "Chiou Ho-shun",
+          "Human rights"
+        ],
+        "readingTime": 5
+      },
+      "ja": {
+        "title": "邱和順のために歩く：土城の看守所から総統府まで",
+        "summary": "2026年12月10日の世界人権デー、フォルモサ自閉大公社は邱和順救援大隊の徒歩行動「風調和順」の最終日に参加し、土城の看守所から二二八和平公園を経て総統府前まで歩き、総統に邱和順の特赦を求める記者会見に加わりました。当日の様子を5枚の写真で記録します。",
+        "tags": [
+          "行動",
+          "邱和順",
+          "人権"
+        ],
+        "readingTime": 5
+      }
+    }
   },
   {
     "slug": "palestine-solidarity-march-2026-route",
@@ -610,7 +674,29 @@
     ],
     "summary": "台灣巴勒斯坦自由連線公布了 12 月 12 日「百工百業挺人權：巴勒斯坦團結遊行」的路線圖與行前須知。下午 1 點半在華山文創園區大門口集合，終點在捷運西門站 6 號出口對面的廣場。本文整理路線、集會內容、建議攜帶的物品，以及遊行緣起與志工報名方式。",
     "readingTime": 3,
-    "action": "palestine-march-2026"
+    "action": "palestine-march-2026",
+    "translations": {
+      "en": {
+        "title": "December 12 Palestine Solidarity March: Route and What to Know",
+        "summary": "The route and what to know for the December 12 Palestine Solidarity March: gather at 13:30 at Huashan 1914 Creative Park, ending near MRT Ximen Station.",
+        "tags": [
+          "Actions",
+          "Palestine",
+          "Human rights"
+        ],
+        "readingTime": 4
+      },
+      "ja": {
+        "title": "12月12日パレスチナ連帯デモ：ルートと事前の注意事項",
+        "summary": "台灣巴勒斯坦自由連線が12月12日の「百工百業挺人權：パレスチナ連帯デモ」のルートと注意事項を公表しました。13時30分に華山文創園区正門に集合し、終点はMRT西門駅6番出口の向かいの広場です。ルート、集会の内容、持ち物、デモの背景、ボランティア募集をまとめます。",
+        "tags": [
+          "行動",
+          "パレスチナ",
+          "人権"
+        ],
+        "readingTime": 4
+      }
+    }
   },
   {
     "slug": "migrant-workers-and-brokers",
@@ -674,6 +760,28 @@
     ],
     "summary": "2026 年 12 月 12 日，福爾摩沙自閉大公社帶著社旗上街，聲援台灣巴勒斯坦自由連線主辦的「百工百業挺人權：巴勒斯坦團結遊行」，從華山文創園區走到捷運西門站。以四張照片記錄當天的遊行。",
     "readingTime": 4,
-    "action": "palestine-march-2026"
+    "action": "palestine-march-2026",
+    "translations": {
+      "en": {
+        "title": "Palestine Solidarity March: From Huashan 1914 Creative Park to Ximen",
+        "summary": "On December 12, 2026, Formosa Autistic Commune marched with our flag in the Palestine Solidarity March from Huashan 1914 Creative Park to MRT Ximen Station.",
+        "tags": [
+          "Actions",
+          "Palestine",
+          "Human rights"
+        ],
+        "readingTime": 4
+      },
+      "ja": {
+        "title": "パレスチナ連帯デモ：華山文創園区から西門まで",
+        "summary": "2026年12月12日、フォルモサ自閉大公社は社旗を掲げ、台灣巴勒斯坦自由連線が主催した「百工百業挺人權：パレスチナ連帯デモ」に参加し、華山文創園区からMRT西門駅まで歩きました。当日の様子を4枚の写真で記録します。",
+        "tags": [
+          "行動",
+          "パレスチナ",
+          "人権"
+        ],
+        "readingTime": 4
+      }
+    }
   }
 ]
