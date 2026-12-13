@@ -629,11 +629,11 @@ else:
         err("assets/img/og.jpg", f"尺寸必須是 1200×630（目前 {size}）")
     if og.stat().st_size > 300 * 1024:
         err("assets/img/og.jpg", "檔案超過 300KB，請壓縮")
-for f in ("assets/img/favicon.svg", "assets/img/apple-touch-icon.png", "assets/img/icon-192.png", "assets/img/icon-512.png", "favicon.ico"):
+for f in ("assets/img/favicon.svg", "assets/img/apple-touch-icon.png", "assets/img/icon-192.png", "favicon.ico"):
     if not (ROOT / f).exists():
         err(f, "不存在（網站圖示來自品牌識別交件，請從交件包的 04_網站圖示 複製）")
 
-# Web App Manifest：三語各一份（/manifest.webmanifest、/en/…、/ja/…），只放站名、配色與品牌圖示；
+# Web App Manifest：三語各一份（/manifest.webmanifest、/en/…、/ja/…），只放站名、配色與 app 圖示（app-icon-*.png，彩虹馬卡龍版，只用在這裡）；
 # 不搭配 service worker（不在訪客裝置快取內容，隱私說明不必改）
 _theme = re.search(r'<meta name="theme-color" content="([^"]+)">', (ROOT / "index.html").read_text(encoding="utf-8"))
 for code, info in I.LOCALES.items():
