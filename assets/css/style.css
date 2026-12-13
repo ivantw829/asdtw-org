@@ -808,8 +808,9 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .timeline p:first-child { margin-top: 0; }
 .timeline h3 { margin-top: 0.5rem; }
 .timeline dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin-top: 0.75rem; }
-.timeline dt { font-weight: 700; color: var(--muted); }
-.timeline dd { margin: 0; }
+.timeline dt { grid-column: 1; font-weight: 700; color: var(--muted); }
+/* 同一個 dt 下有多個 dd（如多個相關連結）時，後面的 dd 也留在右欄 */
+.timeline dd { grid-column: 2; margin: 0; }
 
 /* 行動月曆（assets/js/actions-calendar.js 讀時間軸的 <time datetime> 產生；預設 hidden，有 JS 才顯示）。
    窄螢幕與字級「大」以上：月曆在時間軸上方；寬螢幕：月曆在左側欄。日期按鈕沿用全站 button 與 aria-pressed 樣式 */
@@ -1616,12 +1617,12 @@ button:disabled:hover {
 /* ---------- 小螢幕與超大字級 ---------- */
 @media (max-width: 30rem) {
   .timeline dl { grid-template-columns: 1fr; }
-  .timeline dd { margin-bottom: 0.5rem; }
+  .timeline dd { grid-column: 1; margin-bottom: 0.5rem; }
 }
 :root[data-text="3"] .timeline dl,
 :root[data-text="4"] .timeline dl { grid-template-columns: 1fr; }
 :root[data-text="3"] .timeline dd,
-:root[data-text="4"] .timeline dd { margin-bottom: 0.5rem; }
+:root[data-text="4"] .timeline dd { grid-column: 1; margin-bottom: 0.5rem; }
 @media (max-width: 30rem) {
   .article-nav ul { grid-template-columns: 1fr; }
   .article-nav-next { grid-column: auto; text-align: left; }
