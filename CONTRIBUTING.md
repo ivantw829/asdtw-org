@@ -110,7 +110,7 @@ git push
 
 - 作者可用筆名，沒填就是社群名義；未經本人同意不寫社員的真名。
 - 選舉、開票這類數據文章可用視覺化區塊：行內 `{{國民黨}}`（政黨色點）與 `{{當選}}`／`{{未定}}`／`{{未當選}}`（狀態標籤），區塊 `[[數字卡]]`、`[[席次：標題]]`、`[[縣市圖：標題]]`、`[[對決：縣市｜開票進度]]`、`[[候選人]]`，格式寫在 `md2article.py` 開頭。政黨色票是 `style.css` 的 `--party-*`（五組配色都要有，高對比改用框線樣式區分），新政黨要同時登錄 `md2article.py` 的 `PARTIES` 與色票。色塊只是輔助，政黨與狀態一定也要有文字。
-- 每篇文章（含譯文）頂端都有小的「複製連結」按鈕：`md2article.py` 產生頁面時自動加上（`i18n.share_html()`，介面文字在 `i18n.py` 的 `share_copy`／`share_done`／`share_fail`），由 `assets/js/share.js` 把該頁的 canonical 網址寫進讀者的剪貼簿，不連外也不存資料；沒有 JavaScript 時按鈕不顯示。`check.py` 會驗證每篇文章頁都有。
+- 每篇文章（含譯文）頂端都有小的「分享」按鈕，按下即複製本文連結（報讀器另會念出「複製本文連結」）：`md2article.py` 產生頁面時自動加上（`i18n.share_html()`，介面文字在 `i18n.py` 的 `share_copy`／`share_copy_sr`／`share_done`／`share_fail`），由 `assets/js/share.js` 把該頁的 canonical 網址寫進讀者的剪貼簿，不連外也不存資料；沒有 JavaScript 時按鈕不顯示。`check.py` 會驗證每篇文章頁都有。
 - 需要內嵌頭像框合成器的文章可用 `[[頭像框合成器]]`：`md2article.py` 會產生無 JS 提示框與預設 `hidden` 的合成器區塊（介面文字在 `i18n.py` 的 `avatar_frame`），並在該頁以 defer 載入 `assets/js/avatar-frame.js`，全程在訪客瀏覽器本機 `<canvas>` 合成、不連外也不存資料；訂閱源會自動移除互動表單、保留提示框。
 - 圖片寫成 `![替代文字](檔名 "圖說")`，替代文字不超過 75 個中文字（英文 150 字元）；需要更詳細的描述時，在下一行寫 `[[圖片完整說明：……]]`，會收合在圖片下方。連結一律寫成 `[描述文字](網址)`，不要直接貼網址。
 - 表格要有標題（`<caption>`，只給報讀器讀，同時是捲動區域的名稱）：預設用表格上方最近的標題；表格上方沒有標題，或同一篇有兩張表格會同名時，在表格的上一行寫 `[[表格：標題]]`，否則 `md2article.py` 會停止。第一欄每格都有內容且互不重複時，自動成為列標題（`<th scope="row">`）；判斷不對時寫 `[[表格：標題｜列標題：無]]` 或 `｜列標題：3`（第幾欄）。腳本會印出每張表格的判定。
@@ -132,7 +132,7 @@ git push
 
 - 頁面缺少對應語系的 `<html lang>`（`zh-Hant-TW`／`en`／`ja`）、`<main>`、`<nav aria-label>`、跳到主要內容連結；`<h1>` 不是恰好一個；標題跳級。
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
-- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許文章頁載入本機 `share.js`（頂端的「複製連結」按鈕）、列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
+- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許文章頁載入本機 `share.js`（頂端的「分享」按鈕，複製本文連結）、列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
 - `<img>` 沒有 `alt`，或 `alt` 超過 75 個中文字（英文頁 150 字元，數位部檢測 HM1110103E）：替代文字只寫摘要，詳細描述放在 `</figure>` 後的 `<details class="figure-desc">`（文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`）。
 - `<table>` 沒有非空的 `<caption>` 或欄標題 `<th scope="col">`（文章原稿在表格上一行寫 `[[表格：標題]]`）。
 - `<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」；連結文字直接是網址（數位部檢測 GN1240401E，參考資料請把標題做成連結，原稿寫成 `[描述文字](網址)`，`md2article.py` 遇到裸網址會停止）。

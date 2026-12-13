@@ -88,7 +88,7 @@ LOCALES = {
             "comments_note": '留言需以 GitHub 帳號登入，請先閱讀<a href="{privacy}">隱私說明</a>。',
             "comments_fallback": '留言區沒有出現時，也可以到 <a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a> 閱讀與留言。',
             "comments_error": "留言區沒有載入成功，可能是網路問題，或瀏覽器的內容封鎖功能擋下了 giscus。",
-            "share_copy": "複製連結", "share_done": "已複製本文連結",
+            "share_copy": "分享", "share_copy_sr": "：複製本文連結", "share_done": "已複製本文連結",
             "share_fail": "無法自動複製，請改從瀏覽器的網址列複製。",
         },
         # 選舉視覺化區塊（md2article.py）的介面文字；政黨、狀態、縣市在原稿一律寫中文代號，這裡是顯示用的譯名（中文沒寫即原樣）
@@ -199,7 +199,7 @@ LOCALES = {
             "comments_fallback": ' If the comment section does not appear, you can also read and post comments on '
                                  '<a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a>.',
             "comments_error": "The comment section could not be loaded. This may be a network problem, or a content blocker in your browser may be blocking giscus.",
-            "share_copy": "Copy link", "share_done": "Link to this article copied",
+            "share_copy": "Share", "share_copy_sr": ": copy link to this article", "share_done": "Link to this article copied",
             "share_fail": "Could not copy automatically. Please copy the address from your browser's address bar.",
         },
         "viz": {
@@ -321,7 +321,7 @@ LOCALES = {
             "comments_note": 'コメントには GitHub アカウントが必要です。先に<a href="{privacy}">プライバシーについて</a>をご確認ください。',
             "comments_fallback": 'コメント欄が表示されない場合は、<a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a> でもコメントの閲覧・投稿ができます。',
             "comments_error": "コメント欄を読み込めませんでした。ネットワークの問題か、ブラウザーのコンテンツブロック機能が giscus を遮断している可能性があります。",
-            "share_copy": "リンクをコピー", "share_done": "この記事のリンクをコピーしました",
+            "share_copy": "共有", "share_copy_sr": "：この記事のリンクをコピー", "share_done": "この記事のリンクをコピーしました",
             "share_fail": "自動でコピーできませんでした。ブラウザーのアドレスバーからコピーしてください。",
         },
         "viz": {
@@ -528,12 +528,13 @@ DISCUSSIONS_URL = "https://github.com/ivantw829/asdtw-org/discussions"
 
 
 def share_html(locale: str = DEFAULT_LOCALE) -> str:
-    """文章頁頂端的「複製連結」按鈕（assets/js/share.js 啟用，沒有 JS 時維持 hidden）；md2article.py 與 check.py 共用。
+    """文章頁頂端的「分享」按鈕（assets/js/share.js 啟用，沒有 JS 時維持 hidden）；md2article.py 與 check.py 共用。
+    按下即複製本文連結：畫面只顯示「分享」，visually-hidden 補上動作給報讀器（可及名稱以可見文字開頭，WCAG 2.5.3）。
     複製的是 <link rel="canonical"> 的網址；結果寫進 role="status" 告知報讀器，畫面上以小提示泡顯示。"""
     a = LOCALES[locale]["article"]
     q = lambda k: html.escape(a[k], quote=True)
     return ('        <div class="article-share" data-share hidden>\n'
-            f'          <button type="button" class="share-btn" data-share-copy>{html.escape(a["share_copy"])}</button>\n'
+            f'          <button type="button" class="share-btn" data-share-copy>{html.escape(a["share_copy"])}<span class="visually-hidden">{html.escape(a["share_copy_sr"])}</span></button>\n'
             f'          <p class="share-status" role="status" data-share-status data-done="{q("share_done")}" data-fail="{q("share_fail")}"></p>\n'
             '        </div>')
 

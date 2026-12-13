@@ -1,4 +1,4 @@
-/* 文章頁頂端的「複製連結」按鈕（標記由 authoring/i18n.py 的 share_html() 產生，預設 hidden，有 JS 才顯示）。
+/* 文章頁頂端的「分享」按鈕，按下即複製本文連結（標記由 authoring/i18n.py 的 share_html() 產生，預設 hidden，有 JS 才顯示）。
  * 只在文章頁載入（<head> 以 defer 引用）。複製的是 <link rel="canonical"> 的網址（不帶 .html、不帶查詢字串與錨點）。
  * 隱私：只把網址寫進讀者自己的剪貼簿，不連到任何外部主機、不送出也不儲存資料。
  * 結果寫進 role="status"（報讀器會念出來），畫面上以按鈕下方的小提示泡顯示幾秒；焦點留在按鈕上。

@@ -1082,7 +1082,7 @@ button.cal-day.is-today[aria-pressed="true"]::after { border-color: var(--on-acc
 .tag-sub { background: transparent; color: var(--muted); border-color: var(--line); font-weight: 500; }
 .article-meta { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
 .article-action { margin-top: 0.5rem; font-size: 0.95rem; }
-/* 文章頂端的「複製連結」（i18n.share_html() 產生，assets/js/share.js 啟用）：浮在分類標籤列右側，標題一律從下方開始。
+/* 文章頂端的「分享」按鈕（按下複製本文連結；i18n.share_html() 產生，assets/js/share.js 啟用）：浮在分類標籤列右側，標題一律從下方開始。
    按鈕外觀是小膠囊，以透明的 ::after 把可點範圍上下延伸到 44px（WCAG 2.5.5，同 a.tag）；
    圖示是 assets/img/icons/link.svg，複製成功後換成 check.svg（Feather Icons，MIT），以 mask 裁出、顏色跟著按鈕文字；
    窄螢幕與字級「特大」以上不浮動，自成一列靠右，分類標籤才不會被擠成一字一行 */

@@ -282,7 +282,7 @@ for name, pg in pages.items():
         # 唯一例外：文章頁以 defer 載入留言（comments.js → giscus），見隱私說明
         if is_article and s.get("src") == "/assets/js/comments.js" and "defer" in s:
             continue
-        # 文章頁頂端的「複製連結」（只寫入讀者的剪貼簿，不連外部、不存資料）
+        # 文章頁頂端的「分享」按鈕，複製本文連結（只寫入讀者的剪貼簿，不連外部、不存資料）
         if is_article and s.get("src") == "/assets/js/share.js" and "defer" in s:
             continue
         # 內嵌頭像框合成器的文章頁（只在本機 Canvas 合成，不連外部、不存資料）
@@ -884,7 +884,7 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
     if '<script src="/assets/js/share.js" defer></script>' not in raw:
         err(name, '缺少複製連結程式 <script src="/assets/js/share.js" defer></script>（接在 comments.js 後）')
     if f'<div class="article-head">\n{I.share_html(loc)}\n' not in raw:
-        err(name, "文章頂端的複製連結按鈕必須緊接在 <div class=\"article-head\"> 後，且與 i18n.py 的 share_html() 一致")
+        err(name, "文章頂端的分享按鈕必須緊接在 <div class=\"article-head\"> 後，且與 i18n.py 的 share_html() 一致")
     if f'data-comments data-term="{slug}"' not in raw or "data-comments-mount" not in raw:
         err(name, f'缺少留言區 <section class="comments" … data-comments data-term="{slug}">（含 data-comments-mount）')
     # 留言區的提醒、後備連結（giscus 載入不了時仍可到 GitHub Discussions）與載入失敗訊息：文字來自 i18n.py
