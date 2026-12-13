@@ -856,7 +856,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
         "OG_IMAGE": L.og_url(a["slug"], LOC), "OG_ALT": e(L.og_alt(a["title"], LOC)), "DATE": a["date"],
         "ARTICLE_METAS": "\n".join(metas), "EXTRA_SCRIPTS": extra_scripts, "LDJSON": ldjson(a), "SLUG": a["slug"],
         "PREFS": shared["prefs"], "HEADER": shared["header"], "FOOTER": shared["footer"],
-        "TAGS": tags, "LEAD": e(lead), "META": meta, "ACTION": action, "TRANSLATION_NOTE": note, "DRAFT_NOTE": draft,
+        "SHARE": I.share_html(LOC), "TAGS": tags, "LEAD": e(lead), "META": meta, "ACTION": action, "TRANSLATION_NOTE": note, "DRAFT_NOTE": draft,
         "BODY": body, "SOURCES": src,
         "COMMENTS_TITLE": e(S("comments")),
         "COMMENTS_NOTE": I.comments_note_html(LOC),

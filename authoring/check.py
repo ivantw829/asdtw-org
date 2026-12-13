@@ -282,6 +282,9 @@ for name, pg in pages.items():
         # 唯一例外：文章頁以 defer 載入留言（comments.js → giscus），見隱私說明
         if is_article and s.get("src") == "/assets/js/comments.js" and "defer" in s:
             continue
+        # 文章頁頂端的「複製連結」（只寫入讀者的剪貼簿，不連外部、不存資料）
+        if is_article and s.get("src") == "/assets/js/share.js" and "defer" in s:
+            continue
         # 內嵌頭像框合成器的文章頁（只在本機 Canvas 合成，不連外部、不存資料）
         if is_article and s.get("src") == "/assets/js/avatar-frame.js" and "defer" in s and "data-avatar-frame" in raw:
             continue
@@ -295,8 +298,8 @@ for name, pg in pages.items():
         if name.split("/")[-1] == "actions.html" and s.get("src") == "/assets/js/actions-calendar.js" and "defer" in s:
             continue
         if s.get("src") != "/assets/js/prefs.js":
-            err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js 與 "
-                      f"/assets/js/avatar-frame.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js，"
+            err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js、"
+                      f"/assets/js/share.js 與 /assets/js/avatar-frame.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js，"
                       f"名錄頁另可 defer 載入 /assets/js/directory-filter.js，"
                       f"行動紀錄頁另可 defer 載入 /assets/js/actions-calendar.js）（發現：{s}）")
     if "data-article-filter" in raw and '<script src="/assets/js/article-filter.js" defer></script>' not in raw:
@@ -878,6 +881,10 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
         err(name, "缺少上一篇／下一篇的 articlenav 標記")
     if '<script src="/assets/js/comments.js" defer></script>' not in raw:
         err(name, '缺少留言程式 <script src="/assets/js/comments.js" defer></script>（接在 prefs.js 後）')
+    if '<script src="/assets/js/share.js" defer></script>' not in raw:
+        err(name, '缺少複製連結程式 <script src="/assets/js/share.js" defer></script>（接在 comments.js 後）')
+    if f'<div class="article-head">\n{I.share_html(loc)}\n' not in raw:
+        err(name, "文章頂端的複製連結按鈕必須緊接在 <div class=\"article-head\"> 後，且與 i18n.py 的 share_html() 一致")
     if f'data-comments data-term="{slug}"' not in raw or "data-comments-mount" not in raw:
         err(name, f'缺少留言區 <section class="comments" … data-comments data-term="{slug}">（含 data-comments-mount）')
     # 留言區的提醒、後備連結（giscus 載入不了時仍可到 GitHub Discussions）與載入失敗訊息：文字來自 i18n.py
@@ -997,12 +1004,13 @@ for script, what in (("build-shared.py", "共用區塊"), ("build-lists.py", "�
     if r.returncode:
         err(script, (r.stderr.strip() or f"{what}過期") + "")
 
-# 分類篩選、名錄篩選、行動月曆與頭像框合成程式不得連外、不得存資料（隱私說明沒有揭露）
+# 分類篩選、名錄篩選、行動月曆、頭像框合成與複製連結程式不得連外、不得存資料（隱私說明沒有揭露）
 for _rel_js, _what_js in (
     ("assets/js/article-filter.js", "分類篩選程式"),
     ("assets/js/directory-filter.js", "名錄篩選程式"),
     ("assets/js/actions-calendar.js", "行動月曆程式"),
     ("assets/js/avatar-frame.js", "頭像框合成程式"),
+    ("assets/js/share.js", "複製連結程式"),
 ):
     _fjs = ROOT / _rel_js
     if _fjs.exists() and re.search(r"https?://|fetch\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie", _fjs.read_text(encoding="utf-8")):

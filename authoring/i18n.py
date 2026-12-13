@@ -1,6 +1,8 @@
 """多語系（i18n）共用定義。build-shared／build-lists／build-members／build-sitemap／check 都從這裡讀，
 語系代碼、站名、分類譯名、日期與人數格式只有這一份。"""
 
+import html
+
 DEFAULT_LOCALE = "zh"
 LOCALE_ORDER = ("zh", "en", "ja")
 # 頁首主要導覽的頁面（每頁導覽有 aria-current="page" 指向自己）
@@ -86,6 +88,8 @@ LOCALES = {
             "comments_note": '留言需以 GitHub 帳號登入，請先閱讀<a href="{privacy}">隱私說明</a>。',
             "comments_fallback": '留言區沒有出現時，也可以到 <a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a> 閱讀與留言。',
             "comments_error": "留言區沒有載入成功，可能是網路問題，或瀏覽器的內容封鎖功能擋下了 giscus。",
+            "share_copy": "複製連結", "share_done": "已複製本文連結",
+            "share_fail": "無法自動複製，請改從瀏覽器的網址列複製。",
         },
         # 選舉視覺化區塊（md2article.py）的介面文字；政黨、狀態、縣市在原稿一律寫中文代號，這裡是顯示用的譯名（中文沒寫即原樣）
         "viz": {
@@ -195,6 +199,8 @@ LOCALES = {
             "comments_fallback": ' If the comment section does not appear, you can also read and post comments on '
                                  '<a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a>.',
             "comments_error": "The comment section could not be loaded. This may be a network problem, or a content blocker in your browser may be blocking giscus.",
+            "share_copy": "Copy link", "share_done": "Link to this article copied",
+            "share_fail": "Could not copy automatically. Please copy the address from your browser's address bar.",
         },
         "viz": {
             "seats": "{p}: {c} seats", "seats_one": "{p}: {c} seat", "votes": "{v} votes", "progress": "Counted: {p}",
@@ -315,6 +321,8 @@ LOCALES = {
             "comments_note": 'コメントには GitHub アカウントが必要です。先に<a href="{privacy}">プライバシーについて</a>をご確認ください。',
             "comments_fallback": 'コメント欄が表示されない場合は、<a href="{discussions}" target="_blank" rel="noopener">GitHub Discussions{ext}</a> でもコメントの閲覧・投稿ができます。',
             "comments_error": "コメント欄を読み込めませんでした。ネットワークの問題か、ブラウザーのコンテンツブロック機能が giscus を遮断している可能性があります。",
+            "share_copy": "リンクをコピー", "share_done": "この記事のリンクをコピーしました",
+            "share_fail": "自動でコピーできませんでした。ブラウザーのアドレスバーからコピーしてください。",
         },
         "viz": {
             "seats": "{p} {c}議席", "seats_one": "{p} {c}議席", "votes": "{v}票", "progress": "開票 {p}",
@@ -517,6 +525,17 @@ def fmt_external_suffix(locale: str = DEFAULT_LOCALE) -> str:
 
 # 留言存放的地方（giscus 對應的 GitHub Discussions）：留言區載入不了時的後備連結
 DISCUSSIONS_URL = "https://github.com/ivantw829/asdtw-org/discussions"
+
+
+def share_html(locale: str = DEFAULT_LOCALE) -> str:
+    """文章頁頂端的「複製連結」按鈕（assets/js/share.js 啟用，沒有 JS 時維持 hidden）；md2article.py 與 check.py 共用。
+    複製的是 <link rel="canonical"> 的網址；結果寫進 role="status" 告知報讀器，畫面上以小提示泡顯示。"""
+    a = LOCALES[locale]["article"]
+    q = lambda k: html.escape(a[k], quote=True)
+    return ('        <div class="article-share" data-share hidden>\n'
+            f'          <button type="button" class="share-btn" data-share-copy>{html.escape(a["share_copy"])}</button>\n'
+            f'          <p class="share-status" role="status" data-share-status data-done="{q("share_done")}" data-fail="{q("share_fail")}"></p>\n'
+            '        </div>')
 
 
 def comments_note_html(locale: str = DEFAULT_LOCALE) -> str:
