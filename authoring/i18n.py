@@ -431,6 +431,11 @@ def page_href(locale: str, page: str) -> str:
     return LOCALES[locale]["prefix"] + url_path(page)
 
 
+def manifest_href(locale: str) -> str:
+    """該語系的 Web App Manifest（可安裝到手機主畫面）；每頁 <head> 的 <link rel="manifest"> 指向它。"""
+    return LOCALES[locale]["prefix"] + "/manifest.webmanifest"
+
+
 def page_url(base: str, locale: str, page: str) -> str:
     return f"{base}{page_href(locale, page)}"
 

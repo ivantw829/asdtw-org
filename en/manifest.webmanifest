@@ -1,0 +1,33 @@
+{
+  "id": "/en/",
+  "name": "Formosa Autistic Commune",
+  "short_name": "Formosa Autistic Commune",
+  "description": "Formosa Autistic Commune is a Discord-based mutual aid and advocacy community centered on disabled and LGBTQ+ people. We also join social movements in person.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f6ec",
+  "theme_color": "#f8f6ec",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

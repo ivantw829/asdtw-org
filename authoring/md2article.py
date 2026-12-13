@@ -850,7 +850,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     rep = {
         "TITLE": e(a["title"]), "PAGE_TITLE": e(L.page_title(a["title"], LOC)), "SUMMARY": e(a["summary"]),
         "URL": L.article_url(a["slug"], LOC), "ALTERNATES": "",
-        "HTML_LANG": info["html_lang"], "OG_LOCALE": info["og_locale"], "SITE_NAME": e(info["site_name"]),
+        "HTML_LANG": info["html_lang"], "MANIFEST": I.manifest_href(LOC), "OG_LOCALE": info["og_locale"], "SITE_NAME": e(info["site_name"]),
         "FEED_TITLE": e(S("feed")), "SKIP": e(info["skip_link"]), "NAV_LABEL": e(S("nav")),
         "ROBOTS": "noindex,follow" if a.get("draft") else "index,follow,max-image-preview:large",
         "OG_IMAGE": L.og_url(a["slug"], LOC), "OG_ALT": e(L.og_alt(a["title"], LOC)), "DATE": a["date"],

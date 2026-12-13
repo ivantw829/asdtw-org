@@ -174,6 +174,11 @@ def seo_checks(name: str, pg: Page) -> None:
     for _, href in rels:
         if not href or not href.startswith("/") or not (ROOT / href.lstrip("/")).exists():
             err(name, f"圖示檔案不存在：{href}")
+    # Web App Manifest（安裝到手機主畫面）：指向該語系的 manifest，第 5 節檢查檔案內容
+    mani = [a.get("href") for x, a in pg.tags if x == "link" and a.get("rel") == "manifest"]
+    want_mani = I.manifest_href(I.locale_of(name))
+    if mani != [want_mani]:
+        err(name, f'需要恰好一個 <link rel="manifest" href="{want_mani}">（目前 {mani}）')
     # JSON-LD
     if name == "404.html":
         return
@@ -624,9 +629,47 @@ else:
         err("assets/img/og.jpg", f"尺寸必須是 1200×630（目前 {size}）")
     if og.stat().st_size > 300 * 1024:
         err("assets/img/og.jpg", "檔案超過 300KB，請壓縮")
-for f in ("assets/img/favicon.svg", "assets/img/apple-touch-icon.png", "assets/img/icon-192.png", "favicon.ico"):
+for f in ("assets/img/favicon.svg", "assets/img/apple-touch-icon.png", "assets/img/icon-192.png", "assets/img/icon-512.png", "favicon.ico"):
     if not (ROOT / f).exists():
         err(f, "不存在（網站圖示來自品牌識別交件，請從交件包的 04_網站圖示 複製）")
+
+# Web App Manifest：三語各一份（/manifest.webmanifest、/en/…、/ja/…），只放站名、配色與品牌圖示；
+# 不搭配 service worker（不在訪客裝置快取內容，隱私說明不必改）
+_theme = re.search(r'<meta name="theme-color" content="([^"]+)">', (ROOT / "index.html").read_text(encoding="utf-8"))
+for code, info in I.LOCALES.items():
+    rel_m = I.manifest_href(code).lstrip("/")
+    try:
+        mf = json.loads((ROOT / rel_m).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        err(rel_m, f"不存在或不是合法 JSON：{e}")
+        continue
+    home = info["prefix"] + "/"
+    want = {"id": home, "start_url": home, "scope": "/", "display": "standalone",
+            "name": info["site_name"], "lang": info["html_lang"],
+            "theme_color": _theme and _theme.group(1), "background_color": _theme and _theme.group(1)}
+    for key, val in want.items():
+        if mf.get(key) != val:
+            err(rel_m, f"{key} 應為 {val!r}（目前 {mf.get(key)!r}）")
+    if not mf.get("short_name") or not mf.get("description"):
+        err(rel_m, "缺少 short_name 或 description")
+    got = set()
+    for ic in mf.get("icons", []):
+        src = ic.get("src", "")
+        fp = ROOT / src.lstrip("/")
+        if not src.startswith("/") or not fp.is_file():
+            err(rel_m, f"圖示檔案不存在：{src}")
+            continue
+        head = fp.read_bytes()[:24]
+        if head[:8] != b"\x89PNG\r\n\x1a\n" or ic.get("type") != "image/png":
+            err(rel_m, f"圖示必須是 PNG：{src}")
+            continue
+        w, h = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+        if ic.get("sizes") != f"{w}x{h}" or w != h:
+            err(rel_m, f"{src} 的 sizes 應為實際尺寸 {w}x{h}（目前 {ic.get('sizes')!r}）")
+        got.add((w, ic.get("purpose", "any")))
+    for need in ((192, "any"), (512, "any"), (512, "maskable")):
+        if need not in got:
+            err(rel_m, f"缺少 {need[0]}×{need[0]}、purpose {need[1]!r} 的圖示（Android 安裝條件）")
 
 # 文章圖片：只收 webp／svg，單檔 ≤300KB（md2article.py 轉檔時會壓，直接放進來的檔案在這裡把關），寬度 ≤2000
 for f in sorted((ROOT / "assets/img/articles").rglob("*")):
