@@ -828,6 +828,8 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
 .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; text-align: center; }
 .cal-weekdays { margin-bottom: 0.375rem; padding-bottom: 0.375rem; border-bottom: 0.0625rem solid var(--line); font-size: min(0.8125rem, 5cqi); color: var(--muted); }
 .cal-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; min-height: 2.75rem; border-radius: 0.625rem; font-size: min(1rem, 6cqi); font-variant-numeric: tabular-nums; line-height: 1.2; }
+/* 日期格最寬 2.75rem 並置中：手機上一欄比 44px 寬時，按鈕與「今天」外框維持方形，不被拉成扁長條 */
+.cal-day { justify-self: center; width: 100%; max-width: 2.75rem; }
 span.cal-day { color: var(--muted); }
 /* 窄螢幕七欄放不下 2.75rem 見方的按鈕：寬度可縮（高度維持 2.75rem），不讓月曆撐出版心（WCAG 1.4.10） */
 button.cal-day { min-width: 0; padding: 0; background: var(--accent-soft); font-weight: 700; }
