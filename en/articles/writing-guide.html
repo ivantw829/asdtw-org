@@ -180,6 +180,11 @@
       </div>
       <div class="prose">
 
+        <div class="article-download">
+          <p>Want AI to help check your draft? Download this writing guide as a Markdown file (in Chinese) and give it to an AI together with your draft, so it can check the draft item by item against this site’s format, typography, editorial rules and accessibility standards.</p>
+          <p><a class="btn" href="https://hackmd.io/@ivantw829/Bk-fXMExQe/download" target="_blank" rel="noopener">Download the writing guide (Markdown, in Chinese)<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        </div>
+
         <p>This guide is for writers who want to publish on this site. Write your manuscript in Markdown in HackMD, then share the public link in a Discord ticket. The site administrator will convert it to a web page, create a social preview image, and publish it. You do not need to know programming or GitHub.</p>
 
         <p>Following the format and rules below reduces the need for revisions. Ask the administrator whenever you are unsure; do not guess.</p>
@@ -205,7 +210,7 @@
           <li>Choose a category and topic.</li>
           <li>Write the manuscript in HackMD using the "Manuscript Format" below.</li>
           <li>Review it against the pre-submission checklist.</li>
-          <li>Make the HackMD link public and submit a ticket in the Discord <strong>#report-tickets</strong> channel.</li>
+          <li>Make the HackMD link public and submit a ticket in the Discord <strong>#回報工單</strong> (report tickets) channel.</li>
           <li>The administrator converts the manuscript, previews it, confirms it, and publishes it.</li>
         </ol>
 
@@ -276,18 +281,18 @@ Body text……</code></pre>
             <tr><th scope="row">Minor heading</th><td><code>### Heading</code> (must follow a major heading)</td></tr>
             <tr><th scope="row">Subminor heading</th><td><code>#### Heading</code> (must follow a minor heading)</td></tr>
             <tr><th scope="row">Bold emphasis</th><td><code>**Emphasis**</code></td></tr>
-            <tr><th scope="row">Inline code</th><td>`<code> </code>command or syntax<code> </code>`</td></tr>
-            <tr><th scope="row">Code block</th><td>A single <code> </code>`<code> </code> line above and below, with code or configuration between them</td></tr>
+            <tr><th scope="row">Inline code</th><td><code>`command or syntax`</code> (one backtick before and after; use it for commands, setting names or syntax)</td></tr>
+            <tr><th scope="row">Code block</th><td>A line containing only <code>```</code> above and below, with multiple lines of code or configuration between them</td></tr>
             <tr><th scope="row">Unordered list</th><td>Start each item with <code>- </code></td></tr>
             <tr><th scope="row">Ordered list</th><td>Start items with <code>1. </code>, <code>2. </code>, and so on</td></tr>
-            <tr><th scope="row">Link</th><td><code>[Text](https://example.com)</code></td></tr>
-            <tr><th scope="row">Quotation</th><td>Start each line with <code>&gt; </code>; add <code>&gt; — Source</code> on the final line if needed</td></tr>
+            <tr><th scope="row">Link</th><td><code>[Text](https://example.com)</code>; external links are automatically marked as opening in a new tab, so you do not need to add this yourself</td></tr>
+            <tr><th scope="row">Quotation</th><td>Start each line with <code>&gt; </code>; add <code>&gt; — Source</code> on the final line if needed (use the em dash —)</td></tr>
             <tr><th scope="row">Table</th><td>Start and end each row with an ASCII <code>|</code>, and separate columns with <code>|</code>; use <code>---</code> in every cell of the separator row</td></tr>
             <tr><th scope="row">Note box</th><td><code>[[提示框：Title]]</code>, followed by content until the next blank line</td></tr>
             <tr><th scope="row">Quote card</th><td><code>[[金句：A memorable sentence]]</code></td></tr>
-            <tr><th scope="row">Table of contents</th><td>Add <code>[[目錄]]</code> before the first major heading</td></tr>
+            <tr><th scope="row">Table of contents</th><td>Add <code>[[目錄]]</code> before the first major heading; it automatically lists all major headings</td></tr>
             <tr><th scope="row">Horizontal rule</th><td>A standalone <code>---</code> line</td></tr>
-            <tr><th scope="row">Diagram</th><td>Paste an image into HackMD and replace the bracketed text with complete alt text</td></tr>
+            <tr><th scope="row">Diagram</th><td>Paste an image into HackMD and replace the bracketed text with an image description; it must not be left blank</td></tr>
             <tr><th scope="row">References</th><td>End with <code>## References</code> followed by <code>1. </code>, <code>2. </code>, and so on</td></tr>
           </tbody>
         </table>
@@ -297,20 +302,20 @@ Body text……</code></pre>
 
         <ul>
           <li>Write each paragraph on one line. Pressing Enter inside a paragraph splits it. Leave a blank line between paragraphs.</li>
-          <li>Do not skip heading levels. Start with <code>##</code>; do not use <code>#</code>. Do not place <code>###</code> without a preceding <code>##</code>.</li>
+          <li>Do not skip heading levels. The article title is already the top level, so the body starts with <code>##</code>; do not use <code>#</code>.</li>
           <li>Use only one list level. Split complex items into headings with lists, or use a table.</li>
-          <li>Use HTTPS for external links. Write site paths beginning with <code>/</code>, such as <code>/about</code>.</li>
+          <li>Always use HTTPS for links. Write pages on this site as paths beginning with <code>/</code>, such as <code>/about</code>.</li>
           <li>Do not surround a standalone link with text or punctuation. The page will expand its touch area automatically.</li>
           <li>If several links share the same visible text but lead to different destinations, add quoted context after the URL, for example <code>[Full text](https://example.com "Fazel et al. (2009)")</code>. The context is spoken by assistive technology only and distinguishes identical link labels.</li>
-          <li>Re-drawn diagrams may be pasted into HackMD or sent to the ticket as PNG, JPG, or WebP originals. Do not hotlink or reuse images from other websites.</li>
-          <li>Alt text belongs inside the brackets. Write a complete sentence, and mark the diagram as “Diagram” when appropriate. To keep a short visible caption separate from longer alt text, use a Markdown image with detailed alt text and a short quoted caption, so assistive technology does not read the same information twice.</li>
+          <li>Diagrams may be pasted directly into HackMD, or you can send the original files (PNG, JPG or WebP) to the ticket; the administrator will download and convert them. Do not link to images on other websites.</li>
+          <li>The text inside the image’s square brackets is the “alt text” read by screen readers. Write it as complete sentences, so that people who cannot see the image know what it shows. If you do not write a separate caption, this text is also displayed below the image. To show only a short caption below the image and keep screen readers from reading the same thing twice, add a space after the URL followed by a caption in ASCII quotation marks: <code>![示意圖：full description of the image](image URL "示意圖：short caption")</code>.</li>
         </ul>
 
-        <p>HackMD may display <code>[[提示框]]</code>, <code>[[金句]]</code>, and <code>[[目錄]]</code> as literal text. That is normal; the website converter replaces them with page components.</p>
+        <p>HackMD’s preview does not recognize <code>[[提示框]]</code>, <code>[[金句]]</code>, and <code>[[目錄]]</code> and shows them as plain text. That is normal; when the manuscript is converted into a web page, they become the corresponding components.</p>
 
         <h2 id="s5">Typography and Language</h2>
 
-        <p>Use Traditional Chinese and Taiwan usage across the site. Keep the tone serious and formal. For the English and Japanese translations, follow equivalent professional and accessible style.</p>
+        <p>Use Traditional Chinese and Taiwan usage across the site. Keep the tone serious and formal.</p>
 
         <div class="table-wrap" role="region" aria-labelledby="tbl-4" tabindex="0">
         <table>
@@ -318,11 +323,11 @@ Body text……</code></pre>
           <thead><tr><th scope="col">Rule</th><th scope="col">Correct</th><th scope="col">Incorrect</th></tr></thead>
           <tbody>
             <tr><th scope="row">Full-width punctuation</th><td>今天，我們出發。</td><td>今天,我們出發.</td></tr>
-            <tr><th scope="row">Quotation marks</th><td>她說「我聽到『加油』了」</td><td>她說“我聽到‘加油’了”</td></tr>
+            <tr><th scope="row">Quotation marks: 「」, with 『』 for quotes within quotes</th><td>她說「我聽到『加油』了」</td><td>她說“我聽到‘加油’了”</td></tr>
             <tr><th scope="row">Spaces around English and numerals</th><td>第 17 屆高雄同志大遊行在 Discord 公告</td><td>第17屆高雄同志大遊行在Discord公告</td></tr>
             <tr><th scope="row">No extra spaces around full-width punctuation</th><td>使用 Discord。</td><td>使用 Discord 。</td></tr>
             <tr><th scope="row">Date format</th><td>2026 年 12 月 5 日（六）</td><td>2026/12/5</td></tr>
-            <tr><th scope="row">Titles of books or films</th><td>《自閉者的面具》</td><td>自閉者的面具</td></tr>
+            <tr><th scope="row">Titles: 《》 for books and films, 〈〉 for articles</th><td>《自閉者的面具》</td><td>自閉者的面具</td></tr>
           </tbody>
         </table>
         </div>
@@ -330,23 +335,23 @@ Body text……</code></pre>
         <p>Please also observe these conventions:</p>
 
         <ul>
-          <li>Write the complete community name, “Formosa Autistic Commune,” on first mention, then use “the community” thereafter.</li>
-          <li>Describe eligibility using the “people affected come first” principle: welcome disabled people of every level and people of every gender and sexual orientation. Able-bodied people and heterosexual people may join, but the needs of affected people take priority; do not say they are unwelcome.</li>
-          <li>When quoting community order, reproduce the <a href="/about#order">Community Order</a> exactly rather than rewriting it.</li>
-          <li>Explain foreign proper names in context on first appearance.</li>
+          <li>Write the community’s full name, “福爾摩沙自閉大公社” (Formosa Autistic Commune), on first mention; after that you may write “本社群” (“this community”).</li>
+          <li>When describing who is welcome, use the “people directly affected come first” wording: able-bodied and heterosexual people may join, but the needs of affected people take priority; do not say they are unwelcome.</li>
+          <li>When mentioning community order, quote the original text of <a href="/about#order">Community Order</a> on the About page exactly rather than rewriting it into other rules.</li>
+          <li>On the first appearance of a foreign-language proper name, you may give a Chinese translation or a brief explanation in parentheses.</li>
         </ul>
 
         <h2 id="s6">Editorial Rules</h2>
 
-        <p>The following four principles are mandatory; manuscripts that violate them will be returned for revision. The remaining rules are recommendations.</p>
+        <p>The first four items below are this site’s editorial principles; manuscripts that do not follow them will be returned for revision. The last three are writing recommendations.</p>
 
         <ul>
           <li>Write only about the community’s own participation. If an activity involves another organization, describe only what this community did and do not speak on behalf of the other organization.</li>
-          <li>Do not add photographs or member lists, including event photos, group photos, or members’ Discord nicknames. A pseudonym used as the author name is allowed.</li>
-          <li>Re-draw explanatory images as diagrams. Do not use screenshots from the administrator or members. Diagrams must not show real members’ choices, portraits, or party names, and captions must say “Diagram.”</li>
+          <li>Event photos and group photos may be included, but faces and other features that could identify individuals must be blurred first. Do not list members or include members’ Discord nicknames, except for a pen name used as the author’s byline.</li>
+          <li>Re-draw explanatory images as diagrams. Do not use screenshots from the administrator or members. Diagrams must not show real members’ choices, portraits, or party names, and captions must say “示意圖” (Diagram).</li>
           <li>Do not invent facts. Dates, attendance numbers, locations, and experiences require evidence. If uncertain, omit the detail or ask the administrator. Do not supply missing information, such as a location.</li>
           <li>Cite sources. Put important arguments and data in “References,” and keep quotations short rather than copying large passages.</li>
-          <li>Protect identifiable personal information, such as real names, schools, medical history, or contact details. Obtain consent before writing someone’s experience and remove identifying details.</li>
+          <li>Do not include information that could identify individuals, such as real names, schools, medical history, or contact details. Obtain consent before writing someone’s experience and remove identifying details.</li>
           <li>Articles published under the community name represent the whole community. Write personal views under the author’s name.</li>
         </ul>
 
@@ -357,12 +362,12 @@ Body text……</code></pre>
         <ul>
           <li>Split very long sentences. Limit a paragraph to roughly three or four sentences.</li>
           <li>Lead with the conclusion. State what the reader should know or do in the opening paragraph.</li>
-          <li>Use descriptive headings. Screen-reader users often navigate by heading, so each heading should make sense on its own.</li>
+          <li>Use descriptive headings. Screen-reader users often navigate by heading, so each heading should make sense on its own; do not just write “Other.”</li>
           <li>Use explicit link text, such as <a href="/about">Joining the Community</a>, rather than “click here,” “more,” or “read more.”</li>
           <li>Images are supplemental. The same information must appear in the body text, and captions should be complete sentences.</li>
-          <li>Do not rely on a single sensory cue, such as “the red text on the right.”</li>
+          <li>Do not rely only on color, position or emoji to convey meaning; for example, do not write “see the red text on the right.”</li>
           <li>For trauma-related content, use a note box at the beginning to explain possible triggers such as self-harm or violence, allowing readers to choose whether to continue.</li>
-          <li>Expand abbreviations on first use, for example “Autism Spectrum Disorder (ASD).”</li>
+          <li>Expand abbreviations on first use, for example “autism spectrum (ASD).”</li>
         </ul>
 
         <h2 id="s8">Submission Process</h2>
@@ -392,19 +397,19 @@ Body text……</code></pre>
         <h3>Submit the link</h3>
 
         <ol>
-          <li>Enter the Discord <strong>#report-tickets</strong> channel.</li>
-          <li>Click “Open Ticket” in the OuO BOT customer-service menu.</li>
+          <li>Enter the Discord <strong>#回報工單</strong> (report tickets) channel.</li>
+          <li>Click “開啟工單” (Open Ticket) in the OuO BOT customer-service menu.</li>
           <li>Post the title, category, and HackMD link in the private thread. Open one ticket per article. Original diagram files may be attached to the ticket.</li>
           <li>After the administrator converts and previews the article, they will respond in the ticket. Make revisions directly in the same HackMD manuscript.</li>
         </ol>
 
         <figure class="figure">
           <img src="/assets/img/articles/writing-guide/ticket-submit.webp" alt="Diagram: three steps to open a Discord ticket and post the title, category, and HackMD link. Full description below the image." loading="lazy" decoding="async" width="1600" height="1344">
-          <figcaption>Diagram: In Discord report-tickets, open a ticket and post the title, category, and HackMD link in the private thread.</figcaption>
+          <figcaption>Diagram: In the Discord #回報工單 channel, open a ticket and post the title, category, and HackMD link in the private thread.</figcaption>
         </figure>
         <details class="figure-desc">
           <summary>Full image description<span class="visually-hidden"> (image 2)</span></summary>
-          <p>Diagram: Three steps for submitting a link through a Discord ticket. Step 1: Enter the report-tickets channel. Step 2: Click Open Ticket in the OuO BOT customer-service menu. Step 3: Post the title, category, and HackMD link in the private thread; the side note says to open one ticket per article and revise the same manuscript if needed.</p>
+          <p>Diagram: Three steps for submitting a link through a Discord ticket. Step 1: Enter the #回報工單 channel. Step 2: Click 開啟工單 (Open Ticket) in the OuO BOT customer-service menu. Step 3: Post the title, category, and HackMD link in the private thread; the side note says to open one ticket per article and revise the same manuscript if needed.</p>
         </details>
 
         <h3>Article license</h3>
@@ -418,10 +423,10 @@ Body text……</code></pre>
         <ul>
           <li>[ ] The category is one of the four established categories, and the article has 1–3 tags.</li>
           <li>[ ] The body starts with <code>##</code>, and headings do not skip levels.</li>
-          <li>[ ] Each paragraph is one line, lists have only one level, and unsupported syntax is not used.</li>
+          <li>[ ] Each paragraph is one line, and lists have only one level.</li>
           <li>[ ] Full-width punctuation and 「」 quotation marks are used, with spaces between Traditional Chinese and English or numerals.</li>
           <li>[ ] Links are HTTPS links, describe their destinations clearly, and identical link labels are disambiguated with quoted context.</li>
-          <li>[ ] There are no photographs, screenshots, or member lists, and diagram captions say “Diagram.”</li>
+          <li>[ ] Faces in event photos are blurred, there are no screenshots or member lists, and diagram captions say “示意圖” (Diagram).</li>
           <li>[ ] The article writes only about the community’s own participation and contains no identifiable personal information.</li>
           <li>[ ] Dates and numerical facts have been verified, and citations include sources.</li>
           <li>[ ] The HackMD link opens in a private or incognito browser window.</li>

@@ -51,7 +51,7 @@
       },
       "ja": {
         "title": "投稿ガイド：このサイトの記事を書く方法",
-        "summary": "福爾摩沙自閉大公社のウェブサイトへ記事を投稿する人向けに、分類、原稿形式、Markdown、表記、内容規則、アクセシブルな執筆、HackMD、Discordでの投稿方法を説明します。",
+        "summary": "フォルモサ自閉大公社のウェブサイトへ記事を投稿する人向けに、分類、原稿形式、Markdown、表記、内容規則、アクセシブルな執筆、HackMD、Discordでの投稿方法を説明します。",
         "tags": [
           "投稿",
           "執筆ガイド"
@@ -76,7 +76,7 @@
     "translations": {
       "en": {
         "title": "Legal Reminders Before and After the Nine-in-One Vote: Poll Blackout and No Election-Day Campaigning",
-        "summary": "Voting is on November 28. From November 18 you may not publish, share or comment on election polls, and on election day you may not campaign for anyone.",
+        "summary": "Voting is on November 28. From November 18 you may not publish, share or comment on polls; on election day you may not campaign. Discord, LINE, Threads count.",
         "tags": [
           "Elections",
           "Law"
@@ -122,7 +122,7 @@
       },
       "ja": {
         "title": "賴永承さんの髪型規制訴訟を振り返る",
-        "summary": "賴永承さんは常備兵役の軍事訓練中、自費での散髪を 7 回求められました。軍の髪型基準には法律上の授権がなく、男女で基準が異なるのは平等原則にも反すると主張して国家賠償訴訟を起こしましたが、一審・二審とも敗訴しました。後に続く憲法訴訟の背景として、訴訟の経過と裁判所の判断を振り返ります。",
+        "summary": "賴永承さんは常備兵役の軍事訓練中、自費での散髪を7回求められました。軍の髪型基準には法律上の授権がなく、男女で基準が異なるのは平等原則にも反すると主張して国家賠償訴訟を起こしましたが、一審・二審とも敗訴しました。後に続く憲法訴訟の背景として、訴訟の経過と裁判所の判断を振り返ります。",
         "tags": [
           "兵役",
           "髪型規制",
@@ -157,7 +157,7 @@
       },
       "ja": {
         "title": "フォルモサ自閉大公社、2026年高雄プライドへの参加が決定",
-        "summary": "第17回高雄プライドが2026年12月5日（土）に塩埕で開かれ、フォルモサ自閉大公社は紫チームとして参加することが決まりました。パレードの情報、交通と道の状況、参加する社員の登録方法、出発前の準備をまとめます。",
+        "summary": "第17回高雄プライドが2026年12月5日（土）に塩埕で開かれ、フォルモサ自閉大公社は紫チームとして参加することが決まりました。パレードの情報、交通と道の状況、参加するメンバーの登録方法、出発前の準備をまとめます。",
         "tags": [
           "プライドパレード",
           "行動"
@@ -205,7 +205,7 @@
       },
       "ja": {
         "title": "投票日は一日中、選挙運動禁止：選挙罷免法第56条第2号のまとめ",
-        "summary": "11月28日の統一地方選挙（九合一選挙）の投票日は、午前0時から誰であっても候補者、政党、リコール案への支持を呼びかけてはいけません。FacebookやLINEグループ、Discordも対象です。選挙罷免法第56条第2号の条文、2023年改正後の罰則、対象となる範囲と、実際に処罰された事例をまとめます。",
+        "summary": "11月28日の統一地方選挙（九合一選挙）の投票日は午前0時から、誰も候補者、政党、リコール案への支持を呼びかけてはいけません。Facebook、IG、Threads、LINEグループ、Discordも対象です。選挙罷免法第56条第2号の条文、2023年改正後の罰則、中央選挙委員会が示す範囲、実際の処罰事例をまとめます。",
         "tags": [
           "選挙",
           "法律"
@@ -230,7 +230,7 @@
     "translations": {
       "en": {
         "title": "2026 Nine-in-One Election Results: Mayors, the Nuclear Referendum and Taiwan Go Go Front Candidates",
-        "summary": "Results after counting ended on November 29: KMT 11 and DPP 10 mayors and magistrates, five races heading to recounts, and the nuclear referendum passed.",
+        "summary": "Results after counting ended on November 29: KMT 11 and DPP 10 mayors and magistrates, recount requests in five races, and the nuclear referendum passed.",
         "tags": [
           "Elections",
           "Vote count"
@@ -240,7 +240,7 @@
       },
       "ja": {
         "title": "2026年統一地方選挙（九合一選挙）開票まとめ：県市長、原発住民投票と前進陣線候補者の結果",
-        "summary": "11月29日未明に開票がすべて終わった後のまとめです。県市長は国民党11、民進党10、無所属1で、雲林・花蓮県長選など5選挙区が再集計に入りました。議員は国民党341、民進党309議席で、原発住民投票は成立要件を満たしました。前進陣線の候補者、弁護士の蕭告氏の結果と嘉義市長選後の一幕も収録します。",
+        "summary": "11月29日未明に開票がすべて終わった後のまとめです。県市長は国民党11、民進党10、無所属1で、雲林・花蓮県長選など5選挙区で再集計が申し立てられました。議員は国民党341、民進党309議席で、原発住民投票は成立要件を満たしました。前進陣線の候補者、弁護士の蕭告氏の結果と嘉義市長選後の一幕も収録します。",
         "tags": [
           "選挙",
           "開票"
@@ -341,7 +341,7 @@
     "translations": {
       "en": {
         "title": "Neurodiversity Pride × Gender Diversity Avatar Frames",
-        "summary": "Add Formosa Autistic Commune’s Neurodiversity × Gender Diversity frame to your avatar locally in your browser, with two styles, cropping, and zoom options.",
+        "summary": "Add Formosa Autistic Commune’s Neurodiversity Pride × Gender Diversity frame to your avatar in your browser, with two styles, cropping and zoom options.",
         "tags": [
           "Neurodiversity",
           "Gender diversity",
@@ -452,7 +452,7 @@
     "translations": {
       "en": {
         "title": "Open Call: Directory of Chinese-Speaking Neurodivergent Self-Advocates",
-        "summary": "Formosa Autistic Commune is building a directory of Chinese-speaking neurodivergent self-advocates and allies. Public listing on our website is optional.",
+        "summary": "Collecting bios and social links of Chinese-speaking neurodivergent self-advocates (autism, ADHD, Tourette’s and more) and allies; public listing is optional.",
         "tags": [
           "Open call",
           "Neurodiversity"
@@ -690,7 +690,7 @@
     "translations": {
       "en": {
         "title": "Walking for Chiou Ho-shun: Walk with Us to the Presidential Office on December 10",
-        "summary": "A walk from December 6 to 10 asked the President to pardon Chiou Ho-shun. On December 10, walkers met at 12:00 in Tucheng and held a press conference at 16:00.",
+        "summary": "A Dec 6–10 walk asks the President to pardon Chiou Ho-shun. On Dec 10: meet 12:00 at Taipei Detention Center, set off 12:30, press conference 16:00.",
         "tags": [
           "Actions",
           "Chiou Ho-shun",
@@ -700,7 +700,7 @@
       },
       "ja": {
         "title": "邱和順のために歩く：12月10日、一緒に総統府へ",
-        "summary": "民間団体が12月6日から10日まで、総統に邱和順の特赦を求める徒歩行動「風調和順――為邱和順而走，公義何時順？」を行いました。12月10日は12時に台北看守所面会室に集合して12時30分に出発し、16時に台北賓館前で記者会見を開いた後、総統府まで歩いて陳情書を提出しました。",
+        "summary": "民間団体が12月6日から10日まで、総統に邱和順の特赦を求める徒歩行動「風調和順――為邱和順而走，公義何時順？」を行います。12月10日は12時に台北看守所面会室に集合して12時30分に出発し、16時に台北賓館前で記者会見を開いた後、総統府まで歩いて陳情書を提出します。",
         "tags": [
           "行動",
           "邱和順",
@@ -727,7 +727,7 @@
     "translations": {
       "en": {
         "title": "Walking for Chiou Ho-shun: From the Tucheng Detention Center to the Presidential Office",
-        "summary": "On Human Rights Day 2026, we walked the last day of the walk for Chiou Ho-shun, from the Tucheng detention center to the Presidential Office, in five photos.",
+        "summary": "On Human Rights Day 2026 we joined the last day of the walk for Chiou Ho-shun, from Tucheng to the Presidential Office and a press conference seeking a pardon.",
         "tags": [
           "Actions",
           "Chiou Ho-shun",
@@ -764,7 +764,7 @@
     "translations": {
       "en": {
         "title": "December 12 Palestine Solidarity March: Route and What to Know",
-        "summary": "The route and what to know for the December 12 Palestine Solidarity March: gather at 13:30 at Huashan 1914 Creative Park, ending near MRT Ximen Station.",
+        "summary": "Route, rally program, what to bring, background and volunteering for the Dec 12 Palestine Solidarity March: Huashan 1914 Creative Park at 13:30 to MRT Ximen.",
         "tags": [
           "Actions",
           "Palestine",
@@ -861,7 +861,7 @@
       },
       "ja": {
         "title": "パレスチナ連帯デモ：華山文創園区から西門まで",
-        "summary": "2026年12月12日、フォルモサ自閉大公社は社旗を掲げ、台灣巴勒斯坦自由連線が主催した「百工百業挺人權：パレスチナ連帯デモ」に参加し、華山文創園区からMRT西門駅まで歩きました。当日の様子を4枚の写真で記録します。",
+        "summary": "2026年12月12日、フォルモサ自閉大公社はコミュニティの旗を掲げ、台灣巴勒斯坦自由連線が主催した「百工百業挺人權：パレスチナ連帯デモ」に参加し、華山文創園区からMRT西門駅まで歩きました。当日の様子を4枚の写真で記録します。",
         "tags": [
           "行動",
           "パレスチナ",
@@ -931,7 +931,7 @@
     "translations": {
       "en": {
         "title": "The Sponsor Role and Sponsor Perks",
-        "summary": "Sponsor NT$100 or more to get the Sponsor role on our Discord server and early access to project drafts. Here are the current perks and how to reach us.",
+        "summary": "Sponsor NT$100 or more for the Sponsor role on our Discord server and early access to drafts and upcoming content. Current perks, minimum and how to reach us.",
         "tags": [
           "Sponsorship",
           "Roles",
@@ -941,7 +941,7 @@
       },
       "ja": {
         "title": "支援者ロールと支援者特典のご案内",
-        "summary": "フォルモサ自閉大公社に 100 台湾ドル以上をご支援いただくと、Discord サーバーで「支援者」ロールを受け取れるほか、企画の草稿や公開予定の内容をいち早くご覧いただけます。現在の特典、金額の目安、連絡方法をご案内します。",
+        "summary": "フォルモサ自閉大公社に100台湾ドル以上をご支援いただくと、Discord サーバーで「支援者」ロールを受け取れるほか、企画の草稿や公開予定の内容をいち早くご覧いただけます。現在の特典、最低金額、連絡方法をご案内します。",
         "tags": [
           "寄付・支援",
           "ロール",
@@ -967,7 +967,7 @@
     "translations": {
       "en": {
         "title": "The Taiwan Solidarity Union and Chou Ni-an in 2026: Ai Lian Shuo Episodes 1–3, Complete Edition",
-        "summary": "We read all 853 posts on the TSU Facebook page and 1,060 by party chair Chou Ni-an in 2026, fact-checked verifiable claims, and reviewed her Penghu campaign.",
+        "summary": "We read all 853 TSU Facebook page posts and 1,060 by party chair Chou Ni-an in 2026, fact-checked verifiable claims, and reviewed her 180 Penghu campaign posts.",
         "tags": [
           "Ai Lian Shuo",
           "Fact-checking",
@@ -1017,7 +1017,7 @@
     "translations": {
       "en": {
         "title": "We Recommend NAZA: Israeli Military and Intelligence Insiders on Civilian Casualties in Gaza",
-        "summary": "In NAZA, 24 anonymous Israeli military and intelligence insiders discuss how civilian deaths in Gaza are factored into attack plans. How to watch it free.",
+        "summary": "By No Other Land’s directors: 24 anonymous Israeli army and intelligence insiders on how Gaza civilian deaths enter attack plans. Free on The Guardian, 78 min.",
         "tags": [
           "Palestine",
           "Human rights",
