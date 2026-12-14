@@ -224,7 +224,7 @@ def fmt_money(n: int, locale: str) -> str:
     if locale == "en":
         return f"{sign}NT${v}"
     if locale == "ja":
-        return f"{sign}{v}円"
+        return f"{sign}{v}台湾元"
     return f"{sign}{v} 元"
 
 
