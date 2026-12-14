@@ -848,18 +848,24 @@ button.cal-day.is-today[aria-pressed="true"]::after { border-color: var(--on-acc
 .cal-legend-dot { width: 0.75rem; height: 0.75rem; border-radius: 0.1875rem; background: var(--accent-soft); border: 0.0625rem solid var(--border); }
 .cal-back { padding: 0.25rem 0.875rem; font-size: 0.875rem; }
 /* 字級放到最大又是窄螢幕時月曆很窄：日期數字跟著月曆寬度縮（上面的 cqi），月份標題獨立一行、格距收小，不讓內容擠出格子（WCAG 1.4.10） */
-/* 手機寬度：收小內距與格距，讓日期按鈕在 375px 寬仍有 2.75rem 見方 */
+/* 手機寬度：收小內距、格距歸零（日期格最寬 2.75rem 並置中，格與格之間自然留空），月曆仍是有留白的卡片。
+   每欄寬 =（螢幕寬 − .wrap 兩側 2rem − 內距 1rem − 框線 2px）÷ 7，螢幕寬 358px 以上每欄就有 44px */
 @media (max-width: 30rem) {
   .cal-card { padding: 0.5rem; }
-  .cal-weekdays, .cal-grid { gap: 0.125rem; }
+  .cal-weekdays, .cal-grid { gap: 0; }
 }
-/* 窄螢幕：月曆滿版（抵銷 .wrap 兩側各 1rem 的留白）、格距歸零，七欄每格才有 44px 寬（320px ÷ 7 ≈ 45.7px，WCAG 2.5.5）。
-   字級放大時 rem 跟著變大、留白吃掉更多寬度，所以「特大」「最大」到 34rem 寬以下都滿版 */
-@media (max-width: 25rem) {
+/* 更窄的螢幕（358px 以下，如 320px）：月曆滿版（抵銷 .wrap 兩側各 1rem 的留白），七欄每格才有 44px 寬（320px ÷ 7 ≈ 45.7px，WCAG 2.5.5）。
+   字級放大時 rem 跟著變大、留白吃掉更多寬度，所以「大」到 370px（23.125rem）、「特大」「最大」到 34rem 寬以下都滿版 */
+@media (max-width: 22.375rem) {
   .actions-side { margin-inline: -1rem; max-width: none; }
   .cal-card { padding-inline: 0; border-inline-width: 0; border-radius: 0; }
   .cal-head, .cal-foot { padding-inline: 1rem; }
   .cal-weekdays, .cal-grid { gap: 0; }
+}
+@media (max-width: 23.125rem) {
+  :root[data-text="2"] .actions-side { margin-inline: -1rem; max-width: none; }
+  :root[data-text="2"] .cal-card { padding-inline: 0; border-inline-width: 0; border-radius: 0; }
+  :root[data-text="2"] .cal-head, :root[data-text="2"] .cal-foot { padding-inline: 1rem; }
 }
 @media (max-width: 34rem) {
   :root[data-text="3"] .actions-side { margin-inline: -1rem; max-width: none; }
