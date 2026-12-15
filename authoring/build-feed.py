@@ -65,7 +65,7 @@ def render() -> str:
                 f"    <id>{url}</id>",
                 f"    <published>{a['date']}{TZ}</published>",
                 f"    <updated>{a.get('updated') or a['date']}{TZ}</updated>",
-                f"    <author><name>{escape(L.author_name(a))}</name></author>",
+                *(f"    <author><name>{escape(n)}</name></author>" for n, _ in L.authors(a)),
                 f'    <summary type="text">{escape(a["summary"])}</summary>',
                 f"    <content type=\"html\" xml:base={quoteattr(url)}>{escape(full_html(a))}</content>",
                 f"    <category term={quoteattr(a['category'])}/>",

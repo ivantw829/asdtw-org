@@ -915,9 +915,8 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
         for k, v in want.items():
             if art.get(k) != v:
                 err(name, f"JSON-LD Article.{k} 應為 {v!r}（目前 {art.get(k)!r}）")
-        au = art.get("author", {})
-        if au.get("name") != AL.author_name(a, loc) or au.get("@type") != ("Person" if a.get("author") else "Organization"):
-            err(name, f"JSON-LD Article.author 應為 {AL.author_name(a, loc)}")
+        if art.get("author") != AL.author_ld(a, loc):
+            err(name, f"JSON-LD Article.author 應為 {AL.author_ld(a, loc)!r}")
     if AL.esc(AL.author_name(a, loc)) not in raw:
         err(name, "頁面沒有顯示作者")
     # 分享圖
@@ -963,6 +962,10 @@ for slug, a in by_slug.items():
         err(where, f"summary 應為 50～160 字（目前 {len(a['summary'])} 字）")
     if a.get("action") and a["action"] not in known_actions:
         err(where, f"action「{a['action']}」不是 actions.html 的錨點")
+    au = a.get("author")
+    if au is not None and not (isinstance(au, str) and au.strip() or isinstance(au, list) and len(au) >= 2
+                               and all(isinstance(x, str) and x.strip() for x in au) and len(set(au)) == len(au)):
+        err(where, "author 必須是非空字串，或至少兩位、不重複的作者陣列（共同作者）")
     if a.get("externalUrl") and not str(a["externalUrl"]).startswith("https://"):
         err(where, "externalUrl 必須以 https:// 開頭")
     extra = set(a) - {"slug", "title", "date", "category", "tags", "summary", "readingTime", "author", "updated", "draft", "publishAt", "action", "externalUrl", "externalSite", "translations"}

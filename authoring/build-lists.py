@@ -37,10 +37,9 @@ def view(a: dict, locale: str) -> tuple[dict, bool]:
 
 
 def author_html(a: dict, locale: str) -> str:
-    if a.get("author"):
-        name = e(a["author"])
-        return name if locale == "zh" else f'<span lang="zh-Hant-TW">{name}</span>'
-    return e(I.LOCALES[locale]["site_name"])
+    names = [e(n) if is_org or locale == "zh" else f'<span lang="zh-Hant-TW">{e(n)}</span>'
+             for n, is_org in L.authors(a, locale)]
+    return L.join_names(names, locale)
 
 
 def title_link(a: dict, locale: str) -> str:

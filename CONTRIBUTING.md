@@ -104,7 +104,7 @@ git push
 
 文章頁第一次由 Markdown 原稿產生，**上架後以 HTML 為準**：原稿不進 repo，也不要求保存或同步。改已上架的文章（內容、分類、定製版型）直接改 `articles/<slug>.html` 與譯文頁，各語系一起改；標題、摘要、分類、標籤、閱讀時間、更新日期等欄位同步改 `data/articles.json`，之後執行 `build-og.py`（標題或分類有變時，並更新頁面裡分享圖網址的 `?v=` 版本）、`build-lists.py`、`build-feed.py`、`check.py`。單篇需要互動或特殊樣式時，程式放 `assets/js/`、樣式放 `style.css`（走 PR），不寫行內 `<script>`／`<style>`。
 
-1. 照 `authoring/article-sample.md` 的格式寫原稿（想先看版型，可在本機對它跑 md2article，看完刪掉產出的頁面與 JSON 那一筆，不要提交）（frontmatter：`title`、`slug`、`date`、`category`、`tags`、`summary`、`lead`，選填 `author`、`action`、`updated`、`draft`、`publishAt`）。分類只有「行動記事、社群公告、議題觀點、技術教學」；副標籤先看 `data/articles.json` 已有哪些，意思相近就沿用。
+1. 照 `authoring/article-sample.md` 的格式寫原稿（想先看版型，可在本機對它跑 md2article，看完刪掉產出的頁面與 JSON 那一筆，不要提交）（frontmatter：`title`、`slug`、`date`、`category`、`tags`、`summary`、`lead`，選填 `author`、`action`、`updated`、`draft`、`publishAt`；共同作者的 `author` 用「、」分隔，例如 `author: 福爾摩沙自閉大公社、筆名`，寫中文站名代表以社群名義共同署名）。分類只有「行動記事、社群公告、議題觀點、技術教學」；副標籤先看 `data/articles.json` 已有哪些，意思相近就沿用。
 2. `python3 authoring/md2article.py 原稿.md --images 圖片資料夾`：產生 `articles/<slug>.html`、登錄 `data/articles.json`、轉 webp、產分享圖（需 Chrome）、更新列表／上下篇／訂閱源／sitemap，最後跑 `check.py`。目標頁面已存在時腳本會停止；只有還沒手改過的頁面（例如草稿轉正式）才加 `--force` 用原稿覆蓋。
 3. 本機預覽 `/articles/<slug>` 與 `/articles`，確認後 `bash authoring/ship.sh "content(article): 新增〈標題〉"`。
 

@@ -23,7 +23,7 @@
   tags: 標籤1, 標籤2          # 1～3 個副標籤。先看 data/articles.json 已有哪些，意思相近就沿用
   summary: 50～160 字摘要，同時用在 description／og:description／列表
   lead: 一句話導言（30～60 字），顯示在標題下
-  author: 筆名               # 選填：沒填就是「福爾摩沙自閉大公社」
+  author: 筆名               # 選填：沒填就是「福爾摩沙自閉大公社」；共同作者用「、」分隔（例如 福爾摩沙自閉大公社、筆名）
   action: pride-2026          # 選填：actions.html 的行動 id，文章頁會顯示「相關行動」連結
   readingTime: 6              # 選填，沒填就以每分鐘 400 字估算
   updated: 2026-12-01         # 選填：發布後修改過才填
@@ -783,7 +783,7 @@ def convert(body: str, slug: str, dims):
 def ldjson(a: dict) -> str:
     url, b = L.article_url(a["slug"], LOC), L.base()
     org = {"@type": "Organization", "name": L.site_name(LOC), "url": I.page_url(b, LOC, "index.html")}
-    author = {"@type": "Person", "name": a["author"]} if a.get("author") else org
+    author = L.author_ld(a, LOC)
     data = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": a["title"], "description": a["summary"],
          "datePublished": a["date"], "dateModified": a.get("updated") or a["date"],
@@ -932,6 +932,8 @@ def main() -> None:
     for k in ("author", "action", "updated"):
         if fm.get(k):
             entry[k] = fm[k]
+    if fm.get("author") and "、" in fm["author"]:  # 共同作者：author: 甲、乙
+        entry["author"] = [x.strip() for x in fm["author"].split("、") if x.strip()]
     if fm.get("draft", "").lower() == "true" or fm.get("publishAt"):
         entry["draft"] = True
     if fm.get("publishAt"):

@@ -95,8 +95,36 @@ def site_name(locale: str = DEFAULT_LOCALE) -> str:
     return i18n.LOCALES[locale]["site_name"]
 
 
+def authors(a: dict, locale: str = DEFAULT_LOCALE) -> list[tuple[str, bool]]:
+    """作者清單 [(名稱, 是否為社群)]。author 可以是字串或字串陣列（共同作者）；沒填即社群名義。
+    陣列裡寫中文站名（福爾摩沙自閉大公社）代表社群，依語系換成該語系的站名。"""
+    raw = a.get("author") or []
+    names = [raw] if isinstance(raw, str) else list(raw)
+    if not names:
+        return [(site_name(locale), True)]
+    return [(site_name(locale), True) if n == site_name() else (n, False) for n in names]
+
+
+def join_names(names: list[str], locale: str = DEFAULT_LOCALE) -> str:
+    """「甲、乙」；英文「A and B」「A, B, and C」。"""
+    if locale != "en":
+        return "、".join(names)
+    if len(names) <= 2:
+        return " and ".join(names)
+    return ", ".join(names[:-1]) + ", and " + names[-1]
+
+
 def author_name(a: dict, locale: str = DEFAULT_LOCALE) -> str:
-    return a.get("author") or site_name(locale)
+    return join_names([n for n, _ in authors(a, locale)], locale)
+
+
+def author_ld(a: dict, locale: str = DEFAULT_LOCALE):
+    """JSON-LD Article.author：一位作者是物件，共同作者是陣列；社群為 Organization，其他為 Person。"""
+    import i18n
+    org_url = i18n.page_url(base(), locale, "index.html")
+    out = [{"@type": "Organization", "name": n, "url": org_url} if is_org else {"@type": "Person", "name": n}
+           for n, is_org in authors(a, locale)]
+    return out[0] if len(out) == 1 else out
 
 
 def translations(a: dict) -> dict[str, dict]:
