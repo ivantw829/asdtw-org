@@ -107,7 +107,7 @@ git push
 1. 同一則說法已經有卡片的，只在「常見於」補上發言者與日期（連到新文章的段落），結論有變才改判定與說明；新的說法加一張卡片，放進對應主題，`id` 用英文 kebab-case，三語相同。
 2. 數字、判定與來源照原文，不另做查核；判定用頁面「方法與利益揭露」裡的對照表換成六級之一，`<p class="verdict verdict-…">` 的 class 要和卡片的 `data-verdict` 一致。
 3. 原文更正時本頁跟著改。改完更新頁首的最後更新日期與條數，三語一起改，新文章開頭加上連到本頁的 `.note`。
-4. 每條說法都有專屬頁 `fact-check/<id>.html`（與 `en/`、`ja/` 版），連結預覽圖就是這條說法的結果圖。專屬頁由 `python3 authoring/build-claims.py`、預覽圖由 `python3 authoring/build-og.py --claims`（需要本機 Chrome）從專區頁的卡片產生，提交時 pre-commit 會自動執行並把產物帶進 commit；**專屬頁是產物，不要手改**，要改內容就改專區頁的卡片。卡片上的「分享」按鈕分享專屬頁的網址，「下載圖片」在讀者的瀏覽器畫直式分享圖，都不必另外產圖；改完可在本機預覽按「下載圖片」看圖，或打開 `assets/img/fact-check/<id>.jpg` 看預覽圖。
+4. 每條說法都有專屬頁 `fact-check/<id>.html`（與 `en/`、`ja/` 版），連結預覽圖就是這條說法的結果圖。專屬頁由 `python3 authoring/build-claims.py`、預覽圖由 `python3 authoring/build-og.py --claims`（需要本機 Chrome）從專區頁的卡片產生，提交時 pre-commit 會自動執行並把產物帶進 commit；**專屬頁是產物，不要手改**，要改內容就改專區頁的卡片。卡片上的「分享」按鈕只複製專屬頁的網址，「下載圖片」在讀者的瀏覽器畫直式分享圖，都不必另外產圖；改完可在本機預覽按「下載圖片」看圖，或打開 `assets/img/fact-check/<id>.jpg` 看預覽圖。
 5. 執行 `python3 authoring/check.py`：它會檢查主題與判定代號，以及三語的條目是否一致。頁面是日常內容，直推 `main`（`content(fact-check): …`）。
 
 ## 4.1 發表文章

@@ -1082,7 +1082,7 @@ for loc in I.LOCALE_ORDER:
     # 分享與下載圖片按鈕（fact-check-share.js）的介面文字放在 [data-fact-main] 上，三語都要有
     _fmain = re.search(r"<div class=\"fact-main\" data-fact-main[^>]*>", _fraw)
     for _a in ("data-share", "data-share-download", "data-share-copied", "data-share-saved", "data-share-fail", "data-share-file",
-               "data-share-base", "data-share-more", "data-share-kicker"):
+               "data-share-base", "data-share-more", "data-share-kicker", "data-share-save-fail", "data-share-sr"):
         if not _fmain or not re.search(rf'\s{_a}="[^"]+"', _fmain.group(0)):
             err(_fname, f"[data-fact-main] 缺少分享按鈕的介面文字 {_a}")
     _fact_sets[loc] = _cards
