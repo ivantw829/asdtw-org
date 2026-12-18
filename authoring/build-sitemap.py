@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """依 CNAME、三語公開頁（根目錄、en/、ja/）、articles/*.html 與文章譯文（en/articles/、ja/articles/）產生 sitemap.xml（含 hreflang）。pre-commit 會自動執行。
 不收錄：404、robots 為 noindex 的頁面（上線前的文章列表、草稿文章）。
-文章的 lastmod 用 data/articles.json 的 updated 或 date；其他頁用 git 最後修改日，
-但相對 HEAD 有未提交修改（工作區或暫存區）時用今天（臺灣時間）：本程式在 commit 前執行，
+文章的 lastmod 用 data/articles.json 的 updated 或 date；其他頁用 git 中「頁面本身內容」最後修改的日期：
+比較時去掉 build-shared.py 寫入的共用區塊（閱讀設定、頁首、頁尾），只改共用區塊的 commit 不算，
+避免改一次頁尾就讓全站 lastmod 變成同一天（Google 只採信反映實質內容變更的 lastmod）。
+相對 HEAD 有未提交的內容修改（工作區或暫存區）時用今天（臺灣時間）：本程式在 commit 前執行，
 否則這次 commit 才改的頁面會拿到舊日期。"""
+import re
 import subprocess
 import sys
 from datetime import datetime
@@ -54,17 +57,35 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
 
+SHARED_RE = re.compile(r"<!--shared:(" + "|".join(L.SHARED_KEYS) + r")-->.*?<!--/shared:\1-->", re.S)
+
+
+def own_content(html: str) -> str:
+    """去掉共用區塊後的頁面內容：只有共用區塊不同的兩個版本視為內容相同。"""
+    return SHARED_RE.sub("", html)
+
+
+def show(rev: str, path: str):
+    r = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
 def lastmod(p: Path) -> str:
     art = article_of(p)
     if art:
         return art[0].get("updated") or art[0]["date"]
+    r = rel(p)
     try:
-        # 這次 commit 要帶進去的修改（工作區或暫存區）→ 今天
-        if git("status", "--porcelain", "--", rel(p)):
+        # 這次 commit 要帶進去的內容修改（工作區或暫存區）→ 今天
+        head = show("HEAD", r)
+        if head is None or own_content(p.read_text(encoding="utf-8")) != own_content(head):
             return TODAY
-        out = git("log", "-1", "--format=%cs", "--", rel(p))
-        if out:
-            return out
+        # 由新到舊找第一個改到頁面本身內容的 commit（新增檔案也算）
+        for line in git("log", "--format=%H %cs", "--", r).splitlines():
+            sha, day = line.split()
+            new, old = show(sha, r), show(f"{sha}^", r)
+            if new is None or old is None or own_content(new) != own_content(old):
+                return day
     except Exception:
         pass
     return TODAY
