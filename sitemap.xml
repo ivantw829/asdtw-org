@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://asdtw.org/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/"/>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/about</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/about"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/about"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/about"/>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/articles</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles"/>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/"/>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/about</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/about"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/about"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/about"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/articles</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles"/>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/"/>
@@ -250,7 +250,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/about</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/about"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/about"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/about"/>
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/articles</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles"/>
@@ -407,6 +407,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/ailianshuo-04-care-workers-rally"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/ailianshuo-04-care-workers-rally"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/ailianshuo-04-care-workers-rally"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://asdtw.org/articles/asd-ex-partner-hk-healthcare-bias</loc>

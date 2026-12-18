@@ -4,8 +4,347 @@
   <link rel="alternate" type="text/html" href="https://asdtw.org/articles"/>
   <link rel="self" type="application/atom+xml" href="https://asdtw.org/feed.xml"/>
   <id>https://asdtw.org/</id>
-  <updated>2026-12-17T00:00:00+08:00</updated>
+  <updated>2026-12-18T00:00:00+08:00</updated>
   <author><name>福爾摩沙自閉大公社</name><uri>https://asdtw.org/</uri></author>
+  <entry>
+    <title>愛聯說第五集：生育給付、失聯移工與安置中心，台聯黨這五天說對與說錯的地方</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy"/>
+    <id>https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy</id>
+    <published>2026-12-18T00:00:00+08:00</published>
+    <updated>2026-12-18T00:00:00+08:00</updated>
+    <author><name>賴奕帆</name></author>
+    <summary type="text">台聯黨與黨主席周倪安在 2026 年 12 月 13 日下午到 18 日上午發了 41 篇貼文與影片。我們逐篇查證勞保生育給付、黑戶寶寶、失聯移工、就業安定費、零付費與移工集會等說法，說對的寫明有根據，說錯的附上資料，政府與媒體的說法也用同一把尺檢查。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy">&lt;p class="lead"&gt;41 篇裡，統計數字大多有根據，判定有誤的只有 1 篇，問題多出在對特定人或團體的指控。&lt;/p&gt;
+&lt;p&gt;愛聯說每三天追蹤一次台聯黨與黨工的貼文，這一集涵蓋 2026 年 12 月 13 日下午到 18 日上午，台聯黨粉專發了 23 篇（其中 3 篇是影片、1 篇是分享社團成員的文章），黨主席周倪安發了 18 篇。上一集漏抓的 3 篇，這次一起補上。&lt;/p&gt;
+
+        &lt;p&gt;先說清楚我們的立場，福爾摩沙自閉大公社是 12/20 移工集會的聲援團體之一，正因為如此，這一集查核時特別要求自己用善意解讀：口語的約數、一般人的用語和反問句，都照一般讀者的理解來讀，不拿法律定義挑字眼。查不到原句的數字，就找規模、時點、定義最接近的官方統計，對得上就承認有根據，對不上才算錯。政策主張和價值判斷不判對錯，只附上相關事實，政府、媒體和查核機構的說法，也用同一把尺檢查。我們只檢驗說法，不推論發文者的動機。&lt;/p&gt;
+
+        &lt;nav class="note toc" aria-label="本文目錄"&gt;
+          &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
+          &lt;ol&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s1"&gt;一、41 篇的判定總覽&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s2"&gt;二、生育給付、生育補助與「說謊」&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s3"&gt;三、黑戶寶寶與安置中心&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s4"&gt;四、失聯移工變少，是越南的功勞嗎？&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s5"&gt;五、就業安定基金與許銘春音樂會&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s6"&gt;六、零付費與「滅漁」&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s7"&gt;七、移工違約的罰則&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s8"&gt;八、唯一判定有誤的一篇&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s9"&gt;九、其他說法，附上相關事實&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s10"&gt;十、同一把尺：政府與媒體&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s11"&gt;不評論的一篇&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s12"&gt;最後&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/ailianshuo-05-welfare-and-pregnancy#s13"&gt;資料與方法&lt;/a&gt;&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/nav&gt;
+
+        &lt;h2 id="s1"&gt;一、41 篇的判定總覽&lt;/h2&gt;
+
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;一、41 篇的判定總覽&lt;/span&gt;&lt;/caption&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;判定&lt;/th&gt;&lt;th scope="col"&gt;台聯黨&lt;/th&gt;&lt;th scope="col"&gt;周倪安&lt;/th&gt;&lt;th scope="col"&gt;合計&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;有誤&lt;/th&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;部分正確（有對有錯）&lt;/th&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;大致正確、大致有根據&lt;/th&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;無法確認&lt;/th&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;意見、口號、公告（不判真偽）&lt;/th&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;判定用語的定義如下，「大致正確」是主要說法有資料支持，細節可能不精確，「部分正確」是有對有錯，對的和錯的都會寫出來。「有誤」是主要說法和資料相反，「無法確認」是查不到出處或個案無從查證，不等於錯。&lt;/p&gt;
+
+        &lt;p&gt;整體來看，台聯黨與周倪安引用的統計數字大多有根據，例如移工請領生育給付的人數、失聯移工的變化、就業安定費的費率、雇主罰則的金額。有出入的地方，多半在對特定人或團體的指控，例如說勞動部長「說謊」、說安置單位「輕放」移工，整篇判定有誤的，只有周倪安說移工參加合法集會就違反移民法的那一篇。&lt;/p&gt;
+
+        &lt;p&gt;這五天反應最多的是台聯黨 12/15 早上那篇「外勞享有台灣的福利」，到 12/18 上午有 31,092 個反應、643 次分享。其次是 12/16 的行前記者會公告（5,199 個反應）和 12/17 邀大家 12/20 到台北車站的影片（4,454 個反應）。&lt;/p&gt;
+
+        &lt;h2 id="s2"&gt;二、生育給付、生育補助與「說謊」&lt;/h2&gt;
+
+        &lt;p&gt;這是這五天最長的一條主線。台聯黨 12/15 連發三篇，12/17 再發一篇：&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;12/15 15:48：「近期某公司有兩位懷孕的外籍勞工，皆領到台灣 #勞保生育津貼 兩個月薪資，她們知道在台灣待滿半年能領取懷孕津貼，仲介還代辦。」&lt;/li&gt;
+          &lt;li&gt;12/15 19:50：勞動部長洪申翰「公然在立法院說 #外國移工 沒有生育補助，但他少說了 #家庭看護工，因為家庭看護工沒有 #勞保，但其他廠工有 #勞健保，拿到生育補助的比比皆是」。&lt;/li&gt;
+          &lt;li&gt;12/15 20:50：「移工領的是 #勞保生育給付」，「各種生育補助是社會性福利津貼，應該專門給台灣人的福利」，並寫「#新加坡可以，其他國家可以，台灣為什麼不行？」&lt;/li&gt;
+          &lt;li&gt;12/17 11:21：「#洪申翰 說謊！外國移工領 #生育給付 的比比皆是」，並附上移工每年生育約 5,600 到 6,000 人、約占 6% 的補充說明。&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;先把兩種錢分清楚：&lt;/p&gt;
+
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-2" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;caption id="tbl-2"&gt;&lt;span class="visually-hidden"&gt;勞保生育給付與勞工生育補助&lt;/span&gt;&lt;/caption&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;項目&lt;/th&gt;&lt;th scope="col"&gt;勞保生育給付&lt;/th&gt;&lt;th scope="col"&gt;勞工生育補助&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;性質&lt;/th&gt;&lt;td&gt;社會保險，被保險人自己也繳保費&lt;/td&gt;&lt;td&gt;政府加發的補助，115 年 1 月 1 日起&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;條件&lt;/th&gt;&lt;td&gt;加保滿 280 日後分娩，或滿 181 日後早產&lt;/td&gt;&lt;td&gt;符合生育給付條件，且是本國籍女性或國人的外籍、陸港澳配偶&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;金額&lt;/th&gt;&lt;td&gt;平均月投保薪資 60 日，約兩個月&lt;/td&gt;&lt;td&gt;加計到每胎 10 萬元&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;一般移工&lt;/th&gt;&lt;td&gt;有加勞保、符合條件就能領&lt;/td&gt;&lt;td&gt;不在對象內&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;資料來源：勞保局〈生育給付及生育補助申請須知〉。&lt;/p&gt;
+
+        &lt;p&gt;逐篇來看，台聯黨說對的地方不少。&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;12/15 15:48，部分正確。「兩個月薪資」是對的，給付是 60 日的平均月投保薪資，「待滿半年能領」則不對，門檻是加保滿 280 日後分娩，181 日是早產的門檻（《勞工保險條例》第 31 條）。「某公司兩位」的個案，我們無法確認。&lt;/li&gt;
+          &lt;li&gt;12/15 19:50，部分正確。廠工可以領勞保生育給付，113 年約 6,000 人，家庭看護工不在勞保強制加保範圍，這兩點都對。不對的是拿這點說洪申翰「少說了」，他說的「生育補助」是 115 年的新制，本來就和移工無關。&lt;/li&gt;
+          &lt;li&gt;12/15 20:50，大致正確，移工領的是勞保生育給付、《性別平等工作法》第 11 條禁止因懷孕解僱、新加坡工作准證持有人除非經核准與公民或永久居民結婚，不得在當地懷孕生產（新加坡人力部），這幾項事實都對，生育補助現在也確實只給本國籍與國人配偶。「很多移工選擇來台前懷孕」沒有統計可以對照，「文字遊戲」是評價。&lt;/li&gt;
+          &lt;li&gt;12/17 11:21，部分正確。「說謊」不成立，洪申翰 12/15 回應立委羅廷瑋的原話是「本國勞工有生育補助，外國勞工沒有生育補助」（新頭殼 12/15），符合勞保局的規定。但同一篇的數字大致有根據，下面細看。&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;12/17 那段補充說明是這樣寫的：&lt;/p&gt;
+
+        &lt;blockquote&gt;
+          &lt;p&gt;根據勞動部勞保局統計，自2015年取消移工入境妊娠檢查、2019年明定雇主不得因懷孕解僱後，合法移工在台生育人數逐年攀升，近年每年約維持在 5,600 至 6,000 人 左右（約佔全台勞保生育給付總件數的 6%）&lt;/p&gt;
+        &lt;/blockquote&gt;
+
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-3" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;caption id="tbl-3"&gt;&lt;span class="visually-hidden"&gt;移工請領勞保生育給付人數&lt;/span&gt;&lt;/caption&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;年度&lt;/th&gt;&lt;th scope="col"&gt;移工請領勞保生育給付&lt;/th&gt;&lt;th scope="col"&gt;來源&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;110 年&lt;/th&gt;&lt;td&gt;3,632 人&lt;/td&gt;&lt;td&gt;自由財經引勞動部統計&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;111 年&lt;/th&gt;&lt;td&gt;4,900 人&lt;/td&gt;&lt;td&gt;同上&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;112 年&lt;/th&gt;&lt;td&gt;5,687 人&lt;/td&gt;&lt;td&gt;同上&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;113 年&lt;/th&gt;&lt;td&gt;約 6,000 人&lt;/td&gt;&lt;td&gt;立委陳瑩質詢時說「應該有突破 6,000 人了」，洪申翰答「應該是 6,000 人」「差不多」&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;113 年全體請領生育給付的是 10 萬 5,943 人（中央社），6,000 人約占 5.7%，和「約 6%」相符。兩個年份也都有根據，2015 年取消入國前的妊娠檢查，2019 年勞動部訂了〈移工受聘僱期間懷孕及其後續工作權益相關處理原則〉，寫明雇主不得因移工懷孕或分娩終止聘僱（監察院 2022 年調查報告）。法律層面則是 2002 年施行的《性別工作平等法》（今《性別平等工作法》）就禁止因懷孕解僱。&lt;/p&gt;
+
+        &lt;p&gt;需要補充的是用詞。這些數字是請領生育給付的人數，不等於在台灣出生的人數，因為勞保規定在保險有效期間懷孕、保險停止後一年內分娩，仍然可以請領，國健署也估計，每年約 6,000 名懷孕移工中近 8 成回國生產（自由財經 2026/6/27）。政府沒有公布移工實際在台生產的人數，無法直接對照。&lt;/p&gt;
+
+        &lt;h2 id="s3"&gt;三、黑戶寶寶與安置中心&lt;/h2&gt;
+
+        &lt;p&gt;這五天，黑戶寶寶和安置中心被提了好幾次：&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;周倪安 12/14：「政府根本在鼓勵外勞在台灣生子」，「截至今年９月底止外勞生下了4600多個小孩，其中近800個是黑戶」，並說政府「不斷提高很多福利給她們」。&lt;/li&gt;
+          &lt;li&gt;周倪安 12/15 18:17：外勞在家鄉「一個月用3000元台幣，就可以請到1天24小時的 #保姆」，孩子放在台灣的安置中心「一個月要花24000元的安置費」，健保、尿布、看醫生「都是台灣人出錢」。&lt;/li&gt;
+          &lt;li&gt;台聯黨 12/18 影片：「他們懷了孕，他也說我現在做不來，他們就可以去安置中心。」&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;周倪安 12/14 那篇，我們判大致正確。依移民署統計，至 114 年 2 月底，生母是失聯移工的非本國籍新生兒共 4,027 人（TVBS 2025/5/9），2020 到 2023 年大約每月增加 30 人，照這個速度推到 2026 年 9 月，約 4,600 人，這是我們的推算，不是官方公布的數字。中央社 2025 年 6 月報導，目前無身分的移工寶寶約 850 人，所以「4,600 多個」「近 800 個」的規模和官方統計對得上，只是原始出處沒有公開。要補充的是，這組統計只算生母是失聯移工的孩子，寫成「外勞生下了」範圍說得太廣。「鼓勵生子」是評價，115 年新增的勞工生育補助並不包括一般移工。&lt;/p&gt;
+
+        &lt;p&gt;周倪安 12/15 18:17 那篇，我們判無法確認，24,000 元和 3,000 元都找不到原始出處，但都在合理範圍內。衛福部說兒少安置「並未有固定金額」，近 10 年共安置 169 人、年均 636 萬元（風傳媒 2026/9/25），依安置期間長短，每人每月約在 3,100 到 31,000 元之間，這是我們的推算。黑戶寶寶的補助由地方政府公務預算、就業安定基金或民間資源負擔（風傳媒 2026/4/16），「台灣人出錢」大致成立。&lt;/p&gt;
+
+        &lt;p&gt;台聯黨 12/18 影片，我們判部分正確。懷孕移工確實可以安置，114 年安置 628 人，其中 144 人延長到妊娠結束（台灣事實查核中心 2026/4/2）。但安置要經地方政府評估，懷孕移工要有特殊情事、無法自行安排生活，才會核可，不是說做不來就能去，而且安置費每日 500 元是撥給安置單位，移工本人拿不到。&lt;/p&gt;
+
+        &lt;h2 id="s4"&gt;四、失聯移工變少，是越南的功勞嗎？&lt;/h2&gt;
+
+        &lt;p&gt;台聯黨 12/17 寫：「台灣 #逃逸外勞 的減少是越南政府祭出重罰的結果，不是你勞動部的功勞！」這一篇我們判大致有根據。&lt;/p&gt;
+
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-4" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;caption id="tbl-4"&gt;&lt;span class="visually-hidden"&gt;四、失聯移工變少，是越南的功勞嗎？&lt;/span&gt;&lt;/caption&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;時點&lt;/th&gt;&lt;th scope="col"&gt;失聯移工總數&lt;/th&gt;&lt;th scope="col"&gt;越南籍&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;2025 年 12 月底&lt;/th&gt;&lt;td&gt;94,542&lt;/td&gt;&lt;td&gt;60,217&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;2026 年 6 月底&lt;/th&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;58,598&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;2026 年 10 月底&lt;/th&gt;&lt;td&gt;88,365&lt;/td&gt;&lt;td&gt;54,300&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;資料來源：2025 年底見勞動部統計表 13-10，越南籍 6 月與 10 月見自由時報，10 月底總數是立委鄭正鈐引述（中時、風傳媒），不是官方公布。&lt;/p&gt;
+
+        &lt;p&gt;2025 年底到 2026 年 10 月底，失聯移工總數少了約 6,177 人，越南籍少了約 5,917 人，約占降幅的 96%（我們依上表計算）。越南 7 月 15 日頒布第 283 號議定書，海外勞工契約終止後非法滯留的，返國罰 1 億越南盾（約新台幣 12 萬元），9 月 10 日實施。降幅幾乎都來自越南籍，台聯黨的歸因有數據支持。&lt;/p&gt;
+
+        &lt;p&gt;不過，越南籍在越南公告前已經少了約 1,619 人，每月新增的失聯人數，也從約 2,000 人降到約 1,300 人（立法院報告 2026/11/4）。台灣從 2025 年 10 月 1 日起對自行到案的失聯移工罰鍰減半，這些措施有沒有作用，無法排除，所以「不是勞動部的功勞」說得太滿。&lt;/p&gt;
+
+        &lt;p&gt;周倪安 12/11 寫「#逃逸外勞 數目也不斷急速上升」，也大致正確。2020 年底失聯移工約 5 萬人（勞動部 52,199 人、移民署 49,334 人，中央社 2026/2/26），2025 年底 94,542 人，幾乎增加一倍。沒有反映的是 2026 年已經下降，移民署 11 月 5 日公布 9 月底降到 8.8 萬人。周倪安 12/13 懷疑政府在為「10萬 #逃逸外勞 合法化做準備」，「10 萬」是 9.45 萬的約數，「合法化」貼文自己寫明是懷疑，我們查不到政府有這樣的規劃，這篇屬於意見。&lt;/p&gt;
+
+        &lt;p&gt;周倪安 12/15 12:47 說「根據資料，有 #一站式 之後，外勞逃跑越多，勞雇糾紛越多，安置中心開越多，NGO也賺越多」，我們判部分正確。滯台的失聯總數在 2023 年之後確實上升，從 2024 年 2 月底 85,229 人增加到 2025 年底 94,542 人（NOWnews 引勞動部）。但每年新增的失聯人數是下降的，2022 年 41,203 人、2023 年 31,556 人，外籍看護的失聯率也從 2022 年的 3.85% 降到 2025 年的 1.81%（勞動部）。失聯和一站式講習之間有沒有因果，兩邊都沒有證據。糾紛、安置中心與 NGO 收入的變化，我們查不到資料。&lt;/p&gt;
+
+        &lt;h2 id="s5"&gt;五、就業安定基金與許銘春音樂會&lt;/h2&gt;
+
+        &lt;p&gt;周倪安 12/15 深夜寫〈勞動部販賣外勞人口額度以賺取大量私房錢？〉，我們判部分正確。&lt;/p&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;說對的：就業安定費的費率全對，家庭看護工每人每月 2,000 元，製造業提高核配比率的分成每人每月 5,000、7,000、9,000、11,000 元四級（外國人勞動權益網）。雇主多繳就業安定費確實可以換到較高的移工比例，「販賣」是評價，但描述的機制存在，勞動部自己辦職缺調查，也確實到 114 年才開始。&lt;/li&gt;
+          &lt;li&gt;說錯的：「30 多年來故意不調查各行業缺工」不成立，113 年以前的分行業職缺統計由行政院主計總處辦理，勞動部統計表上至少可以查到 2011 年（勞動部統計表 2-14）。&lt;/li&gt;
+          &lt;li&gt;無法查證的：「故意」「私房錢」。&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;p&gt;周倪安 12/16 寫，「當年 #勞動部 許銘春部長用公家的 #就業安定費 去開 #演唱會」，我們判大致正確。2022 年 9 月 3 日勞動部的「性別工作平等法 20 週年音樂會」由就業安定基金支出，許銘春登台演出。審計部認定不符基金用途，勞動部則主張屬於提升勞工福祉（新頭殼 2024/11/24、2025/3/31）。要補充的是，那是勞動部辦的活動，不是許銘春個人的演唱會，台北地檢署雖然把她列為被告，司法結果還沒有出來。同一篇提到的健保署長陳亮妤疑用公帑聘妝造師，衛福部政風處已經成案調查（聯合報 2026/11/19），描述和報導相符。&lt;/p&gt;
+
+        &lt;h2 id="s6"&gt;六、零付費與「滅漁」&lt;/h2&gt;
+
+        &lt;p&gt;台聯黨 12/14 發了周倪安的影片，她說台聯「從來沒有這樣子說過」保護外籍漁工就會滅漁，台聯說的是三年內移工的訓練費、機票費、證照費等，「加加有超過 19 萬」都要由台灣雇主付。這支影片我們判大致正確。&lt;/p&gt;
+
+        &lt;p&gt;台聯黨 12/10 的原句是零付費「導致漁民難以生存，形同滅漁」（新頭殼 12/10），講的是成本，和影片的澄清一致。台灣在台美對等貿易協定（ART）中承諾 3 年內落實製造業與漁撈業移工零付費，工商時報 2026 年 6 月報導，產業移工的海外招募費「上看 6,000 美金（約台幣 19 萬元）」。細節上，來源寫的是「上看」，不是「超過」，勞動部也說不會要求雇主在聘僱初期一次付清（聯合報 2026/5/7）。&lt;/p&gt;
+
+        &lt;h2 id="s7"&gt;七、移工違約的罰則&lt;/h2&gt;
+
+        &lt;p&gt;台聯黨 12/14 列了 6 條雇主的罰則，例如指派移工做許可以外的工作罰 3 萬到 15 萬元、扣留護照罰 6 萬到 30 萬元，然後問：「當外籍勞工不遵守 #工作契約 時的罰則在哪？」這一篇我們判大致正確。&lt;/p&gt;
+
+        &lt;p&gt;6 條雇主罰則的金額，和《就業服務法》第 63、67、68 條相符。移工違反工作契約，確實沒有罰鍰。可以補充的是，移工連續曠職三日失去聯繫，會被廢止聘僱許可、令其出國，而且不得再來台工作（第 73、74 條），自己去非法打工的，也可以罰 3 萬到 15 萬元，貼文沒有提到這些。&lt;/p&gt;
+
+        &lt;h2 id="s8"&gt;八、唯一判定有誤的一篇&lt;/h2&gt;
+
+        &lt;p&gt;周倪安 12/13 早上寫，外勞參與陳抗遊行，「即便有合法申請，也已違反來台簽證目的，明顯 #違反移民法」，並列出檢舉專線，要大家檢舉並「立即將這些人 #驅逐出境」。&lt;/p&gt;
+
+        &lt;p&gt;《入出國及移民法》第 29 條但書寫明：「合法居留者，其請願及合法集會遊行，不在此限。」持居留證工作的移工屬於合法居留者，合法申請的集會遊行並不違法，這一點用善意解讀也無法成立，細節見&lt;a href="https://asdtw.org/articles/ailianshuo-04-care-workers-rally#s4"&gt;上一集第四節&lt;/a&gt;。&lt;/p&gt;
+
+        &lt;h2 id="s9"&gt;九、其他說法，附上相關事實&lt;/h2&gt;
+
+        &lt;p&gt;以下這些，有的是意見或政策主張，我們不判對錯，只附上事實，有的是部分正確或無法確認。&lt;/p&gt;
+
+        &lt;h3&gt;外勞享有台灣的福利（意見）&lt;/h3&gt;
+
+        &lt;p&gt;台聯黨 12/15 早上寫：「#外勞 不是台灣人，他們享有台灣的福利，就是對台灣人最大的 #不公不義 ！」「福利」在一般用法裡包括勞健保給付，這是價值判斷。供讀者參考的數字是，移工有的主要是自己也繳保費的勞健保，114 年外籍被保險人繳勞保保費 63.4 億元、領 22.9 億元（自由財經 2026/5/15）。台聯黨 12/16 另寫家事移工「不適用勞基法」，前提也正確，和「享有福利」講的是不同對象，不算矛盾。&lt;/p&gt;
+
+        &lt;h3&gt;周倪安的外勞專法（意見）&lt;/h3&gt;
+
+        &lt;p&gt;周倪安 12/17 列出外勞專法的十項主張，包括本外勞薪資福利脫鉤、退勞健保改商業保險、入台驗愛滋與懷孕、押保證金、逃逸者坐牢、雇用逃逸外勞者有相對罰則等。這是政策清單，供參考的現況有幾項：非法雇用現在就罰 15 萬到 75 萬元，5 年內再犯可處 3 年以下有期徒刑（《就業服務法》第 63 條），傳染病健檢不合格已經會被遣返，愛滋的入境與居留限制在 2015 年取消（衛福部）。她提到效法新加坡，新加坡的保證金由雇主購買，不得向工人收取（新加坡人力部），貼文沒有寫保證金由誰出。&lt;/p&gt;
+
+        &lt;h3&gt;留才久用方案的語言測驗（意見）&lt;/h3&gt;
+
+        &lt;p&gt;台聯黨 12/14 問，留才久用方案為什麼沒有「統一標準的語言測驗、對台灣的忠誠度測試」。前提是對的，產業類移工轉任中階技術人力，看的是薪資與證照、訓練或實作，社福類才要語文測驗（104 職場力），中階技術人力滿 5 年可以申請永久居留（工商時報 2026/1/25）。要不要加考語言，屬於政策主張。&lt;/p&gt;
+
+        &lt;h3&gt;認同台灣（意見）&lt;/h3&gt;
+
+        &lt;p&gt;賴清德總統 12/13 在移工文化祭說，「只要認同台灣、熱愛這片土地，願意攜手為國家的未來打拚，就是這個國家的主人」（ETtoday）。周倪安當晚嘲諷「只要表示＜#認同台灣＞就可以了？」，台聯黨則寫「認同台灣是國家、維持社會安定、心繫台灣安危的才是台灣人」。周倪安的理解省略了總統後兩個條件，但屬於對政治修辭的評論，兩個帳號一個說認同是必要條件，一個說光認同不夠，並不矛盾。&lt;/p&gt;
+
+        &lt;h3&gt;修改管理辦法（意見）&lt;/h3&gt;
+
+        &lt;p&gt;台聯黨 12/16 10:17 寫「#立法院 要立刻修改 #雇主聘僱外國人許可及管理辦法 等法律」。這個辦法是勞動部依《就業服務法》訂的，立法院能修的是母法，修法對象寫得不精確，不過這篇發文後改過，12/16 我們抓到的原版本寫「#立法院 要修法，#行政院 要修改管理辦法」，分工是正確的。主旨是修法主張，屬於意見。&lt;/p&gt;
+
+        &lt;h3&gt;TIWA 安置疑涉毒移工（部分正確）&lt;/h3&gt;
+
+        &lt;p&gt;台聯黨 12/13 寫 TIWA「收容 #吸毒外勞 又輕放回國」，並說拿就業安定基金「包庇非法外勞」。說對的是，TIWA 確實安置了 9 名菲律賓移工（聯合報 12/8），其中 5 人警方快篩呈陽性，12/5 出境（勞動部 12/9），安置的膳宿補助來自就業安定基金，有雇主團體指證（CTWANT 12/3）。不成立的是「輕放」，依勞動部說明，是安置單位 12/4 主動通報移工想離境，移民署因為沒有限制出境的裁定，無法留人。「包庇非法外勞」也不成立，這些移工被安置時是合法移工，因勞資爭議申訴。檢驗報告還沒出來，「吸毒」目前仍是疑似。&lt;/p&gt;
+
+        &lt;h3&gt;被失聯移工撞到「求償無門」（部分正確）&lt;/h3&gt;
+
+        &lt;p&gt;台聯黨 12/17 寫，被 #逃逸外勞 車禍撞到的台灣人「求償無門」。肇事車輛沒有投保強制險或肇事逃逸時，受害人可以向汽車交通事故特別補償基金申請補償，2026 年 7 月 1 日起死亡與失能上限 300 萬元、醫療 20 萬元（〈強制汽車責任保險給付標準〉），「無門」說得過頭。超過上限的部分要向肇事者求償，肇事者失聯時確實很難追回。貼文說有人把檢討外勞政策說成中國認知作戰，是誰說的，貼文沒有指明，我們也沒有查到。&lt;/p&gt;
+
+        &lt;h3&gt;「假工作真治療」（無法確認）&lt;/h3&gt;
+
+        &lt;p&gt;周倪安 12/17 寫，外勞「一下飛機就有勞保和健保」，有人工作沒幾天就得癌症，「假工作真治療」愈來愈多。前提大致正確，受僱的移工從受僱起就要加健保（《全民健康保險法》第 9 條），產業移工也有勞保，家庭看護工則只有職災保險。個案和「愈來愈多」都沒有資料可以查證。&lt;/p&gt;
+
+        &lt;h3&gt;其他&lt;/h3&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;日本食品消費稅（大致正確）：台聯黨 12/14 寫日本參院通過食品消費稅由 8% 降到 1%，建議台灣取消食品的 5% 消費稅。日本參議院確實在 12/14 通過，2027 年 4 月起實施兩年（HK01）。台灣的 5% 營業稅就是消費稅，加工食品要課，貼文沒提的是生鮮農漁產本來就免徵（財政部賦稅署）。&lt;/li&gt;
+          &lt;li&gt;勞動部的 AI 記者會（意見）：台聯黨 12/15 說勞動部開記者會「教雇主 #AI的運用」，當天發布的是〈雇主運用人工智慧之勞動權益保障指引〉，描述大致符合，台聯黨質疑的是時機。&lt;/li&gt;
+          &lt;li&gt;零空窗（大致正確）：周倪安 12/15 轉貼洪申翰表示雇主也是勞工、一個月內研議零空窗，報導寫的是洪申翰說家庭雇主「很多也都是勞工身分」，勞動部 1 個月內提方案，「不排除」修法免除 1 個月的法定空窗期（自由財經 12/14）。她寫的「空窗期30、60天」，報導只提到 1 個月，60 天無法確認。&lt;/li&gt;
+          &lt;li&gt;冷漠回應（意見）：周倪安 12/18 寫，3 月以來陳情都得到冷漠回應，這是感受，可以對照的是洪申翰 12/14 已表示 1 個月內提方案。同一篇說「#偏共產主義左派組織 在撈錢」，沒有舉證，無法確認。&lt;/li&gt;
+          &lt;li&gt;個案（無法確認）：周倪安 12/15 說有外勞把失能雇主的手機放到拿不到的地方後離開，12/16 說雇主到醫院照顧生產的外勞，成了「外勞的外勞」。兩則都沒有時間地點，無從查證，不等於不存在。&lt;/li&gt;
+          &lt;li&gt;「外勞」與「台勞」、左派與右派、行前記者會與 12/20 活動公告，屬於意見或公告，不查核。&lt;/li&gt;
+        &lt;/ul&gt;
+
+        &lt;h2 id="s10"&gt;十、同一把尺：政府與媒體&lt;/h2&gt;
+
+        &lt;p&gt;用檢驗台聯黨的同一套標準來看，政府和媒體也有只講一半或用詞過度的地方：&lt;/p&gt;
+
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-5" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;caption id="tbl-5"&gt;&lt;span class="visually-hidden"&gt;十、同一把尺：政府與媒體&lt;/span&gt;&lt;/caption&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;說法&lt;/th&gt;&lt;th scope="col"&gt;說的人&lt;/th&gt;&lt;th scope="col"&gt;判定&lt;/th&gt;&lt;th scope="col"&gt;說明&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;失聯移工下降是跨部會聯防的成果&lt;/th&gt;&lt;td&gt;勞動部、移民署 12/16–12/17&lt;/td&gt;&lt;td&gt;部分正確&lt;/td&gt;&lt;td&gt;說明完全沒提越南因素（聯合報），但降幅約 96% 是越南籍&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;一站式講習後，外籍看護失聯率從 3.85% 降到 1.81%&lt;/th&gt;&lt;td&gt;勞動部 2026/5/21&lt;/td&gt;&lt;td&gt;數字正確，因果未證實&lt;/td&gt;&lt;td&gt;基期 2022 年是疫情後重開國境、全體失聯率 5.96% 的高點年（NOWnews），把降幅全歸於講習也是單一歸因&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;安置中心是針對外國人的勞資爭議&lt;/th&gt;&lt;td&gt;洪申翰 12/15&lt;/td&gt;&lt;td&gt;不完整&lt;/td&gt;&lt;td&gt;懷孕移工無法自理生活，也可以經核可安置，114 年 628 人&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;外國勞工沒有生育補助&lt;/th&gt;&lt;td&gt;洪申翰 12/15&lt;/td&gt;&lt;td&gt;正確&lt;/td&gt;&lt;td&gt;符合勞保局規定，如果當場補一句「他們領的是生育給付」，可以避免後續誤解&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;音樂會屬於提升勞工福祉事項&lt;/th&gt;&lt;td&gt;勞動部&lt;/td&gt;&lt;td&gt;審計部不認同&lt;/td&gt;&lt;td&gt;審計部認定不符基金用途&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;9 名移工「吸毒」&lt;/th&gt;&lt;td&gt;CTWANT 12/3&lt;/td&gt;&lt;td&gt;用詞過度&lt;/td&gt;&lt;td&gt;同一篇內文寫 9 人、圖說寫 7 人陽性，勞動部說是 5 人快篩陽性、檢驗報告未出&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;「菲籍移工吸毒拒絕遣返，勞動部協助安置」為錯誤&lt;/th&gt;&lt;td&gt;台灣事實查核中心&lt;/td&gt;&lt;td&gt;大致正確，但有另一種說法&lt;/td&gt;&lt;td&gt;查核中心與勞動部說先因勞資爭議安置、後才疑涉毒，CTWANT 引公司說法是先驗出毒品、終止契約後移工拒絕離境，兩種順序都有來源&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;h2 id="s11"&gt;不評論的一篇&lt;/h2&gt;
+
+        &lt;p&gt;台聯黨 12/13 分享了一位社團成員的長文，作者剛失去母親，寫自己請印尼看護的經歷。這是個人經歷，我們無法查證，也不評論作者本人。作者文末寫的「移工有人權，雇主有權益，失能者更有安全被照顧的權利」，我們同意。&lt;/p&gt;
+
+        &lt;h2 id="s12"&gt;最後&lt;/h2&gt;
+
+        &lt;p&gt;五天 41 篇查下來，台聯黨與周倪安引用的數字，大多能在官方統計裡找到對應，包括移工請領生育給付的人數、失聯移工的規模與越南籍的降幅、就業安定費的費率、雇主罰則的金額，以及許銘春音樂會的經費來源。比較站不住的，是對特定人或團體的指控，例如說部長「說謊」、說安置單位「輕放」、說移工參加合法集會可以驅逐出境。政府的說明也有只講一半的地方，例如失聯移工下降時沒提越南。&lt;/p&gt;
+
+        &lt;p&gt;12/20 上午，台聯黨與台灣雇主協會會在台北車站東三門集會，印尼家事移工也會在台北車站集結。下一集，我們會用同一套標準，接著看這一天前後的說法。&lt;/p&gt;
+
+        &lt;p&gt;如果想找個地方休息一下，歡迎來公社，福爾摩沙自閉大公社是以身心障礙者（特別是自閉症者）與性別、性傾向少數為主體的社群，2026 年 7 月 31 日成立，群組目前有 530 位成員。官網 asdtw.org，Bluesky @asdtw.org。&lt;/p&gt;
+
+        &lt;h2 id="s13"&gt;資料與方法&lt;/h2&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;資料範圍：台聯黨粉專與周倪安個人臉書 2026 年 12 月 13 日下午到 18 日上午 11 點的公開貼文，加上上一集漏抓的 3 篇（包括周倪安 12/11 的一篇），共 41 篇（台聯黨 23 篇、周倪安 18 篇）。影片內容依語音辨識逐字稿核對，反應數是 12/18 上午抓取時的數字，我們無法保證完全沒有遺漏。&lt;/li&gt;
+          &lt;li&gt;貼文版本：12/16 與 12/18 各抓了一次，逐篇比對後，台聯黨 12/16 10:17 那篇有實質改寫，文中已註明，其餘只改了標點或 hashtag。&lt;/li&gt;
+          &lt;li&gt;判讀原則：善意解讀，核心說法優先，查不到原句就找最接近的官方統計，政策主張與價值判斷不判真偽，政府與媒體用同一把尺。標「推算」的數字，是我們用報導或官方數字算出來的，來源沒有直接這樣寫，包括 4,600 人的推估、越南籍占降幅 96%，以及兒少安置每月費用的範圍。&lt;/li&gt;
+          &lt;li&gt;查不到的：「4,600 多個小孩」的原始出處、每月 24,000 元安置費與家鄉保姆 3,000 元的出處、移工入境後罹癌的統計、空窗期 60 天、誰說檢討外勞政策是認知作戰、114 年移工請領生育給付人數、移工實際在台生產人數、許銘春案的司法結果、菲籍移工的毒品檢驗報告。&lt;/li&gt;
+          &lt;li&gt;利益揭露：本社是 12/20 集會的聲援團體之一，見〈&lt;a href="https://asdtw.org/articles/migrant-care-workers-rally"&gt;站出來！爭取家務移工合理薪資與休假權益&lt;/a&gt;〉。&lt;/li&gt;
+        &lt;/ul&gt;
+&lt;aside class="article-sources" aria-labelledby="sources-title"&gt;
+        &lt;h2 id="sources-title"&gt;參考資料&lt;/h2&gt;
+        &lt;ol&gt;
+
+        &lt;/ol&gt;
+        &lt;p class="sources-note"&gt;生育給付與勞保&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 勞保局，〈&lt;a href="https://www.ris.gov.tw/documents/html/5/8/839.html" target="_blank" rel="noopener"&gt;生育給付及生育補助申請須知&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 全國法規資料庫，《&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050001" target="_blank" rel="noopener"&gt;勞工保險條例&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;》&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 新頭殼，〈&lt;a href="https://newtalk.tw/news/view/2026-12-15/1077105" target="_blank" rel="noopener"&gt;羅廷瑋嘆「移工比本國勞工更值錢」 卓揆斥故意誤導&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/12/15&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 自由財經，〈&lt;a href="https://ec.ltn.com.tw/article/breakingnews/4833241" target="_blank" rel="noopener"&gt;去年5687名在台移工領取生育給付&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2024/10/17&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 立法院 IVOD，&lt;a href="https://ivod.ly.gov.tw/Demand/Speech/162659" target="_blank" rel="noopener"&gt;陳瑩質詢洪申翰逐字稿&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 中央社，〈&lt;a href="https://www.cna.com.tw/news/ahel/202509180209.aspx" target="_blank" rel="noopener"&gt;生一胎補助10萬元 勞保估近10萬人受惠&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2025/9/18&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 監察院，&lt;a href="https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/69733" target="_blank" rel="noopener"&gt;女性外籍移工懷孕之相關權益調查報告&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2022/4/20&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 全國法規資料庫，《&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014" target="_blank" rel="noopener"&gt;性別平等工作法&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;》&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 自由財經，〈&lt;a href="https://ec.ltn.com.tw/article/breakingnews/5485648" target="_blank" rel="noopener"&gt;移工懷孕安置費1年4億元？勞動部預算書解密&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/6/27&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 自由財經，〈&lt;a href="https://ec.ltn.com.tw/article/breakingnews/5437872" target="_blank" rel="noopener"&gt;移工勞保給付拖垮財務？勞動部闢謠：114年保費收入較支出多40億元&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/5/15&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 新加坡人力部，&lt;a href="https://www.mom.gov.sg/faq/work-permit-for-foreign-worker/what-are-the-marriage-and-pregnancy-regulations-for-wp-holders-in-singapore" target="_blank" rel="noopener"&gt;Marriage and pregnancy regulations for Work Permit holders&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+        &lt;p class="sources-note"&gt;黑戶寶寶與安置&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- TVBS，&lt;a href="https://news.tvbs.com.tw/local/2859776" target="_blank" rel="noopener"&gt;移民署失聯移工新生兒統計報導&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2025/5/9&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 中央社，〈&lt;a href="https://www.cna.com.tw/news/asoc/202506180344.aspx" target="_blank" rel="noopener"&gt;不只21歲青年是黑戶 台灣逾800名移工寶寶無身分和健保&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2025/6/18&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 風傳媒，〈&lt;a href="https://www.storm.mg/article/11167721" target="_blank" rel="noopener"&gt;移工小孩日領600元、6歲拿走172萬？&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/9/25&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 風傳媒，〈&lt;a href="https://www.storm.mg/lifestyle/11121781" target="_blank" rel="noopener"&gt;網傳移工生子月領 3.9 萬？&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/4/16&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 台灣事實查核中心，〈&lt;a href="https://tfc-taiwan.org.tw/fact-check-reports/pregnant-migrant-worker-subsidies/" target="_blank" rel="noopener"&gt;網路傳言誇大懷孕移工生育補助及小孩安置費用&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/4/2&lt;/p&gt;
+        &lt;p class="sources-note"&gt;失聯移工&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 勞動部統計，&lt;a href="https://statdb.mol.gov.tw/html/year/year14/313100.pdf" target="_blank" rel="noopener"&gt;表 13-10 失聯移工概況：按國籍分&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 自由時報，〈&lt;a href="https://news.ltn.com.tw/news/society/breakingnews/5671277" target="_blank" rel="noopener"&gt;越南出手「整治」海外失聯者&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/12/13&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 中時新聞網，〈&lt;a href="https://www.chinatimes.com/realtimenews/20261217005247-260407" target="_blank" rel="noopener"&gt;勞動部稱失聯移工下降 藍委點名洪申翰&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/12/17&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 風傳媒，〈&lt;a href="https://www.storm.mg/article/11191849" target="_blank" rel="noopener"&gt;台灣失聯移工高峰飆9.4萬人！他揭2026「數據下降真相」&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/12/17&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 聯合報，〈&lt;a href="https://udn.com/news/story/7321/9945649" target="_blank" rel="noopener"&gt;失聯移工靠越南重罰才減少？移民署：跨部會聯防&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/12/17&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- PIDI，〈&lt;a href="https://www.pidi.com.tw/post/2026-11-11-08" target="_blank" rel="noopener"&gt;移工懷孕、失聯等議題 立委關切 洪申翰:優化行政流程 縮短空窗期&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/11/11（勞動部 2026/11/4 至立法院報告）&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 移民署，〈&lt;a href="https://www.immigration.gov.tw/5385/7229/7238/420555/cp_news" target="_blank" rel="noopener"&gt;查鏈斷源政策齊發 失聯移工人數降至8.8萬&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/11/5&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 中央社，〈&lt;a href="https://www.cna.com.tw/news/ahel/202602260100.aspx" target="_blank" rel="noopener"&gt;黑戶寶寶陷生存風險　基金會推不分國籍全日照計畫&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/2/26&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- NOWnews，&lt;a href="https://www.nownews.com/news/6414386" target="_blank" rel="noopener"&gt;112 年移工失聯人數與發生率&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2024/4/26&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 勞動部，〈&lt;a href="https://www.mol.gov.tw/1607/1632/1633/90596/" target="_blank" rel="noopener"&gt;針對近期網路流傳關於失聯移工相關言論，勞動部做以下3點說明&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/5/21&lt;/p&gt;
+        &lt;p class="sources-note"&gt;就業安定基金&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 外國人勞動權益網，&lt;a href="https://fw.wda.gov.tw/wda-employer/home/extra-come-to-tw/index/subCategory/2c95efb39839190201983a74112f053f?locale=zh" target="_blank" rel="noopener"&gt;雇主繳納就業安定費注意事項&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 勞動部統計，&lt;a href="https://statdb.mol.gov.tw/html/year/year14/32140.pdf" target="_blank" rel="noopener"&gt;表 2-14 工業及服務業廠商職位空缺概況&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 新頭殼，&lt;a href="https://newtalk.tw/news/view/2024-11-24/946091" target="_blank" rel="noopener"&gt;黃國昌：音樂會由就安基金支出&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2024/11/24&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 新頭殼，&lt;a href="https://newtalk.tw/news/view/2025-03-31/963190" target="_blank" rel="noopener"&gt;審計部認定不符用途&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2025/3/31&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 聯合報，〈&lt;a href="https://udn.com/news/story/6656/9887689" target="_blank" rel="noopener"&gt;遭匿名檢舉 健保署長陳亮妤疑用公帑聘請化妝造型師&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/11/19&lt;/p&gt;
+        &lt;p class="sources-note"&gt;零付費、罰則與集會&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 新頭殼，〈&lt;a href="https://newtalk.tw/news/view/2026-12-10/1076407" target="_blank" rel="noopener"&gt;遭控散播「保護漁工就會滅漁」 雇主協會、台聯黨發文駁斥台權會扭曲主張&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/12/10&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 工商時報，&lt;a href="https://www.ctee.com.tw/news/20260601701415-431401" target="_blank" rel="noopener"&gt;零付費與產業移工招募費&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2026/6/1&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 聯合報，〈&lt;a href="https://udn.com/news/story/7266/9488191" target="_blank" rel="noopener"&gt;3年內移工零付費 漁船主憂失聯兩頭空 勞動部：非一次性支付&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/5/7&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 全國法規資料庫，《&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090001" target="_blank" rel="noopener"&gt;就業服務法&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;》&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 全國法規資料庫，《&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080132" target="_blank" rel="noopener"&gt;入出國及移民法&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;》&lt;/p&gt;
+        &lt;p class="sources-note"&gt;其他&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 衛福部，〈&lt;a href="https://mohw.gov.tw/cp-2636-21159-1.html" target="_blank" rel="noopener"&gt;非本國籍愛滋患者入境及停居留不再受限&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2015/1/20&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 新加坡人力部，&lt;a href="https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/sector-specific-rules/security-bond" target="_blank" rel="noopener"&gt;Security bond&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 104 職場力，&lt;a href="https://blog.104.com.tw/long-term-retention-of-skilled-foreign-workers-program/" target="_blank" rel="noopener"&gt;移工留才久用方案條件&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 工商時報，&lt;a href="https://wantrich.chinatimes.com/news/20260125900035-420501" target="_blank" rel="noopener"&gt;中階技術人力申請永久居留&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2026/1/25&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- ETtoday，&lt;a href="https://www.ettoday.net/news/20261213/3288075.htm" target="_blank" rel="noopener"&gt;賴清德：只要認同台灣就是這個國家的主人&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2026/12/13&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 全國法規資料庫，〈&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0090027" target="_blank" rel="noopener"&gt;雇主聘僱外國人許可及管理辦法&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 聯合報，&lt;a href="https://udn.com/news/story/7269/9927702" target="_blank" rel="noopener"&gt;檢驗報告未出爐，5 名疑涉毒移工搭機離境&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2026/12/8&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 勞動部，&lt;a href="https://www.mol.gov.tw/1607/1632/2660/102555/" target="_blank" rel="noopener"&gt;有關外界關切疑似涉毒移工安置與離境一事&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2026/12/9&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- CTWANT，&lt;a href="https://www.ctwant.com/article/509593/" target="_blank" rel="noopener"&gt;疑涉毒移工安置報導&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2026/12/3&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 全國法規資料庫，〈&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0390067" target="_blank" rel="noopener"&gt;強制汽車責任保險給付標準&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 全國法規資料庫，《&lt;a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0060001" target="_blank" rel="noopener"&gt;全民健康保險法&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;》&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- HK01，〈&lt;a href="https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%9C%8B%E9%9A%9B/60421618/" target="_blank" rel="noopener"&gt;日本參議院通過減稅法案 明年食品消費稅降至1%&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 財政部賦稅署，&lt;a href="https://www.dot.gov.tw/singlehtml/ch_141" target="_blank" rel="noopener"&gt;加值型及非加值型營業稅說明&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 勞動部，&lt;a href="https://www.mol.gov.tw/1607/1632/1633/102661/" target="_blank" rel="noopener"&gt;雇主運用人工智慧之勞動權益保障指引&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;，2026/12/15&lt;/p&gt;
+        &lt;p class="sources-note"&gt;- 自由財經，〈&lt;a href="https://ec.ltn.com.tw/article/breakingnews/5672653" target="_blank" rel="noopener"&gt;移工爭勞權、雇主爭照顧權！洪申翰：1個月內提解方&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;〉，2026/12/14&lt;/p&gt;
+      &lt;/aside&gt;</content>
+    <category term="議題觀點"/>
+  </entry>
   <entry>
     <title>宗教與恐同／父權與厭女</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/religion-homophobia-patriarchy"/>
