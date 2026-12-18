@@ -2045,6 +2045,23 @@ button:disabled:hover {
 :root[data-text="3"] .claim-card > .verdict .verdict-icon,
 :root[data-text="4"] .claim-card > .verdict .verdict-icon { width: 0.9375rem; height: 0.9375rem; }
 .claim-more { margin-top: 0.75rem; }
+/* 每條說法的「分享」「下載圖片」按鈕（assets/js/fact-check-share.js 加上，沒有 JS 時不出現）；結果提示泡沿用 .share-status，靠左對齊 */
+.claim-share { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.875rem; }
+.claim-share-btn { gap: 0.4375rem; padding: 0.375rem 1rem; font-size: 0.9375rem; font-weight: 600; background: var(--bg); }
+.claim-share-btn::before {
+  content: "";
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/img/icons/share.svg") center / contain no-repeat;
+  mask: url("/assets/img/icons/share.svg") center / contain no-repeat;
+}
+.claim-share-btn[data-share-act="download"]::before {
+  -webkit-mask-image: url("/assets/img/icons/download.svg");
+  mask-image: url("/assets/img/icons/download.svg");
+}
+.claim-share .share-status { right: auto; left: 0; }
 .claim-more > summary {
   display: flex;
   align-items: center;
@@ -2068,6 +2085,11 @@ button:disabled:hover {
 .claim-seen li { margin: 0.25rem 0 0; }
 .claim-sources { font-size: 0.95rem; }
 .claim-sources li { margin: 0; }
+/* 每條說法的專屬頁（fact-check/<id>.html，build-claims.py 產生）：說法是 h1，卡片內小節是 h2 */
+.claim-page { margin-top: 1.5rem; }
+.claim-page .claim-answer { margin-top: 0; padding-top: 0; border-top: 0; }
+.claim-page .claim-body h2 { margin: 1rem 0 0; font-size: 1rem; }
+.claim-page-nav ul { margin: 2rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
 :root[data-theme="high"] .fact-strip > li { border: 0.125rem solid var(--text); border-top-width: 0.3125rem; }
 :root[data-theme="high"] .claim-card { border: 0.125rem solid var(--text); border-left-width: 0.375rem; }
 :root[data-theme="high"] .verdict { border-color: var(--text); }
@@ -2082,11 +2104,13 @@ button:disabled:hover {
 }
 @media print {
   [data-fact-filter],
-  [data-fact-filter-status] { display: none !important; }
+  [data-fact-filter-status],
+  .claim-share { display: none !important; }
 }
 @media (forced-colors: active) {
   .verdict-icon { forced-color-adjust: none; background-color: CanvasText; }
   .verdict-partly .verdict-icon { background: linear-gradient(90deg, CanvasText 50%, transparent 50%); border-color: CanvasText; }
   .verdict-unverified .verdict-icon,
   .verdict-opinion .verdict-icon { background: transparent; border-color: CanvasText; }
+  .claim-share-btn::before { forced-color-adjust: none; background-color: ButtonText; }
 }

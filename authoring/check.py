@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "authoring"))
 import articles_lib as AL  # noqa: E402
 import i18n as I  # noqa: E402
 import finances_lib as FL  # noqa: E402
+import claims_lib as CL  # noqa: E402
 errors: list[str] = []
 
 
@@ -114,6 +115,8 @@ for _code in ("en", "ja"):
 html_files += sorted(ROOT.glob("articles/*.html"))
 for _code in AL.TRANSLATION_LOCALES:
     html_files += sorted(ROOT.glob(f"{_code}/articles/*.html"))
+for _loc in I.LOCALE_ORDER:  # 外籍移工事實查核每條說法的專屬頁（build-claims.py 的產物，第 13 節檢查是否最新）
+    html_files += sorted(CL.page_dir(_loc).glob("*.html"))
 pages = {p.relative_to(ROOT).as_posix(): load(p) for p in html_files}
 # 公開頁：404 以外、沒有 noindex 的頁面（未公開的文章列表與草稿文章是 noindex）
 public = [n for n in pages if n != "404.html" and "noindex" not in pages[n].metas.get("robots", "")]
@@ -157,6 +160,8 @@ def seo_checks(name: str, pg: Page) -> None:
     img = f"{base}/assets/img/og.jpg"
     if I.base_page(name).startswith("articles/"):
         img = AL.og_url(Path(name).stem, I.locale_of(name))  # 文章（原文或譯文）各自的分享圖，第 9 節檢查檔案
+    elif CL.is_claim_page(name):
+        img = m.get("og:image", "")  # 查核說法專屬頁各自的結果圖，第 13 節檢查網址與檔案
     for key in ("og:image", "twitter:image"):
         if m.get(key) != img:
             err(name, f"{key} 必須是 {img}")
@@ -300,12 +305,16 @@ for name, pg in pages.items():
         # 外籍移工事實查核專區的主題與判定篩選（只在本機操作 DOM，不連外部）
         if name.split("/")[-1] == "migrant-fact-check.html" and s.get("src") == "/assets/js/fact-check-filter.js" and "defer" in s:
             continue
+        # 外籍移工事實查核專區與每條說法的專屬頁：分享專屬連結與下載圖片（只在本機 Canvas 繪圖、分享或複製連結，不連外部、不存資料）
+        if (name.split("/")[-1] == "migrant-fact-check.html" or CL.is_claim_page(name)) \
+                and s.get("src") in ("/assets/js/fact-check-card.js", "/assets/js/fact-check-share.js") and "defer" in s:
+            continue
         if s.get("src") != "/assets/js/prefs.js":
             err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js、"
                       f"/assets/js/share.js 與 /assets/js/avatar-frame.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js，"
                       f"名錄頁另可 defer 載入 /assets/js/directory-filter.js，"
                       f"行動紀錄頁另可 defer 載入 /assets/js/actions-calendar.js，"
-                      f"移工查核專區另可 defer 載入 /assets/js/fact-check-filter.js）（發現：{s}）")
+                      f"移工查核專區另可 defer 載入 /assets/js/fact-check-filter.js、fact-check-card.js 與 fact-check-share.js，每條說法的專屬頁另可 defer 載入後兩者）（發現：{s}）")
     if "data-article-filter" in raw and '<script src="/assets/js/article-filter.js" defer></script>' not in raw:
         err(name, '有分類篩選按鈕，但缺少 <script src="/assets/js/article-filter.js" defer></script>（接在 prefs.js 後）')
     if "data-directory-filter" in raw and '<script src="/assets/js/directory-filter.js" defer></script>' not in raw:
@@ -314,6 +323,10 @@ for name, pg in pages.items():
         err(name, '有行動月曆，但缺少 <script src="/assets/js/actions-calendar.js" defer></script>（接在 prefs.js 後）')
     if "data-fact-filter" in raw and '<script src="/assets/js/fact-check-filter.js" defer></script>' not in raw:
         err(name, '有查核篩選按鈕，但缺少 <script src="/assets/js/fact-check-filter.js" defer></script>（接在 prefs.js 後）')
+    if "data-share-file=" in raw and ('<script src="/assets/js/fact-check-card.js" defer></script>\n'
+                                      '<script src="/assets/js/fact-check-share.js" defer></script>') not in raw:
+        err(name, '有說法分享按鈕的介面文字（data-share-*），但缺少依序 defer 載入的 /assets/js/fact-check-card.js 與 '
+                  '/assets/js/fact-check-share.js（分享程式用繪圖程式畫圖，要接在它後面）')
     if "data-avatar-frame" in raw and (raw.count('<output for="avatar-') != raw.count('aria-live="off" data-avatar-')
                                        or 'aria-describedby="avatar-filename"' not in raw or 'id="avatar-filename"' not in raw):
         err(name, '頭像框合成器：<output> 要加 aria-live="off"（數值由滑桿的 aria-valuetext 播報，避免念兩次），'
@@ -1013,11 +1026,13 @@ for script, what in (("build-shared.py", "共用區塊"), ("build-lists.py", "�
     if r.returncode:
         err(script, (r.stderr.strip() or f"{what}過期") + "")
 
-# 分類篩選、名錄篩選、查核篩選、行動月曆、頭像框合成與複製連結程式不得連外、不得存資料（隱私說明沒有揭露）
+# 分類篩選、名錄篩選、查核篩選與分享圖、行動月曆、頭像框合成與複製連結程式不得連外、不得存資料（隱私說明沒有揭露）
 for _rel_js, _what_js in (
     ("assets/js/article-filter.js", "分類篩選程式"),
     ("assets/js/directory-filter.js", "名錄篩選程式"),
     ("assets/js/fact-check-filter.js", "查核篩選程式"),
+    ("assets/js/fact-check-card.js", "查核分享圖繪圖程式"),
+    ("assets/js/fact-check-share.js", "查核分享程式"),
     ("assets/js/actions-calendar.js", "行動月曆程式"),
     ("assets/js/avatar-frame.js", "頭像框合成程式"),
     ("assets/js/share.js", "複製連結程式"),
@@ -1064,6 +1079,12 @@ for loc in I.LOCALE_ORDER:
     for _t in FACT_TOPICS:
         if f'data-filter-topic="{_t}"' not in _fraw:
             err(_fname, f"篩選按鈕缺少主題 {_t}")
+    # 分享與下載圖片按鈕（fact-check-share.js）的介面文字放在 [data-fact-main] 上，三語都要有
+    _fmain = re.search(r"<div class=\"fact-main\" data-fact-main[^>]*>", _fraw)
+    for _a in ("data-share", "data-share-download", "data-share-copied", "data-share-saved", "data-share-fail", "data-share-file",
+               "data-share-base", "data-share-more", "data-share-kicker"):
+        if not _fmain or not re.search(rf'\s{_a}="[^"]+"', _fmain.group(0)):
+            err(_fname, f"[data-fact-main] 缺少分享按鈕的介面文字 {_a}")
     _fact_sets[loc] = _cards
 if len(_fact_sets) > 1:
     _base_loc = I.LOCALE_ORDER[0]
@@ -1071,6 +1092,40 @@ if len(_fact_sets) > 1:
         if loc != _base_loc and _base_loc in _fact_sets and _cards != _fact_sets[_base_loc]:
             _diff = sorted(set(_cards.items()) ^ set(_fact_sets[_base_loc].items()))
             err(f"{loc}/migrant-fact-check.html", f"與原文的說法 id、主題或判定不一致（三語要同步）：{_diff[:6]}")
+
+# 每條說法的專屬頁（build-claims.py 產物）與連結預覽圖（build-og.py --claims 產物，CI 沒有 Chrome，要一併提交）
+_r = subprocess.run([sys.executable, str(ROOT / "authoring" / "build-claims.py"), "--check"], capture_output=True, text=True)
+if _r.returncode:
+    err("fact-check/", _r.stderr.strip() or "事實查核專屬頁不是最新，請執行 python3 authoring/build-claims.py")
+_cmanifest = CL.load_manifest()
+_ckeys = set()
+for _loc, _cs in CL.all_claims().items():
+    _base_attr = CL.attr(_cs[0]["main_attrs"], "data-share-base") if _cs else ""
+    if _cs and _base_attr != I.url_path(CL.page_rel(_loc, "x"))[:-1]:
+        err(CL.hub_rel(_loc), f"data-share-base 必須是 {I.url_path(CL.page_rel(_loc, 'x'))[:-1]}（目前 {_base_attr}）")
+    for _c in _cs:
+        _key, _img = CL.og_key(_c), CL.img_path(_loc, _c["id"])
+        _ckeys.add(_key)
+        _rel = _img.relative_to(ROOT).as_posix()
+        if not _img.exists():
+            err(_rel, "缺少說法專屬頁的預覽圖，請執行 python3 authoring/build-og.py --claims")
+            continue
+        if jpeg_size(_img) != (1200, 630):
+            err(_rel, f"尺寸必須是 1200×630（目前 {jpeg_size(_img)}）")
+        if _img.stat().st_size > 300_000:
+            err(_rel, "檔案超過 300KB")
+        if _cmanifest.get(_key) != CL.og_hash(_c):
+            err(_rel, "預覽圖已過期（說法、判定、事實或繪圖程式有變更），請執行 python3 authoring/build-og.py --claims")
+        _page = pages.get(CL.page_rel(_loc, _c["id"]))
+        if _page and _page.metas.get("og:image") != CL.og_url(_c):
+            err(CL.page_rel(_loc, _c["id"]), f"og:image 必須是 {CL.og_url(_c)}")
+for _f in sorted(CL.IMG_DIR.rglob("*")) if CL.IMG_DIR.exists() else []:
+    if _f.is_file():
+        _rel = _f.relative_to(CL.IMG_DIR).with_suffix("").as_posix()
+        if _f.suffix != ".jpg" or (_rel if "/" in _rel else f"{AL.DEFAULT_LOCALE}/{_rel}") not in _ckeys:
+            err(_f.relative_to(ROOT).as_posix(), "沒有對應的說法，請執行 python3 authoring/build-og.py --claims 清理")
+for _k in sorted(set(_cmanifest) - _ckeys):
+    err(CL.MANIFEST.relative_to(ROOT).as_posix(), f"有已不存在的說法 {_k}，請執行 python3 authoring/build-og.py --claims")
 
 # 留言程式只能連到 giscus（隱私說明只揭露 giscus 與 GitHub）
 _cjs = ROOT / "assets" / "js" / "comments.js"

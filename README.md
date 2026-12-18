@@ -13,7 +13,7 @@
 | [常見問題](https://asdtw.org/faq) | 加入資格、無診斷自我認同、自由潛水、通知設定與投稿合作問答 |
 | [我們的立場](https://asdtw.org/positions) | 延伸首頁四點主張，說明社群在具體議題上的立場 |
 | [核心概念與詞彙表](https://asdtw.org/glossary) | 健全主義、障礙社會模式、神經多樣性典範、雙重同理問題、AAC 等核心詞彙 |
-| [外籍移工事實查核專區](https://asdtw.org/migrant-fact-check) | 愛聯說與立委質詢查核中關於外籍移工的說法，逐條附判定、一句話結論與資料來源，可依主題與判定篩選 |
+| [外籍移工事實查核專區](https://asdtw.org/migrant-fact-check) | 愛聯說與立委質詢查核中關於外籍移工的說法，逐條附判定、一句話結論與資料來源，可依主題與判定篩選；每條說法另有專屬頁（`/fact-check/<id>`），分享連結的預覽圖就是查核結果圖，也能下載直式分享圖 |
 | [行動紀錄](https://asdtw.org/actions) | 社群參與過的遊行、聚會與技術支援，由新到舊排列 |
 | [文章](https://asdtw.org/articles) | 行動記事、社群公告、議題觀點與技術教學 |
 | [支持與求助資源](https://asdtw.org/resources) | 支援文字協談的危機專線、身心科與諮商就醫指南、CRPD 與法律扶助管道 |

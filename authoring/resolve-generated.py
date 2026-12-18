@@ -6,12 +6,12 @@
 
 1. 在乾淨的工作區執行 git fetch origin main，再 git merge --no-commit FETCH_HEAD（已在合併中就沿用）。
 2. 逐一處理衝突檔：
-   - feed.xml、sitemap.xml：整份是產物，先取 main 的版本，稍後重建。
+   - feed.xml、sitemap.xml、事實查核說法專屬頁（[en/|ja/]fact-check/*.html）：整份是產物，先取 main 的版本，稍後重建。
    - data/articles.json、authoring/og/manifest.json：以 slug 為單位做三方合併（兩邊各自新增或修改不同文章即可自動合併）。
    - HTML：把 <!--lists:…-->、<!--articlenav:…-->、<!--shared:…-->、<!--members:…--> 標記之間的內容先換成佔位符，
      再三方合併其餘內容；其餘內容沒衝突就自動解決，標記內容稍後由腳本重建。
    - 其他檔案或真正的內容衝突：列出來請你手動解決，`git add` 後再執行一次本腳本。
-3. 重建 build-shared（必要時）、build-lists、build-feed、build-sitemap，跑 check.py，通過後 commit。之後 git push 即可。
+3. 重建 build-shared（必要時）、build-claims、build-lists、build-feed、build-sitemap，跑 check.py，通過後 commit。之後 git push 即可。
 
 用法：python3 authoring/resolve-generated.py
 不會 rebase、不會 force push，也不會 push。
@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import articles_lib as L  # noqa: E402
+import claims_lib as CL  # noqa: E402
 
 ROOT = L.ROOT
 WHOLE_FILE = {"feed.xml", "sitemap.xml"}
@@ -119,7 +120,7 @@ def resolve_json(path: str) -> bool:
 
 
 def resolve(path: str) -> bool:
-    if path in WHOLE_FILE:
+    if path in WHOLE_FILE or (path.endswith(".html") and CL.is_claim_page(path)):  # 說法專屬頁稍後由 build-claims.py 重建
         git("checkout", "--theirs", "--", path)
         return True
     if path in ("data/articles.json", "authoring/og/manifest.json"):
@@ -164,13 +165,15 @@ def main() -> None:
 
     if run("build-shared.py", "--check") != 0:
         run("build-shared.py")
-    for script in ("build-lists.py", "build-feed.py", "build-sitemap.py"):
+    for script in ("build-claims.py", "build-lists.py", "build-feed.py", "build-sitemap.py"):
         if run(script) != 0:
             sys.exit(f"✗ {script} 失敗，合併尚未提交。")
     git("add", "-u")
+    git("add", "-A", "--", *[d for d in ("fact-check", "en/fact-check", "ja/fact-check") if (ROOT / d).exists()])
     if run("check.py") != 0:
         sys.exit("✗ check.py 沒通過，合併尚未提交。修正後 git add，再執行一次本腳本。"
-                 "（若是文章分享圖過期，執行 python3 authoring/build-og.py --articles）")
+                 "（若是文章分享圖過期，執行 python3 authoring/build-og.py --articles；"
+                 "事實查核預覽圖過期則執行 python3 authoring/build-og.py --claims）")
     r = git("commit", "--no-edit", check=False)
     if r.returncode != 0:
         sys.exit(f"✗ commit 失敗：\n{r.stdout}{r.stderr}")

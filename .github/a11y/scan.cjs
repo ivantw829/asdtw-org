@@ -17,7 +17,7 @@ const PAGES = [
   "/", "/about", "/positions", "/actions", "/articles", "/resources", "/accessibility",
   "/faq", "/directory", "/glossary", "/migrant-fact-check", "/collaborate", "/anti-fraud", "/sponsor", "/finances", "/sitemap", "/no-such-page",
   "/articles/election-2026-results", "/articles/pride-avatar-frame", "/articles/kh-pride-2026",
-  "/en/", "/ja/", "/en/articles/election-2026-results", "/ja/finances", "/en/migrant-fact-check",
+  "/en/", "/ja/", "/en/articles/election-2026-results", "/ja/finances", "/en/migrant-fact-check", "/fact-check/drug-shelter", "/ja/fact-check/welfare-unfair",
 ];
 const SMALL = { width: 320, height: 640 };
 const STATES = [
