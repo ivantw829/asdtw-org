@@ -40,19 +40,34 @@
 
         &lt;h2 id="s1"&gt;一、41 篇的判定總覽&lt;/h2&gt;
 
-        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
-        &lt;table&gt;
-          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;一、41 篇的判定總覽&lt;/span&gt;&lt;/caption&gt;
-          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;判定&lt;/th&gt;&lt;th scope="col"&gt;台聯黨&lt;/th&gt;&lt;th scope="col"&gt;周倪安&lt;/th&gt;&lt;th scope="col"&gt;合計&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-          &lt;tbody&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;有誤&lt;/th&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;部分正確（有對有錯）&lt;/th&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;大致正確、大致有根據&lt;/th&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;無法確認&lt;/th&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;意見、口號、公告（不判真偽）&lt;/th&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;/tr&gt;
-          &lt;/tbody&gt;
-        &lt;/table&gt;
-        &lt;/div&gt;
+        &lt;figure class="seats"&gt;
+          &lt;figcaption&gt;41 篇的判定（長條的全長是 41 篇）&lt;/figcaption&gt;
+          &lt;ul class="ratio-list"&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;有誤&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="24" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;1 篇（台聯黨 0、周倪安 1）&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;部分正確&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="195" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;8 篇（台聯黨 6、周倪安 2）&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;大致正確&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="220" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;9 篇（台聯黨 5、周倪安 4）&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;無法確認&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="98" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;4 篇（台聯黨 0、周倪安 4）&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;不判真偽&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="463" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;19 篇意見、口號、公告（台聯黨 12、周倪安 7）&lt;/span&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/figure&gt;
+
+        &lt;details class="figure-desc"&gt;
+          &lt;summary&gt;展開表格：41 篇的判定總覽&lt;/summary&gt;
+          &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
+          &lt;table&gt;
+            &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;一、41 篇的判定總覽&lt;/span&gt;&lt;/caption&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;判定&lt;/th&gt;&lt;th scope="col"&gt;台聯黨&lt;/th&gt;&lt;th scope="col"&gt;周倪安&lt;/th&gt;&lt;th scope="col"&gt;合計&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;有誤&lt;/th&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;部分正確（有對有錯）&lt;/th&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;大致正確、大致有根據&lt;/th&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;9&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;無法確認&lt;/th&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;意見、口號、公告（不判真偽）&lt;/th&gt;&lt;td&gt;12&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;19&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;
+
 
         &lt;p&gt;「大致正確」指主要說法有資料支持，細節可能不精確，「部分正確」是有對有錯，兩邊我們都會寫出來，「有誤」是主要說法和資料相反，「無法確認」是查不到出處或個案無從查證，不等於錯。&lt;/p&gt;
 
@@ -103,18 +118,7 @@
           &lt;p&gt;根據勞動部勞保局統計，自2015年取消移工入境妊娠檢查、2019年明定雇主不得因懷孕解僱後，合法移工在台生育人數逐年攀升，近年每年約維持在 5,600 至 6,000 人 左右（約佔全台勞保生育給付總件數的 6%）&lt;/p&gt;
         &lt;/blockquote&gt;
 
-        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-3" tabindex="0"&gt;
-        &lt;table&gt;
-          &lt;caption id="tbl-3"&gt;&lt;span class="visually-hidden"&gt;移工請領勞保生育給付人數&lt;/span&gt;&lt;/caption&gt;
-          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;年度&lt;/th&gt;&lt;th scope="col"&gt;移工請領勞保生育給付&lt;/th&gt;&lt;th scope="col"&gt;來源&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-          &lt;tbody&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;110 年&lt;/th&gt;&lt;td&gt;3,632 人&lt;/td&gt;&lt;td&gt;自由財經引勞動部統計&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;111 年&lt;/th&gt;&lt;td&gt;4,900 人&lt;/td&gt;&lt;td&gt;同上&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;112 年&lt;/th&gt;&lt;td&gt;5,687 人&lt;/td&gt;&lt;td&gt;同上&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;113 年&lt;/th&gt;&lt;td&gt;約 6,000 人&lt;/td&gt;&lt;td&gt;立委陳瑩質詢時說「應該有突破 6,000 人了」，洪申翰答「應該是 6,000 人」「差不多」&lt;/td&gt;&lt;/tr&gt;
-          &lt;/tbody&gt;
-        &lt;/table&gt;
-        &lt;/div&gt;
+        
 
         &lt;figure class="seats"&gt;
           &lt;figcaption&gt;移工請領勞保生育給付人數（長條的全長是 7,000 人）&lt;/figcaption&gt;
@@ -125,6 +129,23 @@
             &lt;li&gt;&lt;span class="ratio-name"&gt;113 年&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="857" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;約 6,000 人（質詢中的約數）&lt;/span&gt;&lt;/li&gt;
           &lt;/ul&gt;
         &lt;/figure&gt;
+
+        &lt;details class="figure-desc"&gt;
+          &lt;summary&gt;展開表格：移工請領勞保生育給付人數與來源&lt;/summary&gt;
+          &lt;div class="table-wrap" role="region" aria-labelledby="tbl-3" tabindex="0"&gt;
+          &lt;table&gt;
+            &lt;caption id="tbl-3"&gt;&lt;span class="visually-hidden"&gt;移工請領勞保生育給付人數&lt;/span&gt;&lt;/caption&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;年度&lt;/th&gt;&lt;th scope="col"&gt;移工請領勞保生育給付&lt;/th&gt;&lt;th scope="col"&gt;來源&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;110 年&lt;/th&gt;&lt;td&gt;3,632 人&lt;/td&gt;&lt;td&gt;自由財經引勞動部統計&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;111 年&lt;/th&gt;&lt;td&gt;4,900 人&lt;/td&gt;&lt;td&gt;同上&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;112 年&lt;/th&gt;&lt;td&gt;5,687 人&lt;/td&gt;&lt;td&gt;同上&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;113 年&lt;/th&gt;&lt;td&gt;約 6,000 人&lt;/td&gt;&lt;td&gt;立委陳瑩質詢時說「應該有突破 6,000 人了」，洪申翰答「應該是 6,000 人」「差不多」&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;
+
 
         &lt;p&gt;113 年全體請領生育給付的有 10 萬 5,943 人（中央社），6,000 人約占 5.7%，和「約 6%」對得上。兩個年份也查得到：2015 年取消入國前的妊娠檢查，2019 年勞動部訂了〈移工受聘僱期間懷孕及其後續工作權益相關處理原則〉，寫明雇主不得因移工懷孕或分娩終止聘僱（監察院 2022 年調查報告）。法律上更早，2002 年施行的《性別工作平等法》（今《性別平等工作法》）就禁止因懷孕解僱。&lt;/p&gt;
 
@@ -150,17 +171,7 @@
 
         &lt;p&gt;台聯黨 12/17 寫：「台灣 #逃逸外勞 的減少是越南政府祭出重罰的結果，不是你勞動部的功勞！」這篇大致有根據。&lt;/p&gt;
 
-        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-4" tabindex="0"&gt;
-        &lt;table&gt;
-          &lt;caption id="tbl-4"&gt;&lt;span class="visually-hidden"&gt;四、失聯移工變少，是越南的功勞嗎？&lt;/span&gt;&lt;/caption&gt;
-          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;時點&lt;/th&gt;&lt;th scope="col"&gt;失聯移工總數&lt;/th&gt;&lt;th scope="col"&gt;越南籍&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-          &lt;tbody&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;2025 年 12 月底&lt;/th&gt;&lt;td&gt;94,542&lt;/td&gt;&lt;td&gt;60,217&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;2026 年 6 月底&lt;/th&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;58,598&lt;/td&gt;&lt;/tr&gt;
-            &lt;tr&gt;&lt;th scope="row"&gt;2026 年 10 月底&lt;/th&gt;&lt;td&gt;88,365&lt;/td&gt;&lt;td&gt;54,300&lt;/td&gt;&lt;/tr&gt;
-          &lt;/tbody&gt;
-        &lt;/table&gt;
-        &lt;/div&gt;
+        
 
         &lt;p&gt;資料來源：2025 年底見勞動部統計表 13-10，越南籍 6 月與 10 月見自由時報，10 月底總數是立委鄭正鈐引述（中時、風傳媒），不是官方公布。&lt;/p&gt;
 
@@ -178,6 +189,22 @@
           &lt;/ul&gt;
         &lt;/figure&gt;
 
+        &lt;details class="figure-desc"&gt;
+          &lt;summary&gt;展開表格：失聯移工總數與越南籍&lt;/summary&gt;
+          &lt;div class="table-wrap" role="region" aria-labelledby="tbl-4" tabindex="0"&gt;
+          &lt;table&gt;
+            &lt;caption id="tbl-4"&gt;&lt;span class="visually-hidden"&gt;四、失聯移工變少，是越南的功勞嗎？&lt;/span&gt;&lt;/caption&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;時點&lt;/th&gt;&lt;th scope="col"&gt;失聯移工總數&lt;/th&gt;&lt;th scope="col"&gt;越南籍&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;2025 年 12 月底&lt;/th&gt;&lt;td&gt;94,542&lt;/td&gt;&lt;td&gt;60,217&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;2026 年 6 月底&lt;/th&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;58,598&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;2026 年 10 月底&lt;/th&gt;&lt;td&gt;88,365&lt;/td&gt;&lt;td&gt;54,300&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+          &lt;/div&gt;
+        &lt;/details&gt;
+
+
         &lt;p&gt;從 2025 年底到 2026 年 10 月底，失聯移工總數少了約 6,177 人，越南籍少了約 5,917 人，約占降幅的 96%，這是我們依上表算的。越南 7 月 15 日頒布第 283 號議定書，海外勞工契約終止後非法滯留的，返國罰 1 億越南盾，約新台幣 12 萬元，9 月 10 日實施。降幅幾乎都來自越南籍，台聯黨的歸因有數據支持。&lt;/p&gt;
 
         &lt;p&gt;可是越南籍在越南公告前就已經少了約 1,619 人，每月新增的失聯人數也從約 2,000 人降到約 1,300 人（立法院報告 2026/11/4）。台灣從 2025 年 10 月 1 日起，對自行到案的失聯移工罰鍰減半，這些措施有沒有作用無法排除，說「不是勞動部的功勞」太滿了。&lt;/p&gt;
@@ -185,6 +212,29 @@
         &lt;p&gt;周倪安 12/11 寫「#逃逸外勞 數目也不斷急速上升」，也大致正確。2020 年底失聯移工約 5 萬人（勞動部 52,199 人、移民署 49,334 人，中央社 2026/2/26），2025 年底 94,542 人，幾乎多了一倍。她沒提的是 2026 年已經在下降，移民署 11 月 5 日公布，9 月底降到 8.8 萬人。周倪安 12/13 懷疑政府在為「10萬 #逃逸外勞 合法化做準備」，「10 萬」是 9.45 萬的約數，「合法化」她自己寫明是懷疑，我們查不到政府有這樣的規劃，這篇算意見。&lt;/p&gt;
 
         &lt;p&gt;周倪安 12/15 12:47 說「根據資料，有 #一站式 之後，外勞逃跑越多，勞雇糾紛越多，安置中心開越多，NGO也賺越多」，部分正確。滯台的失聯總數在 2023 年之後確實增加，從 2024 年 2 月底的 85,229 人到 2025 年底的 94,542 人（NOWnews 引勞動部）。每年新增的失聯人數卻在下降，2022 年 41,203 人、2023 年 31,556 人，外籍看護的失聯率也從 2022 年的 3.85% 降到 2025 年的 1.81%（勞動部）。失聯和一站式講習之間有沒有因果，兩邊都拿不出證據。糾紛、安置中心與 NGO 收入的變化，我們查不到資料。&lt;/p&gt;
+
+        &lt;figure class="seats"&gt;
+          &lt;figcaption&gt;滯台失聯總數增加，每年新增的失聯人數卻在減少（長條的全長是 10 萬人）&lt;/figcaption&gt;
+          &lt;ul class="seat-legend"&gt;
+            &lt;li&gt;&lt;span class="seat-key ratio-key-b" aria-hidden="true"&gt;&lt;/span&gt;當年新增失聯&lt;/li&gt;
+            &lt;li&gt;&lt;span class="seat-key ratio-key-a" aria-hidden="true"&gt;&lt;/span&gt;滯台失聯總數&lt;/li&gt;
+          &lt;/ul&gt;
+          &lt;ul class="ratio-list"&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;2022 年&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-b" width="412" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;新增 41,203 人&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;2023 年&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-b" width="316" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;新增 31,556 人&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;2024 年&lt;br&gt;2 月底&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="853" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;總數 85,229 人&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;2025 年&lt;br&gt;年底&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="945" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;總數 94,542 人&lt;/span&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/figure&gt;
+
+        &lt;figure class="seats"&gt;
+          &lt;figcaption&gt;外籍看護的失聯率（長條的全長是 5%）&lt;/figcaption&gt;
+          &lt;ul class="ratio-list"&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;2022 年&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="770" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;3.85%&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;2025 年&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="362" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;1.81%&lt;/span&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/figure&gt;
+
 
         &lt;h2 id="s5"&gt;五、就業安定基金與許銘春音樂會&lt;/h2&gt;
 
@@ -223,6 +273,14 @@
         &lt;h3&gt;外勞享有台灣的福利（意見）&lt;/h3&gt;
 
         &lt;p&gt;台聯黨 12/15 早上寫：「#外勞 不是台灣人，他們享有台灣的福利，就是對台灣人最大的 #不公不義 ！」一般說的「福利」包括勞健保給付，這是價值判斷。可以參考的數字是，移工有的主要是自己也繳保費的勞健保，114 年外籍被保險人繳勞保保費 63.4 億元、領 22.9 億元（自由財經 2026/5/15）。台聯黨 12/16 另外寫家事移工「不適用勞基法」，這也是事實，和「享有福利」講的是不同的人，不算矛盾。&lt;/p&gt;
+
+        &lt;figure class="seats"&gt;
+          &lt;figcaption&gt;114 年外籍被保險人的勞保保費與給付（長條的全長是 70 億元）&lt;/figcaption&gt;
+          &lt;ul class="ratio-list"&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;繳的保費&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-a" width="906" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;63.4 億元&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;span class="ratio-name"&gt;領的給付&lt;/span&gt;&lt;svg class="ratio-bar" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;rect class="ratio-b" width="327" height="10"/&gt;&lt;/svg&gt;&lt;span class="ratio-text"&gt;22.9 億元&lt;/span&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/figure&gt;
 
         &lt;h3&gt;周倪安的外勞專法（意見）&lt;/h3&gt;
 
