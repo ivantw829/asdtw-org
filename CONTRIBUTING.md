@@ -100,6 +100,15 @@ git push
 
 **不寫個人捐款人姓名、帳號或代墊者姓名；沒有提供的數字不要推算。**
 
+## 4.3 更新外籍移工事實查核專區
+
+三語 `migrant-fact-check.html` 把愛聯說各集與立委質詢查核裡關於外籍移工的說法，整理成一條一條的卡片。新的一集或新的查核文章有移工相關的說法時：
+
+1. 同一則說法已經有卡片的，只在「常見於」補上發言者與日期（連到新文章的段落），結論有變才改判定與說明；新的說法加一張卡片，放進對應主題，`id` 用英文 kebab-case，三語相同。
+2. 數字、判定與來源照原文，不另做查核；判定用頁面「方法與利益揭露」裡的對照表換成六級之一，`<p class="verdict verdict-…">` 的 class 要和卡片的 `data-verdict` 一致。
+3. 原文更正時本頁跟著改。改完更新頁首的最後更新日期與條數，三語一起改，新文章開頭加上連到本頁的 `.note`。
+4. 執行 `python3 authoring/check.py`：它會檢查主題與判定代號，以及三語的條目是否一致。頁面是日常內容，直推 `main`（`content(fact-check): …`）。
+
 ## 4.1 發表文章
 
 文章頁第一次由 Markdown 原稿產生，**上架後以 HTML 為準**：原稿不進 repo，也不要求保存或同步。改已上架的文章（內容、分類、定製版型）直接改 `articles/<slug>.html` 與譯文頁，各語系一起改；標題、摘要、分類、標籤、閱讀時間、更新日期等欄位同步改 `data/articles.json`，之後執行 `build-og.py`（標題或分類有變時，並更新頁面裡分享圖網址的 `?v=` 版本）、`build-lists.py`、`build-feed.py`、`check.py`。單篇需要互動或特殊樣式時，程式放 `assets/js/`、樣式放 `style.css`（走 PR），不寫行內 `<script>`／`<style>`。
@@ -132,7 +141,7 @@ git push
 
 - 頁面缺少對應語系的 `<html lang>`（`zh-Hant-TW`／`en`／`ja`）、`<main>`、`<nav aria-label>`、跳到主要內容連結；`<h1>` 不是恰好一個；標題跳級。
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
-- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許文章頁載入本機 `share.js`（頂端的「分享」按鈕，複製本文連結）、列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
+- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許文章頁載入本機 `share.js`（頂端的「分享」按鈕，複製本文連結）、列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、移工查核專區載入本機 `fact-check-filter.js`、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
 - `<img>` 沒有 `alt`，或 `alt` 超過 75 個中文字（英文頁 150 字元，數位部檢測 HM1110103E）：替代文字只寫摘要，詳細描述放在 `</figure>` 後的 `<details class="figure-desc">`（文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`）。
 - `<table>` 沒有非空的 `<caption>` 或欄標題 `<th scope="col">`（文章原稿在表格上一行寫 `[[表格：標題]]`）。
 - `<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」；連結文字直接是網址（數位部檢測 GN1240401E，參考資料請把標題做成連結，原稿寫成 `[描述文字](網址)`，`md2article.py` 遇到裸網址會停止）。
@@ -215,7 +224,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 
 1. 在根目錄、`en/`、`ja/` 各複製既有頁面，保留 `<head>`（canonical、og:url、四條 `hreflang` 寫完整網址，網域以 `CNAME` 為準）與三組 `<!--shared:…-->` 標記。
 2. 保留切頁轉場需要的 `<link rel="expect" href="#page-end" blocking="render">` 和 `</footer>` 後的 `<span id="page-end" hidden></span>`，少了切頁會閃白。
-3. 若為主要導覽頁面，在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄；不放進頂部主要導覽的常設公開頁（例如 `faq.html`、`directory.html`、`glossary.html`、`collaborate.html`、`anti-fraud.html`、`finances.html`、`sitemap.html`）只登錄在 `PUBLIC_PAGES`，並放入 `authoring/partials/{zh,en,ja}/footer.html` 分欄頁尾；三語網站導覽頁（`sitemap.html`）的「網站架構」清單也要加一項。
+3. 若為主要導覽頁面，在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄；不放進頂部主要導覽的常設公開頁（例如 `faq.html`、`directory.html`、`glossary.html`、`migrant-fact-check.html`、`collaborate.html`、`anti-fraud.html`、`finances.html`、`sitemap.html`）只登錄在 `PUBLIC_PAGES`，並放入 `authoring/partials/{zh,en,ja}/footer.html` 分欄頁尾；三語網站導覽頁（`sitemap.html`）的「網站架構」清單也要加一項。
 4. 執行 `python3 authoring/build-shared.py` 和 `python3 authoring/build-sitemap.py`，再跑 `check.py`。
 
 ## 11. 初次設定（只需做一次）

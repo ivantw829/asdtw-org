@@ -1869,3 +1869,188 @@ button:disabled:hover {
 @media (prefers-contrast: more) {
   :root:not([data-theme]) .profile-card { border: 0.125rem solid var(--text); }
 }
+
+/* 外籍移工事實查核專區（migrant-fact-check.html 三語）：數字卡、判定標籤、說法卡片與篩選。
+   判定一律「文字＋形狀」，不只靠顏色（WCAG 1.4.1）：錯誤 ×、部分正確 半圓、誤導或缺脈絡 三角、大致正確 勾、無法確認 虛線圓、意見 菱形；
+   顏色只用既有 token（墨黑名字標籤的 --ink／--paper、按鈕的 --accent／--on-accent），不另加色票。
+   篩選（[data-fact-filter]，預設 hidden）由 assets/js/fact-check-filter.js 啟用，按鈕沿用 .article-filter 的樣式。 */
+.fact-updated { margin-top: 0.75rem; font-size: 0.95rem; }
+.fact-strip {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.fact-strip > li {
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-top: 0.3125rem solid var(--accent);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow);
+}
+.fact-strip p { margin: 0.375rem 0 0; }
+.fact-strip .fact-q { margin: 0; font-weight: 700; }
+.fact-q > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* 資料來源常折成兩行：用 inline-block 撐高到 44px，另開新視窗圖示才會留在文字最後 */
+.claim-sources li > a { display: inline-block; min-height: 2.75rem; padding-block: 0.625rem; overflow-wrap: anywhere; }
+.fact-num { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+
+.verdict-legend {
+  margin: 1.25rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem 1.5rem;
+}
+.verdict-legend > div { margin: 0; }
+.verdict-legend dd { margin: 0.375rem 0 0; }
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.875rem 0.25rem 0.625rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 0.125rem solid var(--border);
+  border-radius: 62.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.verdict-icon { flex: none; display: inline-block; width: 0.9375rem; height: 0.9375rem; background: currentColor; }
+.verdict-false { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.verdict-partly, .verdict-misleading { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.verdict-mostly { border-color: var(--teal); }
+.verdict-unverified { border-style: dashed; }
+.verdict-opinion { background: var(--surface-2); }
+.verdict-false .verdict-icon { clip-path: polygon(20% 0, 50% 30%, 80% 0, 100% 20%, 70% 50%, 100% 80%, 80% 100%, 50% 70%, 20% 100%, 0 80%, 30% 50%, 0 20%); }
+.verdict-partly .verdict-icon { background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 0.125rem solid currentColor; border-radius: 50%; }
+.verdict-misleading .verdict-icon { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.verdict-mostly .verdict-icon { clip-path: polygon(6% 52%, 22% 36%, 40% 54%, 78% 14%, 94% 30%, 40% 86%); }
+.verdict-unverified .verdict-icon { background: transparent; border: 0.125rem dashed currentColor; border-radius: 50%; }
+.verdict-opinion .verdict-icon { width: 0.75rem; height: 0.75rem; margin-inline: 0.09375rem; background: transparent; border: 0.125rem solid currentColor; transform: rotate(45deg); }
+
+/* 篩選列緊接在頁首下方：主題一排按鈕，判定用下拉選單，右側顯示結果條數 */
+.fact-filter {
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.fact-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.fact-filter-row label { font-weight: 700; }
+.fact-filter-row select {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+.fact-filter-status { margin: 0; font-weight: 700; }
+.fact-filter-help { margin-left: auto; }
+.fact-empty { margin: 0; font-weight: 700; }
+
+.claim-list { margin: 1.25rem 0 0; display: flex; flex-direction: column; gap: 1rem; }
+.claim-card {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-left: 0.375rem solid var(--border);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow);
+}
+.claim-card[data-verdict="false"] { border-left-color: var(--ink); }
+.claim-card[data-verdict="partly"],
+.claim-card[data-verdict="misleading"] { border-left-color: var(--accent); }
+.claim-card[data-verdict="mostly"] { border-left-color: var(--teal); }
+/* 說法卡片：左欄是大的判定標籤，右欄依序是「說法」「事實」與收合的完整說明；窄螢幕與字級特大以上改成單欄，判定標籤移到最上方 */
+.claim-card { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.25rem; align-items: start; }
+.claim-card > * { grid-column: 2; }
+.claim-card > .verdict {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 5.5rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.75rem;
+  text-align: center;
+}
+.claim-card > .verdict .verdict-icon { width: 1.375rem; height: 1.375rem; }
+.claim-card > .verdict-opinion .verdict-icon { width: 1rem; height: 1rem; }
+.claim-label { display: block; margin-bottom: 0.25rem; color: var(--muted); font-family: var(--font-sans); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.05em; }
+.claim-card h3 { margin: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.55; }
+.claim-answer { margin: 0.875rem 0 0; padding-top: 0.75rem; border-top: 0.0625rem dashed var(--line); font-weight: 600; }
+.claim-answer .claim-label { color: var(--accent-ink); }
+@media (max-width: 40rem) {
+  .claim-card { display: flex; flex-direction: column; }
+  .claim-card > .verdict { order: -1; align-self: flex-start; flex-direction: row; min-height: 0; margin-bottom: 0.75rem; padding: 0.25rem 0.875rem 0.25rem 0.625rem; border-radius: 62.5rem; }
+  .claim-card > .verdict .verdict-icon { width: 0.9375rem; height: 0.9375rem; }
+  .claim-card > .verdict-opinion .verdict-icon { width: 0.75rem; height: 0.75rem; }
+}
+:root[data-text="3"] .claim-card,
+:root[data-text="4"] .claim-card { display: flex; flex-direction: column; }
+:root[data-text="3"] .claim-card > .verdict,
+:root[data-text="4"] .claim-card > .verdict { order: -1; align-self: flex-start; flex-direction: row; min-height: 0; margin-bottom: 0.75rem; padding: 0.25rem 0.875rem 0.25rem 0.625rem; border-radius: 62.5rem; }
+:root[data-text="3"] .claim-card > .verdict .verdict-icon,
+:root[data-text="4"] .claim-card > .verdict .verdict-icon { width: 0.9375rem; height: 0.9375rem; }
+.claim-more { margin-top: 0.75rem; }
+.claim-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  list-style: none;
+}
+.claim-more > summary::-webkit-details-marker { display: none; }
+.claim-more > summary::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-right: 0.125rem solid currentColor; border-bottom: 0.125rem solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; }
+.claim-more[open] > summary::before { transform: rotate(45deg); }
+.claim-body { padding-top: 0.25rem; border-top: 0.0625rem solid var(--line); }
+.claim-body > p { margin: 0.75rem 0 0; }
+.claim-right { padding: 0.75rem 1rem; background: var(--surface-2); border-radius: 0.5rem; }
+.claim-body h4 { margin: 1rem 0 0; font-size: 1rem; }
+.claim-seen, .claim-sources { margin: 0.25rem 0 0; padding-left: 1.25rem; }
+.claim-seen li { margin: 0.25rem 0 0; }
+.claim-sources { font-size: 0.95rem; }
+.claim-sources li { margin: 0; }
+:root[data-theme="high"] .fact-strip > li { border: 0.125rem solid var(--text); border-top-width: 0.3125rem; }
+:root[data-theme="high"] .claim-card { border: 0.125rem solid var(--text); border-left-width: 0.375rem; }
+:root[data-theme="high"] .verdict { border-color: var(--text); }
+:root[data-text="3"] .fact-strip,
+:root[data-text="4"] .fact-strip,
+:root[data-text="3"] .verdict-legend,
+:root[data-text="4"] .verdict-legend { grid-template-columns: 1fr; }
+@media (prefers-contrast: more) {
+  :root:not([data-theme]) .fact-strip > li { border: 0.125rem solid var(--text); border-top-width: 0.3125rem; }
+  :root:not([data-theme]) .claim-card { border: 0.125rem solid var(--text); border-left-width: 0.375rem; }
+  :root:not([data-theme]) .verdict { border-color: var(--text); }
+}
+@media print {
+  [data-fact-filter] { display: none !important; }
+}
+@media (forced-colors: active) {
+  .verdict-icon { forced-color-adjust: none; background-color: CanvasText; }
+  .verdict-partly .verdict-icon { background: linear-gradient(90deg, CanvasText 50%, transparent 50%); border-color: CanvasText; }
+  .verdict-unverified .verdict-icon,
+  .verdict-opinion .verdict-icon { background: transparent; border-color: CanvasText; }
+}
