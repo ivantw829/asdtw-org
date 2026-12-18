@@ -1,8 +1,7 @@
 /* 外籍移工事實查核：每條說法的「分享」與「下載圖片」按鈕，以及分享圖的繪製。
  * 載入的頁面：三語 migrant-fact-check.html（專區）與 fact-check/<id>.html（每條說法的專屬頁，由 authoring/build-claims.py 產生）。
  * 按鈕由這裡加在每張 .claim-card 的「事實」之後；沒有 JavaScript 時不出現，頁面照常可讀。
- * 「分享」：分享這條說法的專屬網址（/fact-check/<id>），連結預覽圖就是這條說法的結果圖；
- *   裝置支援時交給系統的分享選單，不支援時複製連結。
+ * 「分享」：把這條說法的專屬網址（/fact-check/<id>）複製到剪貼簿（不開系統分享選單），連結預覽圖就是這條說法的結果圖。
  * 「下載圖片」：在讀者的瀏覽器以 <canvas> 繪製直式分享圖（1080×1350 PNG），存成 <檔名前綴>-<id>.png。
  * 圖由 assets/js/fact-check-card.js（window.FactCheckCard.render）繪製，要在本程式之前以 defer 載入；
  *   連結預覽用的橫式圖（1200×630）由 authoring/build-og.py --claims 以同一個繪圖函式產生後提交，網頁本身不畫橫式圖。
@@ -25,6 +24,8 @@
       copied: main.getAttribute("data-share-copied") || "",
       saved: main.getAttribute("data-share-saved") || "",
       fail: main.getAttribute("data-share-fail") || "",
+      saveFail: main.getAttribute("data-share-save-fail") || "",
+      sr: main.getAttribute("data-share-sr") || "{title}",
       file: main.getAttribute("data-share-file") || "fact-check",
       base: main.getAttribute("data-share-base") || "/fact-check/",
       more: main.getAttribute("data-share-more") || "",
@@ -131,22 +132,13 @@
       setTimeout(function () { URL.revokeObjectURL(href); }, 10000);
     }
 
+    /* 「分享」只複製這條說法專屬頁的網址；複製不了時把網址寫在提示裡，讓讀者自己選取 */
     function onShare(card, box, btn) {
       var d = dataOf(card);
-      function fallback() {
-        copy(d.url, function (ok) {
-          say(box, ok ? T.copied : T.fail, ok);
-          btn.focus();
-        });
-      }
-      if (navigator.share) {
-        navigator.share({ title: d.claim, text: d.claim + "\n" + d.verdictPrefix + d.verdict, url: d.url }).catch(function (err) {
-          if (err && err.name === "AbortError") return; // 讀者自己關掉分享選單
-          fallback();
-        });
-        return;
-      }
-      fallback();
+      copy(d.url, function (ok) {
+        say(box, ok ? T.copied : T.fail + d.url, ok);
+        btn.focus();
+      });
     }
 
     function onDownload(card, box) {
@@ -155,7 +147,7 @@
         download(toFile(window.FactCheckCard.render(d, "portrait"), T.file + "-" + d.id + ".png"));
         say(box, T.saved, true);
       } catch (e) {
-        say(box, T.fail, false);
+        say(box, T.saveFail, false);
       }
     }
 
@@ -167,7 +159,7 @@
       b.appendChild(document.createTextNode(label));
       var sr = document.createElement("span");
       sr.className = "visually-hidden";
-      sr.textContent = sep + title;
+      sr.textContent = sep + (kind === "share" ? T.sr.replace("{title}", title) : title);
       b.appendChild(sr);
       return b;
     }
