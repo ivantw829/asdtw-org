@@ -297,17 +297,23 @@ for name, pg in pages.items():
         # 行動紀錄頁的月曆（只在本機讀時間軸的 <time datetime>，不連外部）
         if name.split("/")[-1] == "actions.html" and s.get("src") == "/assets/js/actions-calendar.js" and "defer" in s:
             continue
+        # 外籍移工事實查核專區的主題與判定篩選（只在本機操作 DOM，不連外部）
+        if name.split("/")[-1] == "migrant-fact-check.html" and s.get("src") == "/assets/js/fact-check-filter.js" and "defer" in s:
+            continue
         if s.get("src") != "/assets/js/prefs.js":
             err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js、"
                       f"/assets/js/share.js 與 /assets/js/avatar-frame.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js，"
                       f"名錄頁另可 defer 載入 /assets/js/directory-filter.js，"
-                      f"行動紀錄頁另可 defer 載入 /assets/js/actions-calendar.js）（發現：{s}）")
+                      f"行動紀錄頁另可 defer 載入 /assets/js/actions-calendar.js，"
+                      f"移工查核專區另可 defer 載入 /assets/js/fact-check-filter.js）（發現：{s}）")
     if "data-article-filter" in raw and '<script src="/assets/js/article-filter.js" defer></script>' not in raw:
         err(name, '有分類篩選按鈕，但缺少 <script src="/assets/js/article-filter.js" defer></script>（接在 prefs.js 後）')
     if "data-directory-filter" in raw and '<script src="/assets/js/directory-filter.js" defer></script>' not in raw:
         err(name, '有名錄特質篩選按鈕，但缺少 <script src="/assets/js/directory-filter.js" defer></script>（接在 prefs.js 後）')
     if "data-actions-calendar" in raw and '<script src="/assets/js/actions-calendar.js" defer></script>' not in raw:
         err(name, '有行動月曆，但缺少 <script src="/assets/js/actions-calendar.js" defer></script>（接在 prefs.js 後）')
+    if "data-fact-filter" in raw and '<script src="/assets/js/fact-check-filter.js" defer></script>' not in raw:
+        err(name, '有查核篩選按鈕，但缺少 <script src="/assets/js/fact-check-filter.js" defer></script>（接在 prefs.js 後）')
     if "data-avatar-frame" in raw and (raw.count('<output for="avatar-') != raw.count('aria-live="off" data-avatar-')
                                        or 'aria-describedby="avatar-filename"' not in raw or 'id="avatar-filename"' not in raw):
         err(name, '頭像框合成器：<output> 要加 aria-live="off"（數值由滑桿的 aria-valuetext 播報，避免念兩次），'
@@ -1007,10 +1013,11 @@ for script, what in (("build-shared.py", "共用區塊"), ("build-lists.py", "�
     if r.returncode:
         err(script, (r.stderr.strip() or f"{what}過期") + "")
 
-# 分類篩選、名錄篩選、行動月曆、頭像框合成與複製連結程式不得連外、不得存資料（隱私說明沒有揭露）
+# 分類篩選、名錄篩選、查核篩選、行動月曆、頭像框合成與複製連結程式不得連外、不得存資料（隱私說明沒有揭露）
 for _rel_js, _what_js in (
     ("assets/js/article-filter.js", "分類篩選程式"),
     ("assets/js/directory-filter.js", "名錄篩選程式"),
+    ("assets/js/fact-check-filter.js", "查核篩選程式"),
     ("assets/js/actions-calendar.js", "行動月曆程式"),
     ("assets/js/avatar-frame.js", "頭像框合成程式"),
     ("assets/js/share.js", "複製連結程式"),
@@ -1018,6 +1025,52 @@ for _rel_js, _what_js in (
     _fjs = ROOT / _rel_js
     if _fjs.exists() and re.search(r"https?://|fetch\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie", _fjs.read_text(encoding="utf-8")):
         err(_rel_js, f"{_what_js}不得連到外部、發出請求或儲存資料")
+
+# 外籍移工事實查核專區：每條說法是 <article class="claim-card" id data-topic data-verdict>，判定標籤的 class 與 data-verdict 一致，
+# 主題與判定只能用固定代號（篩選按鈕與說明表依此產生），三語的條目 id 與各條的主題、判定必須相同
+FACT_TOPICS = ("insurance", "pregnancy", "shelter", "absconding", "wages", "fund", "rights")
+FACT_VERDICTS = ("false", "partly", "misleading", "mostly", "unverified", "opinion")
+_fact_sets = {}
+for loc in I.LOCALE_ORDER:
+    _fname = I.LOCALES[loc]["prefix"].lstrip("/")
+    _fname = f"{_fname}/migrant-fact-check.html" if _fname else "migrant-fact-check.html"
+    _fp = ROOT / _fname
+    if not _fp.exists():
+        err(_fname, "找不到外籍移工事實查核專區")
+        continue
+    _fraw = _fp.read_text(encoding="utf-8")
+    _cards = {}
+    for _m in re.finditer(r'<article class="claim-card"([^>]*)>(.*?)</article>', _fraw, re.S):
+        _attrs, _body = _m.group(1), _m.group(2)
+        _id = re.search(r'\bid="([a-z0-9-]+)"', _attrs)
+        _tp = re.search(r'data-topic="([^"]*)"', _attrs)
+        _vd = re.search(r'data-verdict="([^"]*)"', _attrs)
+        if not (_id and _tp and _vd):
+            err(_fname, f"說法卡片缺少 id、data-topic 或 data-verdict：{_attrs.strip()[:80]}")
+            continue
+        _cid = _id.group(1)
+        if _tp.group(1) not in FACT_TOPICS:
+            err(_fname, f"#{_cid} 的主題不在固定清單 {FACT_TOPICS}：{_tp.group(1)}")
+        if _vd.group(1) not in FACT_VERDICTS:
+            err(_fname, f"#{_cid} 的判定不在固定清單 {FACT_VERDICTS}：{_vd.group(1)}")
+        _badge = re.findall(r'<p class="verdict verdict-([a-z]+)">', _body)
+        if _badge != [_vd.group(1)]:
+            err(_fname, f"#{_cid} 的判定標籤（{_badge}）要恰好一個，且與 data-verdict（{_vd.group(1)}）一致")
+        if f'aria-labelledby="{_cid}-t"' not in _attrs or f'id="{_cid}-t"' not in _body:
+            err(_fname, f"#{_cid} 要以 aria-labelledby 指向自己的標題（id=\"{_cid}-t\"）")
+        _cards[_cid] = (_tp.group(1), _vd.group(1))
+    if not _cards:
+        err(_fname, "外籍移工事實查核專區沒有任何說法卡片")
+    for _t in FACT_TOPICS:
+        if f'data-filter-topic="{_t}"' not in _fraw:
+            err(_fname, f"篩選按鈕缺少主題 {_t}")
+    _fact_sets[loc] = _cards
+if len(_fact_sets) > 1:
+    _base_loc = I.LOCALE_ORDER[0]
+    for loc, _cards in _fact_sets.items():
+        if loc != _base_loc and _base_loc in _fact_sets and _cards != _fact_sets[_base_loc]:
+            _diff = sorted(set(_cards.items()) ^ set(_fact_sets[_base_loc].items()))
+            err(f"{loc}/migrant-fact-check.html", f"與原文的說法 id、主題或判定不一致（三語要同步）：{_diff[:6]}")
 
 # 留言程式只能連到 giscus（隱私說明只揭露 giscus 與 GitHub）
 _cjs = ROOT / "assets" / "js" / "comments.js"
