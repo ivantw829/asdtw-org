@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""依 CNAME、三語公開頁（根目錄、en/、ja/）、articles/*.html 與文章譯文（en/articles/、ja/articles/）產生 sitemap.xml（含 hreflang）。pre-commit 會自動執行。
+"""依 CNAME、三語公開頁（根目錄、en/、ja/）、articles/*.html、文章譯文（en/articles/、ja/articles/）與事實查核說法專屬頁（[en/|ja/]fact-check/）產生 sitemap.xml（含 hreflang）。pre-commit 會自動執行。
 不收錄：404、robots 為 noindex 的頁面（上線前的文章列表、草稿文章）。
 文章的 lastmod 用 data/articles.json 的 updated 或 date；其他頁用 git 中「頁面本身內容」最後修改的日期：
 比較時去掉 build-shared.py 寫入的共用區塊（閱讀設定、頁首、頁尾），只改共用區塊的 commit 不算，
@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import articles_lib as L  # noqa: E402
+import claims_lib as CL  # noqa: E402
 import i18n as I  # noqa: E402
 
 ROOT = L.ROOT
@@ -28,6 +29,8 @@ for code in ("en", "ja"):
 all_html += sorted(ROOT.glob("articles/*.html"))
 for code in L.TRANSLATION_LOCALES:
     all_html += sorted(ROOT.glob(f"{code}/articles/*.html"))
+for code in I.LOCALE_ORDER:  # 外籍移工事實查核每條說法的專屬頁（build-claims.py 的產物）
+    all_html += sorted(CL.page_dir(code).glob("*.html"))
 
 pages = [
     p for p in all_html
@@ -118,6 +121,10 @@ for p in order:
             href = I.page_url(base, code, bp)
             lines.append(f'    <xhtml:link rel="alternate" hreflang="{hreflang}" href="{href}"/>')
         lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{I.page_url(base, I.DEFAULT_LOCALE, bp)}"/>')
+    elif CL.is_claim_page(r):  # 三語的說法 id 相同（check.py 驗證）
+        for code in I.LOCALE_ORDER:
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="{I.LOCALES[code]["html_lang"]}" href="{base}{I.url_path(CL.page_rel(code, p.stem))}"/>')
+        lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{base}{I.url_path(CL.page_rel(I.DEFAULT_LOCALE, p.stem))}"/>')
     elif article_of(p):
         a = articles[p.stem]
         locs = [c for c in I.LOCALE_ORDER if c == I.DEFAULT_LOCALE or c in L.translations(a)]

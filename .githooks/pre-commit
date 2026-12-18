@@ -24,5 +24,11 @@ if [ -n "$(git diff --cached --name-only -- data/articles.json authoring/og/arti
   # 用 -A 讓已刪除文章的分享圖也被 stage；沒有任何文章時資料夾不存在，就只 stage manifest
   python3 authoring/build-og.py --articles && git add -A authoring/og/manifest.json $( [ -d assets/img/og ] || git ls-files --error-unmatch assets/img/og >/dev/null 2>&1 && echo assets/img/og )
 fi
+# 外籍移工事實查核：每條說法的專屬頁（取自三語專區頁的卡片與共用區塊）與連結預覽圖（需要本機 Chrome）
+python3 authoring/build-claims.py >/dev/null
+git add -A -- $(ls -d fact-check en/fact-check ja/fact-check 2>/dev/null)
+if [ -n "$(git diff --cached --name-only -- migrant-fact-check.html en/migrant-fact-check.html ja/migrant-fact-check.html assets/js/fact-check-card.js authoring/og/claim-card.html authoring/claims_lib.py)" ]; then
+  python3 authoring/build-og.py --claims && git add -A data/fact-check-og.json assets/img/fact-check
+fi
 python3 authoring/build-sitemap.py >/dev/null && git add sitemap.xml
 python3 authoring/check.py

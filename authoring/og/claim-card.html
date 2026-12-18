@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>fact-check og card</title>
+<!-- 事實查核專屬頁的連結預覽圖範本（1200×630）。由 authoring/build-og.py --claims 以無頭 Chrome 截圖；參數：?d=<JSON>
+     （欄位見 authoring/claims_lib.py 的 image_data()）。畫圖用的是網站本身的 assets/js/fact-check-card.js（FactCheckCard.render），
+     與讀者在網頁上按「下載圖片」得到的圖同一套畫法；字型依語系取自 style.css。
+     此檔不在網站頁面內，所以可以用行內樣式與 JS。改這個檔或 fact-check-card.js 會讓所有預覽圖被判定過期並重產。 -->
+<link rel="stylesheet" href="../../assets/css/style.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f8f6ec; }
+  canvas { display: block; }
+  #probe { position: absolute; left: -9999px; }
+</style>
+<script src="../../assets/js/fact-check-card.js"></script>
+</head>
+<body>
+<h1 id="probe">x</h1>
+<script>
+  var d = JSON.parse(new URLSearchParams(location.search).get("d") || "{}");
+  document.documentElement.lang = d.lang || "zh-Hant-TW";
+  d.serif = getComputedStyle(document.getElementById("probe")).fontFamily;
+  d.sans = getComputedStyle(document.body).fontFamily;
+  document.body.appendChild(window.FactCheckCard.render(d, "landscape"));
+</script>
+</body>
+</html>

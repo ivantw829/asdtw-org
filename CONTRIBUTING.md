@@ -107,7 +107,8 @@ git push
 1. 同一則說法已經有卡片的，只在「常見於」補上發言者與日期（連到新文章的段落），結論有變才改判定與說明；新的說法加一張卡片，放進對應主題，`id` 用英文 kebab-case，三語相同。
 2. 數字、判定與來源照原文，不另做查核；判定用頁面「方法與利益揭露」裡的對照表換成六級之一，`<p class="verdict verdict-…">` 的 class 要和卡片的 `data-verdict` 一致。
 3. 原文更正時本頁跟著改。改完更新頁首的最後更新日期與條數，三語一起改，新文章開頭加上連到本頁的 `.note`。
-4. 執行 `python3 authoring/check.py`：它會檢查主題與判定代號，以及三語的條目是否一致。頁面是日常內容，直推 `main`（`content(fact-check): …`）。
+4. 每條說法都有專屬頁 `fact-check/<id>.html`（與 `en/`、`ja/` 版），連結預覽圖就是這條說法的結果圖。專屬頁由 `python3 authoring/build-claims.py`、預覽圖由 `python3 authoring/build-og.py --claims`（需要本機 Chrome）從專區頁的卡片產生，提交時 pre-commit 會自動執行並把產物帶進 commit；**專屬頁是產物，不要手改**，要改內容就改專區頁的卡片。卡片上的「分享」按鈕分享專屬頁的網址，「下載圖片」在讀者的瀏覽器畫直式分享圖，都不必另外產圖；改完可在本機預覽按「下載圖片」看圖，或打開 `assets/img/fact-check/<id>.jpg` 看預覽圖。
+5. 執行 `python3 authoring/check.py`：它會檢查主題與判定代號，以及三語的條目是否一致。頁面是日常內容，直推 `main`（`content(fact-check): …`）。
 
 ## 4.1 發表文章
 
@@ -141,7 +142,7 @@ git push
 
 - 頁面缺少對應語系的 `<html lang>`（`zh-Hant-TW`／`en`／`ja`）、`<main>`、`<nav aria-label>`、跳到主要內容連結；`<h1>` 不是恰好一個；標題跳級。
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
-- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許文章頁載入本機 `share.js`（頂端的「分享」按鈕，複製本文連結）、列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、移工查核專區載入本機 `fact-check-filter.js`、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
+- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許文章頁載入本機 `share.js`（頂端的「分享」按鈕，複製本文連結）、列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、移工查核專區載入本機 `fact-check-filter.js`、`fact-check-card.js` 與 `fact-check-share.js`（每條說法的分享與下載圖片；說法專屬頁只載入後兩者）、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
 - `<img>` 沒有 `alt`，或 `alt` 超過 75 個中文字（英文頁 150 字元，數位部檢測 HM1110103E）：替代文字只寫摘要，詳細描述放在 `</figure>` 後的 `<details class="figure-desc">`（文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`）。
 - `<table>` 沒有非空的 `<caption>` 或欄標題 `<th scope="col">`（文章原稿在表格上一行寫 `[[表格：標題]]`）。
 - `<button>` 沒有 `type`；連結文字空白或只有「點此」「更多」；連結文字直接是網址（數位部檢測 GN1240401E，參考資料請把標題做成連結，原稿寫成 `[描述文字](網址)`，`md2article.py` 遇到裸網址會停止）。
@@ -213,8 +214,10 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 | `sitemap.xml` | 各頁的 robots 設定 | `build-sitemap.py` | pre-commit |
 | 社員數「逾 N 位」（`<!--members:…-->`） | Discord 邀請連結 | `build-members.py` | pre-commit（連不上只警告） |
 | 分享圖 `og.jpg`、`assets/img/og/<slug>.jpg` | `authoring/og/*.html` | `build-og.py`（需要 Chrome 與 macOS） | 文章有變更時由 pre-commit 執行 |
+| 事實查核說法專屬頁 `[en/\|ja/]fact-check/<id>.html` | 三語 `migrant-fact-check.html` 的卡片 | `build-claims.py` | pre-commit |
+| 說法專屬頁的預覽圖 `assets/img/fact-check/[<語系>/]<id>.jpg`（雜湊在 `data/fact-check-og.json`） | 同上＋`assets/js/fact-check-card.js`、`authoring/og/claim-card.html` | `build-og.py --claims`（需要 Chrome 與 macOS） | 專區頁或繪圖程式有變更時由 pre-commit 執行 |
 
-- `build-shared.py`、`build-lists.py`、`build-feed.py` 都有 `--check`，可以單獨確認某一類產物是不是最新。
+- `build-shared.py`、`build-lists.py`、`build-feed.py`、`build-claims.py` 都有 `--check`，可以單獨確認某一類產物是不是最新。
 - **社員數只能在本機取得後靜態寫入，不要改成在訪客端用 JS 呼叫 Discord API**：那樣會讓訪客的瀏覽器連到 Discord，違反隱私說明（見 PR #16）。
 - 改站名、標語或分享卡設計（`authoring/og/card.html`）後，要手動執行 `python3 authoring/build-og.py` 並提交產物。
 
