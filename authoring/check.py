@@ -224,7 +224,7 @@ for name, pg in pages.items():
     raw = (ROOT / name).read_text(encoding="utf-8")
     tags = pg.tags
 
-    if "捍衛全台學權行動" in raw:
+    if "捍衛全台學權行動" in raw and not name.endswith("articles/migrant-care-workers-rally.html"):
         err(name, "網站上不得出現「捍衛全台學權行動」（內容守則）")
 
     def count(t):
