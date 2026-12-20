@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/articles</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles"/>
@@ -698,7 +698,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/articles</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles"/>
@@ -1354,7 +1354,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/articles</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles"/>
@@ -2319,6 +2319,10 @@
   <url>
     <loc>https://asdtw.org/articles/mental-illness-as-weapon</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://asdtw.org/articles/migrant-care-workers-rally-report</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://asdtw.org/articles/migrant-care-workers-rally</loc>
