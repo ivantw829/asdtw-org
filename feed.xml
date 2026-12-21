@@ -4,8 +4,104 @@
   <link rel="alternate" type="text/html" href="https://asdtw.org/articles"/>
   <link rel="self" type="application/atom+xml" href="https://asdtw.org/feed.xml"/>
   <id>https://asdtw.org/</id>
-  <updated>2026-12-20T00:00:00+08:00</updated>
+  <updated>2026-12-21T00:00:00+08:00</updated>
   <author><name>福爾摩沙自閉大公社</name><uri>https://asdtw.org/</uri></author>
+  <entry>
+    <title>精神病污名化與荒誕恐懼</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/npd-label-stigma-absurdity"/>
+    <id>https://asdtw.org/articles/npd-label-stigma-absurdity</id>
+    <published>2026-12-21T00:00:00+08:00</published>
+    <updated>2026-12-21T00:00:00+08:00</updated>
+    <author><name>蛋</name></author>
+    <summary type="text">社群媒體上常有人把前任、親人或上司標籤為自戀型人格障礙（NPD），但多數冷漠自私的人並不符合臨床診斷。本文從公正世界理論與精神分析出發，談我們為什麼急於替傷害自己的人貼上病名，以及精神病污名化背後對世界荒誕的恐懼。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/npd-label-stigma-absurdity">&lt;p class="lead"&gt;我們寧可遇到一個精神病患者，也不願意接受遇到一個「正常」但自私的人。&lt;/p&gt;
+&lt;nav class="note toc" aria-label="本文目錄"&gt;
+          &lt;p class="note-title"&gt;本文目錄&lt;/p&gt;
+          &lt;ol&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/npd-label-stigma-absurdity#s1"&gt;NPD 標籤亂象&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/npd-label-stigma-absurdity#s2"&gt;受傷者的防衛敘事&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/npd-label-stigma-absurdity#s3"&gt;公正世界理論&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/npd-label-stigma-absurdity#s4"&gt;世界的荒誕性質&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/npd-label-stigma-absurdity#s5"&gt;自我矛盾的道德敘事&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://asdtw.org/articles/npd-label-stigma-absurdity#s6"&gt;人際關係的初心&lt;/a&gt;&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/nav&gt;
+
+        &lt;h2 id="s1"&gt;NPD 標籤亂象&lt;/h2&gt;
+
+        &lt;p&gt;社交媒體（尤其是 Threads）上的流行心理學文章，近年經常出現一種亂象，就是大肆談及某個前任、親人、上司或朋友是自戀型人格障礙患者（NPD），然後展開一輪對 NPD 的言行的道德批判。例如，宣稱患者 100% 沒有病識感、絕對的自私冷漠、是天生的人際關係惡魔等等。&lt;/p&gt;
+
+        &lt;p&gt;可是當網路上大批人聲稱自己身邊有 NPD 的時候，現實數據中 NPD 人口比例僅僅只有約 6%（Stinson et al., 2008），難道這些人真的都剛好遇到了那 6% 的人嗎？為什麼 NPD 比例看起來好像就佔了社會 30% 一樣？&lt;/p&gt;
+
+        &lt;p&gt;精神病理學臨床診斷有一個倫理界線，就是不會輕易將一個人的人格斷定成病態的（Wakefield, 1992）。如果一個人的日常生活功能（例如上班上學、人際關係、健康作息等等）沒有嚴重受損或影響社會秩序，而患者本人也適應這樣的生活方式的話，那根本沒有任何理由需要斷定一個人的性格是病態的。&lt;/p&gt;
+
+        &lt;p&gt;人格障礙的診斷是嚴謹的，不是只要有出現某些特質傾向就會被視為有病。也因此，很多這些在關係中作出冷漠自私行為的人，他們也僅僅是正常人光譜中的一員，而不一定符合 NPD 臨床診斷標準。在真正的 NPD 和溫和具有同理心的人之間，還存在著許多踩著界線的爛人。&lt;/p&gt;
+
+        &lt;p&gt;但更重要的問題，不是這些人應該如何被標籤、被分類，而是為什麼我們總是急於下標籤下定義，想要把這些人用某個分類包圍起來？這個部分則是一個更有趣也更重要的問題。因為標籤是可以隨意置換的東西，今天我們稱之為 NPD，明天稱之為反社會人士，後天稱之為惡魔，這些名字一個換一個，本質上從未改變也從未解決問題。我們到底想要的是什麼？&lt;/p&gt;
+
+        &lt;h2 id="s2"&gt;受傷者的防衛敘事&lt;/h2&gt;
+
+        &lt;p&gt;文章的一開始說了：我們寧可遇到一個精神病患者，也不願意接受遇到一個「正常」但自私的人。我們即使遇到的只是普通地自私的正常人也好，我們還是會很想為對方尋找一個標籤。&lt;/p&gt;
+
+        &lt;p&gt;比如說一個冷漠自私的朋友讓你付出了很多之後，又冷血地在你有需要的時候拋下你，然後繼續尋找新的人安慰他。這個時候有些人就會急於標籤：這就是 NPD 在尋找血包，不斷地榨乾遇到的所有人餵養自己！整個過程之快，甚至都不用理解對方為什麼會這麼做、背後的痛苦是什麼、跟我的什麼需求衝突了、如何改善這個行為，標籤就先跑出來了，接著就是套下一個框架來解讀模式。&lt;/p&gt;
+
+        &lt;p&gt;但如果這個時候我告訴你，這個朋友不是 NPD，他並不符合 NPD 臨床診斷條件呢？這會改變他的行為構成了傷害、他的做法很自私的本質嗎？並不會。可是這樣並沒有令人更安心，甚至還會有些人用力狡辯，他有這些行為就代表有 NPD 啊！或是有其他疾病啊！&lt;/p&gt;
+
+        &lt;p&gt;所以，我想請各位讀者仔細想想：標籤一個人有病、不正常，對你而言的心理功能到底是什麼？為什麼這樣標籤過後，反而會比較安心？&lt;/p&gt;
+
+        &lt;h2 id="s3"&gt;公正世界理論&lt;/h2&gt;
+
+        &lt;p&gt;這個世界其實有一套沿用了非常悠久、也非常熟悉可靠的心理防禦機制，就是只要我們標籤一個人是有病的、不正常的，那麼他就被排除到社會秩序的邊界以外了，他就被賦予了不正常行為、不正常觀念的合理性。&lt;/p&gt;
+
+        &lt;p&gt;比如，我們很喜歡罵一些無法理解的、我們認為愚蠢的、不講道理的人有病，其含義其實是「因為這個人不正常，所以我遇到的這個人不按照我的預期行動是合理的，而不是我或我的觀念有問題」。&lt;/p&gt;
+
+        &lt;p&gt;這就涉及了「公正世界理論」。這個理論主張的是，世界是「善有善報惡有惡報」的，好人就應該收到好的結果，壞人就應該收到壞的報應。我們都希望世界是公正的，世界是有秩序的、安全的、可以被掌控的，只要我做了某件事，就必然會出現某種回報。&lt;/p&gt;
+
+        &lt;p&gt;然而，公正世界理論經常只是一種認知失調的假設。我們期望對方以禮相待、回報我們的付出，而對方卻不一定會給予我們。更可怕的是，如果我們遇到的其實都是正常人，而正常人之間會互相傷害這件事若是真的，那就意味著「壞事會隨機發生在好人身上」。世界馬上變得非常混亂不可控，我們無法透過精神病標籤區分誰會傷害我們、誰是安全的，每一次與人交流都是在將自己放置在風險的位置上，隨時都要承受受傷的可能性。&lt;/p&gt;
+
+        &lt;p&gt;這便是我們的大腦極力動用標籤分類來防衛的原因。我們寧可遇到一個精神病人，也不願意遇到一個「正常」的自私冷漠者，所以我們不惜把所有人都標籤成精神病人。&lt;/p&gt;
+
+        &lt;h2 id="s4"&gt;世界的荒誕性質&lt;/h2&gt;
+
+        &lt;p&gt;可是，公正世界理論其實是充滿了問題的，甚至已經消抹了很多受害者的聲音。例如，其中一個公正世界理論的常見後果，就是把性侵受害者的問題歸咎到受害者身上，假定了他是因為自己的言行出了問題才會遭到報應的。於是，我們的社會有很長的一段時間在瘋狂檢討他們是不是穿太少、是不是主動發出了什麼訊號。&lt;/p&gt;
+
+        &lt;p&gt;而在精神病污名化（不只是 NPD 污名化）的議題上，公正世界理論扮演了非常重要的動機。由於我們需要找到理由解釋自己受到的傷害，因此我們就把精神病診斷用成道德標籤，放在讓我們認為是不幸來源的人身上，彷彿驅避符咒一樣貼在對方身上，只要貼上去並遠離某些患者，我們就不會受到這種不幸的污染，我們就能維持生活的秩序。這與佛洛伊德於《圖騰與禁忌》中提出的禁忌心理是非常相似的：我們會把某種無法被理解的、有強大影響力的東西視為禁忌，並且禁忌擁有傳播性和毀滅性的力量，因此人們會積極與禁忌保持距離。&lt;/p&gt;
+
+        &lt;p&gt;可惜的是，我們的不幸其實並不總源自於精神病患者，這個世界本來就是混亂的，秩序只是人嘗試追求的安全感。正如前面所述，正常的人同樣具備自私冷漠的特質，人際關係的前提必然包含付出卻沒有回報的受傷痛苦，我們沒有永不受傷的絕對保證。這就是世人無法直視的荒誕性，我們必須動用各種強大的、病理性的、具有權威性的標籤，來分散我們的注意力，不用直視這樣的荒誕。&lt;/p&gt;
+
+        &lt;p&gt;精神病污名化的病根，就是我們對於荒誕的恐懼與趨避。&lt;/p&gt;
+
+        &lt;h2 id="s5"&gt;自我矛盾的道德敘事&lt;/h2&gt;
+
+        &lt;p&gt;更有趣的是，這樣的道德敘事，只要稍微推演其細節，就會發現當中含有巨大的漏洞和不合理之處。比如說，一個 NPD 患者的成長環境，可能就是來自一個父母也有自戀傾向的家庭（Knight, 2025；有興趣可以了解自戀型虐待的代際與關係傳遞），或是一個人際關係受害者更有可能演化出自戀防衛傾向。那麼當我們宣稱 NPD 全都是邪惡加害者的同時，這些受害者是不是也被消抹了？甚至，作出這個聲稱時的我們，是否也已經落入了一種自戀防衛的開端？&lt;/p&gt;
+
+        &lt;p&gt;透過「精神病患者 vs 正常人」、「加害者 vs 受害者」的二分法，我們能讓大腦相信一切都是有秩序的、可被區分的：他們是危險的，我們是安全的；他們是道德低下的，我們是正義的。可惜世界並沒有如此黑白二元，加害者可以變成受害者，受害者也可以變成加害者，甚至我們同時都有某些錯誤（詳情參考卡普曼戲劇三角理論）。&lt;/p&gt;
+
+        &lt;h2 id="s6"&gt;人際關係的初心&lt;/h2&gt;
+
+        &lt;p&gt;我並不認為這些不斷在網上寫文章聲討別人、給他人貼上精神病標籤的人，真的會喜歡他們行動創造出來那個絕對區隔所有患者或不正常人的社會形態。原因很簡單，他們自身也不是冷漠的人，他們渴望的正是對方的回應，他們需要敘事被認同被關注被安慰被理解。完全冷漠的人是不會在乎他人是否冷漠的。值得反思的問題是，在受傷之後，我們到底真正想要的是什麼？完全隔絕他人真的就是我們想要的社會形態嗎？&lt;/p&gt;
+
+        &lt;p&gt;前面講述了很多，在臨床診斷上許多人都只屬於正常人範疇，我們貼的標籤和污名化，通常都是我們防衛的問題。在臨床診斷上，精神疾病的確不普遍，NPD 只佔了總人口約 6%。可是如果我們把精神分析放進來看，整件事情又變得更複雜了：因為精神分析主張所有人都是有病的，甚至我們今天之所以能擁有自我意識和人格特質，這些都是創傷和神經症的產物。&lt;/p&gt;
+
+        &lt;p&gt;那麼，如果實際上人人都是有病的，正常與否只是社會標籤和道德敘事劃分出來的界線、只是一種社會建構，是不是就代表我們隨意貼標籤給別人就是對的？不是的，因為精神分析說的「所有人」真的就是包括所有人，包括「受害者」，包括作出指控的人，包括你。&lt;/p&gt;
+
+        &lt;p&gt;剩下來讓人難堪的真相只有一個：&lt;strong&gt;他人可能會傷害我，我可能會被傷害，我也可能會傷害他人。&lt;/strong&gt;&lt;/p&gt;
+
+        &lt;p&gt;這個主張帶來的解放性，並不是指我們能夠任意指控他人有病，而是將所有人的病症和防衛都一視同仁。我們不能再透過有病的指責來區隔其他人類，我們與對方本來就是同類，因為我們都是有病的。只是別人的病可能是冷漠自私，我的病可能是焦急依賴，他的病可能是享樂逃避。如此一來，病的標籤不再是為了道德化或區隔他者，而是為了讓我們理解自身與他者，幫助彼此與症狀共存。&lt;/p&gt;
+
+        &lt;p&gt;實際上，這樣的理解還比較接近精神病理學診斷標籤的初衷。就病理學的倫理而言，診斷標籤僅僅是為了幫助病人找到適合的治療方式，並讓治療師理解病人面對的困境和症狀成因，而不是為了道德化譴責病人，或是永久區隔病人。只是流行心理學為了讓人快速找到安全感，避開人的複雜性，才把這些標籤的語意逐漸漂移成具有道德批判意味，甚至讓真正有病的患者感到羞愧、失去求醫的勇氣，整件事情變得更惡性循環。&lt;/p&gt;
+
+        &lt;p&gt;要接受這套理解是非常困難甚至痛苦的，因為那意味著我們終於要承擔這個世界的荒誕是不可透過言語消除的，意味著我們不能再在受傷害的時候，隨便把責任推到「別人有病」的說法上，我們只能赤裸裸地面對傷害的隨機性和可能性，甚至還要承認自己的防衛和待在脆弱之中。但若我們的本心就是渴望人與人之間的連結，渴望被理解也理解他人，也許這就是艱難卻唯一的解方。&lt;/p&gt;
+&lt;aside class="article-sources" aria-labelledby="sources-title"&gt;
+        &lt;h2 id="sources-title"&gt;參考資料&lt;/h2&gt;
+        &lt;ol&gt;
+          &lt;li&gt;Knight, L. (2025, October 15). &lt;a href="https://www.theguardian.com/society/2025/oct/15/you-are-constantly-told-you-are-evil-inside-the-lives-of-diagnosed-narcissists" target="_blank" rel="noopener"&gt;‘You are constantly told you are evil’: Inside the lives of diagnosed narcissists&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;. The Guardian.&lt;/li&gt;
+          &lt;li&gt;Stinson, F. S., Dawson, D. A., Goldstein, R. B., Chou, S. P., Huang, B., Smith, S. M., Ruan, W. J., Pulay, A. J., Saha, T. D., Pickering, R. P., &amp;amp; Grant, B. F. (2008). &lt;a href="https://doi.org/10.4088/JCP.v69n0701" target="_blank" rel="noopener"&gt;Prevalence, correlates, disability, and comorbidity of DSM-IV narcissistic personality disorder: Results from the Wave 2 National Epidemiologic Survey on Alcohol and Related Conditions&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;. The Journal of Clinical Psychiatry, 69(7), 1033–1045.&lt;/li&gt;
+          &lt;li&gt;Wakefield, J. C. (1992). &lt;a href="https://doi.org/10.1037/0003-066X.47.3.373" target="_blank" rel="noopener"&gt;The concept of mental disorder: On the boundary between biological facts and social values&lt;span class="visually-hidden"&gt;（另開新視窗）&lt;/span&gt;&lt;/a&gt;. American Psychologist, 47(3), 373–388.&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/aside&gt;</content>
+    <category term="議題觀點"/>
+  </entry>
   <entry>
     <title>站出來挺看護：家務移工集會的參與者心得</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/migrant-care-workers-rally-report"/>
