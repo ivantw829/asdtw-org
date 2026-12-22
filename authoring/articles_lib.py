@@ -3,8 +3,10 @@
 import hashlib
 import html
 import json
+import math
 import re
-from datetime import datetime, timedelta, timezone
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,6 +83,40 @@ def published(data: list[dict]) -> list[dict]:
 def local_published(data: list[dict]) -> list[dict]:
     """排除草稿與跨站連結，僅保留本站有全文的文章。"""
     return [a for a in published(data) if not is_external(a)]
+
+
+# 太籠統、不足以代表內容相關的標籤：挑「相關文章」時不計分（中文原文的標籤）
+RELATED_GENERIC_TAGS = {"行動", "法律"}
+RELATED_MAX = 3
+RELATED_ACTION_SCORE = 3.0  # 同一場行動（action 相同，例如預告與紀錄）的加分
+
+
+def related(a: dict, data: list[dict], locale: str = DEFAULT_LOCALE) -> list[dict]:
+    """文章頁「相關文章」：回傳同語系有版本的已發布站內文章（localized() 後的欄位），最多 RELATED_MAX 篇，沒有就是空清單。
+    a 有 related（slug 陣列）時只列指定的；否則依共同標籤計分（越少文章用的標籤分數越高）、同一場行動加分，
+    同分時日期近的在前，再依 slug 排序，結果可重現。計分一律用中文原文的標籤，三語挑出的文章才會一致。"""
+    pool = local_published(data)
+    by_slug = {x["slug"]: x for x in pool}
+    src = by_slug.get(a["slug"])
+    if src is None:  # 草稿
+        return []
+    if "related" in src:
+        picks = [by_slug[s] for s in src["related"] if s in by_slug]
+    else:
+        used = Counter(t for x in pool for t in x["tags"])
+        tags = set(src["tags"]) - RELATED_GENERIC_TAGS
+        day = date.fromisoformat(src["date"])
+        ranked = []
+        for x in pool:
+            if x is src:
+                continue
+            score = sum(math.log(len(pool) / used[t]) for t in sorted(tags & set(x["tags"])))
+            if src.get("action") and src["action"] == x.get("action"):
+                score += RELATED_ACTION_SCORE
+            if score > 0:
+                ranked.append((-round(score, 6), abs((date.fromisoformat(x["date"]) - day).days), x["slug"]))
+        picks = [by_slug[s] for _, _, s in sorted(ranked)]
+    return [t for t in (localized(x, locale) for x in picks) if t][:RELATED_MAX]
 
 
 def fmt_date(iso: str) -> str:

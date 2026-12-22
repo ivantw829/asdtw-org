@@ -87,7 +87,7 @@ LOCALES = {
         "skip_link": "跳到主要內容",
         "article": {
             "label": "文章", "toc": "本文目錄", "sources": "參考資料", "by": "作者：", "updated": "更新於 ",
-            "category": "分類：", "tags": "；標籤：", "action": "相關行動：", "nav": "上一篇與下一篇",
+            "category": "分類：", "tags": "；標籤：", "action": "相關行動：", "related": "相關文章", "nav": "上一篇與下一篇",
             "prev": "上一篇", "next": "下一篇", "all": "回到文章列表", "home": "首頁",
             "table": "表格", "scroll": "（可左右捲動）", "feed": "福爾摩沙自閉大公社｜文章",
             "draft": "這是草稿，尚未公開：不會出現在文章列表、網站地圖與訂閱源，也不會被搜尋引擎收錄。",
@@ -203,7 +203,7 @@ LOCALES = {
         "skip_link": "Skip to main content",
         "article": {
             "label": "Article", "toc": "Contents", "sources": "References", "by": "By ", "updated": "Updated ",
-            "category": "Category: ", "tags": "; tags: ", "action": "Related action: ", "nav": "Previous and next articles",
+            "category": "Category: ", "tags": "; tags: ", "action": "Related action: ", "related": "Related articles", "nav": "Previous and next articles",
             "prev": "Previous", "next": "Next", "all": "Back to all articles", "home": "Home",
             "table": "Table", "scroll": " (scrolls horizontally)", "feed": "Formosa Autistic Commune | Articles",
             "draft": "This is an unpublished draft: it is not listed, not in the sitemap or feed, and not indexed by search engines.",
@@ -332,7 +332,7 @@ LOCALES = {
         "skip_link": "メインコンテンツへ移動",
         "article": {
             "label": "記事", "toc": "目次", "sources": "参考資料", "by": "著者：", "updated": "更新：",
-            "category": "カテゴリ：", "tags": "；タグ：", "action": "関連する活動：", "nav": "前後の記事",
+            "category": "カテゴリ：", "tags": "；タグ：", "action": "関連する活動：", "related": "関連記事", "nav": "前後の記事",
             "prev": "前の記事", "next": "次の記事", "all": "記事一覧に戻る", "home": "ホーム",
             "table": "表", "scroll": "（横にスクロールできます）", "feed": "フォルモサ自閉大公社｜記事",
             "draft": "これは未公開の下書きです。記事一覧、サイトマップ、フィードには載らず、検索エンジンにも登録されません。",

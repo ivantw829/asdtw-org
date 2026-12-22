@@ -299,6 +299,7 @@ a[target="_blank"]::after {
 .toc li > a,
 .article-sources li > a,
 .article-nav a,
+.article-related a,
 .timeline dd > a,
 .link-standalone {
   display: inline-flex;
@@ -1407,6 +1408,9 @@ button:disabled:hover {
 .article-sources { margin-top: 3rem; font-size: 0.95rem; }
 .article-sources h2 { font-size: 1.3rem; margin-top: 0; }
 .article-sources .sources-note { margin-top: 1.5rem; color: var(--muted); }
+.article-related { max-width: 40rem; margin-top: 3.5rem; }
+.article-related h2 { font-size: 1.3rem; margin-top: 0; }
+.article-related .muted { display: block; }
 .article-nav { max-width: 40rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 0.0625rem solid var(--line); }
 .article-nav ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
 .article-nav li { margin: 0; }
@@ -1833,7 +1837,7 @@ button:disabled:hover {
     --accent: #fff; --accent-soft: #fff; --on-accent: #000; --ink: #fff; --paper: #000; --focus: #000; --teal: #000; --shadow: none;
     color-scheme: light;
   }
-  .prefs, .skip-link, .accesskey, .hero-art, .brand-lockup, .badge-pride, .page-jumps, [data-directory-filter], .article-download, .avatar-maker, .article-share, .card-link-copy, .article-nav, .comments { display: none !important; }
+  .prefs, .skip-link, .accesskey, .hero-art, .brand-lockup, .badge-pride, .page-jumps, [data-directory-filter], .article-download, .avatar-maker, .article-share, .card-link-copy, .article-related, .article-nav, .comments { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
   a[target="_blank"]::after { display: inline; width: auto; height: auto; margin: 0; background: none; -webkit-mask: none; mask: none; }
 }

@@ -943,6 +943,8 @@ def main() -> None:
     tag_warnings(tags, [a for a in data if a["slug"] != slug])
     for k, a in enumerate(data):
         if a["slug"] == slug:
+            if "related" in a:
+                entry["related"] = a["related"]  # 手動指定的相關文章只登錄在 JSON，重新產生時保留
             if a.get("translations"):
                 entry["translations"] = a["translations"]  # 重新產生原文時保留譯文登錄
                 print("! 這篇有譯文（" + "、".join(a["translations"]) + "）：原文內容改了的話，譯文頁也要跟著改。")
