@@ -75,12 +75,13 @@ python3 authoring/build-claims.py  # 從三語 migrant-fact-check.html 的卡片
 - **授權**：網站原始碼採 MIT（`LICENSE`）；文章採 CC BY-NC-ND 4.0，著作權屬作者（社群名義的文章屬社群）；綱領、標誌、品牌素材與各頁文案保留所有權利，所有繪師皆不接受 AI 二次創作。範圍寫在 README「授權」、頁尾（`authoring/partials/footer.html`）與投稿指引「文章的授權」，改授權時三處一起改，並取得已刊出文章作者的同意。
 - 排版：全形標點，中文與英數之間加半形空格，引號用「」；外部連結 `target="_blank" rel="noopener"`，連結文字結尾加 `<span class="visually-hidden">（另開新視窗）</span>`（英文 ` <span class="visually-hidden">(opens in a new tab)</span>`，日文「（新しいタブで開きます）」；`i18n.fmt_external_html()` 產生）：畫面上由 `style.css` 的 `a[target="_blank"]::after` 顯示成 `assets/img/icons/external-link.svg` 圖示（Feather Icons，MIT），文字留給螢幕閱讀器，`check.py` 會驗證。
 - 點擊範圍至少 44px 見方（WCAG 2.5.5）：句子中的內文連結不受此限；獨立成段、不在句子裡的連結加 `class="link-standalone"`（手寫頁面自己加，文章由 `md2article.py` 在「整段只有一個連結」時自動加）；目錄、參考資料、上下篇、行動紀錄相關連結與分類標籤已由 `style.css` 處理。
-- `check.py` 第 12 節另外驗證：`<title>` 全站唯一、`aria-labelledby` 等參照的 id 存在、表單控制項有標籤、標籤巢狀正確，以及同一頁不得有同名不同目的的連結或同名的 `<summary>`（手寫頁面在裡面加 `visually-hidden` 補充；同篇有多個「圖片完整說明」時 `md2article.py` 自動補「第 N 張圖」，字串在 `i18n.py` 的 `figure_desc_n`）。
+- `check.py` 第 12 節另外驗證：`<title>` 全站唯一、`aria-labelledby` 等參照的 id 存在、表單控制項有標籤、標籤巢狀正確、`<ol>`／`<ul>` 裡有 `<li>`、欄標題有文字，以及同一頁不得有同名不同目的的連結或同名的 `<summary>`（手寫頁面在裡面加 `visually-hidden` 補充；同篇有多個「圖片完整說明」時 `md2article.py` 自動補「第 N 張圖」，字串在 `i18n.py` 的 `figure_desc_n`）。
 - **數位部無障礙檢測（2026 年 12 月限期改善）的三條規則，`check.py` 全部會驗證**：
   - 替代文字不超過 75 個中文字（英文頁 150 字元，HM1110103E）：`alt` 只寫摘要，詳細描述放在圖片 `</figure>` 後的 `<details class="figure-desc">`（summary 為「圖片完整說明」／Full image description／画像の詳しい説明）；文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`，`md2article.py` 遇到過長的替代文字會停止。
   - 連結文字不得直接用網址（GN1240401E）：參考資料把標題做成連結（例如〈<a>標題</a>〉），文章原稿寫成 `[描述文字](網址)`；`md2article.py` 遇到裸網址或以網址當連結文字會停止。
   - 定位點與快速鍵（GN1240500E）：頁首片段檔開頭是 `accesskey="U"`（上方功能區塊）、結尾是 `accesskey="C"`（中央內容區塊），頁尾片段檔開頭是 `accesskey="Z"`（下方功能區塊），平時隱藏、聚焦時顯示「:::」；按法與全站架構寫在三語 `sitemap.html`（網站導覽，頁尾有連結）的最上方。每頁（404 除外）必須恰好有 U、C、Z 各一。
-- 表格要有 `<caption>` 與欄標題，`check.py` 會驗證：文章原稿的表格標題預設取最近的標題，沒有標題或同篇重名時在表格上一行寫 `[[表格：標題]]`；第一欄每格有內容且不重複時自動成為列標題，要改寫成 `[[表格：標題｜列標題：無]]` 或 `｜列標題：3`。改已上架文章的表格時直接改 HTML（`<caption id="tbl-N">`、外層 `aria-labelledby="tbl-N"`、`<th scope="row">`）。
+- 表格要有 `<caption>` 與欄標題（每一格都要有文字，左上角那格也不能留白），`check.py` 會驗證：文章原稿的表格標題預設取最近的標題，沒有標題或同篇重名時在表格上一行寫 `[[表格：標題]]`；第一欄每格有內容且不重複時自動成為列標題，要改寫成 `[[表格：標題｜列標題：無]]` 或 `｜列標題：3`。改已上架文章的表格時直接改 HTML（`<caption id="tbl-N">`、外層 `aria-labelledby="tbl-N"`、`<th scope="row">`）。
+- 文末參考資料要是真正的清單（WCAG 1.3.1），`check.py` 會驗證：文章原稿在 `## 參考資料` 下面寫「1. 」編號清單或「- 」項目符號清單，項目多時用 `### 分組名稱` 分組，清單後面的一般文字（例如寫作說明）才會成為 `<p class="sources-note">`；分組下面沒有清單，或一般文字後面又接清單時，`md2article.py` 會停止。改已上架文章的參考資料時直接改 HTML：分組名稱用 `<h3>`，項目用 `<ol>`／`<ul>` 裡的 `<li>`。
 - 文章原稿中文字相同、目的不同的連結（如參考資料的「全文」「PubMed」）寫成 `[全文](網址 "Fazel 等（2009）")`：`md2article.py` 把引號裡的補充放進 `visually-hidden`，只給螢幕閱讀器讀（WCAG 2.4.9）。
 
 ## 工作流程（完整版見 CONTRIBUTING.md）

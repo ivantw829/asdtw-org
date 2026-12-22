@@ -1204,6 +1204,9 @@ class A11y(HTMLParser):
         self.label_for: set[str] = set()
         self.links: list[tuple[str, str]] = []     # (可存取名稱, href)
         self.summaries: list[str] = []
+        self.empties: list[str] = []               # 空的清單與欄標題（附行號）
+        self._lists: list[list[int]] = []          # 開著的 <ol>／<ul>：[行號, 直屬的 <li> 數]
+        self._th: tuple[int, list[str]] | None = None  # 開著的 <th scope="col">：(行號, 文字)
         self._a: dict | None = None
         self._summary: str | None = None
         self._svg = 0
@@ -1231,6 +1234,12 @@ class A11y(HTMLParser):
             self._a = {"href": a.get("href", ""), "text": a.get("aria-label", ""), "labelled": bool(a.get("aria-label"))}
         if tag == "summary":
             self._summary = ""
+        if tag in ("ol", "ul"):
+            self._lists.append([self.getpos()[0], 0])
+        if tag == "li" and self._lists:
+            self._lists[-1][1] += 1
+        if tag == "th" and a.get("scope") == "col":
+            self._th = (self.getpos()[0], [])
 
     def handle_startendtag(self, tag, attrs):  # <path … />：SVG 的自我結束標籤
         self.handle_starttag(tag, attrs)
@@ -1255,12 +1264,25 @@ class A11y(HTMLParser):
         if tag == "summary" and self._summary is not None:
             self.summaries.append(" ".join(self._summary.split()))
             self._summary = None
+        if tag in ("ol", "ul") and self._lists:
+            line, items = self._lists.pop()
+            if not items:
+                self.empties.append(f"第 {line} 行的 <{tag}> 是空的（沒有 <li>）：報讀器讀不出清單，也不知道有幾項；"
+                                    "項目要寫成 <li>，用不到的空清單請刪掉")
+        if tag == "th" and self._th is not None:
+            line, text = self._th
+            self._th = None
+            if not "".join(text).strip():
+                self.empties.append(f'第 {line} 行的 <th scope="col"> 是空的：報讀器念到這一欄時沒有標題可念，'
+                                    "請寫上簡短的欄標題（左上角那格也要，例如「項目」「日期」）")
 
     def handle_data(self, data):
         if self._a is not None and not self._a["labelled"]:
             self._a["text"] += data
         if self._summary is not None:
             self._summary += data
+        if self._th is not None:
+            self._th[1].append(data)
 
 
 def _dest(name: str, href: str) -> str:
@@ -1278,12 +1300,20 @@ def _dest(name: str, href: str) -> str:
 _titles: dict[str, list[str]] = {}
 for name in pages:
     _titles.setdefault(pages[name].title.strip(), []).append(name)
+    raw = (ROOT / name).read_text(encoding="utf-8")
     pa = A11y()
-    pa.feed((ROOT / name).read_text(encoding="utf-8"))
+    pa.feed(raw)
     for msg in pa.problems[:5]:
         err(name, f"HTML 結構錯誤（WCAG 4.1.1）：{msg}")
     if pa.stack and not pa.problems:
         err(name, f"HTML 結構錯誤（WCAG 4.1.1）：有標籤沒有關閉 {pa.stack[-3:]}")
+    # 清單與欄標題要有內容（WCAG 1.3.1）；參考資料的項目不能寫成以「- 」開頭的段落，看起來像清單，報讀器卻讀不出來
+    for msg in pa.empties:
+        err(name, msg)
+    fake_items = len(re.findall(r'<p class="sources-note">\s*-\s', raw))
+    if fake_items:
+        err(name, f'參考資料有 {fake_items} 項寫成以「- 」開頭的 <p class="sources-note">，不是真正的清單：'
+                  "項目請寫成 <ul>／<ol> 裡的 <li>，分組名稱寫成 <h3>（文章原稿寫「- 項目」與「### 分組名稱」）")
     for attr, target in pa.refs:
         if target not in pa.ids:
             err(name, f'{attr}="{target}" 指向的 id 不存在（報讀器會讀不到名稱或說明）')
