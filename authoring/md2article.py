@@ -51,7 +51,10 @@
     [[表格：標題]]            # 寫在表格的上一行，指定表格標題（<caption>）；沒寫時用最近的標題，同篇不得重複。
                               # 第一欄每格都有內容且不重複時自動當列標題；要改寫成 [[表格：標題｜列標題：無]] 或 ｜列標題：3
     [[目錄]]                  # 在第一個大標前產生目錄
-    `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加另開新視窗的圖示與螢幕閱讀器文字）
+    `code`、**粗體**、*斜體*、[文字](網址)、裸網址（外部連結自動加另開新視窗的圖示與螢幕閱讀器文字）
+                              # *斜體* 用在外文書名、期刊名、判決名（中文稿的書名、片名仍用《》），輸出 <i>；中文、日文稿裡只有英文字母的片段自動標 lang="en"，
+                              # 法文、德文等其他外語產生後在 HTML 改成正確的 lang。圖說、表格標題與 frontmatter 不轉粗體與斜體
+                              # 要顯示星號本身時用全形「＊」或放進 `code`，成對的 * 會被當成斜體
     最後可放 `## 參考資料` + 清單，會變成文末參考資料區塊：「1. 」開頭是編號清單，「- 」開頭是項目符號清單；
       項目多時用 `### 分組名稱` 分組（輸出 <h3>），每組下面接自己的清單；清單之後的一般文字（例如「本文由…協助撰寫。」）會接在清單下方
 
@@ -487,30 +490,46 @@ def inline(t: str) -> str:
         stash.append(s)
         return f"\x00{len(stash) - 1}\x00"
 
+    def restore(s: str) -> str:
+        while "\x00" in s:
+            s = re.sub(r"\x00(\d+)\x00", lambda m: stash[int(m.group(1))], s)
+        return s
+
+    def italic(s: str) -> str:
+        """中文、日文頁裡只有英文字母的片段標 lang="en"（WCAG 3.1.2）；與頁面同語言的不標（Freego HM2310200C）。"""
+        letters = "".join(re.findall(r"[^\W\d_]", html.unescape(re.sub(r"<[^>]+>", "", restore(s)))))
+        lang = ' lang="en"' if LOC != "en" and letters and letters.isascii() else ""
+        return keep(f"<i{lang}>{s}</i>")
+
+    def emphasis(s: str) -> str:
+        """粗體與斜體。轉好的先收進 stash，互相包含時標籤才不會交錯；斜體轉兩次，第二次處理裡面有粗體的。"""
+        s = L.ITALIC_RE.sub(lambda m: italic(m.group(1)), s)
+        s = re.sub(r"\*\*(?!\*)(.+?)\*\*", lambda m: keep(f"<strong>{m.group(1)}</strong>"), s)
+        return L.ITALIC_RE.sub(lambda m: italic(m.group(1)), s)
+
     t = re.sub(r"`([^`]+)`", lambda m: keep(f"<code>{m.group(1)}</code>"), t)
     t = re.sub(r"\{\{(.+?)\}\}", lambda m: keep(chip(m.group(1)) if m.group(1).strip() in STATUSES else dot(m.group(1))), t)
 
     def link(m):
-        text, href, hint = m.group(1), m.group(2), m.group(3)
+        star, text, href, hint = m.groups()
         if href.startswith("http://"):
             die(f"外部連結請用 https：{href}")
         if re.match(r"(?:https?://|www\.)", text):
             die(f"連結文字不能直接用網址（數位部檢測 GN1240401E），請寫成 [描述連結目的的文字](網址)：{text}")
+        text = italic(emphasis(text)) if star else emphasis(text)
         # [文字](網址 "補充")：補充只給螢幕閱讀器（visually-hidden），讓文字相同的連結也能分辨目的（WCAG 2.4.9）
         if hint:
-            text += f'<span class="visually-hidden">{": " if LOC == "en" else "："}{hint}</span>'
+            text += f'<span class="visually-hidden">{": " if LOC == "en" else "："}{emphasis(hint)}</span>'
         if href.startswith("https://") and f"//{L.domain()}" not in href:
             return keep(f'<a href="{href.replace(chr(34), "&quot;")}" target="_blank" rel="noopener">{text}{NEW_WINDOW_HTML}</a>')
         return keep(f'<a href="{href.replace(chr(34), "&quot;")}">{text}</a>')
 
-    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]+)")?\)', link, t)
+    # *[書名](網址)*：星號由 link() 處理，斜體與 lang 只包住書名，不包住連結結尾的「（另開新視窗）」
+    t = re.sub(r'((?<![A-Za-z0-9*])\*)?\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]+)")?\)(?(1)\*(?!\*))', link, t)
     m = re.search(r"https?://[^\s<）」，。、；：]+", t)
     if m:
         die(f"原稿不能直接放網址當連結（數位部檢測 GN1240401E），請寫成 [描述連結目的的文字](網址)：{m.group(0)}")
-    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
-    while "\x00" in t:
-        t = re.sub(r"\x00(\d+)\x00", lambda m: stash[int(m.group(1))], t)
-    return t
+    return restore(emphasis(t))
 
 
 def plain(t: str) -> str:
