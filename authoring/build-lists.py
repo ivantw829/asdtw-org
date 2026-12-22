@@ -110,19 +110,38 @@ def card(a: dict, locale: str = "zh") -> str:
     )
 
 
+def topic_card(t: dict, locale: str = "zh") -> str:
+    """專題卡片：與文章卡片同樣式，沒有日期與作者，資訊列只寫「專題」。"""
+    loc = I.LOCALES[locale]
+    tags = I.sr_sep_html(locale).join(f'<span class="tag tag-sub">{e(x)}</span>' for x in t["tags"])
+    return (
+        f'\n        <li data-category="{L.TOPICS_KEY}">'
+        f'\n          <h2><a href="{I.page_href(locale, t["page"])}">{e(t["title"])}</a></h2>'
+        f'\n          <p class="article-card-meta muted"><span>{e(loc["topics_label"])}</span></p>'
+        f'\n          <p>{e(t["summary"])}</p>'
+        f'\n          <p class="article-card-tags"><span class="visually-hidden">{loc["tags_label"]}</span>{tags}</p>'
+        f'\n        </li>'
+    )
+
+
 def category_filter(items: list[dict], locale: str = "zh") -> str:
     """分類篩選按鈕（WAI-ARIA 切換按鈕 aria-pressed，與閱讀設定同樣式）。
     預設 hidden：沒有 JS 時不顯示、列表照常列出全部；按鈕只列有文章的分類，按鈕文字含篇數。
     篩選結果以 role="status" 告知報讀器（WCAG 4.1.3）；訊息範本放在 data-* 屬性，JS 不另存介面文字。"""
     f = I.LOCALES[locale]["filter"]
     names = I.LOCALES[locale]["categories"]
+    topics = I.LOCALES[locale]["topics"]
+    topics_label = I.LOCALES[locale]["topics_label"]
     counts = {c: sum(1 for a in items if a["category"] == c) for c in L.CATEGORIES}
     buttons = [f'<button type="button" data-category="" data-label="{e(f["all"])}" aria-pressed="true">'
-               f'{e(f["button"].format(c=f["all"], n=len(items)))}</button>']
+               f'{e(f["button"].format(c=f["all"], n=len(items) + len(topics)))}</button>']
     for c in L.CATEGORIES:
         if counts[c]:
             buttons.append(f'<button type="button" data-category="{L.CATEGORY_KEYS[c]}" data-label="{e(names[c])}" '
                            f'aria-pressed="false">{e(f["button"].format(c=names[c], n=counts[c]))}</button>')
+    if topics:
+        buttons.append(f'<button type="button" data-category="{L.TOPICS_KEY}" data-label="{e(topics_label)}" '
+                       f'aria-pressed="false">{e(f["button"].format(c=topics_label, n=len(topics)))}</button>')
     return (
         f'\n      <fieldset class="article-filter" data-article-filter hidden '
         f'data-status="{e(f["status"])}" data-status-all="{e(f["status_all"])}">'
@@ -136,11 +155,12 @@ def category_filter(items: list[dict], locale: str = "zh") -> str:
 
 
 def all_list(items: list[dict], locale: str = "zh") -> str:
-    """文章列表頁：分類篩選＋全部已發布文章，依日期新到舊（items 已由 published() 排好）。"""
+    """文章列表頁：分類篩選＋全部已發布文章，依日期新到舊（items 已由 published() 排好），專題卡片排在最後。"""
     if not items:
         return f'\n      <p class="muted">{e(I.LOCALES[locale]["empty_latest"])}</p>\n      '
     return (category_filter(items, locale)
-            + '\n      <ul class="cards article-cards">' + "".join(card(a, locale) for a in items) + "\n      </ul>\n      ")
+            + '\n      <ul class="cards article-cards">' + "".join(card(a, locale) for a in items)
+            + "".join(topic_card(t, locale) for t in I.LOCALES[locale]["topics"]) + "\n      </ul>\n      ")
 
 
 def latest(items: list[dict], locale: str = "zh") -> str:

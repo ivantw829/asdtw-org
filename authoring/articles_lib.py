@@ -28,6 +28,8 @@ SITE_NAME = "福爾摩沙自閉大公社"
 CATEGORIES = ("社群公告", "議題觀點", "技術教學", "行動記事")
 # 列表頁分類篩選用的英數代號（data-category 與網址 ?category=）；新增分類時要一起加
 CATEGORY_KEYS = {"社群公告": "announcements", "議題觀點": "perspectives", "技術教學": "tutorials", "行動記事": "action-reports"}
+# 專題不是文章分類（不進 articles.json），只在列表頁的分類篩選多一個選項；內容在 i18n.py 的 topics
+TOPICS_KEY = "topics"
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # 排程公開時間（臺灣時間，到分鐘）：有這欄的文章必須同時是 draft，由 publish-scheduled.py 在時間到後公開

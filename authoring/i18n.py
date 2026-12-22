@@ -12,7 +12,6 @@ NAV_PAGES = (
     "positions.html",
     "actions.html",
     "articles.html",
-    "topics.html",
     "resources.html",
     "sponsor.html",
     "accessibility.html",
@@ -76,6 +75,13 @@ LOCALES = {
             "legend": "依分類篩選", "all": "全部", "button": "{c}（{n}）",
             "status": "目前顯示「{c}」分類，共 {n} 篇。", "status_all": "目前顯示全部文章，共 {n} 篇。",
         },
+        # 專題：文章列表最後的卡片，也是分類篩選的一個選項（build-lists.py）；page 是公開頁檔名，三語的項目要一致
+        "topics_label": "專題",
+        "topics": [
+            {"page": "migrant-fact-check.html", "title": "外籍移工事實查核專區",
+             "summary": "網路上關於移工的說法很多，同一則謠言常常換個數字再出現。我們把愛聯說各集與立委質詢查核裡關於外籍移工的說法，依主題逐條整理成判定、一句話結論與資料來源。",
+             "tags": ["事實查核"]},
+        ],
         "tags_label": "標籤：",
         "sr_sep": "，",  # 只給報讀器讀的分隔：資訊列的「·」是裝飾（aria-hidden），標籤之間沒有標點
         "skip_link": "跳到主要內容",
@@ -186,6 +192,12 @@ LOCALES = {
             "legend": "Filter by category", "all": "All", "button": "{c} ({n})",
             "status": "Articles shown: {n} ({c}).", "status_all": "Articles shown: {n} (all).",
         },
+        "topics_label": "Topics",
+        "topics": [
+            {"page": "migrant-fact-check.html", "title": "Migrant Worker Fact-Check Hub",
+             "summary": "The same rumors about migrant workers keep coming back with new numbers. We have gathered the claims from the Ai Lian Shuo episodes and our check of a legislator’s interpellation, sorted by topic, each with a rating, a one-sentence answer and sources.",
+             "tags": ["Fact check"]},
+        ],
         "tags_label": "Tags: ",
         "sr_sep": ", ",
         "skip_link": "Skip to main content",
@@ -309,6 +321,12 @@ LOCALES = {
             "legend": "カテゴリで絞り込む", "all": "すべて", "button": "{c}（{n}）",
             "status": "「{c}」の記事を {n} 件表示しています。", "status_all": "すべての記事 {n} 件を表示しています。",
         },
+        "topics_label": "特集",
+        "topics": [
+            {"page": "migrant-fact-check.html", "title": "外国人移住労働者ファクトチェック集",
+             "summary": "移住労働者をめぐる同じデマが、数字を変えて何度も現れる。愛聯說の各集と立法委員の質疑の検証から、外国人移住労働者に関する主張をテーマごとに整理し、判定、一文の結論と出典を載せた。",
+             "tags": ["ファクトチェック"]},
+        ],
         "tags_label": "タグ：",
         "sr_sep": "、",
         "skip_link": "メインコンテンツへ移動",
