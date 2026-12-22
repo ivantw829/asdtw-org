@@ -295,9 +295,9 @@ a[target="_blank"]::after {
   mask: url("/assets/img/icons/external-link.svg") center / contain no-repeat;
 }
 /* 點擊範圍至少 44px 見方（WCAG 2.5.5，AAA）：句子中的內文連結不受此限；
-   不在句子裡、獨立成行的連結（目錄、參考資料、上下篇、行動紀錄的相關連結、單獨成段的連結）撐高到 2.75rem */
+   不在句子裡、獨立成行的連結（目錄、上下篇、行動紀錄的相關連結、單獨成段的連結）撐高到 2.75rem；
+   參考資料的連結夾在作者、引號與日期之間，要跟著前後文換行，另外寫在 .article-sources */
 .toc li > a,
-.article-sources li > a,
 .article-nav a,
 .article-related a,
 .timeline dd > a,
@@ -1397,7 +1397,8 @@ button:disabled:hover {
 }
 .prose pre code { padding: 0; background: none; }
 /* position: relative：表格裡的 .visually-hidden 是絕對定位，容器不定位的話會跑出捲動範圍、把整頁撐出水平捲軸（WCAG 1.4.10） */
-.table-wrap { position: relative; margin-top: 1.25rem; overflow-x: auto; border: 0.0625rem solid var(--line); border-radius: 0.75rem; }
+/* overflow-wrap: break-word：body 的 anywhere 會讓欄寬縮到比一個字串還窄，把數字、日期與英文字從中間拆開；放不下時改由外層左右捲動 */
+.table-wrap { position: relative; margin-top: 1.25rem; overflow-x: auto; overflow-wrap: break-word; border: 0.0625rem solid var(--line); border-radius: 0.75rem; }
 .table-wrap table { width: 100%; border-collapse: collapse; }
 .table-wrap th, .table-wrap td { padding: 0.5rem 0.875rem; text-align: left; vertical-align: top; border-bottom: 0.0625rem solid var(--line); }
 .table-wrap th { background: var(--surface-2); white-space: nowrap; }
@@ -1407,6 +1408,19 @@ button:disabled:hover {
 
 .article-sources { margin-top: 3rem; font-size: 0.95rem; }
 .article-sources h2 { font-size: 1.3rem; margin-top: 0; }
+/* 連結維持 inline，長標題才會和前後的引號、日期連著換行。inline 的上下內距不影響行高，只用來把可點範圍撐到 44px 以上（WCAG 2.5.5）；
+   內距用 1rem，四種字級（16、20、24、32px）都是整數像素：有小數時 Chrome 會把連結的字畫低 1px。
+   項目間距讓上下兩項的可點範圍不重疊（改內距時要一起算），第一項不加，標題才看得出屬於下面這份清單；
+   position: relative 讓可點範圍不被下一行的字蓋住 */
+.article-sources :is(ol, ul):has(a) > li + li { margin-top: 1.75rem; }
+.article-sources li > a { position: relative; padding-block: 1rem; }
+/* 鍵盤聚焦時收回內距，焦點框才貼著標題，不會畫在前後行的字上 */
+.article-sources li > a:focus-visible { padding-block: 0; }
+/* 同一項有兩個以上的連結：加大行距，上下兩行的可點範圍才不會重疊 */
+.article-sources li:has(> a ~ a) { line-height: 3.5rem; }
+/* 圖示用 inline 加內距，不用 inline-block：後者前後都能斷行，圖示或後引號會單獨掉到下一行。
+   遮罩鋪滿整個行內盒（圖示仍依原比例置中）：只鋪圖示大小時，Safari 會在圖示上下多畫出色塊 */
+.article-sources li > a[target="_blank"]::after { display: inline; padding-inline-start: 0.8em; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
 .article-sources .sources-note { margin-top: 1.5rem; color: var(--muted); }
 .article-related { max-width: 40rem; margin-top: 3.5rem; }
 .article-related h2 { font-size: 1.3rem; margin-top: 0; }
@@ -1840,6 +1854,8 @@ button:disabled:hover {
   .prefs, .skip-link, .accesskey, .hero-art, .brand-lockup, .badge-pride, .page-jumps, [data-directory-filter], .article-download, .avatar-maker, .article-share, .card-link-copy, .article-related, .article-nav, .comments { display: none !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; }
   a[target="_blank"]::after { display: inline; width: auto; height: auto; margin: 0; background: none; -webkit-mask: none; mask: none; }
+  .article-sources li > a[target="_blank"]::after { padding: 0; }
+  .table-wrap { overflow-wrap: anywhere; }  /* 紙上不能左右捲動，寧可拆字也不要整欄被裁掉 */
 }
 
 /* 名錄卡片（[[卡片]] 與 directory.html）：每位倡議者一張卡，連結列不用清單符號 */
