@@ -1,6 +1,7 @@
 """外籍移工事實查核：每條說法的專屬頁（fact-check/<id>.html）與連結預覽圖共用的資料與產生邏輯。
 
-唯一來源是三語 migrant-fact-check.html 裡手寫的說法卡片（<article class="claim-card" id data-topic data-verdict>）。
+唯一來源是三語 migrant-fact-check.html 裡手寫的說法卡片（<article class="claim-card" id data-topic data-verdict data-title>）。
+data-title 是專屬頁 <title> 用的短標題（問句，後面接判定）；分享標題（og:title）相同；頁面 h1 與預覽圖仍用完整的說法。
 由這裡讀出每張卡片，給 build-claims.py 產生專屬頁、build-og.py --claims 產生預覽圖、check.py 驗證、build-sitemap.py 收錄。
 
   專屬頁   fact-check/<id>.html、en/fact-check/<id>.html、ja/fact-check/<id>.html（網址 /fact-check/<id>）
@@ -28,7 +29,9 @@ RENDERER = ROOT / "assets" / "js" / "fact-check-card.js"
 # 專屬頁的介面文字（其他文字取自專區頁本身：說法、判定、事實、主題名稱、麵包屑、分享按鈕的 data-share-*）
 TEXT = {
     "zh": {
-        "title": "{claim}（{verdict}）｜{site}",
+        "title": "{short}{verdict}｜{site}",
+        "related": "同主題的其他說法",
+        "related_item": "{link}（{verdict}）",
         "lead": "收錄於〈{hub}〉。",
         "desc_more": "完整說明與資料來源見外籍移工事實查核專區。",
         "desc_topic": "主題：{topic}。",
@@ -39,7 +42,9 @@ TEXT = {
         "alt": "查核結果圖：{claim}，{verdict_prefix}{verdict}",
     },
     "en": {
-        "title": "{claim} ({verdict}) | {site}",
+        "title": "{short} {verdict} | {site}",
+        "related": "Other claims on this topic",
+        "related_item": "{link} ({verdict})",
         "lead": "From our {hub}.",
         "desc_more": "Full explanation and sources in our Migrant Worker Fact-Check Hub.",
         "desc_topic": "Topic: {topic}.",
@@ -50,7 +55,9 @@ TEXT = {
         "alt": "Fact-check result: {claim}, {verdict_prefix}{verdict}",
     },
     "ja": {
-        "title": "{claim}（{verdict}）｜{site}",
+        "title": "{short}{verdict}｜{site}",
+        "related": "同じテーマのほかの主張",
+        "related_item": "{link}（{verdict}）",
         "lead": "「{hub}」に収録しています。",
         "desc_more": "詳しい説明と出典は外国人移住労働者ファクトチェック集に掲載しています。",
         "desc_topic": "テーマ：{topic}。",
@@ -62,8 +69,27 @@ TEXT = {
     },
 }
 
+# 短標題的字數上限（check.py 驗證）：搜尋結果的標題太長會被截斷
+SHORT_TITLE_MAX = {"zh": 22, "en": 65, "ja": 28}
+# 同主題的其他說法：依專區頁順序取接下來的幾條（到底後從頭接起），每一頁因此都有同樣多的站內連結
+RELATED_MAX = 5
+
+# 「常見於」的發言者（以中文頁的寫法開頭比對）→ ClaimReview 的 itemReviewed.author；None 是沒有特定發言者
+SPEAKERS = {
+    "台聯黨粉專": ("Organization", {"zh": "台灣團結聯盟", "en": "Taiwan Solidarity Union", "ja": "台湾団結連盟"}),
+    "台聯黨主席周倪安": ("Person", {"zh": "周倪安", "en": "Chou Ni-an", "ja": "周倪安"}),
+    "台聯黨前主席劉一德": ("Person", {"zh": "劉一德", "en": "Liu Yi-te", "ja": "劉一德"}),
+    "國民黨立委羅廷瑋": ("Person", {"zh": "羅廷瑋", "en": "Lo Ting-wei", "ja": "羅廷瑋"}),
+    "網路傳言": None,
+}
+# 「常見於」沒有註明年份的日期都是這一年（專區頁「方法與利益揭露」有寫）；其他年份寫成 2027/1/3
+SEEN_YEAR = 2026
+# 意見不判真偽，不是事實查核，專屬頁不放 ClaimReview
+NO_REVIEW = ("opinion",)
+
 CARD_RE = re.compile(
-    r'<article class="claim-card" id="([^"]+)" data-topic="([^"]+)" data-verdict="([^"]+)" aria-labelledby="[^"]+">(.*?)</article>',
+    r'<article class="claim-card" id="([^"]+)" data-topic="([^"]+)" data-verdict="([^"]+)"(?: data-title="([^"]*)")?'
+    r' aria-labelledby="[^"]+">(.*?)</article>',
     re.S)
 
 
@@ -117,7 +143,7 @@ def load(loc: str) -> list[dict]:
     names = re.findall(r'"name": "([^"]+)"', crumbs.group(0)) if crumbs else []
     hub_name = re.search(r"<h1>(.*?)</h1>", src, re.S).group(1).strip()
     out = []
-    for cid, topic, verdict_key, inner in CARD_RE.findall(src):
+    for cid, topic, verdict_key, short, inner in CARD_RE.findall(src):
         h3 = re.search(r"<h3 [^>]*>(.*?)</h3>", inner, re.S).group(1)
         verdict = re.search(r'<p class="verdict verdict-[a-z]+">.*?</p>', inner, re.S).group(0)
         answer = re.search(r'<p class="claim-answer">.*?</p>', inner, re.S).group(0)
@@ -125,7 +151,7 @@ def load(loc: str) -> list[dict]:
         vp = re.search(r'<span class="visually-hidden">(.*?)</span>', verdict, re.S)
         out.append({
             "id": cid, "topic": topic, "topic_name": html.unescape(topics.get(topic, topic)),
-            "verdict_key": verdict_key, "loc": loc,
+            "verdict_key": verdict_key, "loc": loc, "short": html.unescape(short),
             "h3_html": h3, "verdict_html": verdict, "answer_html": answer,
             "body_html": body.group(1).strip("\n") if body else "",
             "claim_label": _label(h3), "claim": plain(h3),
@@ -203,8 +229,58 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def render_page(c: dict, langs: set[str]) -> str:
-    """一條說法的專屬頁（完整 HTML，含共用區塊）。langs：這個 id 在哪些語系都有（三語應該一致）。"""
+def seen_in(c: dict) -> tuple[list[str], str]:
+    """中文卡片「常見於」的 (發言者清單, 最早日期)。任何一筆沒有確切日期時日期為空字串，不推算。"""
+    ul = re.search(r'<ul class="claim-seen">(.*?)</ul>', c["body_html"], re.S)
+    speakers, dates, exact = [], [], True
+    for li in re.findall(r"<li>(.*?)</li>", ul.group(1) if ul else "", re.S):
+        who = plain(li.split("<a ")[0]).rstrip("：")
+        key = next((k for k in SPEAKERS if who.startswith(k)), None)
+        if key is None:
+            raise SystemExit(f"{HUB} #{c['id']}：「常見於」的發言者「{who}」不在 authoring/claims_lib.py 的 SPEAKERS，請先登錄三語名稱")
+        if key not in speakers:
+            speakers.append(key)
+        rest = who[len(key):]
+        found = re.findall(r"(?:(\d{4})/)?(\d{1,2})/(\d{1,2})", rest)
+        dates += [f"{int(y or SEEN_YEAR):04d}-{int(m):02d}-{int(d):02d}" for y, m, d in found]
+        if not found or re.search(r"\d 月", rest):
+            exact = False
+    return speakers, min(dates) if dates and exact else ""
+
+
+def claim_review(c: dict, source: dict, url: str) -> dict:
+    """ClaimReview 結構化資料。source 是同一條說法的中文卡片（發言者與日期由它讀出）。
+    六級判定不是等距的分數，只給文字（alternateName），不給 ratingValue。"""
+    loc = c["loc"]
+    base = L.base()
+    speakers, date = seen_in(source)
+    item = {"@type": "Claim"}
+    authors = [{"@type": SPEAKERS[k][0], "name": SPEAKERS[k][1][loc]} for k in speakers if SPEAKERS[k]]
+    if authors:
+        item["author"] = authors if len(authors) > 1 else authors[0]
+    if date:
+        item["datePublished"] = date
+    return {
+        "@type": "ClaimReview",
+        "url": url,
+        "inLanguage": I.LOCALES[loc]["html_lang"],
+        "claimReviewed": c["claim"],
+        "itemReviewed": item,
+        "author": {"@type": "Organization", "@id": f"{base}/#org", "name": I.LOCALES[loc]["site_name"], "url": f"{base}/"},
+        "reviewRating": {"@type": "Rating", "alternateName": c["verdict"]},
+    }
+
+
+def related(c: dict, claims: list[dict]) -> list[dict]:
+    """同主題的其他說法：從這一條之後依序取，到底後從頭接起。"""
+    same = [x for x in claims if x["topic"] == c["topic"]]
+    i = next(n for n, x in enumerate(same) if x["id"] == c["id"])
+    return (same[i + 1:] + same[:i])[:RELATED_MAX]
+
+
+def render_page(c: dict, langs: set[str], source: dict, siblings: list[dict]) -> str:
+    """一條說法的專屬頁（完整 HTML，含共用區塊）。langs：這個 id 在哪些語系都有（三語應該一致）；
+    source：同一條說法的中文卡片；siblings：同主題的其他說法。"""
     loc = c["loc"]
     info = I.LOCALES[loc]
     t = TEXT[loc]
@@ -212,7 +288,8 @@ def render_page(c: dict, langs: set[str]) -> str:
     rel = page_rel(loc, c["id"])
     url = base + I.url_path(rel)
     hub_href = I.page_href(loc, HUB)
-    title = t["title"].format(claim=c["claim"], verdict=c["verdict"], site=info["site_name"])
+    # 沒寫 data-title 時先用完整的說法（check.py 會要求補上）
+    title = t["title"].format(short=c["short"] or c["claim"], verdict=c["verdict"], site=info["site_name"])
     desc = description(c)
     alt = t["alt"].format(claim=c["claim"], verdict_prefix=c["verdict_prefix"], verdict=c["verdict"])
     img = og_url(c)
@@ -220,8 +297,7 @@ def render_page(c: dict, langs: set[str]) -> str:
         f'<link rel="alternate" hreflang="{I.LOCALES[x]["html_lang"]}" href="{base}{I.url_path(page_rel(x, c["id"]))}">'
         for x in I.LOCALE_ORDER if x in langs)
     alternates += f'\n<link rel="alternate" hreflang="x-default" href="{base}{I.url_path(page_rel(L.DEFAULT_LOCALE, c["id"]))}">'
-    ld = {
-        "@context": "https://schema.org",
+    crumbs = {
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": c["home_name"], "item": base + I.page_href(loc, "index.html")},
@@ -229,6 +305,22 @@ def render_page(c: dict, langs: set[str]) -> str:
             {"@type": "ListItem", "position": 3, "name": c["claim"], "item": url},
         ],
     }
+    graph = [crumbs]
+    if c["verdict_key"] not in NO_REVIEW:
+        graph.append(claim_review(c, source, url))
+    ld = {"@context": "https://schema.org", "@graph": graph}
+    items = "\n".join(
+        "        <li>" + t["related_item"].format(
+            link=f'<a class="link-standalone" href="{I.url_path(page_rel(loc, x["id"]))}">{esc(x["claim"])}</a>',
+            verdict=esc(x["verdict"])) + "</li>"
+        for x in siblings)
+    more = f"""
+    <section class="claim-related" aria-labelledby="claim-related-t">
+      <h2 id="claim-related-t">{t["related"]}</h2>
+      <ul>
+{items}
+      </ul>
+    </section>""" if siblings else ""
     eyebrow = '<p class="eyebrow">FACT CHECK</p>' if loc == "en" else '<p class="eyebrow" lang="en">FACT CHECK</p>'
     h1 = c["h3_html"]
     # 卡片在專區頁是 h3、小節是 h4；專屬頁的說法是 h1，小節改成 h2
@@ -296,7 +388,7 @@ def render_page(c: dict, langs: set[str]) -> str:
 {body}
         </div>
       </article>
-    </div>
+    </div>{more}
     <nav class="claim-page-nav" aria-label="{t["nav"]}">
       <ul>
         <li><a class="link-standalone" href="{hub_href}?topic={c["topic"]}#{c["id"]}">{esc(t["topic"].format(topic=c["topic_name"]))}</a></li>
@@ -324,8 +416,9 @@ def render_all() -> dict[Path, str]:
     for loc, cs in data.items():
         for c in cs:
             langs.setdefault(c["id"], set()).add(loc)
+    sources = {c["id"]: c for c in data[L.DEFAULT_LOCALE]}
     out = {}
     for loc, cs in data.items():
         for c in cs:
-            out[ROOT / page_rel(loc, c["id"])] = render_page(c, langs[c["id"]])
+            out[ROOT / page_rel(loc, c["id"])] = render_page(c, langs[c["id"]], sources.get(c["id"], c), related(c, cs))
     return out
