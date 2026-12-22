@@ -37,6 +37,15 @@ DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # 排程公開時間（臺灣時間，到分鐘）：有這欄的文章必須同時是 draft，由 publish-scheduled.py 在時間到後公開
 PUBLISH_AT_RE = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
 TW = timezone(timedelta(hours=8))
+# Markdown 的 *斜體*：md2article.py 用 ITALIC_RE 轉成 <i>，check.py 用 STARS_RE 找出沒轉成標籤、直接顯示在頁面上的星號。
+# 不成對的星號不能誤認成一對：開頭的 * 前面不能是英文字母或數字（trans*、5*3），後面不能是空白、標點或後括號
+# （5 * 3、「得票率*、席次*」）；結尾的 * 前面不能是空白、頓號、全形逗號或分號（「*p < .05，**p < .01」）。
+_STAR_OPEN = r"(?![\s*、，。；：！？／）」』》〉】,.;:!?/)\]}])"
+_STAR_CLOSE = r"(?<![\s、，；])"
+# 旁邊還有星號時，只能剛好是粗體的 **（**見 *書名***、***粗斜體***）
+ITALIC_RE = re.compile(rf"(?:(?<![A-Za-z0-9*])|(?<=(?<!\*)\*\*))\*{_STAR_OPEN}([^*]+){_STAR_CLOSE}\*(?:(?!\*)|(?=\*\*(?!\*)))")
+# 粗體的 ** 也算，兩邊的數量不必相同，漏打一個的 **粗體* 也找得到
+STARS_RE = re.compile(rf"(?:(?<![A-Za-z0-9*])\*+|(?<!\*)\*\*+){_STAR_OPEN}[^*]+{_STAR_CLOSE}\*+")
 
 
 def publish_at(a: dict):

@@ -349,6 +349,8 @@ for name, pg in pages.items():
                 err(name, f"<img> 的 alt 超過 {alt_max} 字（{a.get('src')}），請縮短，詳細描述改放圖片下方的 <details class=\"figure-desc\">")
         if x in ("iframe", "video", "audio", "embed", "object"):
             err(name, f"<{x}> 尚未有無障礙規範，請先更新 check.py 與無障礙聲明再加入")
+        if x == "button" and a.get("type") != "button":
+            err(name, '<button> 必須指定 type="button"')
     # 資料表格：要有標題（<caption>，可用 visually-hidden）與欄標題（WCAG 1.3.1）
     for tbl in re.findall(r"<table\b.*?</table>", raw, re.S):
         cap = re.search(r"<caption[^>]*>(.*?)</caption>", tbl, re.S)
@@ -356,10 +358,6 @@ for name, pg in pages.items():
             err(name, "<table> 要有非空的 <caption>（文章原稿在表格上一行寫 [[表格：標題]]，或讓表格緊接在標題之下）")
         if '<th scope="col"' not in tbl:
             err(name, '<table> 要有欄標題 <th scope="col">')
-        if x == "button" and a.get("type") != "button":
-            err(name, '<button> 必須指定 type="button"')
-        if x == "meta" and a.get("name") == "viewport":
-            pass
     # 數位部檢測 GN1240401E：連結文字不得直接是網址（說明文字在 .visually-hidden 外，不算另開提示）
     for lk in pg.links:
         shown = (lk["text"][: len(lk["text"]) - len(lk["hidden"])] if lk["hidden"] and lk["text"].endswith(lk["hidden"]) else lk["text"]).strip()
@@ -1191,6 +1189,9 @@ for loc in I.LOCALE_ORDER:
 # 這一節用自己的解析器，補第 1 節沒有涵蓋、但可以靜態檢查的 WCAG 2.1 AA 項目。
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 IDREF_ATTRS = ("aria-labelledby", "aria-describedby", "aria-controls")
+# 文字連在一起讀的標籤；遇到其他標籤（含 <br>、<sup>）就算換一段，不同段落或儲存格的星號才不會配成一對
+INLINE = {"a", "abbr", "b", "bdi", "cite", "code", "del", "em", "i", "ins", "kbd", "mark", "q", "s", "small", "span",
+          "strong", "time", "u", "wbr"}
 
 
 class A11y(HTMLParser):
@@ -1205,6 +1206,8 @@ class A11y(HTMLParser):
         self.links: list[tuple[str, str]] = []     # (可存取名稱, href)
         self.summaries: list[str] = []
         self.empties: list[str] = []               # 空的清單與欄標題（附行號）
+        self.stars: list[tuple[int, str]] = []     # 直接顯示在頁面上的 Markdown 星號：(行號, 文字)
+        self._text: list[tuple[int, str]] = []     # 目前這一段的可見文字：(行號, 文字)
         self._lists: list[list[int]] = []          # 開著的 <ol>／<ul>：[行號, 直屬的 <li> 數]
         self._th: tuple[int, list[str]] | None = None  # 開著的 <th scope="col">：(行號, 文字)
         self._a: dict | None = None
@@ -1218,6 +1221,8 @@ class A11y(HTMLParser):
         a = dict(attrs)
         if tag == "svg":
             self._svg += 1
+        if tag not in INLINE:
+            self._end_text()
         if tag not in VOID:
             self.stack.append(tag)
         if a.get("id"):
@@ -1249,6 +1254,8 @@ class A11y(HTMLParser):
     def handle_endtag(self, tag):
         if tag in VOID:
             return
+        if tag not in INLINE:
+            self._end_text()
         if not self.stack or self.stack[-1] != tag:
             where = f"（目前開著的是 <{self.stack[-1]}>）" if self.stack else ""
             self.problems.append(f"</{tag}> 沒有對應的開始標籤，或中間有標籤沒關{where}")
@@ -1283,6 +1290,22 @@ class A11y(HTMLParser):
             self._summary += data
         if self._th is not None:
             self._th[1].append(data)
+        if "code" in self.stack:  # 程式碼裡的星號是內容；留一個佔位字元，才看得出星號包住整段程式碼
+            data = "\ufffc"
+        if not {"pre", "script", "style"}.intersection(self.stack):
+            self._text.append((self.getpos()[0], data))
+
+    def _end_text(self):
+        """一段可見文字結束：找出裡面成對的星號，並換算成它在 HTML 的行號。"""
+        text = "".join(t for _, t in self._text)
+        for m in AL.STARS_RE.finditer(text):
+            at = m.start()
+            for line, t in self._text:
+                if at < len(t):
+                    break
+                at -= len(t)
+            self.stars.append((line + t.count("\n", 0, at), " ".join(m.group(0).split())))
+        self._text = []
 
 
 def _dest(name: str, href: str) -> str:
@@ -1310,6 +1333,10 @@ for name in pages:
     # 清單與欄標題要有內容（WCAG 1.3.1）；參考資料的項目不能寫成以「- 」開頭的段落，看起來像清單，報讀器卻讀不出來
     for msg in pa.empties:
         err(name, msg)
+    # 原稿的 Markdown 星號沒有轉成標籤：讀者會直接看到，報讀器也會念出來
+    for line, text in pa.stars:
+        err(name, f"第 {line} 行直接顯示 Markdown 的星號「{text[:60]}」：斜體要寫成 <i>（中文、日文頁的英文片段寫成 "
+                  '<i lang="en">），粗體寫成 <strong>；真的要顯示星號時改用全形「＊」或放進 <code>')
     fake_items = len(re.findall(r'<p class="sources-note">\s*-\s', raw))
     if fake_items:
         err(name, f'參考資料有 {fake_items} 項寫成以「- 」開頭的 <p class="sources-note">，不是真正的清單：'
