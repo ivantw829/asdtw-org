@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 850" width="640" height="850" role="img" aria-labelledby="t" xml:lang="zh-Hant-TW">
+<title id="t">貼文的金額，和查到的數字</title>
+<rect width="640" height="850" fill="#fffdf8"/>
+<g font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif">
+<defs><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect x="0" y="0" width="10" height="10" fill="#f6cfc8" /><rect x="0" y="0" width="4" height="10" fill="#d9503f" /></pattern></defs>
+<text x="32" y="54" font-size="29" font-weight="700" fill="#2b2620" text-anchor="start">貼文的金額，和查到的數字</text>
+<rect x="32" y="74" width="576" height="2" fill="#e4dac4" />
+<text x="32" y="108" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">每月，新台幣元</text>
+<rect x="32" y="126" width="26" height="26" fill="#d9503f" rx="3"/>
+<text x="68" y="148" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">貼文的說法</text>
+<rect x="320" y="126" width="26" height="26" fill="#0b5f66" rx="3"/>
+<text x="356" y="148" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">查到的數字</text>
+<text x="32" y="204" font-size="26" font-weight="700" fill="#2b2620" text-anchor="start">移工在台灣的月薪</text>
+<text x="32" y="240" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">貼文</text>
+<path d="M32 250h276a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-276z" fill="#d9503f"/>
+<text x="324" y="274" font-size="25" font-weight="700" fill="#2b2620" text-anchor="start">25,000</text>
+<text x="32" y="312" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">勞動部調查平均，含加班費</text>
+<path d="M32 322h267.04a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-267.04z" fill="#0b5f66"/>
+<text x="315.04" y="346" font-size="25" font-weight="700" fill="#2b2620" text-anchor="start">2.4 萬</text>
+<text x="32" y="406" font-size="26" font-weight="700" fill="#2b2620" text-anchor="start">雇主每月付出</text>
+<text x="32" y="442" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">貼文</text>
+<path d="M32 452h388a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-388z" fill="#d9503f"/>
+<path d="M426 452h162a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-162z" fill="url(#h)"/>
+<text x="592" y="442" font-size="25" font-weight="700" fill="#2b2620" text-anchor="end">3 萬 5 到 5 萬</text>
+<text x="32" y="514" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">端傳媒估計，至少</text>
+<path d="M32 524h287.2a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-287.2z" fill="#0b5f66"/>
+<text x="335.2" y="548" font-size="25" font-weight="700" fill="#2b2620" text-anchor="start">2 萬 6 起</text>
+<text x="32" y="608" font-size="26" font-weight="700" fill="#2b2620" text-anchor="start">回印尼的月薪</text>
+<text x="32" y="644" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">貼文</text>
+<path d="M32 654h29.6a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-29.6z" fill="#d9503f"/>
+<path d="M67.6 654h16.4a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-16.4z" fill="url(#h)"/>
+<text x="100" y="678" font-size="25" font-weight="700" fill="#2b2620" text-anchor="start">3,000、5,000</text>
+<text x="32" y="716" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">西爪哇省最低工資</text>
+<path d="M32 726h40.8a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-40.8z" fill="#0b5f66"/>
+<text x="88.8" y="750" font-size="25" font-weight="700" fill="#2b2620" text-anchor="start">約 4,000</text>
+<text x="32" y="788" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">雅加達省最低工資</text>
+<path d="M32 798h108a4 4 0 0 1 4 4v22a4 4 0 0 1 -4 4h-108z" fill="#0b5f66"/>
+<text x="156" y="822" font-size="25" font-weight="700" fill="#2b2620" text-anchor="start">約 1 萬</text>
+</g>
+</svg>

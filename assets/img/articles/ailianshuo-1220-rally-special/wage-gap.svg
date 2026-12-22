@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 428" width="640" height="428" role="img" aria-labelledby="t" xml:lang="zh-Hant-TW">
+<title id="t">家事移工月薪與最低工資</title>
+<rect width="640" height="428" fill="#fffdf8"/>
+<g font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif">
+<text x="32" y="54" font-size="29" font-weight="700" fill="#2b2620" text-anchor="start">家事移工月薪與最低工資</text>
+<rect x="32" y="74" width="576" height="2" fill="#e4dac4" />
+<text x="32" y="108" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">每月，新台幣元</text>
+<text x="32" y="160" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">2022 年 8 月 10 日以前</text>
+<path d="M32 174h249.074a4 4 0 0 1 4 4v30a4 4 0 0 1 -4 4h-249.074z" fill="#0b5f66"/>
+<text x="297.074" y="202" font-size="27" font-weight="700" fill="#2b2620" text-anchor="start">17,000</text>
+<text x="32" y="256" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">2022 年 8 月 10 日起，至今未調整</text>
+<path d="M32 270h293.735a4 4 0 0 1 4 4v30a4 4 0 0 1 -4 4h-293.735z" fill="#0b5f66"/>
+<text x="317.735" y="298" font-size="27" font-weight="700" fill="#ffffff" text-anchor="end">20,000</text>
+<path d="M492 289V366" stroke="#d9503f" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M334.735 305H492" stroke="#d9503f" stroke-width="3"/>
+<text x="412.867" y="293" font-size="23" font-weight="700" fill="#2b2620" text-anchor="middle">差 10,900</text>
+<text x="32" y="352" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">2027 年最低工資（家庭看護工不適用）</text>
+<path d="M32 366h456a4 4 0 0 1 4 4v30a4 4 0 0 1 -4 4h-456z" fill="#857860"/>
+<text x="504" y="394" font-size="27" font-weight="700" fill="#2b2620" text-anchor="start">30,900</text>
+</g>
+</svg>

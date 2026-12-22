@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 630" width="640" height="630" role="img" aria-labelledby="t" xml:lang="zh-Hant-TW">
+<title id="t">雙方都在車站外面</title>
+<rect width="640" height="630" fill="#fffdf8"/>
+<g font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif">
+<text x="32" y="54" font-size="29" font-weight="700" fill="#2b2620" text-anchor="start">雙方都在車站外面</text>
+<rect x="32" y="74" width="576" height="2" fill="#e4dac4" />
+<rect x="112" y="140" width="400" height="270" fill="none" rx="22" stroke="#d9503f" stroke-width="12" stroke-dasharray="26 12"/>
+<rect x="152" y="180" width="320" height="190" fill="#3a3a3c" rx="6"/>
+<text x="312" y="268" font-size="30" font-weight="700" fill="#fffdf8" text-anchor="middle">台北車站</text>
+<text x="312" y="306" font-size="22" font-weight="400" fill="#fffdf8" text-anchor="middle">大廳沒有集會的報導</text>
+<path d="M574 150l13 34l-13 -9l-13 9z" fill="#2b2620"/>
+<text x="574" y="212" font-size="24" font-weight="700" fill="#2b2620" text-anchor="middle">北</text>
+<circle cx="112" cy="372" r="19" fill="#d9503f" stroke="#fffdf8" stroke-width="5"/>
+<path d="M112 393V446" stroke="#2b2620" stroke-width="2"/>
+<rect x="541" y="391" width="38" height="38" fill="#0b5f66" rx="4" stroke="#fffdf8" stroke-width="5"/>
+<path d="M560 430V446" stroke="#2b2620" stroke-width="2"/>
+<text x="32" y="474" font-size="25" font-weight="700" fill="#2b2620" text-anchor="start">移工集合點</text>
+<text x="32" y="506" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">西三門西南角附近</text>
+<text x="608" y="474" font-size="25" font-weight="700" fill="#2b2620" text-anchor="end">雇主定點集會</text>
+<text x="608" y="506" font-size="22" font-weight="400" fill="#52493c" text-anchor="end">東三門斜對面</text>
+<rect x="32" y="530" width="576" height="2" fill="#e4dac4" />
+<path d="M32 562H90" stroke="#d9503f" stroke-width="10" stroke-dasharray="26 6"/>
+<text x="106" y="570" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">移工遊行：沿車站周邊一圈</text>
+<text x="32" y="606" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">僅示意相對位置，未按比例</text>
+</g>
+</svg>

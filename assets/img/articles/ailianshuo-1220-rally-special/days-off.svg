@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 618" width="640" height="618" role="img" aria-labelledby="t" xml:lang="zh-Hant-TW">
+<title id="t">家庭看護工每月休假幾天</title>
+<rect width="640" height="618" fill="#fffdf8"/>
+<g font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif">
+<text x="32" y="54" font-size="29" font-weight="700" fill="#2b2620" text-anchor="start">家庭看護工每月休假幾天</text>
+<rect x="32" y="74" width="576" height="2" fill="#e4dac4" />
+<text x="32" y="108" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">勞動部調查，2025 年 6 月，雇主填答</text>
+<text x="32" y="160" font-size="24" font-weight="700" fill="#2b2620" text-anchor="start">整個月沒有休假</text>
+<path d="M32 172h440.6a4 4 0 0 1 4 4v26a4 4 0 0 1 -4 4h-440.6z" fill="#d9503f"/>
+<text x="488.6" y="199" font-size="27" font-weight="700" fill="#2b2620" text-anchor="start">34.2%</text>
+<text x="32" y="246" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">平均不到 1 天</text>
+<path d="M32 258h132.5a4 4 0 0 1 4 4v26a4 4 0 0 1 -4 4h-132.5z" fill="#0b5f66"/>
+<text x="180.5" y="285" font-size="27" font-weight="700" fill="#2b2620" text-anchor="start">10.5%</text>
+<text x="32" y="332" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">1 天</text>
+<path d="M32 344h408.1a4 4 0 0 1 4 4v26a4 4 0 0 1 -4 4h-408.1z" fill="#0b5f66"/>
+<text x="456.1" y="371" font-size="27" font-weight="700" fill="#2b2620" text-anchor="start">31.7%</text>
+<text x="32" y="418" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">2 到 3 天</text>
+<path d="M32 430h180.6a4 4 0 0 1 4 4v26a4 4 0 0 1 -4 4h-180.6z" fill="#0b5f66"/>
+<text x="228.6" y="457" font-size="27" font-weight="700" fill="#2b2620" text-anchor="start">14.2%</text>
+<text x="32" y="504" font-size="24" font-weight="400" fill="#2b2620" text-anchor="start">4 天以上</text>
+<path d="M32 516h115.6a4 4 0 0 1 4 4v26a4 4 0 0 1 -4 4h-115.6z" fill="#0b5f66"/>
+<text x="163.6" y="543" font-size="27" font-weight="700" fill="#2b2620" text-anchor="start">9.2%</text>
+<text x="32" y="592" font-size="22" font-weight="400" fill="#52493c" text-anchor="start">另有 0.2% 為其他</text>
+</g>
+</svg>
