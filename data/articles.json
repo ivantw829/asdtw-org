@@ -1,22 +1,5 @@
 [
   {
-    "slug": "initium-migrant-care-march-2026",
-    "title": "長照缺口下的弱弱相殘：台灣家庭雇主為何對移工喊「滾出去」？",
-    "date": "2026-12-21",
-    "category": "社群公告",
-    "tags": [
-      "媒體報導",
-      "外籍移工",
-      "事實查核"
-    ],
-    "summary": "端傳媒報導 12 月 20 日家事移工權益遊行與現場的雇主團體集結，分析排外情緒升溫的原因。報導引用本社群對台聯黨粉絲專頁與周倪安公開貼文的分析，以及社長對其省略脈絡、誤用數據的說明。",
-    "readingTime": 11,
-    "author": "黃怡菁",
-    "action": "migrant-care-rally-2026",
-    "externalUrl": "https://theinitium.com/20261221-whatsnew-taiwan-sbipt-migrant-labor-march/",
-    "externalSite": "端傳媒"
-  },
-  {
     "slug": "mental-health-crisis-in-public",
     "title": "在外遇到疑似精神疾病患者應對指南",
     "date": "2026-11-15",
@@ -1232,6 +1215,23 @@
     "action": "migrant-care-rally-2026"
   },
   {
+    "slug": "initium-migrant-care-march-2026",
+    "title": "長照缺口下的弱弱相殘：台灣家庭雇主為何對移工喊「滾出去」？",
+    "date": "2026-12-21",
+    "category": "社群公告",
+    "tags": [
+      "媒體報導",
+      "外籍移工",
+      "事實查核"
+    ],
+    "summary": "端傳媒報導 12 月 20 日家事移工權益遊行與現場的雇主團體集結，分析排外情緒升溫的原因。報導引用本社群對台聯黨粉絲專頁與周倪安公開貼文的分析，以及社長對其省略脈絡、誤用數據的說明。",
+    "readingTime": 11,
+    "author": "黃怡菁",
+    "action": "migrant-care-rally-2026",
+    "externalUrl": "https://theinitium.com/20261221-whatsnew-taiwan-sbipt-migrant-labor-march/",
+    "externalSite": "端傳媒"
+  },
+  {
     "slug": "npd-label-stigma-absurdity",
     "title": "精神病污名化與荒誕恐懼",
     "date": "2026-12-21",
@@ -1244,5 +1244,19 @@
     "summary": "社群媒體上常有人把前任、親人或上司標籤為自戀型人格障礙（NPD），但多數冷漠自私的人並不符合臨床診斷。本文從公正世界理論與精神分析出發，談我們為什麼急於替傷害自己的人貼上病名，以及精神病污名化背後對世界荒誕的恐懼。",
     "readingTime": 9,
     "author": "蛋"
+  },
+  {
+    "slug": "ailianshuo-1220-rally-special",
+    "title": "愛聯說 12/20 遊行特別篇：台聯黨與周倪安當天 14 篇貼文查核",
+    "date": "2026-12-22",
+    "category": "議題觀點",
+    "tags": [
+      "愛聯說",
+      "事實查核",
+      "移工"
+    ],
+    "summary": "2026 年 12 月 20 日，印尼家事移工在台北車站遊行，雇主團體與台聯黨也在車站旁集會。我們查核台聯黨與黨主席周倪安當天的 14 篇貼文，包括集會地點、加薪金額、來台前訓練、台灣革命共產黨與移工休假等說法，說對的寫明有根據，說錯的附上資料。",
+    "readingTime": 18,
+    "author": "賴奕帆"
   }
 ]
