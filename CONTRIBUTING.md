@@ -104,7 +104,10 @@ git push
 
 三語 `migrant-fact-check.html` 把愛聯說各集與立委質詢查核裡關於外籍移工的說法，整理成一條一條的卡片。新的一集或新的查核文章有移工相關的說法時：
 
-1. 同一則說法已經有卡片的，只在「常見於」補上發言者與日期（連到新文章的段落），結論有變才改判定與說明；新的說法加一張卡片，放進對應主題，`id` 用英文 kebab-case，三語相同。
+1. 同一則說法已經有卡片的，只在「常見於」補上發言者與日期（連到新文章的段落），結論有變才改判定與說明；新的說法加一張卡片，放進對應主題，`id` 用英文 kebab-case，三語相同。新卡片還要寫：
+   - `data-title="……？"`（接在 `data-verdict` 後面）：專屬頁 `<title>` 用的短標題，寫成問句，後面會自動接上判定，例如「移工懷孕月領 3.9 萬？錯誤」。兩段要能連起來讀而不失真；字數上限在 `authoring/claims_lib.py` 的 `SHORT_TITLE_MAX`。
+   - `</details>` 後面的 `<p class="claim-permalink">`：連到這條說法的專屬頁，照既有卡片的寫法。
+   - 「常見於」出現新的發言者時，先在 `authoring/claims_lib.py` 的 `SPEAKERS` 登錄三語名稱（專屬頁的 `ClaimReview` 結構化資料會用到）；日期不是 2026 年的寫成 `2027/1/3`。
 2. 數字、判定與來源照原文，不另做查核；判定用頁面「方法與利益揭露」裡的對照表換成六級之一，`<p class="verdict verdict-…">` 的 class 要和卡片的 `data-verdict` 一致。
 3. 原文更正時本頁跟著改。改完更新頁首的最後更新日期與條數，三語一起改，新文章開頭加上連到本頁的 `.note`。
 4. 每條說法都有專屬頁 `fact-check/<id>.html`（與 `en/`、`ja/` 版），連結預覽圖就是這條說法的結果圖。專屬頁由 `python3 authoring/build-claims.py`、預覽圖由 `python3 authoring/build-og.py --claims`（需要本機 Chrome）從專區頁的卡片產生，提交時 pre-commit 會自動執行並把產物帶進 commit；**專屬頁是產物，不要手改**，要改內容就改專區頁的卡片。卡片上的「分享」按鈕只複製專屬頁的網址，「下載圖片」在讀者的瀏覽器畫直式分享圖，都不必另外產圖；改完可在本機預覽按「下載圖片」看圖，或打開 `assets/img/fact-check/<id>.jpg` 看預覽圖。
@@ -168,7 +171,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 
 - 每頁需有 canonical、`robots`（404 為 `noindex`）、50～160 字的 description、OG／Twitter 圖（`twitter:card` 為 `summary_large_image`）與 favicon／apple-touch-icon。
 - 網址不帶 `.html`：站內連結、canonical、og:url、hreflang 一律寫 `/about`、`/articles/<slug>`，首頁寫 `/`、`/en/`（檔案仍是 `.html`，GitHub Pages 會自動對應；`check.py` 會擋下帶 `.html` 的站內連結）。
-- 首頁需有 Organization＋WebSite JSON-LD，內頁需有 BreadcrumbList（最後一項須等於 canonical）。刻意不放 Event（行動沒有街道地址）；JSON-LD 不得出現所屬團體名稱或舊信箱。
+- 首頁需有 Organization＋WebSite JSON-LD，內頁需有 BreadcrumbList（最後一項須等於 canonical）。事實查核說法專屬頁另有 ClaimReview（由 `build-claims.py` 產生；判定為「意見」的不放，專區頁也不放，同一條說法只出現在它的專屬頁）。刻意不放 Event（行動沒有街道地址）；JSON-LD 不得出現所屬團體名稱或舊信箱。
 - 改站名、標語或分享圖設計後執行 `python3 authoring/build-og.py`（需 Chrome）並提交 `assets/img/` 的產物；`og.jpg` 必須是 1200×630、小於 300KB。
 - 文章頁的分享圖是 `assets/img/og/<slug>.jpg`（`authoring/og/article-card.html` 產生），標題或分類改了會被判定過期，`check.py` 會提示重產。個別文章需要專屬分享圖時，在 `authoring/og/custom/<slug>.html` 放一份 1200×630 的範本（內容寫死、不帶參數），`build-og.py` 會改用它產生原文的分享圖，改範本同樣會被判定過期；譯文仍用通用範本。
 

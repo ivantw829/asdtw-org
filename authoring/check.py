@@ -1073,6 +1073,15 @@ for loc in I.LOCALE_ORDER:
             err(_fname, f"#{_cid} 的判定標籤（{_badge}）要恰好一個，且與 data-verdict（{_vd.group(1)}）一致")
         if f'aria-labelledby="{_cid}-t"' not in _attrs or f'id="{_cid}-t"' not in _body:
             err(_fname, f"#{_cid} 要以 aria-labelledby 指向自己的標題（id=\"{_cid}-t\"）")
+        # 專屬頁的短標題（<title>，問句）與連到專屬頁的連結：沒有連結的話，專屬頁只剩 sitemap 找得到
+        _tt = re.search(r'data-verdict="[^"]*" data-title="([^"]+)" aria-labelledby=', _attrs)
+        if not _tt or not _tt.group(1).endswith(("？", "?")):
+            err(_fname, f'#{_cid} 缺少短標題：在 data-verdict 後面加 data-title="……？"（問句，專屬頁的 <title> 用）')
+        elif len(html.unescape(_tt.group(1))) > CL.SHORT_TITLE_MAX[loc]:
+            err(_fname, f"#{_cid} 的 data-title 太長（{len(html.unescape(_tt.group(1)))} 字，上限 {CL.SHORT_TITLE_MAX[loc]}）")
+        _href = I.url_path(CL.page_rel(loc, _cid))
+        if f'<p class="claim-permalink"><a class="link-standalone" href="{_href}">' not in _body:
+            err(_fname, f'#{_cid} 缺少連到專屬頁的連結（</details> 後面的 <p class="claim-permalink">，href="{_href}"）')
         _cards[_cid] = (_tp.group(1), _vd.group(1))
     if not _cards:
         err(_fname, "外籍移工事實查核專區沒有任何說法卡片")
