@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/fact-check/assembly-rights</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/assembly-rights"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/assembly-rights"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/assembly-rights"/>
@@ -129,6 +129,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/concert"/>
   </url>
   <url>
+    <loc>https://asdtw.org/fact-check/days-off-not-short</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/days-off-not-short"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/fact-check/death-benefit-fraud</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/death-benefit-fraud"/>
@@ -151,6 +159,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/drug-shelter"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/drug-shelter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/drug-shelter"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/fact-check/employer-cost-50k</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/employer-cost-50k"/>
   </url>
   <url>
     <loc>https://asdtw.org/fact-check/esf-burden</loc>
@@ -199,6 +215,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/fishers-on-land"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/fishers-on-land"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/fishers-on-land"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/fact-check/foreign-care-top-pay</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/foreign-care-top-pay"/>
   </url>
   <url>
     <loc>https://asdtw.org/fact-check/hiv-replacement</loc>
@@ -298,7 +322,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/fact-check/ngo-same-gang</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/ngo-same-gang"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/ngo-same-gang"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/ngo-same-gang"/>
@@ -327,6 +351,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/nhi-six-months"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/nhi-six-months"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/nhi-six-months"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/fact-check/no-care-skills</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/no-care-skills"/>
   </url>
   <url>
     <loc>https://asdtw.org/fact-check/no-penalty</loc>
@@ -417,6 +449,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/prenatal-leave"/>
   </url>
   <url>
+    <loc>https://asdtw.org/fact-check/raise-ten-thousand</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/raise-ten-thousand"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/fact-check/rally-inside-station</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/rally-inside-station"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/fact-check/rally-no-arrests</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/rally-no-arrests"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/fact-check/reinstate-tests</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/reinstate-tests"/>
@@ -503,6 +559,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/special-act"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/special-act"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/special-act"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/fact-check/surrounded-station</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/surrounded-station"/>
   </url>
   <url>
     <loc>https://asdtw.org/fact-check/three-reforms</loc>
@@ -593,6 +657,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/zero-fee-families"/>
   </url>
   <url>
+    <loc>https://asdtw.org/fact-check/zero-fee-fishers</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/zero-fee-fishers"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/faq</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/faq"/>
@@ -618,7 +690,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/migrant-fact-check</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/migrant-fact-check"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/migrant-fact-check"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/migrant-fact-check"/>
@@ -746,7 +818,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/fact-check/assembly-rights</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/assembly-rights"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/assembly-rights"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/assembly-rights"/>
@@ -785,6 +857,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/concert"/>
   </url>
   <url>
+    <loc>https://asdtw.org/en/fact-check/days-off-not-short</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/days-off-not-short"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/en/fact-check/death-benefit-fraud</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/death-benefit-fraud"/>
@@ -807,6 +887,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/drug-shelter"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/drug-shelter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/drug-shelter"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/fact-check/employer-cost-50k</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/employer-cost-50k"/>
   </url>
   <url>
     <loc>https://asdtw.org/en/fact-check/esf-burden</loc>
@@ -855,6 +943,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/fishers-on-land"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/fishers-on-land"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/fishers-on-land"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/fact-check/foreign-care-top-pay</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/foreign-care-top-pay"/>
   </url>
   <url>
     <loc>https://asdtw.org/en/fact-check/hiv-replacement</loc>
@@ -954,7 +1050,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/fact-check/ngo-same-gang</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/ngo-same-gang"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/ngo-same-gang"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/ngo-same-gang"/>
@@ -983,6 +1079,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/nhi-six-months"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/nhi-six-months"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/nhi-six-months"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/fact-check/no-care-skills</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/no-care-skills"/>
   </url>
   <url>
     <loc>https://asdtw.org/en/fact-check/no-penalty</loc>
@@ -1073,6 +1177,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/prenatal-leave"/>
   </url>
   <url>
+    <loc>https://asdtw.org/en/fact-check/raise-ten-thousand</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/raise-ten-thousand"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/fact-check/rally-inside-station</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/rally-inside-station"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/fact-check/rally-no-arrests</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/rally-no-arrests"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/en/fact-check/reinstate-tests</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/reinstate-tests"/>
@@ -1159,6 +1287,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/special-act"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/special-act"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/special-act"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/fact-check/surrounded-station</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/surrounded-station"/>
   </url>
   <url>
     <loc>https://asdtw.org/en/fact-check/three-reforms</loc>
@@ -1249,6 +1385,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/zero-fee-families"/>
   </url>
   <url>
+    <loc>https://asdtw.org/en/fact-check/zero-fee-fishers</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/zero-fee-fishers"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/en/faq</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/faq"/>
@@ -1274,7 +1418,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/migrant-fact-check</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/migrant-fact-check"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/migrant-fact-check"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/migrant-fact-check"/>
@@ -1402,7 +1546,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/fact-check/assembly-rights</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/assembly-rights"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/assembly-rights"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/assembly-rights"/>
@@ -1441,6 +1585,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/concert"/>
   </url>
   <url>
+    <loc>https://asdtw.org/ja/fact-check/days-off-not-short</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/days-off-not-short"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/days-off-not-short"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/ja/fact-check/death-benefit-fraud</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/death-benefit-fraud"/>
@@ -1463,6 +1615,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/drug-shelter"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/drug-shelter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/drug-shelter"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/fact-check/employer-cost-50k</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/employer-cost-50k"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/employer-cost-50k"/>
   </url>
   <url>
     <loc>https://asdtw.org/ja/fact-check/esf-burden</loc>
@@ -1511,6 +1671,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/fishers-on-land"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/fishers-on-land"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/fishers-on-land"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/fact-check/foreign-care-top-pay</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/foreign-care-top-pay"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/foreign-care-top-pay"/>
   </url>
   <url>
     <loc>https://asdtw.org/ja/fact-check/hiv-replacement</loc>
@@ -1610,7 +1778,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/fact-check/ngo-same-gang</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/ngo-same-gang"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/ngo-same-gang"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/ngo-same-gang"/>
@@ -1639,6 +1807,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/nhi-six-months"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/nhi-six-months"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/nhi-six-months"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/fact-check/no-care-skills</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/no-care-skills"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/no-care-skills"/>
   </url>
   <url>
     <loc>https://asdtw.org/ja/fact-check/no-penalty</loc>
@@ -1729,6 +1905,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/prenatal-leave"/>
   </url>
   <url>
+    <loc>https://asdtw.org/ja/fact-check/raise-ten-thousand</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/raise-ten-thousand"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/raise-ten-thousand"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/fact-check/rally-inside-station</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/rally-inside-station"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/rally-inside-station"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/fact-check/rally-no-arrests</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/rally-no-arrests"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/rally-no-arrests"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/ja/fact-check/reinstate-tests</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/reinstate-tests"/>
@@ -1815,6 +2015,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/special-act"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/special-act"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/special-act"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/fact-check/surrounded-station</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/surrounded-station"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/surrounded-station"/>
   </url>
   <url>
     <loc>https://asdtw.org/ja/fact-check/three-reforms</loc>
@@ -1905,6 +2113,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/zero-fee-families"/>
   </url>
   <url>
+    <loc>https://asdtw.org/ja/fact-check/zero-fee-fishers</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/fact-check/zero-fee-fishers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/fact-check/zero-fee-fishers"/>
+  </url>
+  <url>
     <loc>https://asdtw.org/ja/faq</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/faq"/>
@@ -1930,7 +2146,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/migrant-fact-check</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/migrant-fact-check"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/migrant-fact-check"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/migrant-fact-check"/>
