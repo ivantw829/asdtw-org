@@ -65,7 +65,7 @@ LOCALES = {
             "balance_sheet": "月底資產與負債", "bs_assets": "資產", "bs_liabilities": "負債",
             "opening_line": "月初現金 {cash}；月初秘書處墊款 {advance}。",
             "categories": {
-                "捐款": "捐款", "活動收入": "活動收入", "義賣與周邊": "義賣與周邊", "補助": "補助", "其他收入": "其他收入",
+                "贊助": "贊助", "活動收入": "活動收入", "義賣與周邊": "義賣與周邊", "補助": "補助", "其他收入": "其他收入",
                 "網站與工具": "網站與工具", "活動與行動": "活動與行動", "旗幟與設備": "旗幟與設備", "物資與印刷": "物資與印刷",
                 "交通與住宿": "交通與住宿", "金流手續費": "金流手續費", "其他支出": "其他支出",
             },
@@ -183,7 +183,7 @@ LOCALES = {
             "balance_sheet": "Assets and liabilities at month end", "bs_assets": "Asset", "bs_liabilities": "Liability",
             "opening_line": "Opening cash: {cash}. Opening advances from the secretariat: {advance}.",
             "categories": {
-                "捐款": "Donations", "活動收入": "Event income", "義賣與周邊": "Merchandise sales", "補助": "Grants", "其他收入": "Other income",
+                "贊助": "Sponsorship", "活動收入": "Event income", "義賣與周邊": "Merchandise sales", "補助": "Grants", "其他收入": "Other income",
                 "網站與工具": "Website and tools", "活動與行動": "Events and actions", "旗幟與設備": "Flags and equipment", "物資與印刷": "Supplies and printing",
                 "交通與住宿": "Travel and lodging", "金流手續費": "Payment fees", "其他支出": "Other expenses",
             },
@@ -312,7 +312,7 @@ LOCALES = {
             "balance_sheet": "月末の資産と負債", "bs_assets": "資産", "bs_liabilities": "負債",
             "opening_line": "月初の現金{cash}、月初の事務局立替金{advance}。",
             "categories": {
-                "捐款": "寄付", "活動收入": "イベント収入", "義賣與周邊": "グッズ販売", "補助": "助成金", "其他收入": "その他の収入",
+                "贊助": "支援金", "活動收入": "イベント収入", "義賣與周邊": "グッズ販売", "補助": "助成金", "其他收入": "その他の収入",
                 "網站與工具": "ウェブサイト・ツール", "活動與行動": "イベント・行動", "旗幟與設備": "旗・備品", "物資與印刷": "物品・印刷",
                 "交通與住宿": "交通・宿泊", "金流手續費": "決済手数料", "其他支出": "その他の支出",
             },

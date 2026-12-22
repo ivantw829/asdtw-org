@@ -98,7 +98,7 @@ git push
 2. `python3 authoring/build-lists.py`，再 `python3 authoring/check.py`（月份不連續、期初對不上、類別錯誤都會擋下）。
 3. 預覽三語 `finances.html`，展開明細逐筆對照，再 `bash authoring/ship.sh "content(finance): 公開 2026 年 11 月帳目"`。
 
-**不寫個人捐款人姓名、帳號或代墊者姓名；沒有提供的數字不要推算。**
+**不寫個人贊助者姓名、帳號或代墊者姓名；沒有提供的數字不要推算。**
 
 ## 4.3 更新外籍移工事實查核專區
 

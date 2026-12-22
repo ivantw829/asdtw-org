@@ -24,7 +24,7 @@ MONTH_RE = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 # 收支類別：資料裡一律寫中文，譯名在 i18n.py 的 LOCALES[…]["finance"]["categories"]。改類別要兩處一起改。
-INCOME_CATEGORIES = ("捐款", "活動收入", "義賣與周邊", "補助", "其他收入")
+INCOME_CATEGORIES = ("贊助", "活動收入", "義賣與周邊", "補助", "其他收入")
 EXPENSE_CATEGORIES = ("網站與工具", "活動與行動", "旗幟與設備", "物資與印刷", "交通與住宿", "金流手續費", "其他支出")
 
 MONTH_KEYS = {"month", "published", "opening", "income", "expense", "repayments", "assets", "note", "note_en", "note_ja"}
