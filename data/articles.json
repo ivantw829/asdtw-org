@@ -145,6 +145,10 @@
     "readingTime": 2,
     "author": "賴奕帆",
     "action": "kh-pride-2026",
+    "related": [
+      "kh-pride-2026-report",
+      "pride-avatar-frame"
+    ],
     "translations": {
       "en": {
         "title": "Formosa Autistic Commune Confirmed for Kaohsiung Pride 2026",
@@ -275,7 +279,12 @@
     ],
     "summary": "想看「心理醫生」卻不知道從哪裡開始？本文說明身心科、精神科、兒童心智科與心理諮商、心理治療的差異，介紹醫院、診所、心理諮商所與政府補助等求助管道，以及就診前要準備什麼。",
     "readingTime": 6,
-    "author": "Zyreny"
+    "author": "Zyreny",
+    "related": [
+      "mental-health-crisis-in-public",
+      "eleven-diagnoses-to-autism",
+      "dsm5-decontextualization"
+    ]
   },
   {
     "slug": "notification-roles",
@@ -416,6 +425,10 @@
     "readingTime": 1,
     "author": "貓貓",
     "action": "kh-pride-2026",
+    "related": [
+      "kh-pride-2026",
+      "pride-avatar-frame"
+    ],
     "translations": {
       "en": {
         "title": "17th Kaohsiung Pride",
@@ -519,7 +532,12 @@
     ],
     "summary": "DSM-5 以列點的外顯症狀快速分類精神疾病，卻忽略病人的社會環境、成長背景與內在經驗。本文從 BPD 與 CPTSD 難以區分的困境談起，比較 DSM-5 與精神分析各自的長處與缺陷，並追問主觀經驗在心理學中的位置。",
     "readingTime": 6,
-    "author": "蛋"
+    "author": "蛋",
+    "related": [
+      "psychoanalysis-feminism",
+      "psychopathology-misogyny-bias",
+      "npd-label-stigma-absurdity"
+    ]
   },
   {
     "slug": "migrant-care-workers-rally",
@@ -836,7 +854,12 @@
     ],
     "summary": "女性主義批評弗洛伊德的陽具嫉妒理論帶有性別歧視，但弗洛伊德與拉崗陣營認為，陽具中心主義只是文明發展的寫照。本文梳理兩方的交鋒，追問厭女真正厭惡的是什麼，以及女性主義如何走出陽具中心的框架。",
     "readingTime": 6,
-    "author": "蛋"
+    "author": "蛋",
+    "related": [
+      "dsm5-decontextualization",
+      "psychopathology-misogyny-bias",
+      "religion-homophobia-patriarchy"
+    ]
   },
   {
     "slug": "palestine-solidarity-march-2026-report",
@@ -1081,7 +1104,12 @@
     ],
     "summary": "邊緣型人格障礙曾被醫護人員視為「治不好」的疾病，直到 Marsha Linehan 發展出辯證行為治療，研究顯示高達 85% 的患者在十年內症狀緩解。本文回顧這段歷史，談「無藥可救」的污名如何形成惡性循環，並為同樣被宣判沒救的自戀型人格障礙患者辯護。",
     "readingTime": 6,
-    "author": "蛋"
+    "author": "蛋",
+    "related": [
+      "npd-label-stigma-absurdity",
+      "psychopathology-misogyny-bias",
+      "dsm5-decontextualization"
+    ]
   },
   {
     "slug": "psychopathology-misogyny-bias",
@@ -1095,7 +1123,12 @@
     ],
     "summary": "從弗洛伊德的歇斯底里到亞斯伯格醫生對猶太裔病童的病理化，精神疾病診斷一再成為打壓與噤聲的工具。本文檢視 DSM-5 在人格障礙診斷上的性別偏見，以及社會如何把診斷標籤當成規訓與逃避荒誕的護身符。",
     "readingTime": 5,
-    "author": "蛋"
+    "author": "蛋",
+    "related": [
+      "dsm5-decontextualization",
+      "psychoanalysis-feminism",
+      "npd-label-stigma-absurdity"
+    ]
   },
   {
     "slug": "lo-ting-wei-migrant-workers-fact-check",
@@ -1243,7 +1276,12 @@
     ],
     "summary": "社群媒體上常有人把前任、親人或上司標籤為自戀型人格障礙（NPD），但多數冷漠自私的人並不符合臨床診斷。本文從公正世界理論與精神分析出發，談我們為什麼急於替傷害自己的人貼上病名，以及精神病污名化背後對世界荒誕的恐懼。",
     "readingTime": 9,
-    "author": "蛋"
+    "author": "蛋",
+    "related": [
+      "psychopathology-misogyny-bias",
+      "dsm5-decontextualization",
+      "bpd-treatment-history-stigma"
+    ]
   },
   {
     "slug": "ailianshuo-1220-rally-special",

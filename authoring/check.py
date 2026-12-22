@@ -896,6 +896,8 @@ def check_article_page(slug: str, a: dict, loc: str, orig: dict) -> None:
     cat_href = f'{I.page_href(loc, "articles.html")}?category={cat_key}'
     if f'<a class="tag" href="{cat_href}">{html.escape(cat_name)}</a>' not in raw:
         err(name, f"分類標籤必須是連到 {cat_href} 的「{cat_name}」（請用 authoring/md2article.py 重新產生）")
+    if "<!--lists:related-->" not in raw:
+        err(name, "缺少相關文章的標記（<!--lists:related--><!--/lists:related-->，接在 </article> 後）")
     if "<!--articlenav:start-->" not in raw:
         err(name, "缺少上一篇／下一篇的 articlenav 標記")
     if '<script src="/assets/js/comments.js" defer></script>' not in raw:
@@ -981,13 +983,18 @@ for slug, a in by_slug.items():
         err(where, f"summary 應為 50～160 字（目前 {len(a['summary'])} 字）")
     if a.get("action") and a["action"] not in known_actions:
         err(where, f"action「{a['action']}」不是 actions.html 的錨點")
+    if "related" in a:
+        rel = a["related"]
+        if not (isinstance(rel, list) and len(rel) <= AL.RELATED_MAX and len(set(map(str, rel))) == len(rel)
+                and all(r in local_slugs and r != slug for r in rel)):
+            err(where, f"related 必須是最多 {AL.RELATED_MAX} 個、不重複的其他站內文章 slug（空陣列表示不顯示相關文章）")
     au = a.get("author")
     if au is not None and not (isinstance(au, str) and au.strip() or isinstance(au, list) and len(au) >= 2
                                and all(isinstance(x, str) and x.strip() for x in au) and len(set(au)) == len(au)):
         err(where, "author 必須是非空字串，或至少兩位、不重複的作者陣列（共同作者）")
     if a.get("externalUrl") and not str(a["externalUrl"]).startswith("https://"):
         err(where, "externalUrl 必須以 https:// 開頭")
-    extra = set(a) - {"slug", "title", "date", "category", "tags", "summary", "readingTime", "author", "updated", "draft", "publishAt", "action", "externalUrl", "externalSite", "translations"}
+    extra = set(a) - {"slug", "title", "date", "category", "tags", "summary", "readingTime", "author", "updated", "draft", "publishAt", "action", "externalUrl", "externalSite", "translations", "related"}
     if extra:
         err(where, f"未知欄位：{sorted(extra)}")
     if AL.is_external(a):

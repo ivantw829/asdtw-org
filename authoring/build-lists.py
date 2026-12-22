@@ -5,6 +5,7 @@
                                                                                    （預設 hidden，由 assets/js/article-filter.js 顯示；沒有 JS 時列出全部）
   [en/|ja/]index.html     <!--lists:latest--> … <!--/lists:latest-->               最新三篇
   [en/|ja/]articles/*.html <!--articlenav:start--> … <!--articlenav:end-->         上一篇／下一篇（同語系之間；草稿只有「回到文章列表」）
+                          <!--lists:related--> … <!--/lists:related-->            相關文章，最多三篇（同語系之間；沒有相關的或草稿留空）
                           <!--alternates:start--> … <!--alternates:end-->         原文與譯文互指的 hreflang（只有一種語系時留空）
   [en/|ja/]finances.html  <!--lists:finance-summary--> … <!--/lists:finance-summary-->  帳目公開：最新月底的現金、其他資產、負債
                           <!--lists:finance--> … <!--/lists:finance-->             帳目公開：每月一張卡片，新到舊（資料 data/finances.json，
@@ -187,6 +188,28 @@ def article_nav(a: dict, items: list[dict], locale: str = "zh") -> str:
     return "\n      <ul>\n        " + "\n        ".join(parts) + "\n      </ul>\n    "
 
 
+def related_section(a: dict, data: list[dict], locale: str = "zh") -> str:
+    """文章頁的「相關文章」（挑選規則見 articles_lib.related()）；沒有相關文章時整區留空。"""
+    picks = L.related(a, data, locale)
+    if not picks:
+        return ""
+    sep = " · " if locale == "en" else "　"
+    # 文章標題與頁首「相關行動」的行動名稱相同時，補一句只給報讀器讀的「（文章）」（同名連結不得連到不同地方）
+    action = L.action_title(a["action"], locale) if a.get("action") else None
+    label = I.LOCALES[locale]["article"]["label"]
+    note = f'<span class="visually-hidden">{f" ({label})" if locale == "en" else f"（{label}）"}</span>'
+    rows = "".join(
+        f'\n        <li><a href="{L.article_href(x["slug"], locale)}">{e(x["title"])}{note if x["title"] == action else ""}</a>'
+        f'<span class="muted"><time datetime="{x["date"]}">{I.fmt_date(x["date"], locale)}</time>'
+        f'{sep}{e(I.LOCALES[locale]["categories"][x["category"]])}</span></li>'
+        for x in picks
+    )
+    return ('\n    <section class="article-related" aria-labelledby="related-title">'
+            f'\n      <h2 id="related-title">{e(I.LOCALES[locale]["article"]["related"])}</h2>'
+            f'\n      <ul class="link-rows">{rows}\n      </ul>'
+            '\n    </section>\n    ')
+
+
 def alternates(a: dict) -> str:
     """原文與譯文互指的 hreflang；只有原文時留空。x-default 指向中文原文。"""
     locs = [c for c in I.LOCALE_ORDER if c == "zh" or c in L.translations(a)]
@@ -247,6 +270,7 @@ def render() -> dict[Path, str]:
                 rel = p.relative_to(ROOT).as_posix()
                 t = replace(p.read_text(encoding="utf-8"), "<!--articlenav:start-->", "<!--articlenav:end-->",
                             article_nav(L.localized(a, loc), loc_items, loc), rel)
+                t = replace(t, "<!--lists:related-->", "<!--/lists:related-->", related_section(a, data, loc), rel)
                 out[p] = replace(t, "<!--alternates:start-->", "<!--alternates:end-->", alternates(a), rel)
     return out
 

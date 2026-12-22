@@ -128,7 +128,8 @@ git push
 - 圖片寫成 `![替代文字](檔名 "圖說")`，替代文字不超過 75 個中文字（英文 150 字元）；需要更詳細的描述時，在下一行寫 `[[圖片完整說明：……]]`，會收合在圖片下方。連結一律寫成 `[描述文字](網址)`，不要直接貼網址。
 - 表格要有標題（`<caption>`，只給報讀器讀，同時是捲動區域的名稱）：預設用表格上方最近的標題；表格上方沒有標題，或同一篇有兩張表格會同名時，在表格的上一行寫 `[[表格：標題]]`，否則 `md2article.py` 會停止。第一欄每格都有內容且互不重複時，自動成為列標題（`<th scope="row">`）；判斷不對時寫 `[[表格：標題｜列標題：無]]` 或 `｜列標題：3`（第幾欄）。腳本會印出每張表格的判定。
 - 現場照片可以放，但人臉與其他可辨識個人的特徵必須先模糊處理，並附替代文字與圖說；不放社員截圖。說明用的圖重畫成示意圖，圖說標明「示意圖」，圖中資訊在正文也要有文字。
-- 文章列表、上下篇與首頁「最新文章」都由腳本產生（見第 9 節），不要手改。列表頁全部文章由新到舊排列，卡片標示分類；文章頁的分類標籤連到列表頁並預先篩選該分類（`/articles?category=<代號>`，`check.py` 會驗證）。列表前有分類篩選按鈕（也由 `build-lists.py` 產生，只列有文章的分類），由 `assets/js/article-filter.js` 啟用：沒有 JavaScript 時按鈕不顯示、列出全部文章；篩選結果會告知報讀器，所選分類保留在網址 `?category=<代號>`。新增分類時，要在 `articles_lib.py` 的 `CATEGORY_KEYS` 加英數代號、在 `i18n.py` 的 `categories` 加譯名。`articles.html` 公開（index）時導覽必須有「文章」，反之亦然，`check.py` 會驗證。
+- 文章列表、上下篇、相關文章與首頁「最新文章」都由腳本產生（見第 9 節），不要手改。列表頁全部文章由新到舊排列，卡片標示分類；文章頁的分類標籤連到列表頁並預先篩選該分類（`/articles?category=<代號>`，`check.py` 會驗證）。列表前有分類篩選按鈕（也由 `build-lists.py` 產生，只列有文章的分類），由 `assets/js/article-filter.js` 啟用：沒有 JavaScript 時按鈕不顯示、列出全部文章；篩選結果會告知報讀器，所選分類保留在網址 `?category=<代號>`。新增分類時，要在 `articles_lib.py` 的 `CATEGORY_KEYS` 加英數代號、在 `i18n.py` 的 `categories` 加譯名。`articles.html` 公開（index）時導覽必須有「文章」，反之亦然，`check.py` 會驗證。
+- **相關文章**：文章頁留言區上方最多列三篇，依共同標籤自動挑選（越少文章用的標籤分數越高，「行動」「法律」這類太籠統的標籤不算，清單在 `articles_lib.py` 的 `RELATED_GENERIC_TAGS`），同一場行動的文章另外加分；沒有相關的就不顯示。譯文頁只列有該語系譯文的文章。挑得不好時，在 `data/articles.json` 那篇加 `"related": ["slug-1", "slug-2"]`（最多三個，會完全取代自動結果；空陣列 `[]` 表示不顯示），再執行 `build-lists.py`。例如系列文章要互相連結，就用這個欄位指定。
 - 草稿（`draft: true`）不會出現在列表、sitemap 與訂閱源，但知道網址的人看得到，不要放敏感內容。
 - **排程公開**：frontmatter 寫 `publishAt: 2026-12-20T09:00`（臺灣時間，日期要與 `date` 相同），頁面會以草稿上線（noindex、不進列表／首頁／上下篇／sitemap／訂閱源），`data/articles.json` 記下 `publishAt`。產生後照常手改 HTML、用 `ship.sh` 直推。時間到了，GitHub Actions 的「排程公開文章」（`.github/workflows/publish-scheduled.yml`）會執行 `authoring/publish-scheduled.py`。本 repo 的 GitHub 排程從未觸發，所以實際由站長 Mac 上的 launchd 定時器每 15 分鐘檢查，有到期文章才以手動執行（workflow_dispatch）觸發；Mac 關機或睡眠時不會公開，到期後最晚在 Mac 醒來的 15 分鐘內補上，急著公開就到 Actions →「排程公開文章」→ Run workflow。這支腳本會移除 `draft` 與 `publishAt`、把原文與譯文頁改成 index 並刪掉草稿提示、重建列表／訂閱源／sitemap、跑 `check.py`，以 `content(articles): 排程公開 <slug>` 推上 `main`。之後本機記得 `bash authoring/sync.sh`。
   - 草稿提示的文字不要手改，腳本靠它辨認要刪的區塊；找不到時會停止，不會亂刪。
@@ -211,7 +212,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 | 內容 | 唯一來源 | 腳本 | 何時自動執行 |
 |---|---|---|---|
 | 頁首、頁尾、閱讀設定（`<!--shared:…-->`） | `authoring/partials/` | `build-shared.py` | 片段檔有變更時由 pre-commit 執行 |
-| 文章列表、上下篇、首頁最新文章（`<!--lists:…-->` 等） | `data/articles.json` | `build-lists.py` | pre-commit |
+| 文章列表、上下篇、相關文章、首頁最新文章（`<!--lists:…-->` 等） | `data/articles.json` | `build-lists.py` | pre-commit |
 | 帳目公開的月份卡片與目前狀況（`<!--lists:finance…-->`） | `data/finances.json`（格式見 `authoring/finances.md`） | `build-lists.py` | pre-commit |
 | 訂閱源 `feed.xml`（含全文） | `data/articles.json`＋`articles/*.html` | `build-feed.py` | pre-commit |
 | `sitemap.xml` | 各頁的 robots 設定 | `build-sitemap.py` | pre-commit |
