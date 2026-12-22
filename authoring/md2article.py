@@ -52,7 +52,8 @@
                               # 第一欄每格都有內容且不重複時自動當列標題；要改寫成 [[表格：標題｜列標題：無]] 或 ｜列標題：3
     [[目錄]]                  # 在第一個大標前產生目錄
     `code`、**粗體**、[文字](網址)、裸網址（外部連結自動加另開新視窗的圖示與螢幕閱讀器文字）
-    最後可放 `## 參考資料` + 編號清單，會變成文末參考資料區塊；清單之後的一般文字（例如「本文由…協助撰寫。」）會接在清單下方
+    最後可放 `## 參考資料` + 清單，會變成文末參考資料區塊：「1. 」開頭是編號清單，「- 」開頭是項目符號清單；
+      項目多時用 `### 分組名稱` 分組（輸出 <h3>），每組下面接自己的清單；清單之後的一般文字（例如「本文由…協助撰寫。」）會接在清單下方
 
   選舉／政黨視覺化（政黨色票在 style.css 的 --party-*；政黨名稱見下方 PARTIES）：
     {{國民黨}}                # 行內：政黨色點（aria-hidden，旁邊一定要有政黨的文字）
@@ -67,6 +68,7 @@
 """
 import difflib
 import html
+import itertools
 import json
 import re
 import shutil
@@ -535,8 +537,38 @@ def profile_cards(blocks: list) -> str:
             + "\n</ul>")
 
 
+def parse_sources(lines: list) -> list:
+    """`## 參考資料` 底下的原稿 → [(種類, 文字)]：ol／ul 是清單項目，h3 是分組名稱，note 是清單後的說明文字。"""
+    out = []
+    for s in filter(None, (x.strip() for x in lines)):
+        m = re.match(r"(\d+\.|-|###) (.+)", s)
+        out.append(({"-": "ul", "###": "h3"}.get(m.group(1), "ol"), m.group(2)) if m else ("note", s))
+    for (kind, text), (following, _) in zip(out, [*out[1:], ("end", "")]):
+        is_list = following in ("ol", "ul")
+        if kind == "h3" and not is_list:
+            die(f"參考資料的分組「{text}」下面沒有接清單，請補上「- 項目」或刪掉這個分組")
+        if kind == "note" and is_list:
+            die(f"參考資料的「{text}」後面接著清單：如果是分組名稱，請寫成「### {text}」；如果是說明文字，請移到清單後面")
+    return out
+
+
+def sources_block(sources: list) -> str:
+    """文末參考資料區塊：依原稿順序輸出，連續的同種項目是同一個清單。"""
+    out = []
+    for kind, group in itertools.groupby(sources, key=lambda x: x[0]):
+        texts = [inline(text) for _, text in group]
+        if kind in ("ol", "ul"):
+            out += [f"<{kind}>", *(f"  <li>{x}</li>" for x in texts), f"</{kind}>"]
+        else:
+            out += [f"<h3>{x}</h3>" if kind == "h3" else f'<p class="sources-note">{x}</p>' for x in texts]
+    return ('      <aside class="article-sources" aria-labelledby="sources-title">\n'
+            f'        <h2 id="sources-title">{S("sources")}</h2>\n'
+            + "".join(f"        {x}\n" for x in out)
+            + "      </aside>")
+
+
 def convert(body: str, slug: str, dims):
-    """回傳 (內文 HTML, 參考資料清單)"""
+    """回傳 (內文 HTML, 參考資料清單)；參考資料清單的格式見 parse_sources()"""
     lines = body.strip("\n").split("\n")
     out, h2s = [], []
     sources = None
@@ -670,16 +702,10 @@ def convert(body: str, slug: str, dims):
         if s.startswith("## "):
             title = s[3:].strip()
             if title in ("參考資料", S("sources")):
-                i += 1
-                items = []
+                start = i = i + 1
                 while i < len(lines) and not lines[i].startswith("## "):
-                    mm = re.match(r"\d+\. (.*)", lines[i].strip())
-                    if mm:
-                        items.append(mm.group(1))
-                    elif lines[i].strip():  # 清單後的一般文字（例如寫作說明）：放在參考資料清單之後
-                        items.append(("note", lines[i].strip()))
                     i += 1
-                sources = items
+                sources = parse_sources(lines[start:i])
                 continue
             h2s.append(title)
             last_head = plain(title)
@@ -834,14 +860,7 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     draft = ""
     if a.get("draft"):
         draft = f'      <div class="note">\n        <p>{S("draft")}</p>\n      </div>'
-    src = ""
-    if sources:
-        src = ('      <aside class="article-sources" aria-labelledby="sources-title">\n'
-               f'        <h2 id="sources-title">{S("sources")}</h2>\n        <ol>\n'
-               + "\n".join(f"          <li>{inline(x)}</li>" for x in sources if isinstance(x, str))
-               + "\n        </ol>\n"
-               + "".join(f'        <p class="sources-note">{inline(x[1])}</p>\n' for x in sources if not isinstance(x, str))
-               + "      </aside>")
+    src = sources_block(sources) if sources else ""
     pres = []
     body = re.sub(r"<pre>.*?</pre>", lambda m: pres.append(m.group(0)) or f"@@PRE{len(pres) - 1}@@", body_html, flags=re.S)
     body = "\n".join((" " * 8 + x if x else x) for x in body.split("\n"))
