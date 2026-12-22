@@ -953,28 +953,31 @@
       "身分組",
       "Discord"
     ],
-    "summary": "贊助福爾摩沙自閉大公社 100 元以上，就可以在 Discord 伺服器領取「贊助者」身分組，並優先看到企劃草稿與即將發布的內容。本文說明贊助者目前的福利、門檻與聯繫方式。",
+    "summary": "贊助福爾摩沙自閉大公社 100 元以上，就可以在 Discord 伺服器領取「贊助者」身分組，並優先看到企劃草稿與即將發布的內容。本文說明贊助者目前的福利、門檻與贊助方式。",
     "readingTime": 2,
+    "updated": "2026-12-22",
     "translations": {
       "en": {
         "title": "The Sponsor Role and Sponsor Perks",
-        "summary": "Sponsor NT$100 or more for the Sponsor role on our Discord server and early access to drafts and upcoming content. Current perks, minimum and how to reach us.",
+        "summary": "Sponsor NT$100 or more for the Sponsor role on our Discord server and early access to drafts and upcoming content. Current perks, minimum and how to sponsor.",
         "tags": [
           "Sponsorship",
           "Roles",
           "Discord"
         ],
-        "readingTime": 2
+        "readingTime": 2,
+        "updated": "2026-12-22"
       },
       "ja": {
         "title": "支援者ロールと支援者特典のご案内",
-        "summary": "フォルモサ自閉大公社に100台湾ドル以上をご支援いただくと、Discord サーバーで「支援者」ロールを受け取れるほか、企画の草稿や公開予定の内容をいち早くご覧いただけます。現在の特典、最低金額、連絡方法をご案内します。",
+        "summary": "フォルモサ自閉大公社に100台湾ドル以上をご支援いただくと、Discord サーバーで「支援者」ロールを受け取れるほか、企画の草稿や公開予定の内容をいち早くご覧いただけます。現在の特典、最低金額、支援の方法をご案内します。",
         "tags": [
           "寄付・支援",
           "ロール",
           "Discord"
         ],
-        "readingTime": 2
+        "readingTime": 2,
+        "updated": "2026-12-22"
       }
     }
   },
