@@ -539,7 +539,7 @@ def fmt_reading_time(minutes: int, locale: str = DEFAULT_LOCALE) -> str:
 def fmt_external_suffix(locale: str = DEFAULT_LOCALE) -> str:
     marker = LOCALES[locale]["external_marker"]
     if locale == "en":
-        return f" ({marker})"
+        return f"\u00a0({marker})"  # 不換行空格，原因見 fmt_external_html()
     return f"（{marker}）"
 
 
@@ -568,9 +568,11 @@ def comments_note_html(locale: str = DEFAULT_LOCALE) -> str:
 
 def fmt_external_html(locale: str = DEFAULT_LOCALE) -> str:
     """連結文字裡的另開提示：畫面上由 CSS 換成圖示（a[target="_blank"]::after），文字留給輔助科技讀。
-    英文的前導空格放在 span 外，螢幕閱讀器才不會把連結文字與提示黏在一起。"""
+    英文的前導空格放在 span 外，螢幕閱讀器才不會把連結文字與提示黏在一起。
+    這個空格要用不換行空格（&nbsp;）：普通空格可以斷行，參考資料裡連結後面的引號、逗號會單獨掉到下一行；
+    連結後面接空格時，前後兩個普通空格還會併成一個，圖示就和下一個字黏在一起。"""
     suffix = fmt_external_suffix(locale)
-    lead = " " if suffix.startswith(" ") else ""
+    lead = "&nbsp;" if suffix.startswith("\u00a0") else ""
     return f'{lead}<span class="visually-hidden">{suffix.strip()}</span>'
 
 

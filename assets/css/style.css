@@ -294,6 +294,11 @@ a[target="_blank"]::after {
   -webkit-mask: url("/assets/img/icons/external-link.svg") center / contain no-repeat;
   mask: url("/assets/img/icons/external-link.svg") center / contain no-repeat;
 }
+/* 英文頁：提示前面的不換行空格（原因見 authoring/i18n.py 的 fmt_external_html()）在 flex 排版的連結裡會佔一格寬，
+   剛好當作圖示的間距，所以不再加左邊距；新增 flex 排版的外部連結時一併列入。
+   無障礙標章的連結只有圖片，這個空格的底線會單獨露出一小段，所以不畫底線 */
+:root:lang(en) :is(.btn-primary, .link-standalone, .timeline dd > a, .footer-col a, .a11y-badge a)[target="_blank"]::after { margin-left: 0; }
+:root:lang(en) .a11y-badge a { text-decoration: none; }
 /* 點擊範圍至少 44px 見方（WCAG 2.5.5，AAA）：句子中的內文連結不受此限；
    不在句子裡、獨立成行的連結（目錄、上下篇、行動紀錄的相關連結、單獨成段的連結）撐高到 2.75rem；
    參考資料的連結夾在作者、引號與日期之間，要跟著前後文換行，另外寫在 .article-sources */
