@@ -504,7 +504,7 @@ button[aria-pressed="true"]:hover { background: var(--accent); filter: brightnes
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0.25rem 0.75rem;
+  padding: 0.25rem 0.6875rem;  /* 英文導覽九項加站名剛好排進一行，再加寬會換行 */
   border-radius: 62.5rem;
   color: var(--muted);
   font-size: 0.96875rem;
@@ -628,6 +628,7 @@ h4 { font-size: 1.05rem; margin-top: 1.5rem; }
   border-radius: 0.75rem;
 }
 .note > :first-child { margin-top: 0; }
+.note > h2 { margin-top: 1rem; }  /* 專題頁卡片：標題緊接在分類標籤後 */
 :root[data-theme="high"] .note { border: 0.125rem solid var(--text); }
 
 /* 首頁四點主張 */
