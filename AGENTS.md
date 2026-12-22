@@ -73,7 +73,7 @@ python3 authoring/build-claims.py  # 從三語 migrant-fact-check.html 的卡片
 - 歡迎對象措辭為「當事人優先」：歡迎各程度身心障礙者、任何性別與性傾向；健全者與異性戀者可加入但以當事人需求為優先。不要寫成「不歡迎」。
 - 網站不列出創辦人（關於頁、頁尾、首頁文案與 JSON-LD 都不寫），也不另寫簡介；文章署名不在此限。
 - **授權**：網站原始碼採 MIT（`LICENSE`）；文章採 CC BY-NC-ND 4.0，著作權屬作者（社群名義的文章屬社群）；綱領、標誌、品牌素材與各頁文案保留所有權利，所有繪師皆不接受 AI 二次創作。範圍寫在 README「授權」、頁尾（`authoring/partials/footer.html`）與投稿指引「文章的授權」，改授權時三處一起改，並取得已刊出文章作者的同意。
-- 排版：全形標點，中文與英數之間加半形空格，引號用「」；外部連結 `target="_blank" rel="noopener"`，連結文字結尾加 `<span class="visually-hidden">（另開新視窗）</span>`（英文 ` <span class="visually-hidden">(opens in a new tab)</span>`，日文「（新しいタブで開きます）」；`i18n.fmt_external_html()` 產生）：畫面上由 `style.css` 的 `a[target="_blank"]::after` 顯示成 `assets/img/icons/external-link.svg` 圖示（Feather Icons，MIT），文字留給螢幕閱讀器，`check.py` 會驗證。
+- 排版：全形標點，中文與英數之間加半形空格，引號用「」；外部連結 `target="_blank" rel="noopener"`，連結文字結尾加 `<span class="visually-hidden">（另開新視窗）</span>`（英文 `&nbsp;<span class="visually-hidden">(opens in a new tab)</span>`，日文「（新しいタブで開きます）」；`i18n.fmt_external_html()` 產生）：畫面上由 `style.css` 的 `a[target="_blank"]::after` 顯示成 `assets/img/icons/external-link.svg` 圖示（Feather Icons，MIT），文字留給螢幕閱讀器，`check.py` 會驗證。英文提示前面的不換行空格（`&nbsp;`）放在 span 外，不要改成普通空格或省略：普通空格會讓參考資料裡連結後面的引號、逗號單獨掉到下一行，省略則連結文字和提示會連在一起；這個空格 `check.py` 不檢查，要自己注意。
 - 點擊範圍至少 44px 見方（WCAG 2.5.5）：句子中的內文連結不受此限；獨立成段、不在句子裡的連結加 `class="link-standalone"`（手寫頁面自己加，文章由 `md2article.py` 在「整段只有一個連結」時自動加）；目錄、參考資料、上下篇、行動紀錄相關連結與分類標籤已由 `style.css` 處理。
 - `check.py` 第 12 節另外驗證：`<title>` 全站唯一、`aria-labelledby` 等參照的 id 存在、表單控制項有標籤、標籤巢狀正確、`<ol>`／`<ul>` 裡有 `<li>`、欄標題有文字、頁面上沒有成對的 Markdown 星號，以及同一頁不得有同名不同目的的連結或同名的 `<summary>`（手寫頁面在裡面加 `visually-hidden` 補充；同篇有多個「圖片完整說明」時 `md2article.py` 自動補「第 N 張圖」，字串在 `i18n.py` 的 `figure_desc_n`）。
 - **數位部無障礙檢測（2026 年 12 月限期改善）的三條規則，`check.py` 全部會驗證**：
