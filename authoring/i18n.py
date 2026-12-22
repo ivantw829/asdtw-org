@@ -12,6 +12,7 @@ NAV_PAGES = (
     "positions.html",
     "actions.html",
     "articles.html",
+    "topics.html",
     "resources.html",
     "sponsor.html",
     "accessibility.html",
