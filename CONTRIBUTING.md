@@ -178,7 +178,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 - 網址不帶 `.html`：站內連結、canonical、og:url、hreflang 一律寫 `/about`、`/articles/<slug>`，首頁寫 `/`、`/en/`（檔案仍是 `.html`，GitHub Pages 會自動對應；`check.py` 會擋下帶 `.html` 的站內連結）。
 - 首頁需有 Organization＋WebSite JSON-LD，內頁需有 BreadcrumbList（最後一項須等於 canonical）。事實查核說法專屬頁另有 ClaimReview（由 `build-claims.py` 產生；判定為「意見」的不放，專區頁也不放，同一條說法只出現在它的專屬頁）。刻意不放 Event（行動沒有街道地址）；JSON-LD 不得出現所屬團體名稱或舊信箱。
 - 改站名、標語或分享圖設計後執行 `python3 authoring/build-og.py`（需 Chrome）並提交 `assets/img/` 的產物；`og.jpg` 必須是 1200×630、小於 300KB。
-- 文章頁的分享圖是 `assets/img/og/<slug>.jpg`（`authoring/og/article-card.html` 產生），標題或分類改了會被判定過期，`check.py` 會提示重產。個別文章需要專屬分享圖時，在 `authoring/og/custom/<slug>.html` 放一份 1200×630 的範本（內容寫死、不帶參數），`build-og.py` 會改用它產生原文的分享圖，改範本同樣會被判定過期；譯文仍用通用範本。
+- 文章頁的分享圖是 `assets/img/og/<slug>.jpg`（`authoring/og/article-card.html` 產生），標題或分類改了會被判定過期，`check.py` 會提示重產。個別文章需要專屬分享圖時，在 `authoring/og/custom/<slug>.html` 放一份 1200×630 的範本（內容寫死、不帶參數），`build-og.py` 會改用它產生原文的分享圖，改範本同樣會被判定過期；譯文的專屬範本放在 `authoring/og/custom/<語系>/<slug>.html`（例如 `custom/en/`），沒有就用通用範本。
 
 ## 7. 隱私與內容守則
 
