@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社員証を作ろう｜フォルモサ自閉大公社</title>
+<meta name="description" content="フォルモサ自閉大公社の社員証をブラウザで作れるツールです。名前、番号、入社日を入力し、好きな写真と9種類の配色を選ぶと、PNG 画像としてダウンロードできます。写真や入力内容が外部へ送信されることはありません。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="Accessible_website" content="本網站通過AA檢測等級無障礙網頁檢測">
+<link rel="canonical" href="https://asdtw.org/ja/articles/member-card">
+<!--alternates:start-->
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles/member-card">
+<link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/member-card">
+<link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/member-card">
+<link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/member-card">
+<!--alternates:end-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="フォルモサ自閉大公社">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="社員証を作ろう｜フォルモサ自閉大公社">
+<meta property="og:description" content="フォルモサ自閉大公社の社員証をブラウザで作れるツールです。名前、番号、入社日を入力し、好きな写真と9種類の配色を選ぶと、PNG 画像としてダウンロードできます。写真や入力内容が外部へ送信されることはありません。">
+<meta property="og:url" content="https://asdtw.org/ja/articles/member-card">
+<meta property="og:image" content="https://asdtw.org/assets/img/og/ja/member-card.jpg?v=bb12ee3b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="社員証を作ろう｜フォルモサ自閉大公社の記事シェアカード">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:section" content="お知らせ">
+<meta property="article:tag" content="コミュニティ広報">
+<meta property="article:tag" content="Discord">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="社員証を作ろう｜フォルモサ自閉大公社">
+<meta name="twitter:description" content="フォルモサ自閉大公社の社員証をブラウザで作れるツールです。名前、番号、入社日を入力し、好きな写真と9種類の配色を選ぶと、PNG 画像としてダウンロードできます。写真や入力内容が外部へ送信されることはありません。">
+<meta name="twitter:image" content="https://asdtw.org/assets/img/og/ja/member-card.jpg?v=bb12ee3b">
+<meta name="twitter:image:alt" content="社員証を作ろう｜フォルモサ自閉大公社の記事シェアカード">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f6ec">
+<link rel="expect" href="#page-end" blocking="render">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/ja/manifest.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="フォルモサ自閉大公社｜記事" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/prefs.js"></script>
+<script src="/assets/js/comments.js" defer></script>
+<script src="/assets/js/share.js" defer></script>
+<script src="/assets/js/member-card.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "社員証を作ろう",
+      "description": "フォルモサ自閉大公社の社員証をブラウザで作れるツールです。名前、番号、入社日を入力し、好きな写真と9種類の配色を選ぶと、PNG 画像としてダウンロードできます。写真や入力内容が外部へ送信されることはありません。",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "ja",
+      "articleSection": "お知らせ",
+      "keywords": "コミュニティ広報、Discord",
+      "image": [
+        "https://asdtw.org/assets/img/og/ja/member-card.jpg?v=bb12ee3b"
+      ],
+      "mainEntityOfPage": "https://asdtw.org/ja/articles/member-card",
+      "author": {
+        "@type": "Organization",
+        "name": "フォルモサ自閉大公社",
+        "url": "https://asdtw.org/ja/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "フォルモサ自閉大公社",
+        "url": "https://asdtw.org/ja/",
+        "logo": "https://asdtw.org/assets/img/icon-192.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://asdtw.org/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "記事",
+          "item": "https://asdtw.org/ja/articles"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "社員証を作ろう",
+          "item": "https://asdtw.org/ja/articles/member-card"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">メインコンテンツへ移動</a>
+<!--shared:prefs-->
+<div class="prefs">
+  <div class="wrap prefs-bar">
+    <details class="prefs-details" data-prefs hidden>
+      <summary>閲覧設定<span class="prefs-sub">：文字サイズと配色</span></summary>
+      <div class="prefs-panel">
+        <fieldset class="prefs-group">
+          <legend>文字サイズ</legend>
+          <div class="prefs-buttons">
+            <button type="button" data-pref-text="1" aria-pressed="true">標準</button>
+            <button type="button" data-pref-text="2" aria-pressed="false">大</button>
+            <button type="button" data-pref-text="3" aria-pressed="false">特大</button>
+            <button type="button" data-pref-text="4" aria-pressed="false">最大</button>
+          </div>
+        </fieldset>
+        <fieldset class="prefs-group">
+          <legend>配色</legend>
+          <div class="prefs-buttons">
+            <button type="button" data-pref-theme="system" aria-pressed="true">システムに合わせる</button>
+            <button type="button" data-pref-theme="default" aria-pressed="false">ライト</button>
+            <button type="button" data-pref-theme="dark" aria-pressed="false">ダーク</button>
+            <button type="button" data-pref-theme="high" aria-pressed="false">ハイコントラスト</button>
+            <button type="button" data-pref-reset>初期設定に戻す</button>
+          </div>
+        </fieldset>
+        <p class="visually-hidden" role="status" aria-live="polite" data-prefs-status></p>
+      </div>
+    </details>
+    <nav class="lang-switch" aria-label="言語切り替え">
+      <ul>
+        <li><a href="/articles/member-card" lang="zh-Hant-TW" hreflang="zh-Hant-TW">繁體中文</a></li>
+        <li><a href="/en/articles/member-card" lang="en" hreflang="en">English</a></li>
+        <li><a href="/ja/articles/member-card" hreflang="ja" aria-current="true">日本語</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<!--/shared:prefs-->
+<!--shared:header-->
+<header class="site-header">
+  <a class="accesskey" href="#accesskey-u" id="accesskey-u" accesskey="U" title="上部エリア"><span aria-hidden="true">:::</span><span class="visually-hidden">上部エリア</span></a>
+  <div class="wrap">
+    <a class="site-title" href="/ja/">フォルモサ自閉大公社</a>
+    <nav aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/about">概要</a></li>
+        <li><a href="/ja/positions">立場</a></li>
+        <li><a href="/ja/actions">活動</a></li>
+        <li><a href="/ja/articles">記事</a></li>
+        <li><a href="/ja/resources">リソース</a></li>
+        <li><a href="/ja/sponsor">支援</a></li>
+        <li><a href="/ja/accessibility">連絡先</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<a class="accesskey" href="#accesskey-c" id="accesskey-c" accesskey="C" title="メインコンテンツエリア"><span aria-hidden="true">:::</span><span class="visually-hidden">メインコンテンツエリア</span></a>
+<!--/shared:header-->
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <article class="article" data-slug="member-card">
+      <div class="article-head">
+        <div class="article-share" data-share hidden>
+          <button type="button" class="share-btn" data-share-copy>共有<span class="visually-hidden">：この記事のリンクをコピー</span></button>
+          <p class="share-status" role="status" data-share-status data-done="この記事のリンクをコピーしました" data-fail="自動でコピーできませんでした。ブラウザーのアドレスバーからコピーしてください。"></p>
+        </div>
+        <p class="article-tags"><span class="visually-hidden">カテゴリ：</span><a class="tag" href="/ja/articles?category=announcements">お知らせ</a><span class="visually-hidden">；タグ：</span><span class="tag tag-sub">コミュニティ広報</span><span class="visually-hidden">、</span><span class="tag tag-sub">Discord</span></p>
+        <h1>社員証を作ろう</h1>
+        <p class="lead">名前、番号、入社日を入力し、写真と配色を選ぶだけで、ブラウザ上で自分の社員証を作れます。</p>
+        <p class="article-meta"><time datetime="2026-12-23">2026年12月23日</time><span aria-hidden="true"> · </span><span class="visually-hidden">、</span>著者：フォルモサ自閉大公社<span aria-hidden="true"> · </span><span class="visually-hidden">、</span>約4分で読めます</p>
+        <p class="article-translation muted">この記事は繁体字中国語の原文を翻訳したものです。内容に相違がある場合は<a href="/articles/member-card" lang="zh-Hant-TW" hreflang="zh-Hant-TW">中文原文</a>（原文）が優先されます。</p>
+      </div>
+      <div class="prose">
+
+        <p>このページでは、フォルモサ自閉大公社の社員証を作れます。完成したカードは PNG 画像として保存でき、プロフィールに載せたり、SNS で共有したり、印刷して手元に残したりできます。ここでいう「社員」は会社員ではなく、大公社のメンバーを指す中国語の呼び方です。</p>
+
+        <h2 id="s1">社員証を作る</h2>
+
+        <div class="note" data-member-card-fallback>
+          <p class="note-title">社員証メーカーの利用には JavaScript が必要です</p>
+          <p>このツールはお使いのブラウザ内でのみカードを描画し、写真や入力内容を外部へ送信しません。JavaScript が有効なブラウザで<a href="/ja/articles/member-card">この記事のページ</a>を開いてご利用ください。</p>
+        </div>
+
+        <section class="avatar-maker" aria-label="社員証メーカー" data-member-card hidden
+          data-msg-sample-name="あなたの名前"
+          data-msg-empty="未入力"
+          data-msg-canvas="社員証プレビュー、{theme}。社員：{name}、身分：Discord 社員、番号：{no}、入社日：{date}、写真：{photo}"
+          data-msg-photo-own="選択した写真"
+          data-msg-photo-logo="コミュニティのロゴ"
+          data-msg-no-file="写真未選択（カードにはコミュニティのロゴが入ります）"
+          data-msg-file-chosen="読み込み済み：{name}"
+          data-msg-file-error="このファイルを読み込めませんでした。PNG、JPG、WebP、または GIF 画像を選択してください。"
+          data-msg-photo-reset="拡大率と位置を初期状態に戻しました。"
+          data-msg-theme-updated="「{v}」に切り替えました。"
+          data-msg-downloaded="社員証 PNG（{s} ピクセル）のダウンロードを開始しました。">
+          <p class="avatar-maker-hint muted">写真と入力内容はお使いの端末内にとどまり、サーバーへ送信されることも、当サイトに保存されることもありません。</p>
+          <div class="avatar-stage-wrap" data-card-dropzone>
+            <div class="card-stage">
+              <canvas class="card-canvas" width="1712" height="1080" role="img" aria-label="社員証プレビュー、コーラルレッド。社員：未入力、身分：Discord 社員、番号：未入力、入社日：未入力、写真：コミュニティのロゴ" data-card-canvas></canvas>
+            </div>
+            <div class="avatar-upload-row">
+              <input class="avatar-file-input visually-hidden" type="file" id="card-photo" accept="image/*" aria-describedby="card-photo-note" data-card-photo>
+              <label class="btn btn-primary avatar-upload-btn" for="card-photo">写真を選択</label>
+              <p class="avatar-filename muted" id="card-photo-note" data-card-photo-note>写真未選択（カードにはコミュニティのロゴが入ります）</p>
+            </div>
+          </div>
+          <div class="avatar-controls">
+            <fieldset class="prefs-group avatar-group" data-card-photo-panel hidden>
+              <legend>写真の調整</legend>
+              <p class="card-note muted">カード上の写真を直接ドラッグするか、下のスライダーで調整できます。</p>
+              <div class="avatar-sliders">
+                <div class="avatar-slider-row">
+                  <div class="avatar-slider-head">
+                    <label for="card-zoom">拡大・縮小</label>
+                    <output for="card-zoom" aria-live="off" data-card-zoom-out>100%</output>
+                  </div>
+                  <input class="avatar-range" type="range" id="card-zoom" min="50" max="300" step="1" value="100" aria-valuetext="100%" data-card-zoom>
+                </div>
+                <div class="avatar-slider-row">
+                  <div class="avatar-slider-head">
+                    <label for="card-x">水平位置</label>
+                    <output for="card-x" aria-live="off" data-card-x-out>0%</output>
+                  </div>
+                  <input class="avatar-range" type="range" id="card-x" min="-100" max="100" step="1" value="0" aria-valuetext="0%" data-card-x>
+                </div>
+                <div class="avatar-slider-row">
+                  <div class="avatar-slider-head">
+                    <label for="card-y">垂直位置</label>
+                    <output for="card-y" aria-live="off" data-card-y-out>0%</output>
+                  </div>
+                  <input class="avatar-range" type="range" id="card-y" min="-100" max="100" step="1" value="0" aria-valuetext="0%" data-card-y>
+                </div>
+                <div class="prefs-buttons">
+                  <button type="button" data-card-photo-reset>拡大率と位置をリセット</button>
+                  <button type="button" data-card-photo-remove>写真を削除</button>
+                </div>
+              </div>
+            </fieldset>
+            <div class="card-fields">
+              <div class="card-field card-field-name">
+                <label for="card-name">社員の名前</label>
+                <input type="text" id="card-name" autocomplete="nickname" spellcheck="false" data-card-name>
+              </div>
+              <div class="card-field">
+                <label for="card-no">番号</label>
+                <input type="text" id="card-no" autocomplete="off" spellcheck="false" aria-describedby="card-fixed-note" data-card-no>
+              </div>
+              <div class="card-field">
+                <label for="card-date">入社日</label>
+                <input type="date" id="card-date" autocomplete="off" aria-describedby="card-fixed-note" data-card-date>
+              </div>
+              <p class="card-note muted" id="card-fixed-note">身分は「Discord 社員」（Discord メンバー）で固定です。番号と入社日は空欄でもかまいません。カードには「—」と表示されます。</p>
+            </div>
+            <fieldset class="prefs-group avatar-group">
+              <legend>カードの配色</legend>
+              <div class="prefs-buttons">
+                <button type="button" data-card-theme="coral" data-label="コーラルレッド" aria-pressed="true"><span class="avatar-swatch swatch-frame-coral" aria-hidden="true"></span>コーラルレッド</button>
+                <button type="button" data-card-theme="rainbow" data-label="レインボー" aria-pressed="false"><span class="avatar-swatch swatch-frame-rainbow" aria-hidden="true"></span>レインボー</button>
+                <button type="button" data-card-theme="charcoal" data-label="チャコール" aria-pressed="false"><span class="avatar-swatch swatch-frame-charcoal" aria-hidden="true"></span>チャコール</button>
+                <button type="button" data-card-theme="ivory" data-label="アイボリー" aria-pressed="false"><span class="avatar-swatch swatch-frame-ivory" aria-hidden="true"></span>アイボリー</button>
+                <button type="button" data-card-theme="sky" data-label="スカイブルー" aria-pressed="false"><span class="avatar-swatch swatch-frame-sky" aria-hidden="true"></span>スカイブルー</button>
+                <button type="button" data-card-theme="cream" data-label="クリームイエロー" aria-pressed="false"><span class="avatar-swatch swatch-frame-cream" aria-hidden="true"></span>クリームイエロー</button>
+                <button type="button" data-card-theme="pink" data-label="ピンク" aria-pressed="false"><span class="avatar-swatch swatch-frame-pink" aria-hidden="true"></span>ピンク</button>
+                <button type="button" data-card-theme="mint" data-label="ミントグリーン" aria-pressed="false"><span class="avatar-swatch swatch-frame-mint" aria-hidden="true"></span>ミントグリーン</button>
+                <button type="button" data-card-theme="lavender" data-label="ラベンダー" aria-pressed="false"><span class="avatar-swatch swatch-frame-lavender" aria-hidden="true"></span>ラベンダー</button>
+              </div>
+            </fieldset>
+          </div>
+          <div class="avatar-actions">
+            <button type="button" class="btn btn-primary avatar-download-btn" data-card-download disabled>社員証をダウンロード（PNG）</button>
+            <p class="avatar-download-hint muted" data-card-download-hint>社員の名前を入力するとダウンロードできます。</p>
+          </div>
+          <p class="visually-hidden" role="status" aria-live="polite" data-card-status></p>
+        </section>
+
+        <h2 id="s2">カードの項目</h2>
+
+        <p>カードに印刷される文字は中国語と英語で、どの言語のページで作っても同じです。</p>
+
+        <div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0">
+        <table>
+          <caption id="tbl-1"><span class="visually-hidden">社員証の項目と入力方法</span></caption>
+          <thead><tr><th scope="col">カードの項目</th><th scope="col">入力方法</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">社員（MEMBER）</th><td>自分で入力します。ニックネームやネット上の名前でかまいません。本名である必要はありません。</td></tr>
+            <tr><th scope="row">身分（STATUS）</th><td>「Discord 社員」（Discord メンバー）で固定です。</td></tr>
+            <tr><th scope="row">編號（NO.）</th><td>自分で入力します。数字でも文字でもよく、空欄でもかまいません。このページが番号を発行したり確認したりすることはありません。</td></tr>
+            <tr><th scope="row">入社日（JOINED）</th><td>コミュニティに参加した日を自分で選びます。空欄でもかまいません。</td></tr>
+            <tr><th scope="row">写真</th><td>イラストやペットなど、自分を表す好きな画像を選べます。顔を出す必要はありません。写真を選ばない場合は、コミュニティのロゴが入ります。</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>参加した日を覚えていないときは、Discord の大公社サーバー内で自分のプロフィールを開くと、サーバーに参加した日が表示されます。一度退出して戻ってきた場合は、直近の参加日が表示されます。</p>
+
+        <h2 id="s3">デザインと配色</h2>
+
+        <p>写真を囲むリングは、<a href="/ja/articles/pride-avatar-frame">アイコンフレーム</a>の「オープンリング」と同じ形です。左側が閉じ、右上が開いていて、コミュニティのロゴの無限記号と同じ「左が閉じ、右が開いた」形になっています。閉じた側は「自閉」の「閉」で、ドアを閉めてくつろげる自分の場所を表します。開いた側は、いつでもドアが開いている「公社」を表し、開口部のドットは、これから入ってくる人です。</p>
+
+        <p>リングは2つの色面の境目に置かれ、左右で色が入れ替わり、開口部は社員の名前のほうを向いています。配色は9種類で、名前はアイコンフレームの色と同じなので、組み合わせて使えます。</p>
+
+        <figure class="figure">
+          <img src="/assets/img/articles/member-card/card-colors.webp" alt="模式図：9種類の配色の社員証を3段に並べたもの。名前、番号、入社日は架空の例。" loading="lazy" decoding="async" width="1600" height="1056">
+          <figcaption>模式図：9種類の配色の社員証。図中の名前、番号、入社日は架空の例です。</figcaption>
+        </figure>
+
+        <details class="figure-desc">
+          <summary>画像の詳しい説明</summary>
+          <p>模式図：9枚の社員証を縦横3枚ずつ並べている。各カードの左側は幅の狭い色面で、上に「社員證」、下に MEMBER CARD と書かれている。右側の広い色面には、上から順にコミュニティのロゴと中国語・英語の名称、社員「小番薯」、身分「Discord 社員」、編號 0731、入社日 2026.07.31、asdtw.org が並ぶ。写真の位置にはロゴが入り、その周りを右上が開いたリングが囲んでいる。1段目はコーラルレッドとアイボリー、レインボーとチャコール、チャコールとアイボリーの組み合わせ。2段目はアイボリー、スカイブルー、クリームイエロー、3段目はピンク、ミントグリーン、ラベンダーで、この6枚の右側はいずれもチャコール。レインボーのカードはリングとロゴがパステル調のレインボーで、下端に6色の帯がある。</p>
+        </details>
+
+        <h2 id="s4">ダウンロードと印刷</h2>
+
+        <p>ダウンロードされるのは 1712 × 1080 ピクセルの PNG で、四隅の角丸の外側は透過です。縦横比は一般的な身分証カードやクレジットカードと同じなので、印刷してカードにするときは、幅 85.6 mm、高さ 54 mm に設定してください。</p>
+
+        <h2 id="s5">利用上のルールとプライバシー保護</h2>
+
+        <div class="note">
+          <p class="note-title">端末内で処理し、写真も文字も外部へ送信しません</p>
+          <p>選択した写真と入力内容は、お使いのブラウザ内でのみ画像として描画されます。当サイトや外部のサーバーへアップロードされることはなく、当サイトが記録・保存することもありません。</p>
+        </div>
+
+        <ul>
+          <li>カードの内容はすべて利用者自身が入力したもので、当サイトは確認していません。そのため、身分証明書として使ったり、メンバーであることの証明に使ったりすることはできません。</li>
+          <li>カードを共有すると、記載した名前、写真、入社日も公開されます。特定されたくない場合は、ニックネームと顔の写っていない画像を使ってください。</li>
+          <li>他人の名前や写真を使ってカードを作ったり、当コミュニティの運営メンバーを装ったりしないでください。</li>
+          <li>カードのデザインとロゴに関するすべての権利は、フォルモサ自閉大公社が留保します。商用利用、販売、素材の抜き出しや改変、AI に入力しての二次創作はご遠慮ください。</li>
+        </ul>
+
+      </div>
+    </article>
+    <!--lists:related-->
+    <section class="article-related" aria-labelledby="related-title">
+      <h2 id="related-title">関連記事</h2>
+      <ul class="link-rows">
+        <li><a href="/ja/articles/pride-avatar-frame">ニューロダイバーシティ・プライド × ジェンダー多様性アイコンフレーム</a><span class="muted"><time datetime="2026-12-03">2026年12月3日</time>　お知らせ</span></li>
+        <li><a href="/ja/articles/notification-roles">フォルモサ自閉大公社の通知を減らすには？</a><span class="muted"><time datetime="2026-12-01">2026年12月1日</time>　お知らせ</span></li>
+        <li><a href="/ja/articles/sponsor-perks">支援者ロールと支援者特典のご案内</a><span class="muted"><time datetime="2026-12-13">2026年12月13日</time>　お知らせ</span></li>
+      </ul>
+    </section>
+    <!--/lists:related-->
+    <nav class="article-nav" aria-label="前後の記事"><!--articlenav:start-->
+      <ul>
+        <li class="article-nav-prev"><span class="muted">前の記事</span><a href="/ja/articles/ailianshuo-1220-rally-special">愛聯說 12月20日デモ特別編：台聯と周倪安の当日の投稿14本をファクトチェック</a></li>
+        <li class="article-nav-next"><span class="muted">次の記事</span><a href="/ja/articles/minors-psychiatry-parental-consent">未成年の精神科受診に保護者の同意は必要？　黃捷立法委員が石崇良衛生福利部長に質疑</a></li>
+        <li class="article-nav-all"><a href="/ja/articles">記事一覧に戻る</a></li>
+      </ul>
+    <!--articlenav:end--></nav>
+    <section class="comments" aria-labelledby="comments-title" data-comments data-term="member-card">
+      <h2 id="comments-title">コメント</h2>
+      <p class="muted">コメントには GitHub アカウントが必要です。先に<a href="/ja/accessibility#privacy">プライバシーについて</a>をご確認ください。コメント欄が表示されない場合は、<a href="https://github.com/ivantw829/asdtw-org/discussions" target="_blank" rel="noopener">GitHub Discussions<span class="visually-hidden">（新しいタブで開きます）</span></a> でもコメントの閲覧・投稿ができます。</p>
+      <p class="comments-status" role="status" data-comments-status data-error="コメント欄を読み込めませんでした。ネットワークの問題か、ブラウザーのコンテンツブロック機能が giscus を遮断している可能性があります。"></p>
+      <div class="comments-mount" data-comments-mount></div>
+    </section>
+  </div>
+</main>
+<!--shared:footer-->
+<footer class="site-footer">
+  <a class="accesskey" href="#accesskey-z" id="accesskey-z" accesskey="Z" title="下部エリア"><span aria-hidden="true">:::</span><span class="visually-hidden">下部エリア</span></a>
+  <div class="wrap">
+    <div class="brand-lockup" aria-hidden="true"></div>
+    <p class="footer-tagline">フォルモサ自閉大公社　2026年7月31日設立</p>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-heading" id="footer-about">コミュニティ</p>
+          <ul aria-labelledby="footer-about">
+            <li><a href="/ja/about">概要・参加案内</a></li>
+            <li><a href="/ja/faq">よくある質問</a></li>
+            <li><a href="/ja/positions">私たちの立場</a></li>
+            <li><a href="/ja/glossary">基本概念・用語集</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading" id="footer-resources">リソース・活動</p>
+          <ul aria-labelledby="footer-resources">
+            <li><a href="/ja/resources">支援・相談リソース</a></li>
+            <li><a href="/ja/directory">アドボケイト名録・関連サイト</a></li>
+            <li><a href="/ja/actions">行動記録</a></li>
+            <li><a href="/ja/articles">記事</a></li>
+            <li><a href="/ja/migrant-fact-check">外国人移住労働者ファクトチェック集</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading" id="footer-support">支援</p>
+          <ul aria-labelledby="footer-support">
+            <li><a href="/ja/sponsor">ご支援のお願い</a></li>
+            <li><a href="/ja/finances">会計報告</a></li>
+            <li><a href="/ja/anti-fraud">詐欺防止のお知らせ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading" id="footer-site">サイト・連携</p>
+          <ul aria-labelledby="footer-site">
+            <li><a href="/ja/collaborate">連携・取材・研究依頼</a></li>
+            <li><a href="/ja/accessibility">アクセシビリティ・連絡先</a></li>
+            <li><a href="/ja/accessibility#privacy">プライバシーについて</a></li>
+            <li><a href="/ja/sitemap">サイトマップ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading" id="footer-channels">外部リンク・連絡先</p>
+          <ul aria-labelledby="footer-channels">
+            <li><a href="https://discord.gg/NV6Y4vcUNt" target="_blank" rel="noopener">Discord に参加<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+            <li><a href="https://bsky.app/profile/asdtw.org" target="_blank" rel="noopener">Bluesky<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+            <li><a href="https://www.instagram.com/asdtw_org/" target="_blank" rel="noopener">Instagram<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+            <li><a href="https://www.threads.com/@asdtw_org" target="_blank" rel="noopener">Threads<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61597077491814" target="_blank" rel="noopener">Facebook<span class="visually-hidden">（新しいタブで開きます）</span></a></li>
+            <li><a href="mailto:info@asdtw.org">info@asdtw.org</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <p class="license">本サイトの記事は <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC-ND 4.0 ライセンス<span class="visually-hidden">（新しいタブで開きます）</span></a>のもとで提供されています。綱領、ロゴおよびその他のコンテンツについては、すべての権利を留保し、本サイトのイラストレーターは全員、AI による二次創作を認めていません。サイトのソースコードは <a href="https://github.com/ivantw829/asdtw-org/blob/main/LICENSE" target="_blank" rel="noopener">MIT ライセンス<span class="visually-hidden">（新しいタブで開きます）</span></a>です。</p>
+    <p class="a11y-badge"><a href="https://accessibility.moda.gov.tw/Applications/Detail?category=20261130212447" title="アクセシブルなウェブサイト" target="_blank" rel="noopener"><img src="/assets/img/accessibility-aa.png" width="88" height="31" alt="AA レベルのウェブアクセシビリティ検証に合格"><span class="visually-hidden">（新しいタブで開きます）</span></a></p>
+  </div>
+</footer>
+<!--/shared:footer-->
+<span id="page-end" hidden></span>
+</body>
+</html>

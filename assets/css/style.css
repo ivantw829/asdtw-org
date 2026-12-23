@@ -1368,6 +1368,44 @@ button:disabled:hover {
   .avatar-maker { padding: 1.125rem; }
 }
 
+/* ---------- 社員證產生器（md2article 的 [[社員證產生器]]，由 assets/js/member-card.js 啟用） ----------
+ * 外框、上傳按鈕、滑桿與下載按鈕沿用上面的 .avatar-*，這裡只有卡片預覽與文字欄位 */
+
+.card-stage {
+  box-sizing: border-box;
+  width: min(100%, 42rem);
+  padding: clamp(0.5rem, 3%, 1.25rem);
+  background: var(--surface-2);
+  border: 0.09375rem solid var(--border);
+  border-radius: 0.875rem;
+}
+.avatar-stage-wrap.is-dragover .card-stage {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 0.1875rem;
+}
+.card-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1712 / 1080; }
+.card-canvas.has-photo { cursor: grab; }
+.card-canvas.is-dragging { cursor: grabbing; }
+
+.card-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem 1.25rem; }
+.card-field { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
+.card-field-name, .card-fields > .card-note { grid-column: 1 / -1; }
+.card-field label { font-weight: 700; }
+.card-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 0.09375rem solid var(--border);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+.card-note { margin: 0; font-size: 0.9375rem; }
+.avatar-group > .card-note { margin: 0.25rem 0 0.75rem; }
+
 .note-title { font-weight: 700; }
 .toc ol { margin-top: 0.5rem; }
 .prose blockquote { margin-inline: 0; padding-left: 1rem; border-left: 0.25rem solid var(--accent); }

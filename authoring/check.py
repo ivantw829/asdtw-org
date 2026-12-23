@@ -293,6 +293,9 @@ for name, pg in pages.items():
         # 內嵌頭像框合成器的文章頁（只在本機 Canvas 合成，不連外部、不存資料）
         if is_article and s.get("src") == "/assets/js/avatar-frame.js" and "defer" in s and "data-avatar-frame" in raw:
             continue
+        # 內嵌社員證產生器的文章頁（只在本機 Canvas 繪製，不連外部、不存資料）
+        if is_article and s.get("src") == "/assets/js/member-card.js" and "defer" in s and "data-member-card" in raw:
+            continue
         # 文章列表頁的分類篩選（只在本機操作 DOM，不連外部）
         if name.split("/")[-1] == "articles.html" and s.get("src") == "/assets/js/article-filter.js" and "defer" in s:
             continue
@@ -311,7 +314,7 @@ for name, pg in pages.items():
             continue
         if s.get("src") != "/assets/js/prefs.js":
             err(name, f"只允許載入 /assets/js/prefs.js 與 JSON-LD（文章頁另可 defer 載入 /assets/js/comments.js、"
-                      f"/assets/js/share.js 與 /assets/js/avatar-frame.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js，"
+                      f"/assets/js/share.js、/assets/js/avatar-frame.js 與 /assets/js/member-card.js，文章列表頁另可 defer 載入 /assets/js/article-filter.js，"
                       f"名錄頁另可 defer 載入 /assets/js/directory-filter.js，"
                       f"行動紀錄頁另可 defer 載入 /assets/js/actions-calendar.js，"
                       f"移工查核專區另可 defer 載入 /assets/js/fact-check-filter.js、fact-check-card.js 與 fact-check-share.js，每條說法的專屬頁另可 defer 載入後兩者）（發現：{s}）")
@@ -333,6 +336,12 @@ for name, pg in pages.items():
                   '檔案欄位要以 aria-describedby="avatar-filename" 連到檔名與錯誤訊息')
     if "data-avatar-frame" in raw and '<script src="/assets/js/avatar-frame.js" defer></script>' not in raw:
         err(name, '有頭像框合成器，但缺少 <script src="/assets/js/avatar-frame.js" defer></script>')
+    if "data-member-card" in raw and (raw.count('<output for="card-') != raw.count('aria-live="off" data-card-')
+                                      or 'aria-describedby="card-photo-note"' not in raw or 'id="card-photo-note"' not in raw):
+        err(name, '社員證產生器：<output> 要加 aria-live="off"（數值由滑桿的 aria-valuetext 播報，避免念兩次），'
+                  '檔案欄位要以 aria-describedby="card-photo-note" 連到檔名與錯誤訊息')
+    if "data-member-card" in raw and '<script src="/assets/js/member-card.js" defer></script>' not in raw:
+        err(name, '有社員證產生器，但缺少 <script src="/assets/js/member-card.js" defer></script>')
     if "<script>" in raw:
         err(name, "不得有行內 <script>")
     for x, a in tags:
@@ -1031,7 +1040,7 @@ for script, what in (("build-shared.py", "共用區塊"), ("build-lists.py", "�
     if r.returncode:
         err(script, (r.stderr.strip() or f"{what}過期") + "")
 
-# 分類篩選、名錄篩選、查核篩選與分享圖、行動月曆、頭像框合成與複製連結程式不得連外、不得存資料（隱私說明沒有揭露）
+# 分類篩選、名錄篩選、查核篩選與分享圖、行動月曆、頭像框合成、社員證與複製連結程式不得連外、不得存資料（隱私說明沒有揭露）
 for _rel_js, _what_js in (
     ("assets/js/article-filter.js", "分類篩選程式"),
     ("assets/js/directory-filter.js", "名錄篩選程式"),
@@ -1040,6 +1049,7 @@ for _rel_js, _what_js in (
     ("assets/js/fact-check-share.js", "查核分享程式"),
     ("assets/js/actions-calendar.js", "行動月曆程式"),
     ("assets/js/avatar-frame.js", "頭像框合成程式"),
+    ("assets/js/member-card.js", "社員證產生程式"),
     ("assets/js/share.js", "複製連結程式"),
 ):
     _fjs = ROOT / _rel_js
