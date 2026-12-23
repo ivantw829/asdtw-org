@@ -1334,6 +1334,32 @@
     ],
     "summary": "青少年想看身心科，常被診所要求家長陪同、家長同意。立委黃捷 2026 年 12 月 22 日在立法院質詢，衛福部長石崇良答覆，醫療法和醫師法沒有這樣的硬性文字，並承諾訂定青少年身心科就醫指引。本文附上質詢影片與各節重點。",
     "readingTime": 1,
-    "related": ["seeking-mental-health-help", "eleven-diagnoses-to-autism", "reporting-child-sexual-exploitation"]
+    "related": [
+      "seeking-mental-health-help",
+      "eleven-diagnoses-to-autism",
+      "reporting-child-sexual-exploitation"
+    ],
+    "translations": {
+      "en": {
+        "title": "Do Minors Need Parental Consent to See a Psychiatrist? Huang Jie Questions Health Minister Shih Chung-liang",
+        "summary": "Must teens in Taiwan have parental consent to see a psychiatrist? The health minister cites no hard-and-fast wording in two medical laws, promising guidelines.",
+        "tags": [
+          "Mental health care",
+          "Child protection",
+          "Law"
+        ],
+        "readingTime": 2
+      },
+      "ja": {
+        "title": "未成年の精神科受診に保護者の同意は必要？　黃捷立法委員が石崇良衛生福利部長に質疑",
+        "summary": "台湾では、精神科を受診したい10代の若者が、クリニックから保護者の付き添いや同意を求められることがよくあります。2026年12月22日の立法院での質疑で、石崇良衛生福利部長は、台湾の医療法と医師法に一律にそう義務づける文言はないと答弁し、受診に関する指針を作ると約束しました。",
+        "tags": [
+          "精神科医療",
+          "子どもの保護",
+          "法律"
+        ],
+        "readingTime": 2
+      }
+    }
   }
 ]
