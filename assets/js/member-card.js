@@ -34,7 +34,6 @@
     mint: { left: "#A8DDB5", onLeft: CHARCOAL, right: DARK },
     lavender: { left: "#C9B3E6", onLeft: CHARCOAL, right: DARK }
   };
-  var STRIPES = ["#F7A6A0", "#FBC99A", "#FCE9A0", "#A8DDB5", "#A5CCF0", "#C9B3E6"];
 
   var ASSETS = {
     dark: "/assets/img/brand/lockup-dark.svg",
@@ -190,12 +189,6 @@
     setFont(ctx, 34, 700, 2);
     ctx.fillText("asdtw.org", COL.x, H - 76);
 
-    if (t.rainbow) {
-      STRIPES.forEach(function (c, i) {
-        ctx.fillStyle = c;
-        ctx.fillRect(Math.round(i * W / 6), H - 28, Math.ceil(W / 6) + 1, 28);
-      });
-    }
     ctx.restore();
   }
 
