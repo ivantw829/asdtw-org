@@ -1,6 +1,6 @@
 # 工作流程
 
-> 這份文件是接手維護的完整指引，不需要用 Claude 也能照著做。`AGENTS.md` 內容與本檔重疊（給 Claude Code、Gemini、Copilot、Cursor 等 AI agent 讀）；**改規則時兩份要同步改**。
+> 這份文件是接手維護的完整指引，不需要用 Claude 也能照著做。給 AI agent（Claude Code、Gemini、Copilot、Cursor 等）讀的版本是 `AGENTS.md` 與它的分冊 `authoring/agents/*.md`，內容與本檔重疊；**改規則時兩邊要同步改**。
 
 採 **trunk-based development**：`main` 永遠可部署（推到 `main` 即自動上線 asdtw.org），**日常內容（文章、行動紀錄、文案）直接 commit 到 `main` 並推送；結構性變更在短命分支完成，經 PR 與 CI 通過後 squash merge。**
 
@@ -86,7 +86,7 @@ git push
 1. 在 `main` 上 `git pull`（日常內容不必開分支）
 2. 在 `actions.html`、`en/actions.html`、`ja/actions.html` 的時間軸 `<ol class="timeline">` **最上方**（新到舊）複製一個 `<li>`，三語使用相同 `id`（如 `tywd-2026`），改標籤（線下聚會、技術支援等）、標題、`<time datetime>` 與說明。**地點等沒有提供的資訊不要寫，也不要自己推測。**
    - 頁面上的月曆由 `assets/js/actions-calendar.js` 讀每筆的 `<time datetime>` 自動產生（有起訖兩個 `<time>` 時中間每一天都算），不必另外維護；沒有 JavaScript 時不顯示月曆，時間軸照常列出。
-3. 標題上方的「共 N 場」（`N Actions`／`全 N 件`）要同步 +1。
+3. 標題上方的「共 N 場」（`N Actions`／`全N件`）要同步 +1。
 4. 三語首頁（`index.html`、`en/index.html`、`ja/index.html`）「最近的行動」固定列最新 3 場，每筆連到對應語系的 `actions.html#<id>`；新的放最上面，最舊的那筆移出首頁。
 5. 先預覽確認，再 `bash authoring/ship.sh "content(actions): 新增〈行動名稱〉紀錄"`
 
@@ -139,6 +139,7 @@ git push
   - 想看狀態：`python3 authoring/publish-scheduled.py --dry-run`。想立刻公開：在本機執行 `python3 authoring/publish-scheduled.py --now <publishAt 的時間>` 再 `ship.sh`（若不是排定的那一天公開，`date` 與頁面裡的日期要另外改）。想延後：同步改 `publishAt`、`date` 與頁面裡的日期再直推。
   - 一次性設定：站長在 GitHub 建立 fine-grained personal access token（只授權 `ivantw829/asdtw-org`，權限 Contents: Read and write），存成 repo secret `PUBLISH_TOKEN`。`main` 有分支保護，內建的 `GITHUB_TOKEN` 推不上去，它推的 commit 也不會觸發 CI 與 Pages 部署。PAT 最長一年要續期；過期時 workflow 會失敗並寄信通知。設定或換新 token 後，到 Actions →「排程公開文章」→ Run workflow 手動執行一次，會用 `git push --dry-run` 驗證寫入權限（不會推送任何東西）。
 - **譯文（英／日文版）**：原文上架後，另寫一份原稿，frontmatter 加 `lang: en` 或 `lang: ja`，`slug` 與原文相同，只填 `title`、`tags`（逐一翻譯，數量與原文相同）、`summary`、`lead`，選填 `readingTime`、`updated`；日期、分類、作者、行動沿用原文。`## 參考資料` 依語系寫成 `## References`／`## 参考資料`，`[[目錄]]`、`[[提示框：…]]` 照用中文寫法。選舉視覺化區塊裡的政黨、狀態（`{{國民黨}}`、`{{當選}}`、清單的政黨欄與狀態欄）與 `[[縣市圖]]` 的縣市欄也照寫中文代號，頁面上會換成 `authoring/i18n.py` 的 `LOCALES[…]["viz"]` 譯名；標題、姓名、選區等其他欄位寫譯文。同樣用 `md2article.py` 產生 `en/articles/<slug>.html`／`ja/articles/<slug>.html`，登錄在原文的 `translations` 欄位；頁首會註明是譯文並連回原文、以原文為準。英／日文列表、上下篇、語言切換器與 hreflang 都會自動連到譯文。譯文分享圖用 `authoring/og/article-card-i18n.html` 產生（`assets/img/og/<語系>/<slug>.jpg`），與中文分享圖分開，改它不會讓中文分享圖重產。訂閱源只收中文原文。
+- 刊在其他網站的文章，在 `data/articles.json` 登錄 `externalUrl`（必須是 `https://`）與 `externalSite`，只會出現在列表，不能有站內文章頁或 `translations`。
 - 原文改過後，譯文頁也要跟著改。用 `--force` 重產原文時，`md2article.py` 會保留 `translations` 並提醒。
 - 〈中文區神經多樣自我倡議者名錄〉（`neurodiverse-advocates-list`）的原稿由 `python3 scripts/build_directory.py 回應檔.ods -o neurodiverse-advocates-list.md` 從登錄表的回應檔（.ods、.csv、.xlsx）產生，名單依名稱排序，只列同意公開的登錄者，再交給 `md2article.py`。這篇已上架，平常增修直接改 HTML；只有要整份重建時才用腳本產生原稿並以 `--force` 覆蓋，會蓋掉手改的內容。
 - 刪除文章：刪掉 `articles/<slug>.html`（與譯文頁）和 `data/articles.json` 那一筆，再跑 `python3 authoring/build-og.py --articles`、`build-lists.py`、`build-feed.py`、`build-sitemap.py`。
@@ -179,7 +180,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 - 網址不帶 `.html`：站內連結、canonical、og:url、hreflang 一律寫 `/about`、`/articles/<slug>`，首頁寫 `/`、`/en/`（檔案仍是 `.html`，GitHub Pages 會自動對應；`check.py` 會擋下帶 `.html` 的站內連結）。
 - 首頁需有 Organization＋WebSite JSON-LD，內頁需有 BreadcrumbList（最後一項須等於 canonical）。事實查核說法專屬頁另有 ClaimReview（由 `build-claims.py` 產生；判定為「意見」的不放，專區頁也不放，同一條說法只出現在它的專屬頁）。刻意不放 Event（行動沒有街道地址）；JSON-LD 不得出現所屬團體名稱或舊信箱。
 - 改站名、標語或分享圖設計後執行 `python3 authoring/build-og.py`（需 Chrome）並提交 `assets/img/` 的產物；`og.jpg` 必須是 1200×630、小於 300KB。
-- 文章頁的分享圖是 `assets/img/og/<slug>.jpg`（`authoring/og/article-card.html` 產生），標題或分類改了會被判定過期，`check.py` 會提示重產。個別文章需要專屬分享圖時，在 `authoring/og/custom/<slug>.html` 放一份 1200×630 的範本（內容寫死、不帶參數），`build-og.py` 會改用它產生原文的分享圖，改範本同樣會被判定過期；譯文的專屬範本放在 `authoring/og/custom/<語系>/<slug>.html`（例如 `custom/en/`），沒有就用通用範本。
+- 文章頁的分享圖是 `assets/img/og/<slug>.jpg`（`authoring/og/article-card.html` 產生），標題或分類改了會被判定過期，`check.py` 會提示重產。個別文章需要專屬分享圖時，在 `authoring/og/custom/<slug>.html` 放一份 1200×630 的範本（內容寫死、不帶參數），`build-og.py` 會改用它產生原文的分享圖，改範本同樣會被判定過期；譯文的專屬範本放在 `authoring/og/custom/<語系>/<slug>.html`（例如 `custom/en/`），沒有就用通用範本。改專屬範本或 `article-card-i18n.html` 後要手動執行 `python3 authoring/build-og.py --articles`，pre-commit 只在 `data/articles.json` 或 `article-card.html` 有變更時自動執行。
 
 ## 7. 隱私與內容守則
 
@@ -191,7 +192,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 - **社群秩序原文**（`about.html#order`）是「管理員依本社群的綱領維持秩序。當社員的言行讓其他社員，特別是障礙者與性少數，無法安心參與時，管理員會介入處理，必要時可將其移出社群。」不要改寫成其他規則。
 - **歡迎對象的措辭是「當事人優先」**：歡迎各種程度的身心障礙者、任何性別與性傾向的人；健全者與異性戀者可以加入，但以當事人的需求為優先。不要寫成「不歡迎」。
 - 網站不列出創辦人（關於頁、頁尾、首頁文案與 JSON-LD 都不寫），也不另外寫簡介；文章署名不在此限。
-- **授權**：網站原始碼採 MIT（`LICENSE`）；文章採 CC BY-NC-ND 4.0，著作權屬作者（社群名義的文章屬社群）；綱領、標誌、品牌素材與各頁文案保留所有權利，所有繪師皆不接受 AI 二次創作。範圍寫在 README「授權」、頁尾（`authoring/partials/footer.html`）與投稿指引「文章的授權」，改授權時三處一起改，並取得已刊出文章作者的同意。
+- **授權**：網站原始碼採 MIT（`LICENSE`）；文章採 CC BY-NC-ND 4.0，著作權屬作者（社群名義的文章屬社群）；綱領、標誌、品牌素材與各頁文案保留所有權利，所有繪師皆不接受 AI 二次創作。範圍寫在 README「授權」、頁尾（三語 `authoring/partials/*/footer.html`）與投稿指引「文章的授權」，改授權時三處一起改，並取得已刊出文章作者的同意。
 - **不要編造事實**（日期、人數、經歷、無障礙測試結果）。沒有提供就留空或詢問站長。無障礙聲明不得宣稱已通過認證或實機測試，除非真的做過。
 - 說明社群設計（例如身分組）時，用**重畫的示意圖**，不用站長或社員的截圖。示意圖不得出現真實社員的選擇、頭像或政黨名稱，圖說要標明「示意圖」，圖中的資訊在正文也要有同樣內容的文字。關於頁的身分組示意圖依區塊拆分為六張、三語各一（`assets/img/roles/<區塊>{,-en,-ja}.svg`，含通知偏好、神經多樣性、精神障礙、性別認同、性取向、浪漫傾向；「想查看的頻道」與「臺灣政黨傾向」不畫進示意圖；通知偏好只畫選項名，其餘五區含各選項說明文字，性別認同／性取向／浪漫傾向附旗幟圖示）。
 - 排版：全形標點，中文與英數之間加半形空格，引號用「」；語氣認真正式，一律使用繁體中文。
@@ -204,7 +205,7 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 - 視覺沿用 [me.asdtw.org](https://me.asdtw.org/)（奶白紙張、琥珀黃、青綠、襯線標題、膠囊導覽），但灰字與琥珀褐文字色已加深到 AAA 對比，**不要換回個人站的原色票**。字體只用系統字體，不載入 Google Fonts（隱私）。
 - **色票只在 `assets/css/style.css` 頂端的 token**。深色與高對比各有兩份（`[data-theme=…]` 按鈕版與 media query 系統版），改色時兩處要一起改。互動元件的外框用 `--border`，`--line` 只用於裝飾。
 - 首頁主視覺是設計師交付的三個 SVG（`assets/img/hero-light/dark/high.svg`），依配色以 CSS 背景圖載入，字級調到「特大」以上時隱藏。換圖須符合規格：只用指定色票、viewBox `0 0 600 800`、小於 50KB、不得有 text、漸層或濾鏡（`check.py` 會驗證）。
-- 品牌素材在 `assets/img/brand/` 與 `assets/img/frames/`：`lockup-dark.svg`／`lockup-light.svg` 用於頁尾（淺色配色用 dark，深色與高對比用 light）。彩虹版 `lockup-rainbow.svg`（淺色用）與 `lockup-rainbow-clear.svg`（深色、高對比用）**只能放在 `.badge-pride` 內**，目前僅用於行動紀錄頁。404 的品牌橫幅 `.err-banner` 用 `banner-coral.svg`（淺色）、`banner-dark.svg`（深色與高對比），滑鼠滑過時淡入 `banner-rainbow.svg`。`frames/ring.svg`／`frames/band.svg` 為兩款頭像框 SVG，供頭像框合成器繪製。
+- 品牌素材在 `assets/img/brand/` 與 `assets/img/frames/`：`lockup-dark.svg`／`lockup-light.svg` 用於頁尾（淺色配色用 dark，深色與高對比用 light）。彩虹版 `lockup-rainbow.svg`（淺色用）與 `lockup-rainbow-clear.svg`（深色、高對比用）**只能放在 `.badge-pride` 內**，目前僅用於行動紀錄頁。404 的品牌橫幅 `.err-banner` 用 `banner-coral.svg`（淺色）、`banner-dark.svg`（深色與高對比），滑鼠滑過時淡入 `banner-rainbow.svg`。`frames/ring.svg`、`frames/strip.svg`、`frames/band.svg` 是頭像框的三種版型（開口環、字帶、環加字帶）彩虹版，`frames/solid/` 是各版型的八種單色版，供頭像框合成器繪製。
 - 裝飾性元素一律 `aria-hidden="true"`；**頁首站名維持真文字**，不要改成圖片。
 - 網站圖示（`assets/img/favicon.svg`、`apple-touch-icon.png`、`icon-192.png`、根目錄 `favicon.ico`）來自品牌識別交件，不由腳本產生。`favicon.ico` 必須含 16／32／48 三種尺寸；換圖示時這些檔案一起換。
 - 網站可以安裝到手機主畫面（PWA）：三語各有一份 `manifest.webmanifest`（根目錄、`en/`、`ja/`），每頁 `<head>` 以 `<link rel="manifest">` 指向該語系的那份。主畫面圖示用炭灰底的彩虹馬卡龍版（`assets/img/app-icon-*.png`，其中 maskable 版外圍多留邊，Android 裁成圓形時才不擠），只用在 manifest，不取代分頁圖示；啟動畫面底色（`background_color`）也用同一個炭灰 `#3a3a3c`。改站名、`theme-color` 或主畫面圖示時要一起改。安裝方式寫在公告文章〈官網可以加到手機主畫面了〉（`articles/install-to-home-screen.html`），改名稱、圖示或安裝行為時要一併更新該文。網站刻意不加 service worker，不在訪客裝置上快取內容，所以網頁更新後，安裝的使用者也會立刻看到新版；要加離線快取，得先改三語的隱私說明。`check.py` 會驗證。
@@ -239,6 +240,10 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 3. 若為主要導覽頁面，在 `authoring/partials/{zh,en,ja}/header.html` 的導覽各加一項，並在 `authoring/i18n.py` 的 `NAV_PAGES` 登錄；不放進頂部主要導覽的常設公開頁（例如 `faq.html`、`directory.html`、`glossary.html`、`migrant-fact-check.html`、`collaborate.html`、`anti-fraud.html`、`finances.html`、`sitemap.html`）只登錄在 `PUBLIC_PAGES`，並放入 `authoring/partials/{zh,en,ja}/footer.html` 分欄頁尾；三語網站導覽頁（`sitemap.html`）的「網站架構」清單也要加一項。
 4. 新增的是專題時，在 `authoring/i18n.py` 三語的 `topics` 各加一項（頁面檔名、標題、簡介、標籤），再執行 `python3 authoring/build-lists.py`：文章列表頁的分類篩選「專題」就會列出，不必加進主要導覽。
 5. 執行 `python3 authoring/build-shared.py` 和 `python3 authoring/build-sitemap.py`，再跑 `check.py`。
+
+### 贊助跳轉頁
+
+`oen/`（每月定期定額）與 `oen-link/`（單次贊助）是 noindex 的跳轉頁，連到 `asdtw.oen.tw`，不使用共用的頁首頁尾，`check.py` 也不檢查。改金額、方案或回饋時，三語 `sponsor.html`、這兩頁的 description 與各自的 `og.jpg` 要一起改。
 
 ## 11. 初次設定（只需做一次）
 
