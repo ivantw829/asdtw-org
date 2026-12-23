@@ -5,7 +5,7 @@
   assets/img/og.jpg            1200×630 全站分享圖（根目錄各頁共用，來源 authoring/og/card.html）
   assets/img/og/<slug>.jpg     每篇文章的分享圖（來源 authoring/og/article-card.html，標題與分類取自 data/articles.json）
   assets/img/og/<語系>/<slug>.jpg  英／日文譯文的分享圖（來源 authoring/og/article-card-i18n.html）
-  有 authoring/og/custom/<slug>.html 的文章，原文分享圖改用這份專屬範本（內容寫死在範本裡，不帶參數）
+  有 authoring/og/custom/<slug>.html（譯文為 custom/<語系>/<slug>.html）的文章，該語系的分享圖改用這份專屬範本（內容寫死在範本裡，不帶參數）
   assets/img/fact-check/[<語系>/]<id>.jpg  外籍移工事實查核每條說法專屬頁的預覽圖（來源 authoring/og/claim-card.html，
                                以 assets/js/fact-check-share.js 繪製；說法內容取自三語 migrant-fact-check.html）
 網站圖示（favicon.svg／favicon.ico／apple-touch-icon.png）來自品牌識別交件，不由此腳本產生。
