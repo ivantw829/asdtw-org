@@ -53,6 +53,77 @@
     <category term="議題觀點"/>
   </entry>
   <entry>
+    <title>製作你的社員證</title>
+    <link rel="alternate" type="text/html" href="https://asdtw.org/articles/member-card"/>
+    <id>https://asdtw.org/articles/member-card</id>
+    <published>2026-12-23T00:00:00+08:00</published>
+    <updated>2026-12-23T00:00:00+08:00</updated>
+    <author><name>福爾摩沙自閉大公社</name></author>
+    <summary type="text">福爾摩沙自閉大公社的線上社員證產生器。填上名字、編號與入社日，放一張自己選的照片，再從九種配色挑一種，就能下載成 PNG 圖檔。卡片全程在你的瀏覽器裡繪製，照片與填寫的內容都不會上傳。</summary>
+    <content type="html" xml:base="https://asdtw.org/articles/member-card">&lt;p class="lead"&gt;填上名字、編號與入社日，放一張照片、挑一種配色，就能在瀏覽器裡做出自己的社員證。&lt;/p&gt;
+&lt;p&gt;這個頁面可以製作福爾摩沙自閉大公社的社員證。做好的卡片會存成 PNG 圖檔，可以放在個人檔案、分享到社群平台，也可以印出來收藏。&lt;/p&gt;
+
+        &lt;h2 id="s1"&gt;線上製作社員證&lt;/h2&gt;
+
+        &lt;div class="note" data-member-card-fallback&gt;
+          &lt;p class="note-title"&gt;需要啟用 JavaScript 才能使用社員證產生器&lt;/p&gt;
+          &lt;p&gt;本頁的社員證產生器會在你的瀏覽器本機繪製卡片，不會上傳照片與你填寫的內容。請在支援 JavaScript 的瀏覽器開啟&lt;a href="https://asdtw.org/articles/member-card"&gt;本文網頁&lt;/a&gt;使用。&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;h2 id="s2"&gt;卡片上的欄位&lt;/h2&gt;
+
+        &lt;div class="table-wrap" role="region" aria-labelledby="tbl-1" tabindex="0"&gt;
+        &lt;table&gt;
+          &lt;caption id="tbl-1"&gt;&lt;span class="visually-hidden"&gt;社員證欄位與填寫方式&lt;/span&gt;&lt;/caption&gt;
+          &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;欄位&lt;/th&gt;&lt;th scope="col"&gt;填寫方式&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;社員&lt;/th&gt;&lt;td&gt;自己填，用暱稱或網路上的名字就好，不必是本名。&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;身分&lt;/th&gt;&lt;td&gt;固定為「Discord 社員」。&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;編號&lt;/th&gt;&lt;td&gt;自己填，數字或文字都可以，也可以留白。本頁不會配發或檢查編號。&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;入社日&lt;/th&gt;&lt;td&gt;自己選加入社群的日期，也可以留白。&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th scope="row"&gt;照片&lt;/th&gt;&lt;td&gt;自己選，插畫、寵物或任何能代表你的圖片都可以，不一定要露臉。沒有選照片時會放社群標誌。&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;不記得哪一天加入的話，可以在 Discord 的大公社伺服器裡打開自己的個人檔案，上面會顯示加入伺服器的日期。如果曾經離開再回來，顯示的是最近一次加入的日期。&lt;/p&gt;
+
+        &lt;h2 id="s3"&gt;設計與配色&lt;/h2&gt;
+
+        &lt;p&gt;照片外圈的圓環沿用&lt;a href="https://asdtw.org/articles/pride-avatar-frame"&gt;頭像框&lt;/a&gt;的「開口環」，左側閉合、右上角留了開口，和社群標誌的無限符號一樣是「左閉右開」。閉合的一側是「自閉」的閉，有自己的空間，可以關起門來放鬆。開口的一側是「公社」的開，門一直開著，開口處的圓點就是正要走進來的人。&lt;/p&gt;
+
+        &lt;p&gt;圓環壓在兩個色塊的交界上，左右兩側的顏色互換，開口朝向社員的名字。配色共有九種，名稱與頭像框的框色相同，可以搭配使用。&lt;/p&gt;
+
+        &lt;figure class="figure"&gt;
+          &lt;img src="https://asdtw.org/assets/img/articles/member-card/card-colors.webp" alt="示意圖：九種配色的社員證排成三列，姓名、編號與入社日為虛構範例。" loading="lazy" decoding="async" width="1600" height="1056"&gt;
+          &lt;figcaption&gt;示意圖：九種配色的社員證，圖中的姓名、編號與入社日為虛構範例。&lt;/figcaption&gt;
+        &lt;/figure&gt;
+
+        &lt;details class="figure-desc"&gt;
+          &lt;summary&gt;圖片完整說明&lt;/summary&gt;
+          &lt;p&gt;示意圖：九張社員證排成三列三欄。每張卡片左側是窄色塊，上方寫「社員證」、下方寫 MEMBER CARD，右側是寬色塊，由上到下是社群標誌與中英文名稱、社員「小番薯」、身分「Discord 社員」、編號 0731、入社日 2026.07.31 與網址 asdtw.org。照片位置放社群標誌，外圍是右上角開口的圓環。第一列是珊瑚紅配米白、彩虹配炭灰、炭灰配米白。第二列是米白、天藍、奶油黃，第三列是粉紅、薄荷綠、薰衣草紫，這六張的右側都是炭灰。彩虹款的圓環與標誌是彩虹馬卡龍配色，卡片底部有一條六色橫條。&lt;/p&gt;
+        &lt;/details&gt;
+
+        &lt;h2 id="s4"&gt;下載與列印&lt;/h2&gt;
+
+        &lt;p&gt;下載的檔案是 1712 × 1080 像素的 PNG，四個圓角外側是透明的。長寬比例與一般證件卡、信用卡相同，要印成實體卡片時，把寬度設成 85.6 公釐、高度設成 54 公釐即可。&lt;/p&gt;
+
+        &lt;h2 id="s5"&gt;使用規範與隱私保護&lt;/h2&gt;
+
+        &lt;div class="note"&gt;
+          &lt;p class="note-title"&gt;本機處理，照片與文字不外傳&lt;/p&gt;
+          &lt;p&gt;你選的照片與填寫的內容，只會在你自己的瀏覽器裡繪製成圖片，不會上傳到本站或任何外部伺服器，本站也不會記錄或儲存。&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;ul&gt;
+          &lt;li&gt;卡片內容全部由使用者自行填寫，本站不會查核，因此不能當作身分證明，也不能用來證明社員資格。&lt;/li&gt;
+          &lt;li&gt;卡片分享出去後，上面的名字、照片與入社日也會一起公開。不想被認出來時，請用暱稱與不露臉的圖片。&lt;/li&gt;
+          &lt;li&gt;請勿使用他人的名字或照片製作，也請勿用來冒充本社群的管理員。&lt;/li&gt;
+          &lt;li&gt;卡片設計與社群標誌由福爾摩沙自閉大公社保留所有權利，請勿用於商業用途、販售或拆解改作，也請勿將素材輸入 AI 進行二次創作。&lt;/li&gt;
+        &lt;/ul&gt;</content>
+    <category term="社群公告"/>
+  </entry>
+  <entry>
     <title>中文區神經多樣自我倡議者名錄</title>
     <link rel="alternate" type="text/html" href="https://asdtw.org/articles/neurodiverse-advocates-list"/>
     <id>https://asdtw.org/articles/neurodiverse-advocates-list</id>

@@ -12,11 +12,11 @@ const AxeBuilder = axe.AxeBuilder || axe.default || axe;
 const BASE = (process.argv[2] || "http://localhost:8000").replace(/\/$/, "");
 const PREFS_KEY = "asdtw-prefs"; // 與 assets/js/prefs.js 的 KEY 相同
 
-// 十三個公開頁（中文）、404、三篇代表文章（圖表與表格、頭像框合成器表單、一般文章），以及英、日文各數頁
+// 十三個公開頁（中文）、404、四篇代表文章（圖表與表格、頭像框合成器表單、社員證產生器表單、一般文章），以及英、日文各數頁
 const PAGES = [
   "/", "/about", "/positions", "/actions", "/articles", "/resources", "/accessibility",
   "/faq", "/directory", "/glossary", "/migrant-fact-check", "/collaborate", "/anti-fraud", "/sponsor", "/finances", "/sitemap", "/no-such-page",
-  "/articles/election-2026-results", "/articles/pride-avatar-frame", "/articles/kh-pride-2026",
+  "/articles/election-2026-results", "/articles/pride-avatar-frame", "/articles/member-card", "/articles/kh-pride-2026",
   "/en/", "/ja/", "/en/articles", "/ja/articles", "/en/articles/election-2026-results", "/ja/finances", "/en/migrant-fact-check", "/fact-check/drug-shelter", "/ja/fact-check/welfare-unfair",
 ];
 const SMALL = { width: 320, height: 640 };

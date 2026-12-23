@@ -47,6 +47,7 @@
                               # 非 HTML 檔（如 .md）放站內會被數位部 Freego 當成網頁檢測而不合格，請放外部（如 HackMD 的 /download）
     [[卡片]] … [[卡片結束]]   # 之間每個 ### 小標＋其下段落與清單成為一張卡片（名錄用）；「身份與特質：」開頭的段落會標成特質列
     [[頭像框合成器]]          # 內嵌本機頭像框圖片合成器（自動在該頁載入 /assets/js/avatar-frame.js）
+    [[社員證產生器]]          # 內嵌本機社員證產生器（自動在該頁載入 /assets/js/member-card.js）
     [[金句：一句話]]
     [[表格：標題]]            # 寫在表格的上一行，指定表格標題（<caption>）；沒寫時用最近的標題，同篇不得重複。
                               # 第一欄每格都有內容且不重複時自動當列標題；要改寫成 [[表格：標題｜列標題：無]] 或 ｜列標題：3
@@ -373,6 +374,91 @@ def avatar_frame_block(slug: str) -> str:
     )
 
 
+def member_card_block(slug: str) -> str:
+    """[[社員證產生器]]：無 JS 提示框＋預設 hidden 的本機 Canvas 產生器（介面文字取自 i18n.py 的 member_card）。
+    外框、滑桿與下載按鈕沿用頭像框合成器的 .avatar-* 樣式。"""
+    mc = I.LOCALES[LOC]["member_card"]
+    colors = I.LOCALES[LOC]["avatar_frame"]
+    e = L.esc
+    canvas_label = mc["canvas"].format(theme=colors["color_coral"], name=mc["empty"], no=mc["empty"], date=mc["empty"], photo=mc["photo_logo"])
+    msgs = "\n".join(f'  data-msg-{k.replace("_", "-")}="{e(mc[k])}"' for k in (
+        "sample_name", "empty", "canvas", "photo_own", "photo_logo", "no_file", "file_chosen", "file_error",
+        "photo_reset", "theme_updated", "downloaded"))
+    themes = "\n".join(
+        f'        <button type="button" data-card-theme="{k}" data-label="{e(colors["color_" + k])}" '
+        f'aria-pressed="{"true" if k == "coral" else "false"}">'
+        f'<span class="avatar-swatch swatch-frame-{k}" aria-hidden="true"></span>{e(colors["color_" + k])}</button>'
+        for k in ("coral", "rainbow", "charcoal", "ivory", "sky", "cream", "pink", "mint", "lavender"))
+    sliders = "\n".join(
+        f'        <div class="avatar-slider-row">\n'
+        f'          <div class="avatar-slider-head">\n'
+        f'            <label for="card-{k}">{e(mc[label])}</label>\n'
+        f'            <output for="card-{k}" aria-live="off" data-card-{k}-out>{val}%</output>\n'
+        f'          </div>\n'
+        f'          <input class="avatar-range" type="range" id="card-{k}" min="{lo}" max="{hi}" step="1" value="{val}" aria-valuetext="{val}%" data-card-{k}>\n'
+        f'        </div>'
+        for k, label, lo, hi, val in (("zoom", "zoom_label", 50, 300, 100), ("x", "pan_x_label", -100, 100, 0), ("y", "pan_y_label", -100, 100, 0)))
+    return (
+        f'<div class="note" data-member-card-fallback>\n'
+        f'  <p class="note-title">{e(mc["fallback_title"])}</p>\n'
+        f'  <p>{mc["fallback_body"].format(href=e(L.article_href(slug, LOC)))}</p>\n'
+        f'</div>\n\n'
+        f'<section class="avatar-maker" aria-label="{e(mc["title"])}" data-member-card hidden\n'
+        f'{msgs}>\n'
+        f'  <p class="avatar-maker-hint muted">{e(mc["privacy_hint"])}</p>\n'
+        f'  <div class="avatar-stage-wrap" data-card-dropzone>\n'
+        f'    <div class="card-stage">\n'
+        f'      <canvas class="card-canvas" width="1712" height="1080" role="img" aria-label="{e(canvas_label)}" data-card-canvas></canvas>\n'
+        f'    </div>\n'
+        f'    <div class="avatar-upload-row">\n'
+        f'      <input class="avatar-file-input visually-hidden" type="file" id="card-photo" accept="image/*" aria-describedby="card-photo-note" data-card-photo>\n'
+        f'      <label class="btn btn-primary avatar-upload-btn" for="card-photo">{e(mc["photo_btn"])}</label>\n'
+        f'      <p class="avatar-filename muted" id="card-photo-note" data-card-photo-note>{e(mc["no_file"])}</p>\n'
+        f'    </div>\n'
+        f'  </div>\n'
+        f'  <div class="avatar-controls">\n'
+        f'    <fieldset class="prefs-group avatar-group" data-card-photo-panel hidden>\n'
+        f'      <legend>{e(mc["photo_legend"])}</legend>\n'
+        f'      <p class="card-note muted">{e(mc["photo_hint"])}</p>\n'
+        f'      <div class="avatar-sliders">\n'
+        f'{sliders}\n'
+        f'        <div class="prefs-buttons">\n'
+        f'          <button type="button" data-card-photo-reset>{e(mc["reset_btn"])}</button>\n'
+        f'          <button type="button" data-card-photo-remove>{e(mc["remove_btn"])}</button>\n'
+        f'        </div>\n'
+        f'      </div>\n'
+        f'    </fieldset>\n'
+        f'    <div class="card-fields">\n'
+        f'      <div class="card-field card-field-name">\n'
+        f'        <label for="card-name">{e(mc["name_label"])}</label>\n'
+        f'        <input type="text" id="card-name" autocomplete="nickname" spellcheck="false" data-card-name>\n'
+        f'      </div>\n'
+        f'      <div class="card-field">\n'
+        f'        <label for="card-no">{e(mc["no_label"])}</label>\n'
+        f'        <input type="text" id="card-no" autocomplete="off" spellcheck="false" aria-describedby="card-fixed-note" data-card-no>\n'
+        f'      </div>\n'
+        f'      <div class="card-field">\n'
+        f'        <label for="card-date">{e(mc["date_label"])}</label>\n'
+        f'        <input type="date" id="card-date" autocomplete="off" aria-describedby="card-fixed-note" data-card-date>\n'
+        f'      </div>\n'
+        f'      <p class="card-note muted" id="card-fixed-note">{e(mc["fixed_note"])}</p>\n'
+        f'    </div>\n'
+        f'    <fieldset class="prefs-group avatar-group">\n'
+        f'      <legend>{e(mc["theme_legend"])}</legend>\n'
+        f'      <div class="prefs-buttons">\n'
+        f'{themes}\n'
+        f'      </div>\n'
+        f'    </fieldset>\n'
+        f'  </div>\n'
+        f'  <div class="avatar-actions">\n'
+        f'    <button type="button" class="btn btn-primary avatar-download-btn" data-card-download disabled>{e(mc["download_btn"])}</button>\n'
+        f'    <p class="avatar-download-hint muted" data-card-download-hint>{e(mc["download_need_name"])}</p>\n'
+        f'  </div>\n'
+        f'  <p class="visually-hidden" role="status" aria-live="polite" data-card-status></p>\n'
+        f'</section>'
+    )
+
+
 def die(msg: str) -> None:
     sys.exit(f"✗ {msg}")
 
@@ -639,6 +725,10 @@ def convert(body: str, slug: str, dims):
             out.append(avatar_frame_block(slug))
             i += 1
             continue
+        if s == "[[社員證產生器]]":
+            out.append(member_card_block(slug))
+            i += 1
+            continue
         if s == "---":
             out.append("<hr>")
             i += 1
@@ -884,7 +974,8 @@ def build(a: dict, lead: str, body_html: str, sources) -> str:
     body = re.sub(r"<pre>.*?</pre>", lambda m: pres.append(m.group(0)) or f"@@PRE{len(pres) - 1}@@", body_html, flags=re.S)
     body = "\n".join((" " * 8 + x if x else x) for x in body.split("\n"))
     body = re.sub(r"@@PRE(\d+)@@", lambda m: pres[int(m.group(1))], body)
-    extra_scripts = '<script src="/assets/js/avatar-frame.js" defer></script>' if "data-avatar-frame" in body_html else ""
+    extra_scripts = "\n".join(f'<script src="/assets/js/{js}" defer></script>' for attr, js in
+                              (("data-avatar-frame", "avatar-frame.js"), ("data-member-card", "member-card.js")) if attr in body_html)
     rep = {
         "TITLE": e(a["title"]), "PAGE_TITLE": e(L.page_title(a["title"], LOC)), "SUMMARY": e(a["summary"]),
         "URL": L.article_url(a["slug"], LOC), "ALTERNATES": "",

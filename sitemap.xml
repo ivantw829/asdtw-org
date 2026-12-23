@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/accessibility</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/accessibility"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/accessibility"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/accessibility"/>
@@ -746,7 +746,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/en/accessibility</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/accessibility"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/accessibility"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/accessibility"/>
@@ -1474,7 +1474,7 @@
   </url>
   <url>
     <loc>https://asdtw.org/ja/accessibility</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/accessibility"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/accessibility"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/accessibility"/>
@@ -2551,6 +2551,30 @@
   <url>
     <loc>https://asdtw.org/articles/lo-ting-wei-nurse-staffing-fact-check</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://asdtw.org/articles/member-card</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/member-card"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/en/articles/member-card</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/member-card"/>
+  </url>
+  <url>
+    <loc>https://asdtw.org/ja/articles/member-card</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://asdtw.org/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://asdtw.org/en/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://asdtw.org/ja/articles/member-card"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asdtw.org/articles/member-card"/>
   </url>
   <url>
     <loc>https://asdtw.org/articles/mental-health-crisis-in-public</loc>

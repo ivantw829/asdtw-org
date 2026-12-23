@@ -125,6 +125,7 @@ git push
 - 選舉、開票這類數據文章可用視覺化區塊：行內 `{{國民黨}}`（政黨色點）與 `{{當選}}`／`{{未定}}`／`{{未當選}}`（狀態標籤），區塊 `[[數字卡]]`、`[[席次：標題]]`、`[[縣市圖：標題]]`、`[[對決：縣市｜開票進度]]`、`[[候選人]]`，格式寫在 `md2article.py` 開頭。政黨色票是 `style.css` 的 `--party-*`（五組配色都要有，高對比改用框線樣式區分），新政黨要同時登錄 `md2article.py` 的 `PARTIES` 與色票。色塊只是輔助，政黨與狀態一定也要有文字。
 - 每篇文章（含譯文）頂端都有小的「分享」按鈕，按下即複製本文連結（報讀器另會念出「複製本文連結」）：`md2article.py` 產生頁面時自動加上（`i18n.share_html()`，介面文字在 `i18n.py` 的 `share_copy`／`share_copy_sr`／`share_done`／`share_fail`），由 `assets/js/share.js` 把該頁的 canonical 網址寫進讀者的剪貼簿，不連外也不存資料；沒有 JavaScript 時按鈕不顯示。`check.py` 會驗證每篇文章頁都有。
 - 需要內嵌頭像框合成器的文章可用 `[[頭像框合成器]]`：`md2article.py` 會產生無 JS 提示框與預設 `hidden` 的合成器區塊（介面文字在 `i18n.py` 的 `avatar_frame`），並在該頁以 defer 載入 `assets/js/avatar-frame.js`，全程在訪客瀏覽器本機 `<canvas>` 合成、不連外也不存資料；訂閱源會自動移除互動表單、保留提示框。
+- 需要內嵌社員證產生器的文章可用 `[[社員證產生器]]`，做法與頭像框合成器相同：介面文字在 `i18n.py` 的 `member_card`（配色名稱沿用 `avatar_frame` 的 `color_*`），程式是 `assets/js/member-card.js`，讀者自填名字、編號、入社日並選照片，在本機 `<canvas>` 畫成 1712×1080 的 PNG，不連外也不存資料。名字上限 12 字、編號上限 16 字（程式裡的 `NAME_MAX`、`NO_MAX`），介面上刻意不提示，超過就輸入不進去；不要改用 `maxlength`，它會切斷注音組字，也會把表情符號算成好幾個字。改卡片設計時，文章裡的九色示意圖（`assets/img/articles/member-card/card-colors.webp`）與分享圖用的兩張範例卡片（`authoring/og/custom/member-card*.webp`）要一起重產。
 - 圖片寫成 `![替代文字](檔名 "圖說")`，替代文字不超過 75 個中文字（英文 150 字元）；需要更詳細的描述時，在下一行寫 `[[圖片完整說明：……]]`，會收合在圖片下方。連結一律寫成 `[描述文字](網址)`，不要直接貼網址。
 - 表格要有標題（`<caption>`，只給報讀器讀，同時是捲動區域的名稱）：預設用表格上方最近的標題；表格上方沒有標題，或同一篇有兩張表格會同名時，在表格的上一行寫 `[[表格：標題]]`，否則 `md2article.py` 會停止。第一欄每格都有內容且互不重複時，自動成為列標題（`<th scope="row">`）；判斷不對時寫 `[[表格：標題｜列標題：無]]` 或 `｜列標題：3`（第幾欄）。腳本會印出每張表格的判定。欄標題每一格都要有文字，左上角那格也不能留白。
 - 參考資料寫在最後的 `## 參考資料` 下面，用清單列出：「1. 」開頭是編號清單，「- 」開頭是項目符號清單。項目多時用 `### 分組名稱` 分組，每組下面接自己的清單；清單後面的一般文字（例如「本文由…協助撰寫。」）會接在清單下方。分組下面沒有清單，或一般文字後面又接清單時，`md2article.py` 會停止，多半是分組名稱忘了加 `###`。改已上架文章的參考資料時直接改 HTML：分組名稱用 `<h3>`，項目用 `<ol>`／`<ul>` 裡的 `<li>`。
@@ -148,7 +149,7 @@ git push
 
 - 頁面缺少對應語系的 `<html lang>`（`zh-Hant-TW`／`en`／`ja`）、`<main>`、`<nav aria-label>`、跳到主要內容連結；`<h1>` 不是恰好一個；標題跳級。
 - 色票文字對比低於 7:1（AAA），或介面元件低於 3:1；兩份深色或高對比色票不一致；高對比的元件規則（`:root[data-theme="high"] …`）沒有對應的系統版（`prefers-contrast: more`）。
-- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許文章頁載入本機 `share.js`（頂端的「分享」按鈕，複製本文連結）、列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、移工查核專區載入本機 `fact-check-filter.js`、`fact-check-card.js` 與 `fact-check-share.js`（每條說法的分享與下載圖片；說法專屬頁只載入後兩者）、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`）。
+- `font-size` 使用 px；`style=`、`<style>`、行內事件、行內 `<script>`、外部 CSS／JS（唯一例外：文章頁以 defer 載入的 `assets/js/comments.js`，它再載入 giscus 留言；另允許文章頁載入本機 `share.js`（頂端的「分享」按鈕，複製本文連結）、列表頁載入本機 `article-filter.js`、名錄頁載入本機 `directory-filter.js`、移工查核專區載入本機 `fact-check-filter.js`、`fact-check-card.js` 與 `fact-check-share.js`（每條說法的分享與下載圖片；說法專屬頁只載入後兩者）、行動紀錄頁載入本機 `actions-calendar.js`、含合成器的文章頁載入本機 `avatar-frame.js`、含社員證產生器的文章頁載入本機 `member-card.js`）。
 - `<img>` 沒有 `alt`，或 `alt` 超過 75 個中文字（英文頁 150 字元，數位部檢測 HM1110103E）：替代文字只寫摘要，詳細描述放在 `</figure>` 後的 `<details class="figure-desc">`（文章原稿寫在圖片下一行的 `[[圖片完整說明：……]]`）。
 - `<table>` 沒有非空的 `<caption>` 或欄標題 `<th scope="col">`（文章原稿在表格上一行寫 `[[表格：標題]]`），或有欄標題是空白的（左上角那格也要寫）。
 - `<ol>`／`<ul>` 裡沒有 `<li>`，或參考資料的項目寫成以「- 」開頭的 `<p class="sources-note">`（WCAG 1.3.1）：看起來像清單，螢幕閱讀器卻讀不出清單，也不知道有幾項。項目要寫成 `<li>`，分組名稱寫成 `<h3>`。

@@ -1323,6 +1323,43 @@
     }
   },
   {
+    "slug": "member-card",
+    "title": "製作你的社員證",
+    "date": "2026-12-23",
+    "category": "社群公告",
+    "tags": [
+      "社群宣傳",
+      "Discord"
+    ],
+    "summary": "福爾摩沙自閉大公社的線上社員證產生器。填上名字、編號與入社日，放一張自己選的照片，再從九種配色挑一種，就能下載成 PNG 圖檔。卡片全程在你的瀏覽器裡繪製，照片與填寫的內容都不會上傳。",
+    "readingTime": 4,
+    "translations": {
+      "en": {
+        "title": "Make Your Member Card",
+        "summary": "Make a Formosa Autistic Commune member card in your browser. Add a name, number, join date and photo, pick one of nine colors, and download it as a PNG.",
+        "tags": [
+          "Community",
+          "Discord"
+        ],
+        "readingTime": 4
+      },
+      "ja": {
+        "title": "社員証を作ろう",
+        "summary": "フォルモサ自閉大公社の社員証をブラウザで作れるツールです。名前、番号、入社日を入力し、好きな写真と9種類の配色を選ぶと、PNG 画像としてダウンロードできます。写真や入力内容が外部へ送信されることはありません。",
+        "tags": [
+          "コミュニティ広報",
+          "Discord"
+        ],
+        "readingTime": 4
+      }
+    },
+    "related": [
+      "pride-avatar-frame",
+      "notification-roles",
+      "sponsor-perks"
+    ]
+  },
+  {
     "slug": "minors-psychiatry-parental-consent",
     "title": "未成年看身心科，一定要家長同意嗎？黃捷質詢衛福部長石崇良",
     "date": "2026-12-23",
