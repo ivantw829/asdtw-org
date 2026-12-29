@@ -1444,41 +1444,5 @@
         "readingTime": 3
       }
     }
-  },
-  {
-    "slug": "accused-of-faking-autism",
-    "title": "役政司懷疑我裝病。",
-    "date": "2026-12-29",
-    "category": "議題觀點",
-    "tags": [
-      "兵役",
-      "自閉症",
-      "身心障礙"
-    ],
-    "summary": "民眾檢舉賴奕帆「疑裝病騙取身心障礙證明」，內政部役政司發函請宜蘭縣政府查辦，羅東鎮公所再要求本人補交診斷證明書與完整就醫病歷。本頁刊出三份公文與福爾摩沙自閉大公社的譴責聲明，並附文字內容。",
-    "readingTime": 7,
-    "author": "賴奕帆",
-    "translations": {
-      "en": {
-        "title": "The Department of Conscription Administration Suspects I Am Faking My Condition.",
-        "summary": "Reported for \"faking illness\" to get a disability certificate, Lai Yi-fan was told to submit full medical records. The letters and our statement.",
-        "tags": [
-          "Military Service",
-          "Autism",
-          "Disability"
-        ],
-        "readingTime": 8
-      },
-      "ja": {
-        "title": "役政司は私の仮病を疑っている。",
-        "summary": "「病気を装って心身障害証明をだまし取った疑いがある」と市民に通報された賴奕帆さんについて、内政部役政司は宜蘭県政府に調査を求め、羅東鎮公所は本人に診断書とすべての診療記録の提出を求めました。3 通の公文書とフォルモサ自閉大公社の非難声明を、文字に起こした内容とともに掲載します。",
-        "tags": [
-          "兵役",
-          "自閉症",
-          "障害"
-        ],
-        "readingTime": 8
-      }
-    }
   }
 ]
