@@ -49,6 +49,7 @@ en/、ja/                 英文、日文的對應頁面
 articles/                中文文章；譯文在 en/articles/、ja/articles/
 fact-check/              每條查核說法的專屬頁（產物），另有 en/、ja/ 版
 oen/、oen-link/          贊助跳轉頁，連到 OEN 付款頁
+discord/、dc/            Discord 跳轉頁，連到社群邀請連結
 assets/css/style.css     唯一的樣式表，色票 token 在檔案頂端
 assets/js/               每支程式負責一項功能，沒有框架或打包
 assets/img/              articles/ 文章圖、og/ 與 fact-check/ 分享圖（產物）、brand/、frames/、roles/、icons/

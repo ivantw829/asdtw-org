@@ -63,6 +63,7 @@
 - **名錄頁**：`directory-filter.js` 啟用身份特質篩選，按鈕預設 `hidden`。
 - **關於頁**：身分組示意圖的規格見 `design.md`。
 - **贊助頁**：`oen/`（每月定期定額）與 `oen-link/`（單次贊助）是 noindex 的跳轉頁，以 meta refresh 連到 `asdtw.oen.tw`，各有自己的 `og.jpg`，不使用共用的頁首頁尾。`check.py` 不檢查這兩頁。改金額、方案或回饋時，同步改三語 `sponsor.html`、這兩頁的 description 與 `og.jpg`。付款網址由站長提供，不要自行更換。官方網址、帳號或付款方式有變時，另外檢查三語 `anti-fraud.html`。
+- **Discord 跳轉頁**：`discord/` 與 `dc/` 是 noindex 的跳轉頁，以 meta refresh 連到 Discord 邀請連結，做法與贊助跳轉頁相同，各有自己的 `og.jpg`，`check.py` 也不檢查。更換邀請連結時，這兩頁要和全站其他頁面的連結一起改。
 
 ## 手機主畫面（PWA）
 

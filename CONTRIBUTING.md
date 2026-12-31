@@ -245,6 +245,10 @@ CI 另有 `a11y` 工作（`.github/a11y/scan.cjs`）：以 axe-core 在瀏覽器
 
 `oen/`（每月定期定額）與 `oen-link/`（單次贊助）是 noindex 的跳轉頁，連到 `asdtw.oen.tw`，不使用共用的頁首頁尾，`check.py` 也不檢查。改金額、方案或回饋時，三語 `sponsor.html`、這兩頁的 description 與各自的 `og.jpg` 要一起改。
 
+### Discord 跳轉頁
+
+`discord/` 與 `dc/` 是 noindex 的跳轉頁，連到 Discord 邀請連結，各有自己的 `og.jpg`，`check.py` 也不檢查。更換邀請連結時，這兩頁要和全站其他頁面的連結一起改。
+
 ## 11. 初次設定（只需做一次）
 
 ```bash
