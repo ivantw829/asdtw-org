@@ -39,7 +39,7 @@
 | 改 CSS、色票、品牌素材、分享圖 | [`authoring/agents/design.md`](authoring/agents/design.md) 與 `accessibility.md` | 多半走 PR |
 | commit、發布、開 PR、解衝突、處理 hook 或 CI 錯誤 | [`authoring/agents/publishing.md`](authoring/agents/publishing.md) | |
 
-給人類維護者的完整指引是 `CONTRIBUTING.md`，內容與本檔及分冊重疊。
+給人類維護者的細節指引是 `CONTRIBUTING.md`，內容與本檔及分冊重疊。網站全貌、定期維護、外部服務、故障排除與交接寫在 `MAINTENANCE.md`。
 
 ## repo 結構
 
@@ -175,6 +175,6 @@ bash authoring/sync.sh                                       # 本機與 GitHub 
 ## 維護這些文件
 
 - 每次工作都用得到的規則寫在本檔，只在特定任務用到的寫進分冊，單一工具專用的操作寫進該工具的入口檔。
-- **改規則時，`CONTRIBUTING.md` 對應的章節要同步改。** 結構性變更的範圍另外要改 `authoring/structural.sh`。
+- **改規則時，`CONTRIBUTING.md` 與 `MAINTENANCE.md` 對應的章節要同步改。** 結構性變更的範圍另外要改 `authoring/structural.sh`。
 - 文件與程式不一致時，先查程式的實際行為，再修正文件。
 - 會變動的數字（文章篇數、說法條數）不要寫進文件，由程式計算。

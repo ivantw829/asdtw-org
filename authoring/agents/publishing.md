@@ -80,5 +80,5 @@ git push
 
 文章的 `publishAt` 到期後由 `.github/workflows/publish-scheduled.yml` 推上 `main`，做法見 `articles.md`。因此 `main` 可能在工作途中前進，推送前先 `git fetch`。
 
-- 本 repo 的 GitHub `schedule` 事件從未觸發，實際由站長 Mac 上的 launchd 定時器每 15 分鐘檢查，有到期文章才以 `workflow_dispatch` 觸發。Mac 關機或睡眠時不會公開。
+- 本 repo 的 GitHub `schedule` 事件自 2026-12-11 起才開始觸發，而且每隔數小時才執行一次，只能當備援。主要由站長 Mac 上的 launchd 定時器每 15 分鐘檢查，有到期文章才以 `workflow_dispatch` 觸發，Mac 關機或睡眠時不會執行。
 - 需要 repo secret `PUBLISH_TOKEN`（站長的 fine-grained PAT，只授權本 repo，Contents: Read and write）。`GITHUB_TOKEN` 推不上受保護的 `main`，也不會觸發 CI 與 Pages 部署。token 由站長建立與更換，agent 不要經手。
