@@ -5,7 +5,7 @@ build-lists.py 呼叫 render_list()／render_summary() 把內容寫進 <!--lists
 
 記帳方式（現金收付制）：
   月底現金＝月初現金＋本月收入－現金支付的支出－歸還墊款
-  月底墊款（負債）＝月初墊款＋秘書處墊付的支出－歸還墊款
+  月底墊款（負債）＝月初墊款＋籌備組墊付的支出－歸還墊款
   其他資產（網域、旗幟、旗杆等）是月底的財產清單，以取得成本列示；購入當月照常記一筆支出。
 """
 import calendar
@@ -68,7 +68,7 @@ def income(m: dict) -> int:
 
 
 def spending(m: dict) -> int:
-    """本月花費：所有支出（含秘書處墊付）。"""
+    """本月花費：所有支出（含籌備組墊付）。"""
     return total(m["expense"])
 
 
@@ -176,7 +176,7 @@ def validate(data) -> list[str]:
                     if x["category"] not in EXPENSE_CATEGORIES:
                         errs.append(f"{xw}：category 必須是 {'、'.join(EXPENSE_CATEGORIES)} 之一")
                     if "advanced" in x and x["advanced"] is not True:
-                        errs.append(f"{xw}：advanced 只能寫 true（秘書處墊付）；現金支付時省略這個欄位")
+                        errs.append(f"{xw}：advanced 只能寫 true（籌備組墊付）；現金支付時省略這個欄位")
             if kind != "assets" and all(isinstance(x, dict) and isinstance(x.get("date"), str) for x in m[kind]):
                 if [x["date"] for x in m[kind]] != sorted(x["date"] for x in m[kind]):
                     errs.append(f"{w}：{kind} 要依日期由舊到新排列")
@@ -304,7 +304,7 @@ def _flow_table(kind: str, m: dict, month: str, locale: str) -> str:
 
 
 def _balance_table(m: dict, month: str, locale: str) -> str:
-    """月底的資產與負債：現金、其他資產（逐項）、秘書處墊款。"""
+    """月底的資產與負債：現金、其他資產（逐項）、籌備組墊款。"""
     s = I.LOCALES[locale]["finance"]
     rows = [_row(s["bs_assets"], e(s["cash"]), fmt_money(cash_closing(m), locale), th=True)]
     for x in m["assets"]:
