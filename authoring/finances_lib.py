@@ -351,12 +351,53 @@ def card(m: dict, locale: str) -> str:
     )
 
 
+def year_card(year: str, ms: list[dict], locale: str) -> str:
+    """全年結算：該年 12 月的帳目公布後才產生，數字由各月資料加總。ms 是該年各月（由舊到新）。"""
+    s = I.LOCALES[locale]["finance"]
+    inc, exp = sum(map(income, ms)), sum(map(spending, ms))
+    totals = [(s["year_income"], inc), (s["year_spending"], exp), (s["year_net"], inc - exp)]
+    dl = "".join(f"\n            <div><dt>{k}</dt><dd>{fmt_money(v, locale)}</dd></div>" for k, v in totals)
+    num = '<td class="num">{}</td>'
+    rows = "".join(
+        f'\n                  <tr><th scope="row">{fmt_month(m["month"], locale)}</th>'
+        f'{num.format(fmt_money(income(m), locale))}{num.format(fmt_money(spending(m), locale))}</tr>' for m in ms)
+    tid = f"fin-{year}-months"
+    published = ms[-1]["published"]
+    return (
+        f'\n        <li id="finance-{year}">'
+        f'\n          <h2>{s["year_title"].format(year=year)}</h2>'
+        f'\n          <p class="finance-card-meta muted">{s["published"]}'
+        f'<time datetime="{published}">{I.fmt_date(published, locale)}</time></p>'
+        f'\n          <dl class="finance-totals">{dl}'
+        f'\n          </dl>'
+        f'\n            <div class="table-wrap finance-table" role="region" aria-labelledby="{tid}" tabindex="0">'
+        f'\n              <table>'
+        f'\n                <caption id="{tid}">{s["year_months"]}<span class="visually-hidden">'
+        f'{e(s["year_caption_of"].format(year=year))}</span></caption>'
+        f'\n                <thead><tr><th scope="col">{s["col_month"]}</th><th scope="col" class="num">{s["income"]}</th>'
+        f'<th scope="col" class="num">{s["expense"]}</th></tr></thead>'
+        f'\n                <tbody>{rows}'
+        f'\n                </tbody>'
+        f'\n                <tfoot><tr><th scope="row">{s["year_total"]}</th>'
+        f'{num.format(fmt_money(inc, locale))}{num.format(fmt_money(exp, locale))}</tr></tfoot>'
+        f'\n              </table>'
+        f'\n            </div>'
+        '\n        </li>'
+    )
+
+
 def render_list(data: list[dict], locale: str) -> str:
     s = I.LOCALES[locale]["finance"]
     if not data:
         return f'\n      <p class="muted">{e(s["empty"])}</p>\n      '
-    ms = list(reversed(months_sorted(data)))
-    return '\n      <ul class="cards finance-cards">' + "".join(card(m, locale) for m in ms) + "\n      </ul>\n      "
+    ms = months_sorted(data)
+    out = ""
+    for m in reversed(ms):
+        if m["month"].endswith("-12"):  # 全年結算排在該年 12 月的前面
+            year = m["month"][:4]
+            out += year_card(year, [x for x in ms if x["month"].startswith(year + "-")], locale)
+        out += card(m, locale)
+    return f'\n      <ul class="cards finance-cards">{out}\n      </ul>\n      '
 
 
 def render_summary(data: list[dict], locale: str) -> str:
@@ -370,7 +411,9 @@ def render_summary(data: list[dict], locale: str) -> str:
         (fmt_money(assets_value(last), locale), s["other_assets"]),
         (fmt_money(advance_closing(last), locale), s["advance"]),
     ]
+    y, mo = map(int, last["month"].split("-"))
+    month_end = f"{last['month']}-{calendar.monthrange(y, mo)[1]:02d}"
     items = "".join(f'\n        <li><span class="stat-num">{n}</span><span class="stat-label">{label}</span></li>'
                     for n, label in stats)
-    return (f'\n      <p class="finance-asof muted">{e(s["as_of"].format(month=fmt_month(last["month"], locale)))}</p>'
+    return (f'\n      <p class="finance-asof muted">{e(s["as_of"].format(date=I.fmt_date(month_end, locale)))}</p>'
             f'\n      <ul class="stat-cards finance-summary">{items}\n      </ul>\n      ')
