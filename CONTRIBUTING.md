@@ -92,9 +92,9 @@ git push
 
 ## 4.2 公開每月帳目
 
-帳目公開頁（三語 `finances.html`）每月一張卡片，**只改 `data/finances.json`**，頁面由 `build-lists.py` 產生。完整格式、記帳規則（秘書處墊款、歸還、其他資產）與隱私守則在 [`authoring/finances.md`](authoring/finances.md)，給維護者與 Code Agent 共用。
+帳目公開頁（三語 `finances.html`）每月一張卡片，**只改 `data/finances.json`**，頁面由 `build-lists.py` 產生。完整格式、記帳規則（籌備組墊款、歸還、其他資產）與隱私守則在 [`authoring/finances.md`](authoring/finances.md)，給維護者與 Code Agent 共用。
 
-1. 在 `main` 上 `git pull`，於 `data/finances.json` 最後面新增一個月；`opening` 等於上個月的月底現金與秘書處墊款。
+1. 在 `main` 上 `git pull`，於 `data/finances.json` 最後面新增一個月；`opening` 等於上個月的月底現金與籌備組墊款。
 2. `python3 authoring/build-lists.py`，再 `python3 authoring/check.py`（月份不連續、期初對不上、類別錯誤都會擋下）。登錄 12 月後會自動多一張全年結算卡片。
 3. 預覽三語 `finances.html`，展開明細逐筆對照，再 `bash authoring/ship.sh "content(finance): 公開 2026 年 11 月帳目"`。
 
