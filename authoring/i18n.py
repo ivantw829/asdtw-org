@@ -55,7 +55,7 @@ LOCALES = {
         "empty_latest": "還沒有文章，敬請期待。",
         # 帳目公開（finances_lib.py 產生 finances.html 的月份卡片）
         "finance": {
-            "empty": "還沒有公開的帳目。", "as_of": "截至 {month}底", "caption_of": "（{month}）",
+            "empty": "還沒有公開的帳目。", "as_of": "截至 {date}", "caption_of": "（{month}）",
             "published": "公布於 ", "details": "收支明細與資產負債", "colon": "：", "none": "本月沒有紀錄。",
             "month_income": "本月收入", "month_spending": "本月花費", "cash": "現金資產",
             "advance": "負債：秘書處墊款", "other_assets": "其他資產（取得成本）",
@@ -63,6 +63,8 @@ LOCALES = {
             "paid_advance": "秘書處墊付", "subtotal": "小計", "acquired": "取得於 {date}",
             "col_date": "日期", "col_item": "項目", "col_amount": "金額", "col_kind": "類別",
             "balance_sheet": "月底資產與負債", "bs_assets": "資產", "bs_liabilities": "負債",
+            "year_title": "{year} 年全年結算", "year_income": "全年收入", "year_spending": "全年支出", "year_net": "結餘",
+            "year_months": "各月收支", "col_month": "月份", "year_total": "全年合計", "year_caption_of": "（{year} 年）",
             "opening_line": "月初現金 {cash}；月初秘書處墊款 {advance}。",
             "categories": {
                 "贊助": "贊助", "活動收入": "活動收入", "義賣與周邊": "義賣與周邊", "補助": "補助", "其他收入": "其他收入",
@@ -205,7 +207,7 @@ LOCALES = {
         },
         "empty_latest": "No articles yet. Stay tuned.",
         "finance": {
-            "empty": "No financial reports have been published yet.", "as_of": "As of the end of {month}", "caption_of": " ({month})",
+            "empty": "No financial reports have been published yet.", "as_of": "As of {date}", "caption_of": " ({month})",
             "published": "Published ", "details": "Transactions, assets and liabilities", "colon": ": ", "none": "None this month.",
             "month_income": "Income this month", "month_spending": "Spending this month", "cash": "Cash",
             "advance": "Liabilities: advances from the secretariat", "other_assets": "Other assets (at cost)",
@@ -213,6 +215,8 @@ LOCALES = {
             "paid_advance": "Advanced by the secretariat", "subtotal": "Subtotal", "acquired": "Acquired {date}",
             "col_date": "Date", "col_item": "Item", "col_amount": "Amount", "col_kind": "Type",
             "balance_sheet": "Assets and liabilities at month end", "bs_assets": "Asset", "bs_liabilities": "Liability",
+            "year_title": "{year} Annual Summary", "year_income": "Income for the year", "year_spending": "Expenses for the year", "year_net": "Balance",
+            "year_months": "Income and expenses by month", "col_month": "Month", "year_total": "Year total", "year_caption_of": " ({year})",
             "opening_line": "Opening cash: {cash}. Opening advances from the secretariat: {advance}.",
             "categories": {
                 "贊助": "Sponsorship", "活動收入": "Event income", "義賣與周邊": "Merchandise sales", "補助": "Grants", "其他收入": "Other income",
@@ -366,7 +370,7 @@ LOCALES = {
         },
         "empty_latest": "記事はまだありません。今後の公開をお待ちください。",
         "finance": {
-            "empty": "公開済みの会計報告はまだありません。", "as_of": "{month}末時点", "caption_of": "（{month}）",
+            "empty": "公開済みの会計報告はまだありません。", "as_of": "{date}時点", "caption_of": "（{month}）",
             "published": "公開日：", "details": "収支明細と資産・負債", "colon": "：", "none": "今月の記録はありません。",
             "month_income": "今月の収入", "month_spending": "今月の支出", "cash": "現金資産",
             "advance": "負債：事務局の立替金", "other_assets": "その他の資産（取得価額）",
@@ -374,6 +378,8 @@ LOCALES = {
             "paid_advance": "事務局立替", "subtotal": "小計", "acquired": "取得日：{date}",
             "col_date": "日付", "col_item": "項目", "col_amount": "金額", "col_kind": "区分",
             "balance_sheet": "月末の資産と負債", "bs_assets": "資産", "bs_liabilities": "負債",
+            "year_title": "{year}年 年間決算", "year_income": "年間収入", "year_spending": "年間支出", "year_net": "収支差額",
+            "year_months": "月別の収支", "col_month": "月", "year_total": "年間合計", "year_caption_of": "（{year}年）",
             "opening_line": "月初の現金{cash}、月初の事務局立替金{advance}。",
             "categories": {
                 "贊助": "支援金", "活動收入": "イベント収入", "義賣與周邊": "グッズ販売", "補助": "助成金", "其他收入": "その他の収入",

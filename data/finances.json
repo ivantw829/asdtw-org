@@ -50,5 +50,60 @@
     "note": "10 月與 11 月社群沒有收入，支出全部由秘書處墊付，尚未歸還。",
     "note_en": "The community had no income in October and November. All expenses were advanced by the secretariat and have not yet been repaid.",
     "note_ja": "10月と11月はコミュニティの収入がなく、支出はすべて事務局が立て替えており、まだ返済していません。"
+  },
+  {
+    "month": "2026-12",
+    "published": "2027-01-01",
+    "opening": { "cash": 0, "advance": 661 },
+    "income": [
+      { "date": "2026-12-08", "item": "弔唁花籃專項捐款（3 筆）", "item_en": "Earmarked donations for condolence flowers (3)", "item_ja": "弔慰の花かごへの指定寄付（3件）",
+        "category": "贊助", "amount": 1600 },
+      { "date": "2026-12-09", "item": "弔唁花籃專項捐款", "item_en": "Earmarked donation for condolence flowers", "item_ja": "弔慰の花かごへの指定寄付",
+        "category": "贊助", "amount": 500,
+        "note": "其中 100 元轉入公社帳戶", "note_en": "Of this, NT$100 was transferred to the commune’s account", "note_ja": "うち100台湾元は公社の口座へ振替" },
+      { "date": "2026-12-15", "item": "一般捐款（2 筆）", "item_en": "General donations (2)", "item_ja": "一般寄付（2件）",
+        "category": "贊助", "amount": 348 },
+      { "date": "2026-12-16", "item": "一般捐款", "item_en": "General donation", "item_ja": "一般寄付",
+        "category": "贊助", "amount": 100 },
+      { "date": "2026-12-17", "item": "一般捐款", "item_en": "General donation", "item_ja": "一般寄付",
+        "category": "贊助", "amount": 100 },
+      { "date": "2026-12-18", "item": "Nitro 抽獎專項捐款", "item_en": "Earmarked donation for the Nitro raffle", "item_ja": "Nitro抽選への指定寄付",
+        "category": "贊助", "amount": 200 },
+      { "date": "2026-12-18", "item": "書籍抽獎專項捐款", "item_en": "Earmarked donation for the book raffle", "item_ja": "書籍抽選への指定寄付",
+        "category": "贊助", "amount": 400 },
+      { "date": "2026-12-25", "item": "一般捐款", "item_en": "General donation", "item_ja": "一般寄付",
+        "category": "贊助", "amount": 5 },
+      { "date": "2026-12-31", "item": "線上贊助", "item_en": "Online sponsorship", "item_ja": "オンライン支援金",
+        "category": "贊助", "amount": 600,
+        "note": "應援科技，12 月 31 日提領", "note_en": "Via OEN Tech; withdrawn December 31", "note_ja": "OEN Tech（應援科技）経由、12月31日に出金" }
+    ],
+    "expense": [
+      { "date": "2026-12-08", "item": "弔唁花籃", "item_en": "Condolence flowers", "item_ja": "弔慰の花かご",
+        "category": "其他支出", "amount": 2000,
+        "note": "先墊付，已由專項捐款歸還", "note_en": "Paid in advance, since repaid from earmarked donations", "note_ja": "立替払い、指定寄付から返済済み" },
+      { "date": "2026-12-20", "item": "活動攝影費", "item_en": "Event photography", "item_ja": "イベント撮影費",
+        "category": "活動與行動", "amount": 200,
+        "note": "12 月 20 日移工集會，公款支付", "note_en": "Migrant workers’ rally on December 20; paid from community funds", "note_ja": "12月20日の移住労働者集会、公金で支払い" },
+      { "date": "2026-12-24", "item": "書籍抽獎獎品（1 本）", "item_en": "Book raffle prize (1 copy)", "item_ja": "書籍抽選の賞品（1冊）",
+        "category": "活動與行動", "amount": 401,
+        "note": "《自閉者的面具，為何戴上，如何卸下》，公款支付", "note_en": "“自閉者的面具，為何戴上，如何卸下” (in Chinese); paid from community funds", "note_ja": "『自閉者的面具，為何戴上，如何卸下』（中国語書籍）、公金で支払い" },
+      { "date": "2026-12-31", "item": "線上贊助的金流手續費", "item_en": "Payment processing fee for online sponsorship", "item_ja": "オンライン支援金の決済手数料",
+        "category": "金流手續費", "amount": 36,
+        "note": "公款支付", "note_en": "Paid from community funds", "note_ja": "公金で支払い" }
+    ],
+    "repayments": [],
+    "assets": [
+      { "item": "網域 asdtw.org", "item_en": "Domain name asdtw.org", "item_ja": "ドメイン asdtw.org", "value": 236, "acquired": "2026-11-11",
+        "note": "2027 年 11 月 11 日續約", "note_en": "Renews November 11, 2027", "note_ja": "2027年11月11日に更新" },
+      { "item": "巴勒斯坦旗（一面）", "item_en": "Palestinian flag (1)", "item_ja": "パレスチナ国旗（1枚）", "value": 114, "acquired": "2026-10-18" },
+      { "item": "訂製旗幟（三面）", "item_en": "Custom flags (3)", "item_ja": "特注の旗（3枚）", "value": 186, "acquired": "2026-11-12" },
+      { "item": "旗桿（四支）", "item_en": "Flagpoles (4)", "item_ja": "旗竿（4本）", "value": 125, "acquired": "2026-11-03",
+        "note": "分三批購入：11 月 3 日 1 支、11 月 12 日 1 支、11 月 14 日 2 支",
+        "note_en": "Bought in three batches: 1 on Nov 3, 1 on Nov 12, 2 on Nov 14",
+        "note_ja": "3回に分けて購入：11月3日に1本、11月12日に1本、11月14日に2本" }
+    ],
+    "note": "月底現金中有 200 元是還沒用掉的 Nitro 抽獎專款。秘書處墊款 661 元尚未歸還。",
+    "note_en": "Month-end cash includes NT$200 earmarked for the Nitro raffle that has not yet been spent. The NT$661 advanced by the secretariat has not yet been repaid.",
+    "note_ja": "月末の現金のうち200台湾元は、まだ使っていないNitro抽選用の指定寄付です。事務局の立替金661台湾元はまだ返済していません。"
   }
 ]
