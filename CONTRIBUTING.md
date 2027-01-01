@@ -1,6 +1,6 @@
 # 工作流程
 
-> 這份文件是接手維護的完整指引，不需要用 Claude 也能照著做。給 AI agent（Claude Code、Gemini、Copilot、Cursor 等）讀的版本是 `AGENTS.md` 與它的分冊 `authoring/agents/*.md`，內容與本檔重疊；**改規則時兩邊要同步改**。
+> 這份文件說明各項維護工作的細節，不需要用 Claude 也能照著做。第一次接手請先讀[網站維護手冊](MAINTENANCE.md)，裡面有網站全貌、定期維護、外部服務、故障排除與交接。給 AI agent（Claude Code、Gemini、Copilot、Cursor 等）讀的版本是 `AGENTS.md` 與它的分冊 `authoring/agents/*.md`，內容與本檔重疊；**改規則時兩邊與維護手冊要同步改**。
 
 採 **trunk-based development**：`main` 永遠可部署（推到 `main` 即自動上線 asdtw.org），**日常內容（文章、行動紀錄、文案）直接 commit 到 `main` 並推送；結構性變更在短命分支完成，經 PR 與 CI 通過後 squash merge。**
 
@@ -134,7 +134,7 @@ git push
 - 文章列表、上下篇、相關文章與首頁「最新文章」都由腳本產生（見第 9 節），不要手改。列表頁全部文章由新到舊排列，卡片標示分類；文章頁的分類標籤連到列表頁並預先篩選該分類（`/articles?category=<代號>`，`check.py` 會驗證）。列表前有分類篩選按鈕（也由 `build-lists.py` 產生，只列有文章的分類），由 `assets/js/article-filter.js` 啟用：沒有 JavaScript 時按鈕不顯示、列出全部文章；篩選結果會告知報讀器，所選分類保留在網址 `?category=<代號>`。新增分類時，要在 `articles_lib.py` 的 `CATEGORY_KEYS` 加英數代號、在 `i18n.py` 的 `categories` 加譯名。`articles.html` 公開（index）時導覽必須有「文章」，反之亦然，`check.py` 會驗證。
 - **相關文章**：文章頁留言區上方最多列三篇，依共同標籤自動挑選（越少文章用的標籤分數越高，「行動」「法律」這類太籠統的標籤不算，清單在 `articles_lib.py` 的 `RELATED_GENERIC_TAGS`），同一場行動的文章另外加分；沒有相關的就不顯示。譯文頁只列有該語系譯文的文章。挑得不好時，在 `data/articles.json` 那篇加 `"related": ["slug-1", "slug-2"]`（最多三個，會完全取代自動結果；空陣列 `[]` 表示不顯示），再執行 `build-lists.py`。例如系列文章要互相連結，就用這個欄位指定。
 - 草稿（`draft: true`）不會出現在列表、sitemap 與訂閱源，但知道網址的人看得到，不要放敏感內容。
-- **排程公開**：frontmatter 寫 `publishAt: 2026-12-20T09:00`（臺灣時間，日期要與 `date` 相同），頁面會以草稿上線（noindex、不進列表／首頁／上下篇／sitemap／訂閱源），`data/articles.json` 記下 `publishAt`。產生後照常手改 HTML、用 `ship.sh` 直推。時間到了，GitHub Actions 的「排程公開文章」（`.github/workflows/publish-scheduled.yml`）會執行 `authoring/publish-scheduled.py`。本 repo 的 GitHub 排程從未觸發，所以實際由站長 Mac 上的 launchd 定時器每 15 分鐘檢查，有到期文章才以手動執行（workflow_dispatch）觸發；Mac 關機或睡眠時不會公開，到期後最晚在 Mac 醒來的 15 分鐘內補上，急著公開就到 Actions →「排程公開文章」→ Run workflow。這支腳本會移除 `draft` 與 `publishAt`、把原文與譯文頁改成 index 並刪掉草稿提示、重建列表／訂閱源／sitemap、跑 `check.py`，以 `content(articles): 排程公開 <slug>` 推上 `main`。之後本機記得 `bash authoring/sync.sh`。
+- **排程公開**：frontmatter 寫 `publishAt: 2026-12-20T09:00`（臺灣時間，日期要與 `date` 相同），頁面會以草稿上線（noindex、不進列表／首頁／上下篇／sitemap／訂閱源），`data/articles.json` 記下 `publishAt`。產生後照常手改 HTML、用 `ship.sh` 直推。時間到了，GitHub Actions 的「排程公開文章」（`.github/workflows/publish-scheduled.yml`）會執行 `authoring/publish-scheduled.py`。本 repo 的 GitHub 排程會延遲數小時才觸發，所以主要由站長 Mac 上的 launchd 定時器每 15 分鐘檢查，有到期文章才以手動執行（workflow_dispatch）觸發；Mac 關機或睡眠時，由 GitHub 排程或 Mac 醒來後的下一次檢查補上，急著公開就到 Actions →「排程公開文章」→ Run workflow。這支腳本會移除 `draft` 與 `publishAt`、把原文與譯文頁改成 index 並刪掉草稿提示、重建列表／訂閱源／sitemap、跑 `check.py`，以 `content(articles): 排程公開 <slug>` 推上 `main`。之後本機記得 `bash authoring/sync.sh`。
   - 草稿提示的文字不要手改，腳本靠它辨認要刪的區塊；找不到時會停止，不會亂刪。
   - 想看狀態：`python3 authoring/publish-scheduled.py --dry-run`。想立刻公開：在本機執行 `python3 authoring/publish-scheduled.py --now <publishAt 的時間>` 再 `ship.sh`（若不是排定的那一天公開，`date` 與頁面裡的日期要另外改）。想延後：同步改 `publishAt`、`date` 與頁面裡的日期再直推。
   - 一次性設定：站長在 GitHub 建立 fine-grained personal access token（只授權 `ivantw829/asdtw-org`，權限 Contents: Read and write），存成 repo secret `PUBLISH_TOKEN`。`main` 有分支保護，內建的 `GITHUB_TOKEN` 推不上去，它推的 commit 也不會觸發 CI 與 Pages 部署。PAT 最長一年要續期；過期時 workflow 會失敗並寄信通知。設定或換新 token 後，到 Actions →「排程公開文章」→ Run workflow 手動執行一次，會用 `git push --dry-run` 驗證寫入權限（不會推送任何東西）。
