@@ -1512,5 +1512,41 @@
         "readingTime": 6
       }
     }
+  },
+  {
+    "slug": "autistic-genius-myth",
+    "title": "自閉症都是天才。",
+    "date": "2027-01-02",
+    "category": "議題觀點",
+    "tags": [
+      "自閉症",
+      "神經多樣性",
+      "智力測驗"
+    ],
+    "summary": "「自閉症都是天才嗎？」作者從這個常見的問題出發，反駁浪漫化自閉症的說法，指出這類言語如何傷害光譜上遭遇各種障礙的人，也談智力測驗的侷限，以及為什麼智力商數不代表一個人的能力。",
+    "readingTime": 1,
+    "author": "賴奕帆",
+    "translations": {
+      "en": {
+        "title": "Autistic people are all geniuses.",
+        "summary": "“Are autistic people all geniuses?” Why romanticizing autism hurts people on the spectrum, and why an IQ score does not represent a person’s abilities.",
+        "tags": [
+          "Autism",
+          "Neurodiversity",
+          "Intelligence testing"
+        ],
+        "readingTime": 1
+      },
+      "ja": {
+        "title": "自閉症の人はみんな天才だ。",
+        "summary": "「自閉症の人はみんな天才なの？」というよくある質問から出発し、自閉症を美化する言葉が、スペクトラム上でさまざまな障害に直面する人をどのように傷つけるのかを述べます。あわせて知能検査の限界と、知能指数が人の能力を表すものではない理由を考えます。",
+        "tags": [
+          "自閉症",
+          "ニューロダイバーシティ",
+          "知能検査"
+        ],
+        "readingTime": 1
+      }
+    }
   }
 ]
